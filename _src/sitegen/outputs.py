@@ -47,12 +47,11 @@ def robots(site):
         "",
         "User-agent: *",
         "Allow: /",
-        "Disallow: /email/",
         "",
     ]
     for agent in AI_AGENTS:
         lines.append(f"User-agent: {agent}")
-    lines += ["Allow: /", "Disallow: /email/", "",
+    lines += ["Allow: /", "",
               f"Sitemap: {site.base}/sitemap.xml", ""]
     return "\n".join(lines)
 

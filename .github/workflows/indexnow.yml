@@ -1,0 +1,46 @@
+name: IndexNow
+# Po każdej publikacji zgłasza zmienione strony do IndexNow (Bing, Yandex, Seznam, Naver, Yep i inne).
+# Google nie korzysta z IndexNow: dla Google służy sitemap.xml i Search Console.
+on:
+  push:
+    branches: [main]
+    paths: ["**.html"]
+  workflow_dispatch:
+    inputs:
+      all:
+        description: Zgłoś wszystkie adresy z sitemap.xml
+        type: boolean
+        default: true
+permissions:
+  contents: read
+  deployments: read
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Poczekaj, aż GitHub Pages opublikuje ten commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 40); do
+            id=$(gh api "repos/$GITHUB_REPOSITORY/deployments?sha=$GITHUB_SHA&environment=github-pages" --jq '.[0].id // empty') || true
+            if [ -n "$id" ]; then
+              state=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$id/statuses" --jq '.[0].state // empty') || true
+              echo "deployment $id: ${state:-pending}"
+              [ "$state" = "success" ] && exit 0
+              [ "$state" = "failure" ] || [ "$state" = "error" ] && { echo "Publikacja się nie powiodła."; exit 1; }
+            fi
+            sleep 15
+          done
+          echo "Brak udanej publikacji GitHub Pages dla $GITHUB_SHA w ciągu 10 minut."; exit 1
+      - name: Zgłoś zmienione adresy
+        env:
+          BEFORE: ${{ github.event.before }}
+          ALL: ${{ github.event_name == 'workflow_dispatch' && inputs.all }}
+        run: python3 _src/tools/indexnow.py

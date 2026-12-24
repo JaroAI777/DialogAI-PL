@@ -1,0 +1,18 @@
+name: Sprawdzenie strony
+# Przy każdej zmianie sprawdza, czy opublikowane pliki HTML zgadzają się ze źródłami w _src/
+# i czy strona przechodzi kontrole jakości (linki, tytuły, ceny, dane strukturalne).
+# Czerwony znak przy zmianie oznacza: ktoś poprawił gotowy plik ręcznie zamiast źródła albo źródło ma błąd.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Zbuduj i porównaj z opublikowanymi plikami
+        run: python3 _src/build.py --check --strict

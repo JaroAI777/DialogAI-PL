@@ -863,9 +863,212 @@ Szkolenia AI dla firm: prompt engineering, AI w marketingu, obsłudze klienta i 
 URL: https://dialogai.pl/chatboty-ai/sklep-internetowy/
 Aktualizacja: 2026-12-24
 
-Chatbot AI dla e-commerce: statusy zamówień, reklamacje i zwroty, odpowiedzi na pytania o produkty. Integracje z platformami sklepowymi i systemami płatności.
+Chatbot AI dla sklepu internetowego (DialogBot Pro) to dostępny przez całą dobę wirtualny doradca klienta z oferty DialogAI: sprawdza status zamówienia, przyjmuje zgłoszenia reklamacji i zwrotów oraz podpowiada produkty. Jest przeznaczony dla sklepów obsługujących ponad 50 zamówień dziennie i dla platform marketplace. Cena: od 20 000 PLN, wdrożenie: 1–2 tygodnie.
 
-[W PRZYGOTOWANIU]
+- od 20 000 PLN
+- wdrożenie 1–2 tyg.
+- WWW, Messenger, WhatsApp, Instagram
+- dla sklepów z ponad 50 zamówieniami dziennie
+
+### Co robi chatbot AI w sklepie internetowym?
+
+Chatbot AI dla sklepu internetowego odpowiada na pytania, które zwykle trafiają do działu obsługi klienta: gdzie jest paczka, jak zwrócić towar, czy produkt jest dostępny. W ofercie DialogAI takie gotowe rozwiązanie nosi nazwę DialogBot Pro. Obsługuje cały cykl zakupowy – od rekomendacji produktów, przez śledzenie zamówień, po reklamacje i zwroty – i odpowiada klientom przez całą dobę.
+
+Chatboty DialogAI to nie proste drzewka decyzyjne. Opierają się na dużych modelach językowych (LLM), dlatego rozumieją pytania zadane własnymi słowami, także z literówkami i skrótami. Chatbot sklepu korzysta z dwóch źródeł informacji:
+
+- **wiedzy Twojego sklepu (RAG)** – wyszukuje odpowiedzi w regulaminach, FAQ i katalogu produktów;
+- **danych z systemów sklepu** – np. status zamówienia pobiera z platformy sklepowej w trakcie rozmowy.
+
+Samą technologię opisujemy na stronie poświęconej [chatbotom AI dla firm](https://dialogai.pl/chatboty-ai/).
+
+Funkcje
+
+### Jakie funkcje ma chatbot dla e-commerce?
+
+Siedem funkcji chatbota dla sklepu internetowego (DialogBot Pro) i ósma, wspólna dla chatbotów DialogAI: przekazanie rozmowy konsultantowi.
+
+-
+
+#### Śledzenie zamówień
+
+Klient pyta o status zamówienia, a chatbot pobiera dane z systemu sklepu, np. Base (dawniej BaseLinker) lub WooCommerce, i odpowiada w czasie rzeczywistym.
+
+-
+
+#### Obsługa reklamacji
+
+Chatbot przyjmuje zgłoszenie reklamacyjne, nadaje mu numer (RMA) i informuje klienta o statusie sprawy.
+
+-
+
+#### Obsługa zwrotów
+
+Udostępnia formularz zwrotu, generuje etykietę i pozwala śledzić status zwrotu.
+
+-
+
+#### Rekomendacje produktów
+
+Podpowiada produkty na podstawie historii zakupów i preferencji klienta.
+
+-
+
+#### Integracja płatności
+
+Obsługuje PayU, Przelewy24 i BLIK – klient może zapłacić w oknie czatu.
+
+-
+
+#### Dynamiczne FAQ
+
+Odpowiada na pytania o dostawę, rozmiary i dostępność produktów.
+
+-
+
+#### Wielokanałowość
+
+Działa na stronie WWW, w Messengerze, na WhatsAppie i w wiadomościach prywatnych na Instagramie.
+
+-
+
+#### Przekazanie do konsultanta
+
+Złożoną sprawę chatbot przekazuje człowiekowi razem z pełnym kontekstem rozmowy.
+
+### Jak wygląda rozmowa klienta z chatbotem sklepu?
+
+Poniższy scenariusz jest poglądowy – to nie zapis rozmowy z prawdziwym klientem.
+
+Przykładowa rozmowa (scenariusz poglądowy)
+
+Cześć, gdzie jest moje zamówienie? Miało dojść wczoraj.
+
+Cześć! Jestem asystentem AI sklepu. Sprawdzę to – podaj, proszę, numer zamówienia i adres e-mail użyty przy zakupie.
+
+Zamówienie 10482, anna@example.com.
+
+Dziękuję. Zamówienie 10482 zostało wczoraj przekazane kurierowi i jest w drodze.
+
+A jeśli buty okażą się za małe?
+
+Możesz je zwrócić na zasadach opisanych w regulaminie sklepu. Jeśli zdecydujesz się na zwrot, przygotuję formularz i etykietę.
+
+Wolę porozmawiać z kimś z obsługi.
+
+Oczywiście. Przekazuję rozmowę konsultantowi razem z jej dotychczasową treścią.
+
+Dwa szczegóły warto przenieść do prawdziwego wdrożenia. Chatbot przedstawia się jako asystent AI, bo AI Act (art. 50) przewiduje obowiązek informowania rozmówcy, że ma do czynienia z systemem AI. Status podaje dopiero po sprawdzeniu numeru zamówienia i adresu e-mail, żeby informacja nie trafiła do osoby postronnej.
+
+### Z jakimi platformami sklepowymi i systemami łączymy chatbota?
+
+Chatbota dla sklepu internetowego (DialogBot Pro) łączymy m.in. z platformami Base (dawniej BaseLinker), WooCommerce, Shopify, PrestaShop i Magento, a także z systemami płatności, przewoźnikami i systemami CRM.
+
+Od integracji zależy, co chatbot potrafi: status zamówienia sprawdzi tylko po połączeniu z platformą sklepową. Zakres integracji uzgadniamy po bezpłatnej konsultacji.
+
+Połączenie z systemem zamówień oznacza przetwarzanie danych osobowych Twoich klientów. RODO wymaga wtedy umowy powierzenia przetwarzania danych; zasady obowiązujące w naszych usługach opisuje [informacja RODO](https://dialogai.pl/rodo/).
+
+#### Możliwe integracje
+
+Platformy e-commerce
+
+- Base (dawniej BaseLinker)
+- WooCommerce
+- Shopify
+- PrestaShop
+- Magento
+
+Płatności
+
+- PayU
+- Przelewy24
+- Stripe
+- BLIK
+
+Logistyka
+
+- InPost
+- DPD
+- DHL
+- Poczta Polska
+
+CRM
+
+- Salesforce
+- HubSpot
+- Pipedrive
+
+### Dla jakich sklepów internetowych jest przeznaczony chatbot AI?
+
+Chatbot dla sklepu internetowego (DialogBot Pro) jest przeznaczony dla:
+
+- sklepów internetowych obsługujących ponad 50 zamówień dziennie,
+- platform marketplace,
+- firm z dużą liczbą zapytań do obsługi klienta.
+
+Kiedy warto rozważyć chatbota?
+
+Gdy klienci czekają na odpowiedź dłużej niż 24 godziny albo gdy koszty obsługi klienta przekraczają 15% marży.
+
+### Ile kosztuje chatbot dla sklepu internetowego i ile trwa wdrożenie?
+
+Chatbot dla sklepu internetowego (DialogBot Pro) kosztuje w DialogAI od 20 000 PLN, a jego wdrożenie trwa 1–2 tygodnie.
+
+- **Cena i termin:**  od 20 000 PLN · wdrożenie 1–2 tyg.
+- **Pierwszy krok:**  Bezpłatna konsultacja: analiza potrzeb i możliwości. Specyfikację i harmonogram przygotowujemy na etapie analizy.
+- **Zakres i umowa:**  To cena początkowa („od”). Zakres prac uzgadniamy po konsultacji i dopiero potem podpisujemy odrębną umowę lub zamówienie. Wysłanie formularza kontaktowego nie oznacza zawarcia umowy.
+- **Pakiety DialogBot:**  Starter, Professional i Enterprise – ich ceny i zakres pokazuje [cennik chatbotów AI](https://dialogai.pl/cennik/#chatboty).
+
+#### Co przygotować po stronie sklepu?
+
+W praktyce termin zależy też od tego, jak szybko sklep zapewni:
+
+- dostęp do platformy sklepowej i innych integrowanych systemów,
+- aktualne treści: regulamin, zasady dostawy, zwrotów i reklamacji, najczęstsze pytania klientów,
+- osobę, która zna obsługę klienta i zdecyduje, które sprawy chatbot przekazuje konsultantom.
+
+[Umów bezpłatną konsultację]
+
+### Kiedy chatbot w sklepie internetowym nie jest dobrym rozwiązaniem?
+
+Chatbot AI nie zastąpi całego działu obsługi klienta: przejmuje pytania powtarzalne, a sprawy sporne i nietypowe powinien oddawać ludziom. Wdrożenie lepiej odłożyć albo zawęzić, gdy:
+
+- **zapytań jest niewiele** – przy kilku zamówieniach dziennie zwykle wystarczą dobra strona FAQ i automatyczne powiadomienia o statusie przesyłki;
+- **system sklepu nie udostępnia danych** – bez dostępu do zamówień chatbot nie sprawdzi statusu i odpowie tylko na pytania ogólne;
+- **treści sklepu są nieaktualne** – chatbot powtórzy błędy z regulaminu, opisów produktów czy tabel rozmiarów;
+- **odpowiedź wymaga specjalisty** – model językowy może się pomylić, więc porady dotyczące zdrowia lub bezpieczeństwa i decyzje o reklamacjach powinny należeć do człowieka;
+- **nikt nie będzie dbał o wiedzę chatbota** – ktoś musi pilnować, żeby zmiany w regulaminie, ofercie i zasadach dostawy trafiały do jego bazy wiedzy.
+
+Jeśli Twoi klienci wolą dzwonić niż pisać, lepszym wyborem może być [voicebot AI](https://dialogai.pl/voiceboty-ai/).
+
+## Najczęściej zadawane pytania
+
+### Ile kosztuje chatbot AI dla sklepu internetowego?
+
+W DialogAI chatbot AI dla sklepu internetowego (DialogBot Pro) kosztuje od 20 000 PLN. To cena początkowa: zakres prac uzgadniamy po bezpłatnej konsultacji i dopiero potem podpisujemy odrębną umowę lub zamówienie. Pakiety chatbotów DialogBot z miesięcznym abonamentem i jednorazową opłatą wdrożeniową pokazuje [cennik chatbotów AI](https://dialogai.pl/cennik/#chatboty).
+
+### Ile trwa wdrożenie chatbota w sklepie internetowym?
+
+Wdrożenie chatbota dla sklepu internetowego (DialogBot Pro) trwa 1–2 tygodnie. Harmonogram przygotowujemy na etapie analizy, po bezpłatnej konsultacji. W praktyce termin zależy też od sklepu: od tego, jak szybko zapewni dostęp do swoich systemów i przekaże aktualne treści, np. regulamin oraz zasady dostawy i zwrotów.
+
+### Czy chatbota można połączyć z WooCommerce, Shopify, PrestaShop lub Base (BaseLinker)?
+
+Tak. Chatbota dla sklepu internetowego łączymy m.in. z platformami Base (dawniej BaseLinker), WooCommerce, Shopify, PrestaShop i Magento. Lista możliwych integracji obejmuje też płatności (PayU, Przelewy24, Stripe, BLIK), logistykę (InPost, DPD, DHL, Poczta Polska) i systemy CRM (Salesforce, HubSpot, Pipedrive). Zakres integracji dla Twojego sklepu uzgadniamy po bezpłatnej konsultacji.
+
+### Czy chatbot sprawdzi status zamówienia i przyjmie reklamację lub zwrot?
+
+Tak. Gdy klient pyta o zamówienie, chatbot pobiera jego status z systemu sklepu i odpowiada w rozmowie. Przyjmuje też reklamacje – nadaje zgłoszeniu numer (RMA) i informuje o statusie sprawy – a przy zwrocie udostępnia formularz, generuje etykietę i pozwala śledzić status. Decyzja o uznaniu reklamacji pozostaje po stronie sklepu.
+
+### Co się dzieje, gdy sprawa jest zbyt złożona dla chatbota?
+
+Złożoną sprawę chatbot przekazuje konsultantowi razem z pełnym kontekstem rozmowy, tak aby klient nie musiał opisywać jej od nowa. Warto z góry ustalić, które tematy – na przykład nietypowe reklamacje – zawsze trafiają do człowieka.
+
+### W jakich kanałach i językach działa chatbot dla sklepu?
+
+Chatbot dla sklepu internetowego (DialogBot Pro) działa na stronie WWW, w Messengerze, na WhatsAppie i w wiadomościach prywatnych na Instagramie. Chatboty DialogAI rozmawiają po polsku, angielsku, ukraińsku i w innych językach. Które kanały i języki uruchomić w Twoim sklepie, uzgadniamy po bezpłatnej konsultacji.
+
+### Czy chatbot ma dostęp do danych osobowych klientów sklepu?
+
+Tak – gdy sprawdza status zamówienia albo przyjmuje reklamację, przetwarza dane osobowe klienta. RODO wymaga wtedy umowy powierzenia przetwarzania danych między sklepem a dostawcą chatbota. Zasady przetwarzania danych w naszych usługach opisuje [informacja RODO](https://dialogai.pl/rodo/).
 
 ---
 

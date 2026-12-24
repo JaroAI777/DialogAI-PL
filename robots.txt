@@ -4,7 +4,6 @@
 
 User-agent: *
 Allow: /
-Disallow: /email/
 
 User-agent: GPTBot
 User-agent: OAI-SearchBot
@@ -27,6 +26,5 @@ User-agent: MistralAI-User
 User-agent: meta-externalagent
 User-agent: Meta-ExternalFetcher
 Allow: /
-Disallow: /email/
 
 Sitemap: https://dialogai.pl/sitemap.xml
