@@ -105,7 +105,8 @@
     });
     /* Link do pakietu w ukrytej zakładce (np. /#voiceassist-starter) otwiera właściwą zakładkę */
     var fromHash = function () {
-      var id = decodeURIComponent(location.hash.slice(1));
+      var id;
+      try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
       if (!id) return;
       var target = doc.getElementById(id);
       if (!target) return;
@@ -218,6 +219,9 @@
     dockState('loading');
     widgetEl = doc.createElement('elevenlabs-convai');
     widgetEl.setAttribute('agent-id', agentId);
+    /* Losowy identyfikator na jedną wizytę: bez niego widżet sam wylicza trwały „odcisk” przeglądarki */
+    widgetEl.setAttribute('user-id', (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
+      : 'v-' + Date.now() + '-' + Math.random().toString(16).slice(2));
     doc.body.appendChild(widgetEl);
     var previous = doc.getElementById('voiceWidgetScript');
     if (previous) previous.remove();

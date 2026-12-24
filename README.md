@@ -113,3 +113,6 @@ Przy testach nie wysyłaj formularza bez potrzeby – każda wysyłka to prawdzi
 `CNAME` (domena), `_config.yml` (ustawienia publikacji), ikony (`favicon*`, `apple-touch-icon.png`,
 `android-chrome-*.png`), `assets/fonts/`, `assets/img/`, `assets/og/` oraz `email/` (podpis do poczty) są
 zwykłymi plikami – generator ich nie zmienia.
+
+`toto.png` w katalogu głównym to oryginał logo (826 × 230 px). Powstały z niego pliki `assets/img/logo-dialogai*.png`;
+zostaje też dlatego, że mogą do niego prowadzić stare linki.

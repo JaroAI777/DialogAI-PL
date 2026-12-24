@@ -32,8 +32,7 @@ Static site for DialogAI (brand of DIALOG Prosta Spółka Akcyjna, Poland), serv
   (December 2026). Do not add it back and do not add new VAT / "netto" / "brutto" statements. Existing ones
   (training cards, terms) stay as they are.
 - The phone number is not published on the site (`flags.show_phone` in `site.json`).
-- Registry court and share capital are not shown in the footer (`flags.show_court_capital`); the owner has
-  been told that company law expects them and has not decided yet.
+- Registry court and share capital in the footer are switched by `flags.show_court_capital`.
 - `flags.hide_widget_branding` keeps the previous behaviour of the voice widget; changing it is the owner's call.
 
 ## Testing without side effects
@@ -42,3 +41,7 @@ Static site for DialogAI (brand of DIALOG Prosta Spółka Akcyjna, Poland), serv
 - Do not start a conversation with the voice assistant: it spends the owner's ElevenLabs credits. Clicking the
   launcher only loads the widget and shows the provider's consent prompt; never accept it.
 - The voice widget is pinned to a version with an SRI hash (`site.json`); see README for the update steps.
+- Each page inlines only the CSS rules it uses (`purge_css` in `sitegen/util.py`). A class that the script adds
+  to an element must appear in `_src/js/site.js` as a plain string, or its rule is treated as unused.
+- `site.json` `csp` is empty on purpose: a Content-Security-Policy may only be switched on together with a
+  real test conversation with the voice assistant (the widget loads an audio worklet from a CDN during a call).

@@ -95,7 +95,8 @@ if (next) { e.preventDefault(); select(next, true); }
 });
 });
 var fromHash = function () {
-var id = decodeURIComponent(location.hash.slice(1));
+var id;
+try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
 if (!id) return;
 var target = doc.getElementById(id);
 if (!target) return;
@@ -200,6 +201,8 @@ widgetState = 1;
 dockState('loading');
 widgetEl = doc.createElement('elevenlabs-convai');
 widgetEl.setAttribute('agent-id', agentId);
+widgetEl.setAttribute('user-id', (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
+: 'v-' + Date.now() + '-' + Math.random().toString(16).slice(2));
 doc.body.appendChild(widgetEl);
 var previous = doc.getElementById('voiceWidgetScript');
 if (previous) previous.remove();
