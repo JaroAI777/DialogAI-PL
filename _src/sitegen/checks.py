@@ -1,5 +1,7 @@
 """Build-time quality gates. Errors stop the build; warnings are printed."""
 import datetime
+import glob
+import gzip
 import json
 import os
 import re
@@ -21,6 +23,8 @@ MUST_INDEX = ("/", "/chatboty-ai/", "/voiceboty-ai/", "/automatyzacja-procesow-a
               "/en/", "/en/pricing/", "/en/contact/", "/en/about/")
 # Pliki HTML, które świadomie leżą w repozytorium poza generatorem (muszą mieć własne noindex).
 UNMANAGED_HTML_OK = {"email/podpis.html"}
+# Budżet szybkości: tyle bajtów (gzip) mieści się w pierwszej porcji danych z serwera, więc nagłówek strony widać od razu.
+MAX_TO_H1, MAX_IMAGE, MAX_FONTS = 14000, 100000, 60000
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 
 
@@ -171,6 +175,9 @@ def run(site, outputs, stale=()):
         h1 = [h for h in scan.headings if h[0] == 1]
         if len(h1) != 1:
             errors.append(f"{where}: strona musi mieć dokładnie jeden <h1> (ma {len(h1)})")
+        to_h1 = len(gzip.compress(text.split("</h1>")[0].encode("utf-8"), 6))
+        if to_h1 > MAX_TO_H1:
+            warnings.append(f"{where}: do końca nagłówka H1 jest {to_h1} B po kompresji (budżet {MAX_TO_H1} B) – strona pokaże się później")
         prev = 0
         for level, label in scan.headings:
             if prev and level > prev + 1:
@@ -253,7 +260,9 @@ def run(site, outputs, stale=()):
         page = next(p for p in site.pages if p.url == url)
         for ref in sorted(set(scan.files)):
             path = ref.split("?")[0]
-            if path.startswith("/") and path not in generated and not os.path.isfile(os.path.join(ROOT, path.lstrip("/"))):
+            if re.match(r"(https?:)?//", ref):
+                errors.append(f"{page.rel}: plik wczytywany z obcego serwera: {ref} (skopiuj go do assets/)")
+            elif path.startswith("/") and path not in generated and not os.path.isfile(os.path.join(ROOT, path.lstrip("/"))):
                 errors.append(f"{page.rel}: plik nie istnieje: {ref}")
     inbound = {url: 0 for url in scans}
     foreign = {}
@@ -354,6 +363,12 @@ def run(site, outputs, stale=()):
     # --- files that would be published next to the generated pages ------------
     if os.path.exists(os.path.join(ROOT, ".nojekyll")):
         errors.append(".nojekyll: usuń ten plik – wyłącza Jekylla i publikuje katalog _src/ (źródła stron jako zduplikowane podstrony)")
+    fonts, images = (sorted(glob.glob(os.path.join(ROOT, "assets", folder, "*.*"))) for folder in ("fonts", "img"))
+    if sum(os.path.getsize(f) for f in fonts if f.endswith(".woff2")) > MAX_FONTS:
+        errors.append(f"assets/fonts: pliki czcionek ważą razem ponad {MAX_FONTS // 1000} kB")
+    for path in images:
+        if os.path.getsize(path) > MAX_IMAGE:
+            errors.append(f"assets/img/{os.path.basename(path)}: obrazek waży ponad {MAX_IMAGE // 1000} kB – zmniejsz go")
     for folder, dirs, names in os.walk(ROOT):
         dirs[:] = [d for d in dirs if not d.startswith(("_", ".")) and d not in ("node_modules", "vendor")]
         for name in names:

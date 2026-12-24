@@ -47,7 +47,8 @@ Ceny wpisuje się tylko w `_src/data/pricing.json` – wszystkie strony, tabele,
   elementu, musi występować w `_src/js/site.js` jako zwykły napis – inaczej jej styl zostanie uznany za nieużywany;
 - kontrola jakości – budowanie zostaje przerwane, gdy np. strona ma dwa nagłówki H1, link prowadzi donikąd,
   dwie strony mają ten sam tytuł, w treści pojawia się kwota, której nie ma w cenniku, kluczowa strona (strona
-  główna, usługi, cennik, kontakt, o nas) zniknęłaby z wyszukiwarek albo w repozytorium leży plik HTML spoza generatora.
+  główna, usługi, cennik, kontakt, o nas) zniknęłaby z wyszukiwarek, w repozytorium leży plik HTML spoza generatora
+  albo strona wczytywałaby plik z obcego serwera, za ciężki obrazek (ponad 100 kB) lub za ciężkie czcionki.
 
 Przed publikacją warto uruchomić wersję ścisłą, która zatrzymuje się także na ostrzeżeniach:
 

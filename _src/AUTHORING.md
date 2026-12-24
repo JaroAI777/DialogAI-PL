@@ -180,4 +180,5 @@ python3 _src/build.py --strict   # ostrzeżenia traktuje jak błędy
 ```
 
 Generator sam sprawdza m.in.: jeden H1, unikalne tytuły i opisy, długości tytułów i opisów, poprawność linków
-wewnętrznych i kotwic, atrybuty obrazków, zgodność kwot z cennikiem, poprawność JSON-LD.
+wewnętrznych i kotwic, atrybuty obrazków, zgodność kwot z cennikiem, poprawność JSON-LD, brak plików z obcych
+serwerów, wagę obrazków i czcionek.

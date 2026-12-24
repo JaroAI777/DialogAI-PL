@@ -12,7 +12,7 @@
 .hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);padding:.5rem 1rem;border-radius:50px;font-size:.875rem;color:var(--primary-100);margin-bottom:2rem;animation:fadeInUp .8s ease both}
 .hero-badge-dot{width:8px;height:8px;background:#22c55e;border-radius:50%;animation:pulse 2s 2}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.9)}}
-.hero-title{font-family:var(--font-display);font-size:clamp(2.25rem,5vw,4rem);font-weight:800;color:var(--white);line-height:1.1;margin-bottom:1.5rem;text-wrap:balance;animation:fadeInUp .7s ease both}
+.hero-title{font-family:var(--font-display);font-size:clamp(2.1875rem,5vw,4rem);font-weight:800;color:var(--white);line-height:1.1;margin-bottom:1.5rem;text-wrap:balance;animation:fadeInUp .7s ease both}
 .hero-title-highlight{background:linear-gradient(135deg,var(--primary-300) 0%,var(--primary-400) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;color:var(--primary-300)}
 .hero-subtitle{font-size:1.25rem;color:rgba(255,255,255,.86);line-height:1.7;margin-bottom:2.5rem;max-width:660px;animation:fadeInUp .7s ease .08s both}
 .hero-actions{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;animation:fadeInUp .7s ease .16s both}
@@ -24,7 +24,8 @@
 .hero-stat{text-align:center}
 .hero-stat-value{display:block;font-family:var(--font-display);font-size:clamp(1.875rem,3vw,2.5rem);font-weight:800;color:var(--white);line-height:1;white-space:nowrap}
 .hero-stat-label{display:block;font-size:.875rem;color:rgba(255,255,255,.82);margin-top:.5rem}
-@keyframes fadeInUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+/* Bez przezroczystości: tekst jest widoczny od pierwszej klatki, więc animacja nie opóźnia największego elementu (LCP) */
+@keyframes fadeInUp{from{transform:translateY(18px)}to{transform:none}}
 
 /* Sekcje strony głównej */
 .services,.pricing{padding:7rem 0;background:var(--white)}

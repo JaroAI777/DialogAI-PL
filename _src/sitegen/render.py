@@ -410,8 +410,6 @@ def head(site, page, assets, body_html):
             lines.append(f'<meta property="article:modified_time" content="{attr(page.get("updated"))}">')
     lines.append(f"<script>{HEAD_JS}</script>")
     lines.append(f"<style>{assets.css_for(body_html, page)}</style>")
-    if page.indexable:
-        lines.append(f'<script type="application/ld+json">{json_ld(schema.build(site, page, body_html))}</script>')
     voice = cfg.get("voice_agent_id") or {}
     agent = voice.get(lang, "") if isinstance(voice, dict) else voice
     data = ""
@@ -491,5 +489,7 @@ def render(site, page, assets):
         f'<main class="page-content" id="main" tabindex="-1">\n{main_html}\n</main>\n'
         f"{C.footer(site, page)}\n{C.voice_dock(site, page)}")
     head_html = head(site, page, assets, body_html)
+    # Structured data goes last: it is up to 23 KB that a browser on a slow connection would otherwise read before the first heading.
+    graph = f'<script type="application/ld+json">{json_ld(schema.build(site, page, body_html))}</script>\n' if page.indexable else ""
     return (f'<!DOCTYPE html>\n{banner}\n<html lang="{LANG_TAG[lang]}">\n<head>\n{head_html}\n</head>\n<body>\n'
-            f"{body_html}</body>\n</html>\n")
+            f"{body_html}{graph}</body>\n</html>\n")
