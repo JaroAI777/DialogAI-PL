@@ -292,7 +292,7 @@ class Assets:
         self.dynamic_classes = {c for c in every if c in tokens or any(c.startswith(p) for p in prefixes)} | {"js"}
         self.js_hash = hashlib.sha1(js.encode("utf-8")).hexdigest()[:10]
         logo = os.path.join(ROOT, "assets", "img", "logo-dialogai.png")
-        self.logo_size = png_size(logo) if os.path.exists(logo) else (431, 120)
+        self.logo_size = png_size(logo) if os.path.exists(logo) else (432, 120)
 
     def css_for(self, body_html, page):
         """Inline CSS of one page: the modules it needs, minus every rule that cannot match on this page."""

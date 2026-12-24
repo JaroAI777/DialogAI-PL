@@ -2611,9 +2611,208 @@ Tak. Każda rozmowa jest nagrywana i automatycznie transkrybowana, dlatego rozm�
 URL: https://dialogai.pl/automatyzacja-procesow-ai/przetwarzanie-dokumentow/
 Aktualizacja: 2026-12-24
 
-DocuAI odczytuje i klasyfikuje faktury, umowy i zamówienia, sprawdza dane i przekazuje je do systemu ERP. Abonament 2 500 PLN miesięcznie.
+Automatyczne przetwarzanie dokumentów polega na tym, że oprogramowanie samo odczytuje faktury, umowy i zamówienia z plików PDF, skanów i zdjęć (OCR), wyodrębnia z nich dane, sprawdza je i zapisuje w systemie ERP. DialogAI wdraża w tym celu rozwiązanie DocuAI, przeznaczone dla biur rachunkowych, działów księgowości, kancelarii prawnych, firm logistycznych i firm, które przetwarzają ponad 200 faktur miesięcznie. Abonament kosztuje 2 500 PLN miesięcznie, jednorazowa opłata wdrożeniowa – od 20 000 PLN, a wdrożenie trwa 1–2 tygodnie.
 
-[W PRZYGOTOWANIU]
+- abonament 2 500 PLN miesięcznie
+- opłata wdrożeniowa od 20 000 PLN
+- wdrożenie 1–2 tygodnie
+- faktury, umowy, zamówienia
+
+### Jak działa automatyczne przetwarzanie dokumentów?
+
+Automatyczne przetwarzanie dokumentów, na przykład odczytywanie faktur, łączy dwie techniki. OCR (optyczne rozpoznawanie znaków) zamienia obraz dokumentu na tekst. Modele AI rozumieją strukturę dokumentu: rozpoznają jego rodzaj i wskazują, która wartość jest numerem NIP, która kwotą, a która datą.
+
+W DialogAI służy do tego **DocuAI** – gotowe rozwiązanie, które dopasowujemy do systemów i procesów Twojej firmy. Dokument przechodzi w nim przez pięć etapów:
+
+1.
+
+#### Przyjęcie dokumentu
+
+Dokument trafia do DocuAI jako plik PDF, skan lub zdjęcie. Załączniki z Outlooka i Gmaila są pobierane automatycznie.
+
+2.
+
+#### Odczyt tekstu (OCR)
+
+OCR odczytuje tekst z dokumentu – także ze skanu i ze zdjęcia.
+
+3.
+
+#### Klasyfikacja i wyodrębnienie danych
+
+Modele AI rozpoznają rodzaj dokumentu i wyodrębniają z niego dane.
+
+4.
+
+#### Walidacja
+
+DocuAI sprawdza poprawność numerów NIP, weryfikuje kwoty i wykrywa duplikaty.
+
+5.
+
+#### Zapis i archiwum
+
+Dane są zapisywane automatycznie w systemie ERP, a dokument trafia do przeszukiwalnego archiwum.
+
+Co zostaje po stronie człowieka?
+
+Automatyczny odczyt nie eliminuje pracy człowieka, tylko ją zmienia: zamiast przepisywać dane z każdego dokumentu, pracownik kontroluje wynik odczytu i poprawia błędy.
+
+Dokumenty
+
+### Jakie dokumenty odczytuje DocuAI?
+
+DocuAI, rozwiązanie DialogAI do przetwarzania dokumentów, odczytuje i klasyfikuje dokumenty firmowe oraz wyodrębnia z nich dane.
+
+- **Rodzaje dokumentów:**  Faktury, umowy, zamówienia, formularze i korespondencja.
+- **Postać dokumentu:**  Pliki PDF, skany i zdjęcia, także dokumenty o nietypowym układzie. Im gorsza jakość skanu lub zdjęcia, tym większe ryzyko błędu w odczycie.
+- **Dane z faktur:**  Numery NIP, kwoty, daty i pozycje faktury.
+- **Przykładowe zastosowania:**  Przetwarzanie faktur zakupowych i sprzedażowych, automatyczna rejestracja umów i aneksów.
+
+Dokumenty a dane osobowe
+
+Faktury, umowy i korespondencja często zawierają dane osobowe. Gdy dostawca przetwarza je w Twoim imieniu, RODO wymaga umowy powierzenia przetwarzania danych. Zasady przetwarzania danych osobowych przez DialogAI opisuje [informacja RODO](https://dialogai.pl/rodo/).
+
+Funkcje
+
+### Jakie funkcje ma DocuAI?
+
+Kluczowe funkcje DocuAI, rozwiązania DialogAI do automatycznego odczytywania dokumentów – od OCR faktur po przeszukiwalne archiwum.
+
+-
+
+#### OCR faktur i innych dokumentów
+
+Odczyt tekstu z plików PDF, skanów i zdjęć.
+
+-
+
+#### Wyodrębnianie danych
+
+Automatyczne wyodrębnianie numerów NIP, kwot, dat i pozycji z faktur.
+
+-
+
+#### Klasyfikacja dokumentów
+
+Automatyczne sortowanie na faktury, umowy, zamówienia i korespondencję.
+
+-
+
+#### Walidacja danych
+
+Sprawdzanie poprawności numerów NIP, weryfikacja kwot i wykrywanie duplikatów.
+
+-
+
+#### Eksport do systemu ERP
+
+Automatyczny zapis odczytanych danych w systemie ERP.
+
+-
+
+#### Archiwum dokumentów
+
+Automatyczne tagowanie i przeszukiwalna baza dokumentów.
+
+### Z jakimi systemami ERP i księgowymi łączymy DocuAI?
+
+W DialogAI łączymy DocuAI m.in. z systemami ERP, programami księgowymi, dyskami w chmurze i pocztą e-mail. Rozwiązanie zapisuje odczytane dane automatycznie w systemie ERP, a załączniki z Outlooka i Gmaila pobiera samodzielnie.
+
+Lista systemów pokazuje, z czym DocuAI można połączyć. Korzystasz z innego programu? Możliwość połączenia zależy m.in. od tego, czy udostępnia on API lub import danych – [napisz do nas], a sprawdzimy to podczas bezpłatnej konsultacji.
+
+Systemy ERP
+
+- Comarch ERP Optima
+- enova365
+- SAP Business One
+- Symfonia
+
+Księgowość i fakturowanie
+
+- wFirma
+- inFakt
+- Fakturownia
+
+Dyski w chmurze
+
+- Google Drive
+- OneDrive
+- SharePoint
+
+Poczta e-mail
+
+- Outlook
+- Gmail
+
+### Dla kogo jest automatyczne przetwarzanie faktur i dokumentów?
+
+Automatyczne przetwarzanie dokumentów (DocuAI) jest przeznaczone dla biur rachunkowych, działów księgowości, kancelarii prawnych i firm logistycznych. Orientacyjne sygnały, że warto je rozważyć:
+
+- firma przetwarza ponad 200 faktur miesięcznie;
+- ręczne wprowadzanie dokumentów zajmuje więcej niż jeden etat;
+- błędy przy wprowadzaniu danych generują koszty.
+
+Cena i termin
+
+### Ile kosztuje DocuAI i ile trwa wdrożenie?
+
+Cena rozwiązania DocuAI ma dwie części: miesięczny abonament i jednorazową opłatę wdrożeniową.
+
+- **Abonament:**  2 500 PLN miesięcznie.
+- **Opłata wdrożeniowa:**  Jednorazowo od 20 000 PLN. Kwota z dopiskiem „od” to cena minimalna – ostateczna cena zależy od zakresu wdrożenia.
+- **Czas wdrożenia:**  1–2 tygodnie. Harmonogram ustalamy na etapie analizy.
+- **Etapy współpracy z DialogAI:**  Konsultacja, analiza, prototyp testowany na danych, wdrożenie, testy akceptacyjne i wsparcie.
+- **Co warto przygotować:**  Przykładowe dokumenty, także nietypowe (z zakrytymi danymi osobowymi), szacunkową liczbę dokumentów miesięcznie i nazwę systemu ERP lub programu księgowego.
+- **Jak zacząć:**  Od bezpłatnej konsultacji – wypełnij [formularz kontaktowy] lub napisz na adres [kontakt@dialogai.pl](mailto:kontakt@dialogai.pl).
+
+Potrzebujesz czegoś więcej niż odczytu dokumentów?
+
+Automatyzację przepływów pracy (WorkflowAI) i rozwiązania dedykowane pokazuje [cennik automatyzacji procesów](https://dialogai.pl/cennik/#automatyzacja).
+
+[Zapytaj o wycenę DocuAI]
+
+### Kiedy automatyczne przetwarzanie dokumentów nie jest dobrym rozwiązaniem?
+
+Automatyczny odczyt dokumentów ma stałe koszty i ograniczenia. Lepiej go odłożyć albo wybrać inne rozwiązanie w pięciu sytuacjach:
+
+- **Dokumentów jest mało.** Przy kilkudziesięciu dokumentach miesięcznie abonament i opłata wdrożeniowa raczej się nie zwrócą. Rozwiązanie DocuAI jest przeznaczone m.in. dla firm, które przetwarzają ponad 200 faktur miesięcznie.
+- **Dokumenty przychodzą już jako dane.** Pliki ustrukturyzowane, na przykład e-faktury w formacie XML, zawierają dane gotowe do wczytania – OCR nie jest do nich potrzebny. Automatyczny odczyt ma wtedy sens tylko dla dokumentów, które nadal przychodzą jako PDF, skan lub zdjęcie.
+- **Dokumenty są pisane odręcznie albo nieczytelne.** Pismo odręczne, wyblakłe wydruki i nieostre zdjęcia każdy OCR odczytuje gorzej niż czysty druk, więc taki odczyt wymaga częstych ręcznych poprawek.
+- **Oczekujesz pracy bez nadzoru.** Żaden OCR nie jest bezbłędny, a walidacja wychwytuje tylko część pomyłek – na przykład błędny NIP lub duplikat. Dokumenty budzące wątpliwości powinien sprawdzić człowiek.
+- **Potrzebujesz automatyzacji obiegu dokumentów, a nie odczytu.** Kierowanie dokumentów do właściwych osób, zatwierdzenia i powiadomienia to zakres automatyzacji przepływów pracy (WorkflowAI) – zobacz [automatyzację procesów z AI](https://dialogai.pl/automatyzacja-procesow-ai/).
+
+Jeśli więcej czasu niż dokumenty zabierają powtarzalne pytania klientów, lepszym punktem wyjścia będzie [chatbot AI](https://dialogai.pl/chatboty-ai/). Nie masz pewności, czy Twoje dokumenty nadają się do automatyzacji? [Napisz do nas] – pierwsza konsultacja jest bezpłatna.
+
+## Najczęstsze pytania o automatyczne przetwarzanie dokumentów
+
+### Ile kosztuje automatyczne przetwarzanie faktur i dokumentów?
+
+Pakiet DocuAI kosztuje 2 500 PLN miesięcznie, a jednorazowa opłata wdrożeniowa wynosi od 20 000 PLN. Kwota z dopiskiem „od” to cena minimalna – ostateczna cena zależy od zakresu wdrożenia, a ustalamy ją po bezpłatnej konsultacji i analizie potrzeb. Zakres pakietu pokazuje [cennik automatyzacji procesów](https://dialogai.pl/cennik/#automatyzacja).
+
+### Ile trwa wdrożenie DocuAI?
+
+Wdrożenie DocuAI trwa 1–2 tygodnie. Każdy projekt prowadzimy w sześciu etapach: konsultacja, analiza, prototyp testowany na danych, wdrożenie, testy akceptacyjne i wsparcie. Harmonogram dla Twojej firmy ustalamy na etapie analizy.
+
+### Czy OCR odczyta każdą fakturę bezbłędnie?
+
+Nie – każdy system OCR popełnia błędy, zwłaszcza przy słabym skanie, nieostrym zdjęciu albo nietypowym układzie faktury. Dlatego DocuAI poddaje odczytane dane walidacji: sprawdza poprawność numerów NIP, weryfikuje kwoty i wykrywa duplikaty. Przed wdrożeniem testujemy prototyp na danych, a faktury budzące wątpliwości powinien obejrzeć człowiek.
+
+### Z jakimi systemami ERP i księgowymi łączy się DocuAI?
+
+DocuAI łączymy m.in. z systemami Comarch ERP Optima, enova365, SAP Business One i Symfonia oraz z programami wFirma, inFakt i Fakturownia. Rozwiązanie łączymy też z pocztą Outlook i Gmail, z której automatycznie pobiera ono załączniki, oraz z dyskami Google Drive, OneDrive i SharePoint. Korzystasz z innego systemu? Możliwość połączenia sprawdzamy podczas bezpłatnej konsultacji.
+
+### Czym OCR faktur różni się od przetwarzania dokumentów z AI?
+
+OCR zamienia obraz dokumentu na tekst, a przetwarzanie dokumentów z AI dodatkowo ustala, co ten tekst oznacza. Sam OCR zwraca ciąg znaków, natomiast modele AI rozpoznają rodzaj dokumentu i wskazują, która wartość jest numerem NIP, która kwotą, a która datą. DocuAI łączy oba elementy, a potem sprawdza dane i zapisuje je w systemie ERP.
+
+### Czy DocuAI automatyzuje też obieg dokumentów i akceptację faktur?
+
+Za obieg dokumentów i zatwierdzenia odpowiada osobne rozwiązanie DialogAI – automatyzacja przepływów pracy (WorkflowAI). Kieruje ono dokumenty do właściwych osób, zbiera zatwierdzenia i wysyła powiadomienia. DocuAI obsługuje wcześniejszy etap: odczyt, klasyfikację i sprawdzenie dokumentów oraz zapis danych w systemie ERP. Oba rozwiązania opisuje strona [automatyzacja procesów z AI](https://dialogai.pl/automatyzacja-procesow-ai/).
+
+### Czy do automatycznego przetwarzania dokumentów potrzebna jest umowa powierzenia danych?
+
+Tak, jeśli dokumenty zawierają dane osobowe, a dostawca przetwarza je w Twoim imieniu – RODO (art. 28) wymaga wtedy umowy powierzenia przetwarzania danych. Faktury, umowy i korespondencja często zawierają takie dane, na przykład dane osób prowadzących jednoosobową działalność gospodarczą. Zasady przetwarzania danych osobowych przez DialogAI opisuje [informacja RODO](https://dialogai.pl/rodo/). Ta odpowiedź ma charakter ogólny i nie jest poradą prawną.
 
 ---
 

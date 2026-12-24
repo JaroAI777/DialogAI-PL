@@ -4,7 +4,11 @@ import datetime
 from .icons import icon
 from .util import attr, esc, fmt_amount, fmt_price, slugify
 
-LOGO = '<img src="/assets/img/logo-dialogai.png" width="431" height="120" alt="DialogAI"{extra}>'
+# The logo is shown 40 px high: srcset gives every screen density a file of the right size (1x, 2x, 3x).
+# src keeps the largest file (for image search and old browsers). All three files have the same 18:5 proportions.
+LOGO = ('<img src="/assets/img/logo-dialogai.png" srcset="/assets/img/logo-dialogai-144.png 1x, '
+        '/assets/img/logo-dialogai-288.png 2x, /assets/img/logo-dialogai.png 3x" '
+        'width="432" height="120" alt="DialogAI"{extra}>')
 
 
 # --------------------------------------------------------------------------- navigation
