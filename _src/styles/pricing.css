@@ -22,7 +22,8 @@
 .pp .a{font-family:var(--font-display);font-size:2rem;font-weight:800;color:var(--gray-900)}
 .pp .c{font-size:1rem;font-weight:600;color:var(--gray-600)}
 .pp .pe{font-size:.875rem;color:var(--gray-600)}
-.ps{font-size:.8125rem;color:var(--gray-600);margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--gray-200)}
+.ps{font-size:.9375rem;color:var(--gray-700);margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--gray-200)}
+.ps strong{font-family:var(--font-display);font-size:1.125rem;font-weight:800;color:var(--gray-900);white-space:nowrap}
 .pf{list-style:none;margin-bottom:1.5rem;flex-grow:1}
 .pfi{position:relative;padding-left:1.625rem;font-size:.875rem;color:var(--gray-700);margin-bottom:.5rem;line-height:1.5}
 .pfi::before{background-color:var(--green-600)}

@@ -88,6 +88,18 @@
   "pl": "Wdrożenie (jednorazowo)",
   "en": "Setup (one-off)"
  },
+ "plans_compared": {
+  "pl": "porównanie pakietów",
+  "en": "plans compared"
+ },
+ "programs_prices": {
+  "pl": "programy i ceny",
+  "en": "programmes and prices"
+ },
+ "pricing_updated": {
+  "pl": "Aktualizacja cennika",
+  "en": "Price list updated"
+ },
  "includes": {
   "pl": "W pakiecie",
   "en": "Included"

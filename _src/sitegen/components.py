@@ -202,6 +202,14 @@ def plan_setup_text(site, plan, lang, with_label=True):
     return plan["setup_label"][lang]
 
 
+def plan_setup_html(site, plan, lang):
+    """Set-up fee line of a plan card; the amount is emphasised because it is the larger part of the price."""
+    if plan.get("setup"):
+        value = fmt_price(plan["setup"], lang, plan.get("setup_from"))
+        return f'{esc(site.t("setup", lang))}: <strong>{esc(value)}</strong>'
+    return esc(plan["setup_label"][lang])
+
+
 def pricing_cards(site, lang, category, level=3):
     cat = site.pricing["categories"][category]
     cards = []
@@ -213,7 +221,7 @@ def pricing_cards(site, lang, category, level=3):
             f'<h{level} class="pn">{esc(plan["name"][lang])}</h{level}>'
             f'<p class="pd">{esc(plan["desc"][lang])}</p>'
             f'<p class="pp">{_plan_price(site, plan, lang)}</p>'
-            f'<p class="ps">{esc(plan_setup_text(site, plan, lang))}</p>'
+            f'<p class="ps">{plan_setup_html(site, plan, lang)}</p>'
             f'<ul class="pf">{feats}</ul>'
             f'<a href="#kontakt" class="pb" data-service="{attr(plan["contact_service"])}" data-msg="{attr(plan["contact_msg"][lang])}">'
             f'{esc(site.t("cta_consult_short", lang))}<span class="sr-only"> – {esc(plan["name"][lang])}</span></a>'
@@ -231,11 +239,15 @@ def pricing_table(site, lang, category):
             f'<tr><th scope="row">{esc(plan["name"][lang])}</th>'
             f'<td class="num">{esc(plan_monthly_text(site, plan, lang))}</td>'
             f'<td class="num">{esc(plan_setup_text(site, plan, lang, with_label=False))}</td>'
-            f'<td>{esc(plan["desc"][lang])}</td><td>{esc(feats)}</td></tr>')
+            f'<td class="hide-sm">{esc(plan["desc"][lang])}</td><td class="hide-sm">{esc(feats)}</td></tr>')
+    caption = f'{cat["label"][lang]} – {t("plans_compared")}'
+    # On phones only the three price columns are shown (the cards above carry the descriptions).
     return (
-        f'<div class="table-wrap" tabindex="0" role="region" aria-label="{attr(cat["label"][lang])}"><table>'
+        f'<div class="table-wrap" tabindex="0" role="region" aria-label="{attr(caption)}"><table class="sm-3">'
+        f'<caption>{esc(caption)}</caption>'
         f'<thead><tr><th scope="col">{esc(t("plan"))}</th><th scope="col" class="num">{esc(t("monthly_fee"))}</th>'
-        f'<th scope="col" class="num">{esc(t("setup_fee"))}</th><th scope="col">{esc(t("for_whom"))}</th><th scope="col">{esc(t("includes"))}</th></tr></thead>'
+        f'<th scope="col" class="num">{esc(t("setup_fee"))}</th><th scope="col" class="hide-sm">{esc(t("for_whom"))}</th>'
+        f'<th scope="col" class="hide-sm">{esc(t("includes"))}</th></tr></thead>'
         f'<tbody>{"".join(rows)}</tbody></table></div>')
 
 
@@ -261,13 +273,15 @@ def training_table(site, lang):
     for tr in site.pricing["trainings"]["items"]:
         rows.append(
             f'<tr><th scope="row">{esc(tr["title"][lang])}</th><td>{esc(tr["duration"][lang])}</td>'
-            f'<td>{esc(tr["target"][lang])}</td><td>{esc(tr["group"][lang])}</td>'
+            f'<td class="hide-sm">{esc(tr["target"][lang])}</td><td class="hide-sm">{esc(tr["group"][lang])}</td>'
             f'<td class="num">{esc(fmt_price(tr["price"], lang))} {esc(t("net"))}</td></tr>')
-    label = site.pricing["trainings"]["label"][lang]
+    caption = f'{site.pricing["trainings"]["label"][lang]} – {t("programs_prices")}'
     return (
-        f'<div class="table-wrap" tabindex="0" role="region" aria-label="{attr(label)}"><table>'
-        f'<thead><tr><th scope="col">{esc(t("training"))}</th><th scope="col">{esc(t("duration"))}</th><th scope="col">{esc(t("audience"))}</th>'
-        f'<th scope="col">{esc(t("group"))}</th><th scope="col" class="num">{esc(t("price"))}</th></tr></thead>'
+        f'<div class="table-wrap" tabindex="0" role="region" aria-label="{attr(caption)}"><table class="sm-3">'
+        f'<caption>{esc(caption)}</caption>'
+        f'<thead><tr><th scope="col">{esc(t("training"))}</th><th scope="col">{esc(t("duration"))}</th>'
+        f'<th scope="col" class="hide-sm">{esc(t("audience"))}</th>'
+        f'<th scope="col" class="hide-sm">{esc(t("group"))}</th><th scope="col" class="num">{esc(t("price"))}</th></tr></thead>'
         f'<tbody>{"".join(rows)}</tbody></table></div>')
 
 

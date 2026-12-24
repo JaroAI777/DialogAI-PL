@@ -189,6 +189,9 @@ def page_hero(site, page, body_html=""):
         parts.append(f'<p class="page-meta">{"".join(meta)}</p>')
     elif page.template == "legal" and page.get("updated"):
         parts.append(f'<p class="page-meta"><span>{esc(site.t("updated", lang))}: <time datetime="{attr(page.get("updated"))}">{esc(fmt_date(page.get("updated"), lang))}</time></span></p>')
+    elif page.template == "pricing" and page.get("updated"):
+        parts.append(f'<p class="page-meta"><span>{esc(site.t("pricing_updated", lang))}: <time datetime="{attr(page.get("updated"))}">'
+                     f'{esc(fmt_date(page.get("updated"), lang))}</time></span></p>')
     if page.template not in ("article", "legal"):
         parts.append(_actions(site, page))
     cls = "page-hero page-hero--compact" if compact else "page-hero"
@@ -415,6 +418,27 @@ def tidy(markup):
     return "\n".join(line.strip() for line in markup.splitlines() if line.strip())
 
 
+TABLE_RE = re.compile(r"<table\b([^>]*)>(.*?)</table>", re.S)
+
+
+def mark_table_columns(markup):
+    """Give every table the class cols-N (N = number of columns): narrow tables are fitted to phone screens by CSS."""
+
+    def repl(match):
+        attrs, inner = match.group(1), match.group(2)
+        first_row = re.search(r"<tr\b[^>]*>(.*?)</tr>", inner, re.S)
+        if not first_row:
+            return match.group(0)
+        cls = f"cols-{min(len(re.findall(r'<t[hd]\b', first_row.group(1))), 6)}"
+        if 'class="' in attrs:
+            attrs = attrs.replace('class="', f'class="{cls} ', 1)
+        else:
+            attrs += f' class="{cls}"'
+        return f"<table{attrs}>{inner}</table>"
+
+    return TABLE_RE.sub(repl, markup)
+
+
 def mark_other_language_links(site, page, markup):
     """A link from an English page to a page that exists only in Polish gets hreflang="pl"."""
     by_url = {p.url: p for p in site.pages}
@@ -445,7 +469,7 @@ def render(site, page, assets):
             f'<meta name="viewport" content="width=device-width, initial-scale=1">\n'
             f"<script>location.replace({target!r}+location.search+location.hash)</script>\n</head>\n"
             f'<body>\n<p><a href="{attr(target)}">{label}</a></p>\n</body>\n</html>\n')
-    main_html = mark_other_language_links(site, page, typography(tidy(build_main(site, page)), lang))
+    main_html = mark_table_columns(mark_other_language_links(site, page, typography(tidy(build_main(site, page)), lang)))
     body_html = (
         f'<a class="skip-link" href="#main">{esc(site.t("skip", lang))}</a>\n'
         f"{C.nav(site, page)}\n"

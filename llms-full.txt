@@ -96,7 +96,7 @@ Dla małych i średnich firm.
 
 1 500 PLN / miesiąc
 
-Wdrożenie: 15 000 PLN
+Wdrożenie: **15 000 PLN**
 
 - Do 50 interakcji
 - Widżet czatu na stronie WWW
@@ -111,7 +111,7 @@ Obsługa wielokanałowa, ponad 100 zapytań dziennie.
 
 3 500 PLN / miesiąc
 
-Wdrożenie: 35 000 PLN
+Wdrożenie: **35 000 PLN**
 
 - Do 200 interakcji
 - WWW, Messenger, WhatsApp, Instagram
@@ -127,7 +127,7 @@ Dedykowana infrastruktura dla dużych organizacji.
 
 od 8 000 PLN / miesiąc
 
-Wdrożenie: od 80 000 PLN
+Wdrożenie: **od 80 000 PLN**
 
 - Nieograniczone interakcje i kanały
 - RAG na danych firmy + dedykowane API
@@ -144,7 +144,7 @@ Umawianie wizyt, FAQ, przekierowania.
 
 3 000 PLN / miesiąc
 
-Wdrożenie: 25 000 PLN
+Wdrożenie: **25 000 PLN**
 
 - Do 20 scenariuszy
 - Do 10 jednoczesnych rozmów
@@ -158,7 +158,7 @@ Infolinia + CRM + kampanie wychodzące.
 
 6 000 PLN / miesiąc
 
-Wdrożenie: 55 000 PLN
+Wdrożenie: **55 000 PLN**
 
 - Do 100 scenariuszy
 - Do 50 jednoczesnych rozmów
@@ -172,7 +172,7 @@ Klonowanie głosu marki, on-premise.
 
 od 12 000 PLN / miesiąc
 
-Wdrożenie: od 120 000 PLN
+Wdrożenie: **od 120 000 PLN**
 
 - Nieograniczone scenariusze
 - Dedykowany głos (TTS) / klonowanie głosu
@@ -188,7 +188,7 @@ Przetwarzanie dokumentów z OCR.
 
 2 500 PLN / miesiąc
 
-Wdrożenie: od 20 000 PLN
+Wdrożenie: **od 20 000 PLN**
 
 - Faktury, umowy, zamówienia
 - Dokładność OCR powyżej 98%
@@ -201,7 +201,7 @@ Automatyzacja procesów z RPA i AI.
 
 4 000 PLN / miesiąc
 
-Wdrożenie: od 30 000 PLN
+Wdrożenie: **od 30 000 PLN**
 
 - RPA (UiPath / Power Automate)
 - Dowolne API (REST, SOAP)
@@ -609,7 +609,7 @@ Dla małych i średnich firm.
 
 1 500 PLN / miesiąc
 
-Wdrożenie: 15 000 PLN
+Wdrożenie: **15 000 PLN**
 
 - Do 50 interakcji
 - Widżet czatu na stronie WWW
@@ -624,7 +624,7 @@ Obsługa wielokanałowa, ponad 100 zapytań dziennie.
 
 3 500 PLN / miesiąc
 
-Wdrożenie: 35 000 PLN
+Wdrożenie: **35 000 PLN**
 
 - Do 200 interakcji
 - WWW, Messenger, WhatsApp, Instagram
@@ -640,7 +640,7 @@ Dedykowana infrastruktura dla dużych organizacji.
 
 od 8 000 PLN / miesiąc
 
-Wdrożenie: od 80 000 PLN
+Wdrożenie: **od 80 000 PLN**
 
 - Nieograniczone interakcje i kanały
 - RAG na danych firmy + dedykowane API
@@ -919,7 +919,7 @@ Umawianie wizyt, FAQ, przekierowania.
 
 3 000 PLN / miesiąc
 
-Wdrożenie: 25 000 PLN
+Wdrożenie: **25 000 PLN**
 
 - Do 20 scenariuszy
 - Do 10 jednoczesnych rozmów
@@ -933,7 +933,7 @@ Infolinia + CRM + kampanie wychodzące.
 
 6 000 PLN / miesiąc
 
-Wdrożenie: 55 000 PLN
+Wdrożenie: **55 000 PLN**
 
 - Do 100 scenariuszy
 - Do 50 jednoczesnych rozmów
@@ -947,7 +947,7 @@ Klonowanie głosu marki, on-premise.
 
 od 12 000 PLN / miesiąc
 
-Wdrożenie: od 120 000 PLN
+Wdrożenie: **od 120 000 PLN**
 
 - Nieograniczone scenariusze
 - Dedykowany głos (TTS) / klonowanie głosu
@@ -1222,7 +1222,7 @@ Przetwarzanie dokumentów z OCR.
 
 2 500 PLN / miesiąc
 
-Wdrożenie: od 20 000 PLN
+Wdrożenie: **od 20 000 PLN**
 
 - Faktury, umowy, zamówienia
 - Dokładność OCR powyżej 98%
@@ -1235,7 +1235,7 @@ Automatyzacja procesów z RPA i AI.
 
 4 000 PLN / miesiąc
 
-Wdrożenie: od 30 000 PLN
+Wdrożenie: **od 30 000 PLN**
 
 - RPA (UiPath / Power Automate)
 - Dowolne API (REST, SOAP)
@@ -1388,6 +1388,8 @@ Szkolenia online 25% taniej – ucz się z dowolnego miejsca
 ### Jakie szkolenia AI prowadzi DialogAI i ile kosztują?
 
 Sześć szkoleń jednodniowych, dwa dwudniowe warsztaty i pięciodniowy program AI Academy. Uczymy przede wszystkim praktycznego zastosowania AI w codziennej pracy.
+
+Szkolenia – programy i ceny
 
 | Szkolenie | Czas trwania | Dla kogo | Grupa | Cena |
 |---|---|---|---|---|
@@ -2871,7 +2873,7 @@ Dla małych i średnich firm.
 
 1 500 PLN / miesiąc
 
-Wdrożenie: 15 000 PLN
+Wdrożenie: **15 000 PLN**
 
 - Do 50 interakcji
 - Widżet czatu na stronie WWW
@@ -2886,7 +2888,7 @@ Obsługa wielokanałowa, ponad 100 zapytań dziennie.
 
 3 500 PLN / miesiąc
 
-Wdrożenie: 35 000 PLN
+Wdrożenie: **35 000 PLN**
 
 - Do 200 interakcji
 - WWW, Messenger, WhatsApp, Instagram
@@ -2902,7 +2904,7 @@ Dedykowana infrastruktura dla dużych organizacji.
 
 od 8 000 PLN / miesiąc
 
-Wdrożenie: od 80 000 PLN
+Wdrożenie: **od 80 000 PLN**
 
 - Nieograniczone interakcje i kanały
 - RAG na danych firmy + dedykowane API
@@ -2910,6 +2912,8 @@ Wdrożenie: od 80 000 PLN
 - Dedykowana instancja / on-premise
 - SLA 99,9% · opiekun 24/7
 - 16 h szkolenia + warsztat
+
+Chatboty AI – porównanie pakietów
 
 | Pakiet | Opłata miesięczna | Wdrożenie (jednorazowo) | Dla kogo | W pakiecie |
 |---|---|---|---|---|
@@ -2929,7 +2933,7 @@ Umawianie wizyt, FAQ, przekierowania.
 
 3 000 PLN / miesiąc
 
-Wdrożenie: 25 000 PLN
+Wdrożenie: **25 000 PLN**
 
 - Do 20 scenariuszy
 - Do 10 jednoczesnych rozmów
@@ -2943,7 +2947,7 @@ Infolinia + CRM + kampanie wychodzące.
 
 6 000 PLN / miesiąc
 
-Wdrożenie: 55 000 PLN
+Wdrożenie: **55 000 PLN**
 
 - Do 100 scenariuszy
 - Do 50 jednoczesnych rozmów
@@ -2957,13 +2961,15 @@ Klonowanie głosu marki, on-premise.
 
 od 12 000 PLN / miesiąc
 
-Wdrożenie: od 120 000 PLN
+Wdrożenie: **od 120 000 PLN**
 
 - Nieograniczone scenariusze
 - Dedykowany głos (TTS) / klonowanie głosu
 - Dedykowana instancja
 - Szyfrowanie, audyt, PCI DSS
 - SLA 99,9% · opiekun 24/7
+
+Voiceboty AI – porównanie pakietów
 
 | Pakiet | Opłata miesięczna | Wdrożenie (jednorazowo) | Dla kogo | W pakiecie |
 |---|---|---|---|---|
@@ -2983,7 +2989,7 @@ Przetwarzanie dokumentów z OCR.
 
 2 500 PLN / miesiąc
 
-Wdrożenie: od 20 000 PLN
+Wdrożenie: **od 20 000 PLN**
 
 - Faktury, umowy, zamówienia
 - Dokładność OCR powyżej 98%
@@ -2996,7 +3002,7 @@ Automatyzacja procesów z RPA i AI.
 
 4 000 PLN / miesiąc
 
-Wdrożenie: od 30 000 PLN
+Wdrożenie: **od 30 000 PLN**
 
 - RPA (UiPath / Power Automate)
 - Dowolne API (REST, SOAP)
@@ -3015,6 +3021,8 @@ Bezpłatna analiza i wycena
 - Dowolne integracje
 - Dedykowany zespół
 - SLA do uzgodnienia
+
+Automatyzacja – porównanie pakietów
 
 | Pakiet | Opłata miesięczna | Wdrożenie (jednorazowo) | Dla kogo | W pakiecie |
 |---|---|---|---|---|
@@ -3135,6 +3143,8 @@ Od podstaw po zaawansowane AI. Teoria + praktyka + projekt + certyfikat.
 25 000 PLN netto
 
 do 12 osób
+
+Szkolenia – programy i ceny
 
 | Szkolenie | Czas trwania | Dla kogo | Grupa | Cena |
 |---|---|---|---|---|
