@@ -160,7 +160,7 @@ def contact_section(site, page):
         f'<div class="contact-left"><div class="contact-left-inner"><h2 class="contact-heading" id="kontakt-h">{heading}</h2>'
         f'<p class="contact-desc">{esc(desc)}</p><div class="contact-details">{details}</div></div></div>'
         f'<div class="contact-right"><form class="contact-form-new" id="contactForm" action="{attr(c["form_endpoint"])}" method="POST" '
-        f'data-sending="{attr(t("f_sending"))}" data-ok="{attr(t("f_ok"))}" data-err="{attr(t("f_err"))}">'
+        f'data-sending="{attr(t("f_sending"))}" data-ok="{attr(t("f_ok"))}" data-err="{attr(t("f_err"))}" data-late="{attr(t("f_late"))}">'
         f'<input type="hidden" name="_subject" value="{attr(t("f_subject"))}">'
         f'<input type="hidden" name="page" value="{attr(site.abs(page.url))}">'
         f'<div class="cf-hp" aria-hidden="true"><label>{esc(t("form_hp"))} <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>'
@@ -348,18 +348,20 @@ def products_grid(site, lang, level=3, only=None):
         if only and prod["id"] not in only:
             continue
         href = _offer_href(site, lang, prod)
-        title = esc(prod["title"])
+        title = esc(prod["need"][lang])
         if href:
             title = f'<a class="stretched" href="{attr(href)}">{title}</a>'
         more = (f'<span class="product-link" aria-hidden="true">{esc(site.t("more_solution", lang))}</span>' if href else "")
-        meta = ""
-        if prod.get("show_meta", True):
-            meta = f'<p class="product-meta">{esc(fmt_price(prod["from_price"], lang, True))} · {esc(prod["lead_time"][lang])}</p>'
+        price = fmt_price(prod["from_price"], lang, True)
+        plan = next((p for c in site.pricing["categories"].values() for p in c["plans"] if p["id"] == prod.get("plan")), None)
+        if plan:       # the same solution is also in the price list: show its monthly fee as well
+            price += f' + {fmt_price(plan["monthly"], lang)}{site.t("per_month", lang).replace("/ ", "/")}'
+        meta = f'<p class="product-meta">{esc(price)} · {esc(prod["lead_time"][lang])}</p>'
         cards.append(
             f'<article class="product-card animate-on-scroll" id="rozwiazanie-{attr(prod["id"])}"><div class="product-icon">{icon(None, "", prod["icon_path"])}</div>'
-            f'<h{level} class="product-title">{title}</h{level}>{meta}'
+            f'<h{level} class="product-title">{title}</h{level}><p class="product-name">{esc(prod["title"])}</p>{meta}'
             f'<p class="product-description">{esc(prod["desc"][lang])}</p>{more}</article>')
-    return f'<div class="products-grid">{"".join(cards)}</div>'
+    return f'<div class="products-grid{" products-grid--2" if len(cards) in (2, 4) else ""}">{"".join(cards)}</div>'
 
 
 def process_steps(site, lang, level=3):

@@ -45,8 +45,12 @@
   "en": "See pricing"
  },
  "cta_voice": {
-  "pl": "Porozmawiaj z naszym asystentem głosowym AI",
+  "pl": "Porozmawiaj z asystentem głosowym AI",
   "en": "Talk to our AI voice assistant"
+ },
+ "voice_note": {
+  "pl": "Odpowiada AI, nie człowiek. Technologia: ElevenLabs.",
+  "en": "You will be talking to AI, not a person. Technology: ElevenLabs."
  },
  "more": {
   "pl": "Dowiedz się więcej",
@@ -153,8 +157,16 @@
   "en": "Published"
  },
  "author_team": {
-  "pl": "Zespół DialogAI",
-  "en": "DialogAI team"
+  "pl": "DialogAI",
+  "en": "DialogAI"
+ },
+ "ai_note": {
+  "pl": "Tekst przygotowany z użyciem AI na podstawie źródeł podanych na końcu. Za treść odpowiada {legal_name}. Uwagi i poprawki:",
+  "en": "This text was prepared with the use of AI, based on the sources listed at the end. {legal_name} is responsible for the content. Comments and corrections:"
+ },
+ "ai_note_reviewed": {
+  "pl": "Tekst przygotowany z użyciem AI. Treść i źródła sprawdził człowiek: {reviewer}, {date}. Za treść odpowiada {legal_name}. Uwagi i poprawki:",
+  "en": "This text was prepared with the use of AI. The content and sources were checked by a person: {reviewer}, {date}. {legal_name} is responsible for the content. Comments and corrections:"
  },
  "reading_time": {
   "pl": "min czytania",
@@ -251,6 +263,10 @@
  "f_err": {
   "pl": "Nie udało się wysłać wiadomości. Spróbuj ponownie lub napisz na kontakt@dialogai.pl.",
   "en": "The message could not be sent. Please try again or email kontakt@dialogai.pl."
+ },
+ "f_late": {
+  "pl": "Nie mamy potwierdzenia, że wiadomość dotarła. Spróbuj ponownie albo napisz na kontakt@dialogai.pl.",
+  "en": "We have no confirmation that your message arrived. Please try again or email kontakt@dialogai.pl."
  },
  "f_subject": {
   "pl": "Zapytanie ze strony dialogai.pl",

@@ -19,6 +19,8 @@ Chatboty · Voiceboty · Automatyzacja · Szkolenia AI
 
 DialogAI projektuje i wdraża chatboty AI, voiceboty i automatyzacje procesów oraz szkoli zespoły z wykorzystania AI. Usprawniamy obsługę klienta i codzienną pracę firm – z jawnym cennikiem i bezpłatną konsultacją na start.
 
+Odpowiada AI, nie człowiek. Technologia: ElevenLabs.
+
 - 4 – obszary: chatboty, voiceboty, automatyzacja i szkolenia
 - 24/7 – boty odpowiadają klientom całą dobę
 - od 2 tyg. – wdrożenie chatbota AI
@@ -178,7 +180,7 @@ Wdrożenie: **od 120 000 PLN**
 - Nieograniczone scenariusze
 - Dedykowany głos (TTS) / klonowanie głosu
 - Dedykowana instancja
-- Szyfrowanie, audyt, PCI DSS
+- Szyfrowanie i audyt
 - SLA 99,9% · opiekun 24/7
 
 #### Automatyzacja
@@ -192,7 +194,7 @@ Przetwarzanie dokumentów z OCR.
 Wdrożenie: **od 20 000 PLN**
 
 - Faktury, umowy, zamówienia
-- Dokładność OCR powyżej 98%
+- OCR ze sprawdzaniem NIP, kwot i duplikatów
 - Comarch ERP, SAP, Symfonia, enova365
 - 500–50 000 dokumentów miesięcznie
 
@@ -338,35 +340,49 @@ Gotowe rozwiązania
 
 Gotowe rozwiązania, które dopasowujemy do systemów i procesów Twojej firmy.
 
-#### [DialogBot Pro](https://dialogai.pl/chatboty-ai/sklep-internetowy/)
+#### [Chatbot dla sklepu internetowego](https://dialogai.pl/chatboty-ai/sklep-internetowy/)
+
+DialogBot Pro
 
 od 20 000 PLN · wdrożenie 1–2 tyg.
 
 Zaawansowany chatbot dla e-commerce z integracją płatności, śledzeniem zamówień i automatyczną obsługą reklamacji.
 
-#### [LeadBot](https://dialogai.pl/chatboty-ai/kwalifikacja-leadow/)
+#### [Chatbot do kwalifikacji leadów](https://dialogai.pl/chatboty-ai/kwalifikacja-leadow/)
+
+LeadBot
 
 od 12 000 PLN · wdrożenie 1 tyg.
 
 Chatbot kwalifikujący leady ze strony WWW. Integracja z CRM. Ocena leadów (scoring).
 
-#### [HelpDesk AI](https://dialogai.pl/chatboty-ai/helpdesk-it-hr/)
+#### [Asystent AI dla działów IT i HR](https://dialogai.pl/chatboty-ai/helpdesk-it-hr/)
+
+HelpDesk AI
 
 od 18 000 PLN · wdrożenie 1–2 tyg.
 
 Asystent AI dla IT/HR. Zgłoszenia, FAQ, onboarding nowych pracowników.
 
-#### [VoiceAssist](https://dialogai.pl/voiceboty-ai/)
+#### [Voicebot do infolinii i umawiania wizyt](https://dialogai.pl/voiceboty-ai/)
+
+VoiceAssist
+
+od 25 000 PLN + 3 000 PLN/miesiąc · wdrożenie od 3 tyg.
 
 Inteligentny voicebot do obsługi infolinii, umawiania wizyt i przeprowadzania ankiet telefonicznych.
 
-#### [DocuAI](https://dialogai.pl/automatyzacja-procesow-ai/przetwarzanie-dokumentow/)
+#### [Automatyczne przetwarzanie dokumentów](https://dialogai.pl/automatyzacja-procesow-ai/przetwarzanie-dokumentow/)
 
-od 20 000 PLN · wdrożenie 1–2 tyg.
+DocuAI
+
+od 20 000 PLN + 2 500 PLN/miesiąc · wdrożenie 1–2 tyg.
 
 System automatycznego przetwarzania dokumentów z OCR i ekstrakcją danych do Twojego systemu ERP.
 
-#### [AI Academy](https://dialogai.pl/szkolenia-ai/#ai-academy-platforma)
+#### [Platforma e-learningowa z kursami AI](https://dialogai.pl/szkolenia-ai/#ai-academy-platforma)
+
+AI Academy
 
 od 15 000 PLN · wdrożenie 3–5 dni
 
@@ -933,6 +949,8 @@ Bramki SMS
 
 Asystent to działający przykład głosowej rozmowy z AI, prowadzonej w przeglądarce zamiast przez telefon. Kliknij przycisk i zadaj pytanie na głos; przeglądarka może poprosić o dostęp do mikrofonu.
 
+Odpowiada AI, nie człowiek. Technologia: ElevenLabs.
+
 Cennik
 
 ### Ile kosztuje voicebot AI?
@@ -978,7 +996,7 @@ Wdrożenie: **od 120 000 PLN**
 - Nieograniczone scenariusze
 - Dedykowany głos (TTS) / klonowanie głosu
 - Dedykowana instancja
-- Szyfrowanie, audyt, PCI DSS
+- Szyfrowanie i audyt
 - SLA 99,9% · opiekun 24/7
 
 Pełne porównanie pakietów – z limitami i poziomem SLA – znajdziesz w [cenniku voicebotów AI](https://dialogai.pl/cennik/#voiceboty). O pulę minut i koszty połączeń zapytaj podczas bezpłatnej konsultacji, a co wpływa na cenę, sprawdź w poradniku [ile kosztuje voicebot AI](https://dialogai.pl/wiedza/ile-kosztuje-voicebot/).
@@ -1272,7 +1290,7 @@ Przetwarzanie dokumentów z OCR.
 Wdrożenie: **od 20 000 PLN**
 
 - Faktury, umowy, zamówienia
-- Dokładność OCR powyżej 98%
+- OCR ze sprawdzaniem NIP, kwot i duplikatów
 - Comarch ERP, SAP, Symfonia, enova365
 - 500–50 000 dokumentów miesięcznie
 
@@ -3202,7 +3220,7 @@ Wdrożenie: **od 120 000 PLN**
 - Nieograniczone scenariusze
 - Dedykowany głos (TTS) / klonowanie głosu
 - Dedykowana instancja
-- Szyfrowanie, audyt, PCI DSS
+- Szyfrowanie i audyt
 - SLA 99,9% · opiekun 24/7
 
 Voiceboty AI – porównanie pakietów
@@ -3211,7 +3229,7 @@ Voiceboty AI – porównanie pakietów
 |---|---|---|---|---|
 | VoiceAssist Starter | 3 000 PLN / miesiąc | 25 000 PLN | Umawianie wizyt, FAQ, przekierowania. | Do 20 scenariuszy; Do 10 jednoczesnych rozmów; Naturalny głos AI; Nagrania + transkrypcje; SLA 99,0% · e-mail 24 h |
 | VoiceAssist Professional | 6 000 PLN / miesiąc | 55 000 PLN | Infolinia + CRM + kampanie wychodzące. | Do 100 scenariuszy; Do 50 jednoczesnych rozmów; Kampanie wychodzące + DTMF; Testy A/B skuteczności; SLA 99,5% · telefon 4 h |
-| VoiceAssist Enterprise | od 12 000 PLN / miesiąc | od 120 000 PLN | Klonowanie głosu marki, on-premise. | Nieograniczone scenariusze; Dedykowany głos (TTS) / klonowanie głosu; Dedykowana instancja; Szyfrowanie, audyt, PCI DSS; SLA 99,9% · opiekun 24/7 |
+| VoiceAssist Enterprise | od 12 000 PLN / miesiąc | od 120 000 PLN | Klonowanie głosu marki, on-premise. | Nieograniczone scenariusze; Dedykowany głos (TTS) / klonowanie głosu; Dedykowana instancja; Szyfrowanie i audyt; SLA 99,9% · opiekun 24/7 |
 
 O pulę minut i koszty połączeń telefonicznych zapytaj podczas bezpłatnej konsultacji – cennik ich nie określa.
 
@@ -3230,7 +3248,7 @@ Przetwarzanie dokumentów z OCR.
 Wdrożenie: **od 20 000 PLN**
 
 - Faktury, umowy, zamówienia
-- Dokładność OCR powyżej 98%
+- OCR ze sprawdzaniem NIP, kwot i duplikatów
 - Comarch ERP, SAP, Symfonia, enova365
 - 500–50 000 dokumentów miesięcznie
 
@@ -3264,7 +3282,7 @@ Automatyzacja – porównanie pakietów
 
 | Pakiet | Opłata miesięczna | Wdrożenie (jednorazowo) | Dla kogo | W pakiecie |
 |---|---|---|---|---|
-| DocuAI | 2 500 PLN / miesiąc | od 20 000 PLN | Przetwarzanie dokumentów z OCR. | Faktury, umowy, zamówienia; Dokładność OCR powyżej 98%; Comarch ERP, SAP, Symfonia, enova365; 500–50 000 dokumentów miesięcznie |
+| DocuAI | 2 500 PLN / miesiąc | od 20 000 PLN | Przetwarzanie dokumentów z OCR. | Faktury, umowy, zamówienia; OCR ze sprawdzaniem NIP, kwot i duplikatów; Comarch ERP, SAP, Symfonia, enova365; 500–50 000 dokumentów miesięcznie |
 | WorkflowAI | 4 000 PLN / miesiąc | od 30 000 PLN | Automatyzacja procesów z RPA i AI. | RPA (UiPath / Power Automate); Dowolne API (REST, SOAP); Panel z KPI i alertami; Kwartalna analiza efektywności |
 | Rozwiązanie dedykowane | Wycena indywidualna | Bezpłatna analiza i wycena | Indywidualna automatyzacja. | Pełna analiza procesów; Dowolne integracje; Dedykowany zespół; SLA do uzgodnienia |
 
@@ -3274,25 +3292,33 @@ Gotowe rozwiązania
 
 Gotowe rozwiązania mają własne ceny początkowe i terminy wdrożenia. Podana kwota nie określa opłat po uruchomieniu – informację o ewentualnym abonamencie podajemy w wycenie po bezpłatnej konsultacji.
 
-#### [DialogBot Pro](https://dialogai.pl/chatboty-ai/sklep-internetowy/)
+#### [Chatbot dla sklepu internetowego](https://dialogai.pl/chatboty-ai/sklep-internetowy/)
+
+DialogBot Pro
 
 od 20 000 PLN · wdrożenie 1–2 tyg.
 
 Zaawansowany chatbot dla e-commerce z integracją płatności, śledzeniem zamówień i automatyczną obsługą reklamacji.
 
-#### [LeadBot](https://dialogai.pl/chatboty-ai/kwalifikacja-leadow/)
+#### [Chatbot do kwalifikacji leadów](https://dialogai.pl/chatboty-ai/kwalifikacja-leadow/)
+
+LeadBot
 
 od 12 000 PLN · wdrożenie 1 tyg.
 
 Chatbot kwalifikujący leady ze strony WWW. Integracja z CRM. Ocena leadów (scoring).
 
-#### [HelpDesk AI](https://dialogai.pl/chatboty-ai/helpdesk-it-hr/)
+#### [Asystent AI dla działów IT i HR](https://dialogai.pl/chatboty-ai/helpdesk-it-hr/)
+
+HelpDesk AI
 
 od 18 000 PLN · wdrożenie 1–2 tyg.
 
 Asystent AI dla IT/HR. Zgłoszenia, FAQ, onboarding nowych pracowników.
 
-#### [AI Academy](https://dialogai.pl/szkolenia-ai/#ai-academy-platforma)
+#### [Platforma e-learningowa z kursami AI](https://dialogai.pl/szkolenia-ai/#ai-academy-platforma)
+
+AI Academy
 
 od 15 000 PLN · wdrożenie 3–5 dni
 
@@ -3543,6 +3569,7 @@ Jak wybrać firmę do wdrożenia chatbota, voicebota lub automatyzacji AI: 10 py
 
 - Każdy poradnik ma datę publikacji, a po zmianach – także datę aktualizacji.
 - Ceny DialogAI pochodzą z naszego [cennika](https://dialogai.pl/cennik/). Ceny innych dostawców i dane o rynku podajemy ze źródłem i datą sprawdzenia.
+- Teksty przygotowujemy z użyciem AI na podstawie źródeł podanych na końcu. Mówi o tym notka pod tytułem każdego poradnika.
 - Przepisy cytujemy z oficjalnych tekstów i podajemy stan prawny. Poradniki o przepisach mają charakter informacyjny i nie są poradą prawną.
 - Wdrażamy chatboty, voiceboty i automatyzacje, więc mamy w tym interes. Dlatego opisujemy także sytuacje, w których takie rozwiązanie się nie opłaca.
 
@@ -4578,7 +4605,7 @@ DialogAI wdraża DocuAI – rozwiązanie, które odczytuje faktury, umowy, zamó
 
 - **Cena:** 2 500 PLN miesięcznie i jednorazowo od 20 000 PLN za wdrożenie ([cennik automatyzacji](https://dialogai.pl/cennik/#automatyzacja)).
 - **Skala w cenniku:** 500–50 000 dokumentów miesięcznie. Przy mniejszej liczbie zapytaj, czy pakiet będzie odpowiedni.
-- **Czas wdrożenia:** 1–2 tygodnie. Przed wdrożeniem testujemy prototyp na danych. Cennik nie podaje ceny pilotażu na jednym rodzaju dokumentu – zapytaj o taką możliwość.
+- **Czas wdrożenia:** 1–2 tygodnie. Przed wdrożeniem testujemy prototyp na danych. O możliwość i cenę pilotażu na jednym rodzaju dokumentu zapytaj podczas bezpłatnej konsultacji.
 - **Akceptacje i obieg dokumentów** to osobny pakiet (WorkflowAI): 4 000 PLN miesięcznie i od 30 000 PLN za wdrożenie.
 
 Czy i jak połączyć takie rozwiązanie z KSeF, sprawdzamy podczas [bezpłatnej konsultacji]. Wdrażamy takie rozwiązania, więc mamy w tym interes – dlatego podajemy źródła i kryteria, które sprawdzisz samodzielnie.

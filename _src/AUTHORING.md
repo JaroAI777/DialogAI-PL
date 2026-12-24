@@ -29,6 +29,7 @@ Każda strona to jeden plik w `_src/pages/<język>/…html`: nagłówek `<!--met
   "published": "2026-12-24",            // tylko artykuły
   "contact_service": "chatbot",         // wstępny wybór w formularzu: chatbot | voicebot | automation | training | other; dobiera też nagłówek sekcji kontaktu
   "contact_heading": "…",               // opcjonalnie własny nagłówek sekcji kontaktu (łamanie wiersza: <br>)
+  "actions": [{"label": "Zobacz cennik", "href": "key:pricing", "style": "secondary"}],   // przyciski pod leadem; href: „#kotwica”, „key:klucz strony” albo „email”; false = brak
   "related": ["pricing", "faq"],        // karty „Zobacz też” na dole (klucze stron)
   "faq": [ {"q": "Pytanie?", "a": "<p>Odpowiedź w HTML.</p>"} ],   // opcjonalnie "group": "Nazwa grupy" (strona FAQ)
   "schema": {"type": "Service", "service_type": "Wdrożenie chatbota AI"}   // oferty i ceny generator dobiera sam
@@ -124,7 +125,7 @@ obrazki tylko z `alt`, `width`, `height`; linki zewnętrzne: `target="_blank" re
 
 Poradnik to plik w `_src/pages/pl/wiedza/` z `"template": "article"`, `"parent": "knowledge"`, datami
 `"published"` i `"updated"`, `"kicker": "Poradnik"` oraz `"card_kicker"` (kategoria na karcie: „Koszty”,
-„Wybór rozwiązania”, „Prawo i zgodność”). Generator sam dodaje H1, lead, autora („Zespół DialogAI”), daty, czas
+„Wybór rozwiązania”, „Prawo i zgodność”). Generator sam dodaje H1, lead, wydawcę („DialogAI”), daty, czas
 czytania, spis treści z nagłówków `<h2>`, sekcję FAQ, karty „Zobacz także” i formularz. Treść poradnika to
 zwykły tekst ciągły **bez** znaczników `<section>`:
 
@@ -137,6 +138,11 @@ zwykły tekst ciągły **bez** znaczników `<section>`:
 <ol class="sources"><li>Wydawca, <a href="https://…" target="_blank" rel="noopener">tytuł</a> (dostęp: 24.12.2026).</li></ol>
 <p class="note">Ten poradnik ma charakter informacyjny i nie jest poradą prawną. Stan prawny na …</p>
 ```
+
+Pod tytułem poradnika generator wypisuje notkę, że tekst powstał z użyciem AI i kto za niego odpowiada (AI Act, art. 50
+ust. 4). Nie usuwaj jej. Gdy poradnik przeczytał i sprawdził ze źródłami człowiek, wpisz w nagłówku pliku
+`"reviewed_by": "imię i nazwisko"` oraz `"reviewed_on": "RRRR-MM-DD"` – notka poda wtedy tę osobę i datę. Wpisuj tylko
+prawdziwą kontrolę i tylko za zgodą tej osoby.
 
 Zasady poradników: pierwsza jest ramka „W skrócie”, która sama odpowiada na pytanie z tytułu; każdy fakt
 zewnętrzny (cena innego dostawcy, przepis, data, statystyka) ma źródło na liście „Źródła”, otwarte i sprawdzone

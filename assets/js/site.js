@@ -167,7 +167,7 @@ say(form.dataset.ok, 'ok');
 status.tabIndex = -1;
 status.focus({ preventScroll: true });
 })
-.catch(function () { say(form.dataset.err, 'err'); })
+.catch(function (e) { say(e && e.name === 'AbortError' ? form.dataset.late : form.dataset.err, 'err'); })
 .then(function () {
 clearTimeout(timer);
 sending = false;
@@ -294,5 +294,9 @@ if (!el) return;
 e.preventDefault();
 window.openVoiceAgent(el.getAttribute('data-voice'));
 });
+if (doc.documentElement.className !== 'js') {
+animated.forEach(reveal);
+doc.documentElement.className = 'js';
+}
 window.dialogaiReady = true;
 })();

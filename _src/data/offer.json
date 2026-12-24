@@ -121,6 +121,10 @@
     {
       "id": "dialogbot-pro",
       "title": "DialogBot Pro",
+      "need": {
+        "pl": "Chatbot dla sklepu internetowego",
+        "en": "Chatbot for online shops"
+      },
       "from_price": 20000,
       "lead_time": {
         "pl": "wdrożenie 1–2 tyg.",
@@ -134,12 +138,15 @@
       "link": {
         "pl": "usecase-ecommerce",
         "en": "service-chatbots#dialogbot-pro"
-      },
-      "show_meta": true
+      }
     },
     {
       "id": "leadbot",
       "title": "LeadBot",
+      "need": {
+        "pl": "Chatbot do kwalifikacji leadów",
+        "en": "Lead qualification chatbot"
+      },
       "from_price": 12000,
       "lead_time": {
         "pl": "wdrożenie 1 tyg.",
@@ -153,12 +160,15 @@
       "link": {
         "pl": "usecase-leads",
         "en": "service-chatbots#leadbot"
-      },
-      "show_meta": true
+      }
     },
     {
       "id": "helpdesk-ai",
       "title": "HelpDesk AI",
+      "need": {
+        "pl": "Asystent AI dla działów IT i HR",
+        "en": "AI assistant for IT and HR"
+      },
       "from_price": 18000,
       "lead_time": {
         "pl": "wdrożenie 1–2 tyg.",
@@ -172,16 +182,19 @@
       "link": {
         "pl": "usecase-helpdesk",
         "en": "service-chatbots#helpdesk-ai"
-      },
-      "show_meta": true
+      }
     },
     {
       "id": "voiceassist",
       "title": "VoiceAssist",
-      "from_price": 30000,
+      "need": {
+        "pl": "Voicebot do infolinii i umawiania wizyt",
+        "en": "Voicebot for helplines and appointment booking"
+      },
+      "from_price": 25000,
       "lead_time": {
-        "pl": "wdrożenie 2–3 tyg.",
-        "en": "2–3 weeks"
+        "pl": "wdrożenie od 3 tyg.",
+        "en": "from 3 weeks"
       },
       "desc": {
         "pl": "Inteligentny voicebot do obsługi infolinii, umawiania wizyt i przeprowadzania ankiet telefonicznych.",
@@ -192,12 +205,15 @@
         "pl": "service-voicebots",
         "en": "service-voicebots"
       },
-      "show_meta": false,
-      "_note": "Cena i termin z listy produktów (od 30 000 PLN, 2–3 tyg.) są sprzeczne z cennikiem pakietów VoiceAssist (wdrożenie 25 000 PLN, od 3 tygodni) — do decyzji właściciela; na karcie nie pokazujemy ich (show_meta=false)."
+      "plan": "voiceassist-starter"
     },
     {
       "id": "docuai",
       "title": "DocuAI",
+      "need": {
+        "pl": "Automatyczne przetwarzanie dokumentów",
+        "en": "Automatic document processing"
+      },
       "from_price": 20000,
       "lead_time": {
         "pl": "wdrożenie 1–2 tyg.",
@@ -212,11 +228,15 @@
         "pl": "usecase-documents",
         "en": "service-automation#docuai"
       },
-      "show_meta": true
+      "plan": "docuai"
     },
     {
       "id": "ai-academy",
       "title": "AI Academy",
+      "need": {
+        "pl": "Platforma e-learningowa z kursami AI",
+        "en": "E-learning platform with AI courses"
+      },
       "from_price": 15000,
       "lead_time": {
         "pl": "wdrożenie 3–5 dni",
@@ -230,8 +250,7 @@
       "link": {
         "pl": "service-training#ai-academy-platforma",
         "en": "service-training#ai-academy-platforma"
-      },
-      "show_meta": true
+      }
     }
   ],
   "process": [
@@ -296,5 +315,5 @@
       }
     }
   ],
-  "_comment": "Oferta: karty usług i gotowych rozwiązań na stronie głównej, etapy procesu. Pole link: klucz strony (opcjonalnie #kotwica) dla każdego języka."
+  "_comment": "Oferta: karty usług i gotowych rozwiązań na stronie głównej, etapy procesu. Pole need: potrzeba klienta – tytuł karty; title: nazwa rozwiązania pod tytułem. Pole plan: id pakietu z pricing.json, gdy rozwiązanie jest też w cenniku (karta pokazuje wtedy opłatę miesięczną; from_price musi być równe cenie wdrożenia tego pakietu). Pole link: klucz strony (opcjonalnie #kotwica) dla każdego języka."
 }

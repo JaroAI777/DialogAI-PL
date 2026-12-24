@@ -10,11 +10,11 @@
 /* Czcionki zastępcze o dopasowanych metrykach — tekst nie „skacze” po wczytaniu fontów. Osobno dla grubości (nagłówki są
    pogrubione, a pogrubiony Arial jest szerszy) i dla Androida, który zamiast Arial ma Roboto. */
 @font-face{font-family:'Sora Fallback';font-weight:500 800;src:local('Arial Bold'),local('Arial-BoldMT');size-adjust:108.6%;ascent-override:89.3%;descent-override:26.7%;line-gap-override:0%}
-@font-face{font-family:'Sora Fallback Android';font-weight:500 800;src:local('Roboto Bold'),local('Roboto-Bold'),local('Roboto');size-adjust:114.2%;ascent-override:85%;descent-override:25.4%;line-gap-override:0%}
+@font-face{font-family:'Sora Fallback Android';font-weight:500 800;src:local('Roboto Bold'),local('Roboto-Bold'),local('Roboto'),local('Roboto-Regular');size-adjust:114.2%;ascent-override:85%;descent-override:25.4%;line-gap-override:0%}
 @font-face{font-family:'Plus Jakarta Sans Fallback';font-weight:400 500;src:local('Arial'),local('ArialMT');size-adjust:104.8%;ascent-override:99.1%;descent-override:21.2%;line-gap-override:0%}
 @font-face{font-family:'Plus Jakarta Sans Fallback';font-weight:600 800;src:local('Arial Bold'),local('Arial-BoldMT');size-adjust:100%;ascent-override:103.8%;descent-override:22.2%;line-gap-override:0%}
 @font-face{font-family:'Plus Jakarta Sans Fallback Android';font-weight:400 500;src:local('Roboto'),local('Roboto-Regular');size-adjust:105.4%;ascent-override:98.5%;descent-override:21.1%;line-gap-override:0%}
-@font-face{font-family:'Plus Jakarta Sans Fallback Android';font-weight:600 800;src:local('Roboto Bold'),local('Roboto-Bold'),local('Roboto');size-adjust:105.7%;ascent-override:98.2%;descent-override:21%;line-gap-override:0%}
+@font-face{font-family:'Plus Jakarta Sans Fallback Android';font-weight:600 800;src:local('Roboto Bold'),local('Roboto-Bold'),local('Roboto'),local('Roboto-Regular');size-adjust:105.7%;ascent-override:98.2%;descent-override:21%;line-gap-override:0%}
 
 :root{
   --primary-50:#eff6ff;--primary-100:#dbeafe;--primary-200:#bfdbfe;--primary-300:#93c5fd;--primary-400:#60a5fa;
@@ -149,11 +149,13 @@ main:focus{outline:none}
 
 /* --- Karty produktów --- */
 .products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.products-grid--2{grid-template-columns:repeat(2,1fr)}
 .product-card{background:var(--white);border-radius:16px;padding:2rem;position:relative;transition:transform var(--transition-base),box-shadow var(--transition-base),border-color var(--transition-base);display:flex;flex-direction:column;border:1px solid var(--gray-200);border-top:3px solid var(--primary-500)}
 .product-card:hover,.product-card:focus-within{transform:translateY(-4px);box-shadow:var(--shadow-blue);border-color:var(--primary-500);border-top-color:var(--primary-600)}
 .product-icon{width:48px;height:48px;background:var(--primary-50);border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem}
 .product-icon svg{width:24px;height:24px;color:var(--primary-600)}
-.product-title{font-family:var(--font-display);font-size:1.25rem;font-weight:700;color:var(--gray-900);margin-bottom:.5rem}
+.product-title{font-family:var(--font-display);font-size:1.25rem;font-weight:700;color:var(--gray-900);margin-bottom:.25rem}
+.product-name{font-size:.9375rem;font-weight:600;color:var(--primary-700);margin-bottom:.5rem}
 .product-meta{font-size:.875rem;color:var(--gray-600);margin-bottom:.75rem;font-weight:600}
 .product-description{font-size:.9375rem;color:var(--gray-600);line-height:1.7;margin-bottom:1.5rem;flex-grow:1}
 .product-link{display:block;text-align:center;padding:.875rem;border-radius:12px;font-weight:600;font-size:.9375rem;border:2px solid var(--primary-600);color:var(--primary-700);margin-top:auto;transition:background-color var(--transition-base),color var(--transition-base),box-shadow var(--transition-base)}

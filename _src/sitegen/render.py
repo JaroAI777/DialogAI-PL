@@ -85,7 +85,10 @@ def _children(site, page, arg):
 
 def _voice_cta(site, page, arg):
     label = arg or site.t("cta_voice", page.lang)
-    return f'<button type="button" class="voice-link" data-voice>{icon("mic", "")}{esc(label)}</button>'
+    privacy = site.page("privacy", page.lang) or site.page("privacy", site.cfg["default_language"])
+    note = site.t("voice_note", page.lang).replace("{privacy_url}", attr(privacy.url) if privacy else "#")
+    return (f'<button type="button" class="voice-link" data-voice>{icon("mic", "")}<span>{esc(label)}</span></button>'
+            f' <span class="voice-note">{note}</span>')
 
 
 SHORTCODES = {
@@ -157,6 +160,9 @@ def _actions(site, page):
         href = act["href"]
         if href.startswith("key:"):
             href = _url(site, page, href[4:])
+        elif href == "email":
+            act = {**act, "label": site.cfg["email"]}
+            href = "mailto:" + site.cfg["email"]
         arrow = icon("arrow-right", "btn-icon") if act.get("style", "primary") == "primary" else ""
         out.append(f'<a class="btn btn-{attr(act.get("style", "primary"))}" href="{attr(href)}">{esc(act["label"])}{arrow}</a>')
     return f'<div class="page-actions">{"".join(out)}</div>' if out else ""
@@ -171,6 +177,16 @@ def _date(site, page, key, label=None):
     value = page.get(key)
     return (f' <span>{esc(site.t(label or key, page.lang))}: <time datetime="{attr(value)}">'
             f'{esc(fmt_date(value, page.lang))}</time></span>') if value else ""
+
+
+def _ai_note(site, page):
+    """How a guide was prepared. A guide read by a person from the company names that person: "reviewed_by" and "reviewed_on"."""
+    lang = page.lang
+    note = site.t("ai_note_reviewed" if page.get("reviewed_by") else "ai_note", lang)
+    return esc(note.format(reviewer=page.get("reviewed_by") or "",
+                           date=fmt_date(page.get("reviewed_on"), lang) if page.get("reviewed_on") else "",
+                           legal_name=site.cfg["legal_name_prose"])) + (
+        f' <a href="mailto:{attr(site.cfg["email"])}">{esc(site.cfg["email"])}</a>')
 
 
 def page_hero(site, page, body_html=""):
@@ -189,6 +205,7 @@ def page_hero(site, page, body_html=""):
         parts.append(f'<p class="page-info"><span>{esc(site.t("author_team", lang))}</span>{_date(site, page, "published")}'
                      f'{_date(site, page, "updated") if page.get("updated") != page.get("published") else ""}'
                      f' <span>{reading_minutes(body_html)} {esc(site.t("reading_time", lang))}</span></p>')
+        parts.append(f'<p class="page-info page-info--note">{_ai_note(site, page)}</p>')
     elif page.template != "legal":
         parts.append(_actions(site, page))
     if page.template in ("service", "pricing"):
@@ -335,6 +352,10 @@ HEAD_JS = ("(function(d){d.className='js';function f(){if(!window.dialogaiReady)
            "location.replace('https://'+location.host+location.pathname+location.search+location.hash);")
 
 HEAD_JS_HASH = "sha256-" + base64.b64encode(hashlib.sha256(HEAD_JS.encode("utf-8")).digest()).decode("ascii")
+
+# Browsers that know speculation rules fetch the next page when the pointer rests on its link; others skip this block.
+PREFETCH = ('<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}'
+            '</script>\n')
 
 ROBOTS_INDEX = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
 
@@ -492,4 +513,4 @@ def render(site, page, assets):
     # Structured data goes last: it is up to 23 KB that a browser on a slow connection would otherwise read before the first heading.
     graph = f'<script type="application/ld+json">{json_ld(schema.build(site, page, body_html))}</script>\n' if page.indexable else ""
     return (f'<!DOCTYPE html>\n{banner}\n<html lang="{LANG_TAG[lang]}">\n<head>\n{head_html}\n</head>\n<body>\n'
-            f"{body_html}{graph}</body>\n</html>\n")
+            f"{body_html}{PREFETCH}{graph}</body>\n</html>\n")

@@ -108,6 +108,16 @@ def _link_without_note(text, path, note):
     return any(not match.group(1) for match in pattern.finditer(text))
 
 
+def _check_product_plans(site, errors):
+    """A ready-made solution that is also a plan of the price list must not show a different price."""
+    plans = {p["id"]: p for cat in site.pricing["categories"].values() for p in cat["plans"]}
+    for prod in site.offer["products"]:
+        if "plan" in prod:
+            plan = plans.get(prod["plan"])
+            if plan is None or plan["setup"] != prod["from_price"]:
+                errors.append(f'offer.json: rozwiązanie „{prod["title"]}” ma inną cenę niż pakiet „{prod["plan"]}” w pricing.json (albo nie ma takiego pakietu)')
+
+
 def allowed_amounts(site):
     amounts = set()
     for cat in site.pricing["categories"].values():
@@ -173,6 +183,7 @@ def run(site, outputs, stale=()):
     graphs = []
     titles, descs = {}, {}
     amounts_ok = allowed_amounts(site)
+    _check_product_plans(site, errors)
 
     for rel, (page, text) in outputs.items():
         if page is None or not rel.endswith(".html") or page.template == "redirect":

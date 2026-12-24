@@ -240,14 +240,14 @@
               "Nieograniczone scenariusze",
               "Dedykowany głos (TTS) / klonowanie głosu",
               "Dedykowana instancja",
-              "Szyfrowanie, audyt, PCI DSS",
+              "Szyfrowanie i audyt",
               "SLA 99,9% · opiekun 24/7"
             ],
             "en": [
               "Unlimited scenarios",
               "Custom TTS / voice cloning",
               "Dedicated instance",
-              "Encryption, audit, PCI DSS",
+              "Encryption and audit",
               "SLA 99.9% · Dedicated support 24/7"
             ]
           },
@@ -285,13 +285,13 @@
           "features": {
             "pl": [
               "Faktury, umowy, zamówienia",
-              "Dokładność OCR powyżej 98%",
+              "OCR ze sprawdzaniem NIP, kwot i duplikatów",
               "Comarch ERP, SAP, Symfonia, enova365",
               "500–50 000 dokumentów miesięcznie"
             ],
             "en": [
               "Invoices, contracts, orders",
-              "OCR accuracy above 98%",
+              "OCR with checks of tax IDs, amounts and duplicates",
               "Comarch ERP, SAP, Symfonia, enova365",
               "500–50,000 docs/month"
             ]

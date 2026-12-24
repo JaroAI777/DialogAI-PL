@@ -182,7 +182,7 @@
             status.tabIndex = -1;
             status.focus({ preventScroll: true });
           })
-          .catch(function () { say(form.dataset.err, 'err'); })
+          .catch(function (e) { say(e && e.name === 'AbortError' ? form.dataset.late : form.dataset.err, 'err'); })
           .then(function () {
             clearTimeout(timer);
             sending = false;
@@ -319,6 +319,11 @@
     e.preventDefault();
     window.openVoiceAgent(el.getAttribute('data-voice'));
   });
+  /* Plik dotarł po upływie limitu 4 s: strona przeszła już na wersję bez skryptu, więc przywracamy pełną, bez animacji wejścia */
+  if (doc.documentElement.className !== 'js') {
+    animated.forEach(reveal);
+    doc.documentElement.className = 'js';
+  }
   /* Musi być ostatnią instrukcją: skrypt w <head> poznaje po niej, że cały plik wykonał się bez błędu */
   window.dialogaiReady = true;
 })();
