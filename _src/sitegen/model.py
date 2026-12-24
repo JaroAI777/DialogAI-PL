@@ -47,6 +47,9 @@ class Page:
             value = self.meta.get(field)
             if value and not _is_date(value):
                 raise BuildError(f"{self.rel}: pole '{field}' ma wartość „{value}”, a data musi mieć postać RRRR-MM-DD, np. 2026-12-24")
+        for number, qa in enumerate(self.meta.get("faq") or [], 1):
+            if not (isinstance(qa, dict) and qa.get("q") and qa.get("a")):
+                raise BuildError(f"{self.rel}: pytanie FAQ nr {number} nie ma treści pytania (q) albo odpowiedzi (a)")
         self.source_meta = json.loads(m.group(1))      # as typed by the author, before the {{price:…}} tags are expanded
         self.body_src = raw[m.end():]
         self.key = self.meta["key"]
@@ -121,15 +124,29 @@ class Site:
         ready-made solution that is also a plan costs what the plan costs; other solutions have "from_price" in offer.json."""
         categories = self.pricing["categories"]
         plans = {plan["id"]: plan for group in categories.values() for plan in group["plans"]}
+        self._need_numbers("pricing.json", plans.values(), ("monthly", "setup"), optional=True)
+        self._need_numbers("pricing.json", self.pricing["trainings"]["items"], ("price",))
         lowest = {key: min(p["setup"] for p in group["plans"] if p.get("setup")) for key, group in categories.items()}
         lowest["trainings"] = min(tr["price"] for tr in self.pricing["trainings"]["items"])
         for item in self.offer["services"]:
+            if item.get("category") not in lowest:
+                raise BuildError(f"data/offer.json: usługa „{item['id']}” ma kategorię „{item.get('category')}”, a może mieć: {', '.join(lowest)}")
             item["from_price"] = lowest[item["category"]]
         for item in self.offer["products"]:
             if "plan" in item:
                 if item["plan"] not in plans:
                     raise BuildError(f"data/offer.json: rozwiązanie „{item['title']}” wskazuje pakiet „{item['plan']}”, którego nie ma w pricing.json")
                 item["from_price"] = plans[item["plan"]]["setup"]
+        self._need_numbers("offer.json", self.offer["products"], ("from_price",))
+
+    @staticmethod
+    def _need_numbers(source, items, fields, optional=False):
+        for item in items:
+            for field in fields:
+                value = item.get(field)
+                if not (type(value) is int or (optional and value is None)):
+                    raise BuildError(f"data/{source}: „{item['id']}”: pole '{field}' ma wartość {json.dumps(value, ensure_ascii=False)}, "
+                                     "a musi być liczbą bez cudzysłowu i spacji, np. 15000")
 
     # --- lookups -----------------------------------------------------------
     def t(self, key, lang):
@@ -138,8 +155,27 @@ class Site:
         except KeyError as exc:
             raise BuildError(f"Brak tekstu i18n: {key}/{lang}") from exc
 
+    def amount(self, ref):
+        """(price, is it a "from" price) for plan.dialogbot-starter.setup, service.chatboty, product.leadbot or
+        training.prompt-engineering; None when there is no such price."""
+        kind, name, field = (ref.split(".") + ["", ""])[:3]
+        if kind == "plan":
+            items = [plan for group in self.pricing["categories"].values() for plan in group["plans"]]
+        elif kind == "training":
+            items, field = self.pricing["trainings"]["items"], "price"
+        elif kind in ("service", "product"):
+            items, field = self.offer[kind + "s"], "from_price"
+        else:
+            return None
+        item = next((i for i in items if i["id"] == name), {})
+        if type(item.get(field)) is not int:
+            return None
+        return item[field], bool(item.get(field + "_from")) if kind == "plan" else kind != "training"
+
     def listed(self, key, lang):
-        """Page to show in a menu, footer or card list: None when it is missing or unfinished."""
+        """Page to show in a menu, footer or card list: None when it is unfinished or missing in this language."""
+        if not any((key, code) in self.by_key for code in self.cfg["languages"]):
+            raise BuildError(f"nie ma strony o kluczu „{key}” – popraw pole 'related', znacznik {{{{links:…}}}}, data/nav.json albo data/offer.json")
         page = self.by_key.get((key, lang))
         return None if page is None or page.unpublished else page
 

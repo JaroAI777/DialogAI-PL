@@ -139,10 +139,19 @@ def _check_typed_prices(site, amounts, errors):
         texts = [("treść", page.body_src)] + [(f"pole {f}", str(page.source_meta.get(f) or "")) for f in ("title", "description", "og_title", "card_text", "lead", "facts")]
         texts += [("odpowiedź FAQ", qa["a"]) for qa in page.source_meta.get("faq") or []]
         for source, text in texts if page.template != "legal" else []:
-            for match in AMOUNT_RE.finditer(text.replace("\\xa0", " ")):
+            for match in AMOUNT_RE.finditer(text.replace("&nbsp;", " ")):
                 value = int(re.sub(r"[^\d]", "", match.group(1) or match.group(2)))
                 if "PLN" in match.group(0) and value in amounts and value not in (page.get("allow_amounts") or []):
                     errors.append(f"{page.rel}: {source}: cena „{match.group(0)}” wpisana ręcznie – użyj znacznika {{{{price:…}}}} (lista w AUTHORING.md)")
+
+
+def _check_calculations(site, errors):
+    """A guide with sums worked out from our prices names those prices, so that a new price cannot leave an old sum behind."""
+    for page in site.pages:
+        for ref, used in (page.get("calculated_from") or {}).items():
+            now = (site.amount(ref) or (None,))[0]
+            if now != used:
+                errors.append(f"{page.rel}: cena {ref} to teraz {now}, a sumy w tym tekście policzono z {used} – przelicz je, popraw pole 'calculated_from' i listę 'allow_amounts'")
 
 
 def reminders(site):
@@ -229,6 +238,7 @@ def run(site, outputs, stale=()):
     amounts_ok = allowed_amounts(site)
     _check_questions(site, errors)
     _check_typed_prices(site, amounts_ok, errors)
+    _check_calculations(site, errors)
 
     for rel, (page, text) in outputs.items():
         if page is None or not rel.endswith(".html") or page.template == "redirect":
@@ -298,6 +308,8 @@ def run(site, outputs, stale=()):
                 if not control.get("aria-label"):
                     errors.append(f"{where}: pole formularza bez etykiety: {control.get('name') or cid}")
 
+        if "{{" in text:
+            errors.append(f"{where}: na stronie zostałby nierozwinięty znacznik „{text[text.index('{{'):][:50]}” – w tym polu znaczniki nie działają (zob. AUTHORING.md)")
         visible = "".join(scan.text)
         allow = set(page.get("allow_amounts") or [])
         for source, text in [("treść", visible)] + [(f"pole {field}", str(page.get(field) or "")) for field in META_TEXT]:

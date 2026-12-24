@@ -24,28 +24,10 @@ def _list(arg):
 def _price(site, page, arg):
     """{{price:service.chatboty}} {{price:product.leadbot}} {{price:training.prompt-engineering}}
     {{price:plan.dialogbot-starter.monthly}} {{price:plan.dialogbot-starter.setup}}"""
-    parts = arg.split(".")
-    kind = parts[0]
-    lang = page.lang
-    try:
-        if kind == "service":
-            item = next(s for s in site.offer["services"] if s["id"] == parts[1])
-            return fmt_price(item["from_price"], lang, True)
-        if kind == "product":
-            item = next(p for p in site.offer["products"] if p["id"] == parts[1])
-            return fmt_price(item["from_price"], lang, True)
-        if kind == "training":
-            item = next(t for t in site.pricing["trainings"]["items"] if t["id"] == parts[1])
-            return fmt_price(item["price"], lang)
-        if kind == "plan":
-            plan = next(p for cat in site.pricing["categories"].values() for p in cat["plans"] if p["id"] == parts[1])
-            field = parts[2]
-            if not plan.get(field):
-                raise BuildError(f"{page.rel}: pakiet {parts[1]} nie ma ceny '{field}'")
-            return fmt_price(plan[field], lang, plan.get(field + "_from"))
-    except (StopIteration, IndexError):
-        pass
-    raise BuildError(f"{page.rel}: nieznana cena {{{{price:{arg}}}}}")
+    amount = site.amount(arg)
+    if amount is None:
+        raise BuildError(f"{page.rel}: nieznana cena {{{{price:{arg}}}}} – nie ma jej w data/pricing.json ani data/offer.json")
+    return fmt_price(amount[0], page.lang, amount[1])
 
 
 def _site_value(site, page, arg):
@@ -511,7 +493,9 @@ def render(site, page, assets):
         target = site.url(page.get("redirect_to"), lang) if not str(page.get("redirect_to", "")).startswith("/") else page.get("redirect_to")
         absolute = site.abs(target)
         label = esc(page.get("h1") or page.meta["title"])
-        to = next(p for p in site.pages if p.url == target)      # link previews do not follow the redirect
+        to = next((p for p in site.pages if p.url == target), None)      # link previews do not follow the redirect
+        if to is None:
+            raise BuildError(f"{page.rel}: pole 'redirect_to' wskazuje adres „{target}”, a takiej strony nie ma")
         return (
             f'<!DOCTYPE html>\n{banner}\n<html lang="{LANG_TAG[lang]}">\n<head>\n<meta charset="utf-8">\n'
             f"<title>{esc(page.meta['title'])}</title>\n"

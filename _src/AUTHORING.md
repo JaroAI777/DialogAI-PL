@@ -151,6 +151,10 @@ w dniu pisania; przepisy cytujemy dosłownie z oficjalnego tekstu, z numerem art
 tak, jak podaje je źródło, z datą sprawdzenia; kwoty spoza cennika DialogAI trzeba wpisać w polu
 `"allow_amounts"` w nagłówku pliku; jedno zdanie ujawnia, że sami wdrażamy takie rozwiązania.
 
+Suma policzona z naszych cen (np. koszt pierwszego roku) też trafia do `"allow_amounts"`. Dopisz obok, z jakich cen ją
+policzono: `"calculated_from": {"plan.dialogbot-starter.setup": 15000, "plan.dialogbot-starter.monthly": 1500}`. Gdy cena
+się zmieni, budowanie zatrzyma się i wskaże tekst do przeliczenia.
+
 ## 4. Zasady treści (obowiązkowe)
 
 1. **Tylko fakty, które już są w źródłach**: dotychczasowa treść strony, dane w `_src/data/` (ceny, oferta, dane

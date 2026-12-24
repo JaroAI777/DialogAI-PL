@@ -34,6 +34,8 @@ Jak pisać strony (format pliku, znaczniki, gotowe klocki, zasady treści): [`_s
 Ceny pakietów i szkoleń wpisuje się tylko w `_src/data/pricing.json`. Ceny „od” rozwiązań, których nie ma w cenniku
 (DialogBot Pro, LeadBot, HelpDesk AI, AI Academy), stoją w `_src/data/offer.json` w polu `from_price`. Wszystkie strony,
 tabele, dane strukturalne i pliki `llms.txt` biorą ceny stamtąd, więc cena zmieniona w jednym miejscu zmienia się wszędzie.
+Wyjątek: sumy policzone z naszych cen w poradnikach (np. koszt pierwszego roku) są wpisane ręcznie. Po zmianie ceny
+budowanie zatrzyma się i wskaże poradniki do przeliczenia (pole `calculated_from` w nagłówku pliku).
 
 ## Co generator robi sam
 
