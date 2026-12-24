@@ -166,7 +166,7 @@ a.contact-detail:hover{color:var(--white);transform:translateX(4px)}
 .contact-form-new{background:rgba(255,255,255,.07);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:2.5rem}
 .cfr{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 .cfg{margin-bottom:1rem}
-.cfl{display:block;font-size:.8125rem;font-weight:600;color:rgba(255,255,255,.85);margin-bottom:.375rem}
+.cfl{display:block;font-size:.875rem;font-weight:600;color:rgba(255,255,255,.85);margin-bottom:.375rem}
 .cfl .req{color:var(--primary-300)}
 .cfi{width:100%;padding:.9375rem 1.125rem;border:1px solid rgba(255,255,255,.28);border-radius:12px;font-family:var(--font-body);font-size:1rem;color:var(--white);background:rgba(255,255,255,.08);transition:border-color var(--transition-fast),background-color var(--transition-fast),box-shadow var(--transition-fast)}
 .cfi:focus{outline:none;border-color:var(--primary-300);background:rgba(255,255,255,.12);box-shadow:0 0 0 3px rgba(96,165,250,.45)}
@@ -182,7 +182,7 @@ a.contact-detail:hover{color:var(--white);transform:translateX(4px)}
 .cf-status{margin-top:.875rem;font-size:.9375rem;font-weight:600;color:var(--white);min-height:1.5em}
 .cf-status.ok{color:#86efac}
 .cf-status.err{color:#fecaca}
-.cf-note{margin-top:.75rem;font-size:.8125rem;line-height:1.6;color:rgba(255,255,255,.75)}
+.cf-note{margin-top:.75rem;font-size:.875rem;line-height:1.6;color:rgba(255,255,255,.75)}
 .cf-note a{color:var(--white)}
 
 /* --- Stopka --- */
@@ -193,17 +193,17 @@ a.contact-detail:hover{color:var(--white);transform:translateX(4px)}
 .footer-logo img{display:block;height:50px;width:auto;padding:6px 10px;background:var(--white);border-radius:10px}
 .footer-tagline{font-size:.875rem;color:rgba(255,255,255,.72);line-height:1.7;max-width:300px}
 .footer-contact{margin-top:1rem;font-size:.875rem;line-height:1.9}
-.footer-contact a{color:rgba(255,255,255,.9);text-decoration:none}
+.footer-contact a{display:inline-block;color:rgba(255,255,255,.9);text-decoration:none}
 .footer-contact a:hover{color:var(--primary-300);text-decoration:underline}
-.footer-heading{font-family:var(--font-display);font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--white);margin-bottom:1.25rem}
+.footer-heading{font-family:var(--font-display);font-size:.8125rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--white);margin-bottom:1.25rem}
 .footer-links{list-style:none}
-.footer-link{margin-bottom:.625rem}
+.footer-link{margin-bottom:.125rem}
 .footer-link:last-child{margin-bottom:0}
-.footer-link a{font-size:.875rem;color:rgba(255,255,255,.72);text-decoration:none;transition:color var(--transition-fast)}
+.footer-link a{display:inline-block;padding:.25rem 0;font-size:.875rem;color:rgba(255,255,255,.72);text-decoration:none;transition:color var(--transition-fast)}
 .footer-link a:hover{color:var(--primary-300);text-decoration:underline}
 .footer-bottom{padding-top:2rem;border-top:1px solid rgba(255,255,255,.12);display:flex;align-items:flex-start;justify-content:space-between;gap:1.5rem}
-.footer-copyright{font-size:.8125rem;color:rgba(255,255,255,.72)}
-.footer-company{font-size:.75rem;color:rgba(255,255,255,.72);line-height:1.7;margin-top:.375rem}
+.footer-copyright{font-size:.875rem;color:rgba(255,255,255,.72)}
+.footer-company{font-size:.875rem;color:rgba(255,255,255,.72);line-height:1.7;margin-top:.375rem}
 .footer-company span{white-space:nowrap}
 
 /* --- Animacje wejścia (tylko gdy działa JavaScript i użytkownik nie ogranicza ruchu) --- */
@@ -271,7 +271,7 @@ body:has(#contactForm :is(input,textarea,select):focus) .voice-dock{opacity:0;po
 .voice-dock-text{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--gray-200);background:var(--white);color:var(--gray-900);cursor:pointer}
 .voice-dock-text:hover{background:var(--gray-100)}
 .voice-dock button:disabled{opacity:.6;cursor:progress}
-.voice-dock-msg{max-width:300px;margin:0;padding:.5rem .875rem;border-radius:12px;background:var(--gray-900);color:var(--white);font-size:.8125rem;line-height:1.5;box-shadow:var(--shadow-lg)}
+.voice-dock-msg{max-width:300px;margin:0;padding:.5rem .875rem;border-radius:12px;background:var(--gray-900);color:var(--white);font-size:.875rem;line-height:1.5;box-shadow:var(--shadow-lg)}
 .voice-dock-msg:empty{display:none}
 .voice-dock.is-loading .voice-orb{animation:voiceSpin 1.2s linear infinite}
 @keyframes voiceSpin{to{transform:rotate(360deg)}}

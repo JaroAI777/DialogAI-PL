@@ -21,7 +21,7 @@ DialogAI projektuje i wdraża chatboty AI, voiceboty i automatyzacje procesów o
 
 - 4 – obszary: chatboty, voiceboty, automatyzacja i szkolenia
 - 24/7 – boty odpowiadają klientom całą dobę
-- 2–4 tyg. – typowy czas wdrożenia
+- od 2 tyg. – wdrożenie chatbota AI
 - 9 – programów szkoleń AI
 
 Nasze usługi
@@ -84,9 +84,9 @@ W skrócie
 - **Czas wdrożenia:**  Chatbot AI od 2 tygodni, voicebot AI od 3 tygodni.
 - **Kontakt:**  [Formularz kontaktowy] lub [kontakt@dialogai.pl](mailto:kontakt@dialogai.pl). Pierwsza konsultacja jest bezpłatna.
 
-Cennik
+Jawny cennik
 
-### Przejrzyste ceny, bez ukrytych kosztów
+### Ile kosztuje chatbot AI, voicebot i automatyzacja?
 
 #### Chatboty AI
 
@@ -287,7 +287,7 @@ do 12 osób
 
 ##### AI dla działów HR
 
-HR, rekrutacja, L&D
+HR, rekrutacja, działy szkoleń (L&D)
 
 Automatyzacja rekrutacji, onboarding, chatboty HR.
 
@@ -333,7 +333,7 @@ do 12 osób
 
 Gotowe rozwiązania
 
-### Gotowe rozwiązania AI dla Twojej branży
+### Gotowe rozwiązania AI – od chatbota dla sklepu po przetwarzanie dokumentów
 
 Gotowe rozwiązania, które dopasowujemy do systemów i procesów Twojej firmy.
 
@@ -347,13 +347,13 @@ Zaawansowany chatbot dla e-commerce z integracją płatności, śledzeniem zamó
 
 od 12 000 PLN · wdrożenie 1 tyg.
 
-Chatbot kwalifikujący leady ze strony WWW. Integracja z CRM. Scoring leadów.
+Chatbot kwalifikujący leady ze strony WWW. Integracja z CRM. Ocena leadów (scoring).
 
 #### [HelpDesk AI](https://dialogai.pl/chatboty-ai/helpdesk-it-hr/)
 
 od 18 000 PLN · wdrożenie 1–2 tyg.
 
-Asystent AI dla IT/HR. Tickety, FAQ, onboarding nowych pracowników.
+Asystent AI dla IT/HR. Zgłoszenia, FAQ, onboarding nowych pracowników.
 
 #### [VoiceAssist](https://dialogai.pl/voiceboty-ai/)
 
@@ -373,7 +373,7 @@ Platforma e-learningowa z kursami AI dla pracowników, dostosowana do poziomu za
 
 Nasz proces
 
-### Jak pracujemy
+### Jak wygląda wdrożenie AI krok po kroku?
 
 Każdy projekt prowadzimy w sześciu etapach – od bezpłatnej konsultacji po stałe wsparcie.
 
@@ -429,7 +429,7 @@ Pakiet VoiceAssist Starter kosztuje 3 000 PLN miesięcznie, a jego wdrożenie 25
 
 ### Ile trwa wdrożenie chatbota lub voicebota?
 
-Typowe wdrożenie trwa 2–4 tygodnie: chatbot AI wdrażamy od 2 tygodni, a voicebot AI od 3 tygodni. Termin zależy od zakresu projektu i liczby integracji – ustalamy go po bezpłatnej konsultacji i analizie potrzeb.
+Chatbota AI wdrażamy od 2 tygodni, a voicebota AI od 3 tygodni. Termin zależy od zakresu projektu i liczby integracji – ustalamy go po bezpłatnej konsultacji i analizie potrzeb.
 
 ### Z jakimi systemami łączycie chatboty i voiceboty?
 
@@ -450,34 +450,34 @@ Wypełnij [formularz kontaktowy] albo napisz na adres [kontakt@dialogai.pl](mail
 URL: https://dialogai.pl/chatboty-ai/
 Aktualizacja: 2026-12-24
 
-Chatbot AI od DialogAI to asystent oparty na dużych modelach językowych (LLM) i bazie wiedzy Twojej firmy (RAG) – dla firm, które codziennie odpowiadają na powtarzalne pytania klientów lub pracowników. Rozmawia przez całą dobę na stronie WWW, a zależnie od pakietu także w Messengerze i WhatsAppie; złożone sprawy przekazuje konsultantowi z pełnym kontekstem rozmowy. Pakiety zaczynają się od 1 500 PLN miesięcznie i 15 000 PLN za wdrożenie, które trwa od 2 tygodni.
+Chatbot AI od DialogAI to asystent do obsługi klienta i wsparcia pracowników, oparty na dużych modelach językowych (LLM) i bazie wiedzy Twojej firmy (RAG) – dla firm, które codziennie odpowiadają na powtarzalne pytania. Rozmawia przez całą dobę na stronie WWW, a zależnie od pakietu także w Messengerze i WhatsAppie; złożone sprawy przekazuje konsultantowi z pełnym kontekstem rozmowy. Abonament zaczyna się od 1 500 PLN miesięcznie, jednorazowa opłata wdrożeniowa – od 15 000 PLN, a wdrożenie trwa co najmniej 2 tygodnie.
 
 - abonament od 1 500 PLN miesięcznie
 - opłata wdrożeniowa od 15 000 PLN
 - wdrożenie od 2 tygodni
-- strona WWW, Messenger, WhatsApp
+- WWW, Messenger, WhatsApp – zależnie od pakietu
 
 ### Co to jest chatbot AI?
 
-Chatbot AI to program, który prowadzi rozmowę tekstową w języku naturalnym i korzysta przy tym z dużego modelu językowego (LLM). Klient pisze własnymi słowami, a chatbot rozpoznaje intencję pytania i odpowiada pełnymi zdaniami. W polszczyźnie spotyka się też pisownię „czatbot”.
+Chatbot AI to program, który prowadzi rozmowę tekstową w języku naturalnym i korzysta przy tym z dużego modelu językowego (LLM). Klient pisze własnymi słowami, a chatbot rozpoznaje intencję pytania i odpowiada pełnymi zdaniami. Spotyka się też spolszczoną pisownię: „czatbot AI”.
 
-Chatbot AI od DialogAI łączy model językowy z bazą wiedzy Twojej firmy. Służy do tego technika RAG (Retrieval-Augmented Generation): zanim chatbot odpowie, wyszukuje pasujące fragmenty w Twoich dokumentach, regulaminach, FAQ i katalogach produktów, a odpowiedź opiera na tym, co znalazł. Modelu nie trzeba więc trenować na danych firmy – wiedzę chatbota zmienia się przez aktualizację dokumentów.
+Chatbot AI od DialogAI łączy model językowy z bazą wiedzy Twojej firmy. Służy do tego technika RAG (ang. Retrieval-Augmented Generation): zanim chatbot odpowie, wyszukuje pasujące fragmenty w Twoich dokumentach, regulaminach, FAQ i katalogach produktów, a odpowiedź opiera na tym, co znalazł. Modelu nie trzeba więc trenować na danych firmy – wiedzę chatbota zmienia się przez aktualizację dokumentów. Takie rozwiązanie bywa nazywane chatbotem RAG.
 
-Chatbot regułowy a chatbot AI – najważniejsze różnice
+Chatbot AI a chatbot regułowy – najważniejsze różnice
 
-| Cecha | Chatbot regułowy (drzewko decyzyjne) | Chatbot AI (LLM i RAG) |
+| Cecha | Chatbot AI (LLM i RAG) | Chatbot regułowy (drzewko decyzyjne) |
 |---|---|---|
-| Sposób rozmowy | przyciski i ustalone z góry ścieżki | pytania zadane własnymi słowami, także z literówkami i skrótami |
-| Źródło odpowiedzi | ręcznie napisane scenariusze | dokumenty firmy przeszukiwane w chwili pytania |
-| Pytanie spoza scenariusza | brak odpowiedzi | odpowiedź na podstawie bazy wiedzy albo przekazanie rozmowy konsultantowi |
-| Zmiana treści | przebudowa scenariuszy | aktualizacja dokumentów |
-| Główne ograniczenie | obsługuje tylko przewidziane pytania | może sformułować błędną odpowiedź, dlatego wymaga testów i nadzoru |
+| Sposób rozmowy | pytania zadane własnymi słowami, także z literówkami i skrótami | przyciski i ustalone z góry ścieżki |
+| Źródło odpowiedzi | dokumenty firmy przeszukiwane w chwili pytania | ręcznie napisane scenariusze |
+| Pytanie spoza scenariusza | odpowiedź na podstawie bazy wiedzy albo przekazanie rozmowy konsultantowi | brak merytorycznej odpowiedzi (zwykle powrót do menu) |
+| Zmiana treści | aktualizacja dokumentów | przebudowa scenariuszy |
+| Główne ograniczenie | może sformułować błędną odpowiedź, dlatego wymaga testów i nadzoru | obsługuje tylko przewidziane pytania |
 
 Możliwości
 
 ### Co potrafi chatbot AI od DialogAI?
 
-Kluczowe funkcje chatbota AI, którego projektujemy na stronę internetową i do komunikatorów. Zakres zależy od pakietu.
+Najważniejsze funkcje chatbota AI na stronę internetową i do komunikatorów. Zakres zależy od pakietu.
 
 -
 
@@ -501,7 +501,7 @@ Chatbot rozmawia po polsku, angielsku, ukraińsku i w innych językach. Liczba j
 
 #### Personalizacja odpowiedzi
 
-Po połączeniu z systemem CRM lub sklepem internetowym chatbot dopasowuje odpowiedzi do profilu klienta, historii zakupów i segmentu.
+Po połączeniu z systemem CRM lub sklepem internetowym chatbot dopasowuje odpowiedzi do profilu klienta, historii jego zakupów i segmentu, do którego należy.
 
 -
 
@@ -519,19 +519,19 @@ Zastosowania
 
 ### Do czego firmy używają chatbota AI?
 
-Chatbot AI pasuje tam, gdzie wiele osób zadaje podobne pytania, a odpowiedzi wynikają z dokumentów lub z danych w systemach firmy.
+Firmy wdrażają chatbota AI do obsługi klienta, kwalifikacji leadów i wsparcia pracowników – wszędzie tam, gdzie wiele osób zadaje podobne pytania, a odpowiedzi wynikają z dokumentów lub z danych w systemach firmy.
 
 Zastosowania chatbota AI w firmie
 
-| Zastosowanie | Czym zajmuje się chatbot | Przykładowe pytanie |
+| Zastosowanie | Czym zajmuje się chatbot | Przykładowa wiadomość |
 |---|---|---|
 | Obsługa klienta w e-commerce | statusy zamówień, reklamacje, zwroty | „Gdzie jest moje zamówienie?” |
-| Kwalifikacja leadów na stronie WWW | pytania kwalifikujące, scoring leadów, przekazanie danych do CRM | „Czy obsługujecie firmy z mojej branży?” |
-| Wsparcie wewnętrzne HR | onboarding, FAQ pracownicze, urlopy | „Jak złożyć wniosek o urlop?” |
+| Kwalifikacja leadów na stronie WWW | pytania kwalifikujące, ocena (scoring) leadów, przekazanie danych do CRM | „Czy obsługujecie firmy z mojej branży?” |
+| Wewnętrzne wsparcie pracowników (HR) | wprowadzanie nowych osób (onboarding), częste pytania pracowników, urlopy | „Jak złożyć wniosek o urlop?” |
 | Rezerwacje i spotkania | obsługa rezerwacji, umawianie spotkań | „Czy mogę umówić spotkanie na piątek?” |
-| Zapytania ofertowe | automatyczne odpowiedzi na zapytania ofertowe | „Proszę o ofertę dla firmy 50-osobowej” |
+| Zapytania ofertowe | automatyczne odpowiedzi na zapytania ofertowe | „Proszę o ofertę dla firmy 50-osobowej.” |
 
-Dla trzech z tych zastosowań mamy gotowe rozwiązania, które dopasowujemy do systemów i procesów Twojej firmy:
+Dla trzech z tych zastosowań mamy gotowe rozwiązania:
 
 -
 
@@ -557,11 +557,11 @@ Chatbot, który ma odpowiadać na pytania o status zamówienia, potrzebuje dost�
 
 Liczba kanałów i integracji zależy od pakietu:
 
-- **DialogBot Starter** – widżet czatu na stronie WWW i 1 integracja (CRM lub e-mail);
+- **DialogBot Starter** – widżet czatu na stronie WWW i jedna integracja (CRM lub e-mail);
 - **DialogBot Professional** – strona WWW, Messenger, WhatsApp i Instagram oraz do 5 integracji (CRM, ERP, płatności);
 - **DialogBot Enterprise** – nieograniczona liczba kanałów i dedykowane API.
 
-Nie widzisz swojego systemu na liście? Napisz do nas – możliwość połączenia sprawdzamy podczas bezpłatnej konsultacji.
+Korzystasz z systemu, którego tu nie wymieniamy? [Napisz do nas] – możliwość połączenia sprawdzamy podczas bezpłatnej konsultacji.
 
 #### Kanały i systemy, z którymi można połączyć chatbota AI
 
@@ -601,7 +601,7 @@ Cennik
 
 ### Ile kosztuje chatbot AI?
 
-Każdy pakiet DialogBot to jednorazowa opłata wdrożeniowa i miesięczny abonament: od 15 000 PLN za wdrożenie i od 1 500 PLN miesięcznie.
+W DialogAI każdy pakiet chatbota AI (DialogBot) to jednorazowa opłata wdrożeniowa i miesięczny abonament: od 15 000 PLN za wdrożenie i od 1 500 PLN miesięcznie.
 
 #### DialogBot Starter
 
@@ -649,7 +649,7 @@ Wdrożenie: **od 80 000 PLN**
 - SLA 99,9% · opiekun 24/7
 - 16 h szkolenia + warsztat
 
-Pakiety różnią się limitem interakcji, liczbą kanałów, języków i integracji, poziomem SLA oraz liczbą godzin szkolenia. Porównanie w jednej tabeli znajdziesz w [cenniku chatbotów AI](https://dialogai.pl/cennik/#chatboty).
+Pakiety różnią się m.in. limitem interakcji, liczbą kanałów, języków i integracji, poziomem SLA (dostępność usługi i tryb wsparcia) oraz liczbą godzin szkolenia. Porównanie w jednej tabeli znajdziesz w [cenniku chatbotów AI](https://dialogai.pl/cennik/#chatboty).
 
 #### Ile kosztują gotowe rozwiązania?
 
@@ -657,13 +657,13 @@ Pakiety różnią się limitem interakcji, liczbą kanałów, języków i integr
 - [Chatbot do kwalifikacji leadów](https://dialogai.pl/chatboty-ai/kwalifikacja-leadow/) (LeadBot): od 12 000 PLN · wdrożenie 1 tydzień.
 - [Asystent AI dla działów IT i HR](https://dialogai.pl/chatboty-ai/helpdesk-it-hr/) (HelpDesk AI): od 18 000 PLN · wdrożenie 1–2 tygodnie.
 
-Gotowe rozwiązania mają własne ceny i terminy wdrożenia. Kwoty z dopiskiem „od” to ceny minimalne – każde takie wdrożenie wyceniamy indywidualnie.
+Gotowe rozwiązania mają własne ceny i terminy wdrożenia. Kwoty z dopiskiem „od” to ceny początkowe – zakres prac uzgadniamy po bezpłatnej konsultacji. Uwaga na podobne nazwy: DialogBot Pro to gotowe rozwiązanie dla sklepów internetowych, a DialogBot Professional to jeden z trzech pakietów z cennika. W ofercie są to osobne pozycje.
 
 Wdrożenie
 
 ### Jak przebiega wdrożenie chatbota AI i ile trwa?
 
-Wdrożenie chatbota AI trwa od 2 tygodni. Każdy projekt prowadzimy w sześciu etapach – od bezpłatnej konsultacji po stałe wsparcie.
+W DialogAI wdrożenie chatbota AI trwa co najmniej 2 tygodnie – termin zależy od zakresu projektu i liczby integracji. Każdy projekt prowadzimy w sześciu etapach: od bezpłatnej konsultacji po stałe wsparcie.
 
 1.
 
@@ -707,34 +707,32 @@ Ciągłe wsparcie, monitoring i rozwój.
 - Zapewnij dostęp do systemów, z którymi chatbot ma się łączyć, np. do CRM lub sklepu internetowego.
 - Wyznacz osobę, która zna obsługę klienta w firmie i zaakceptuje wyniki testów.
 
-Termin zależy od zakresu projektu i liczby integracji – ustalamy go po bezpłatnej konsultacji i analizie potrzeb.
+### Chatbot AI a RODO i AI Act: co z danymi osobowymi klientów?
 
-### Co z danymi osobowymi, RODO i informowaniem, że klient rozmawia z AI?
+Chatbot AI zwykle przetwarza dane osobowe – choćby imię, adres e-mail, numer zamówienia i samą treść rozmowy. Administratorem tych danych pozostaje z reguły firma, która korzysta z chatbota, a firma wdrażająca działa jako podmiot przetwarzający (art. 28 RODO). Zasady przetwarzania danych, w tym lokalizację serwerów i dostawców modeli AI, określa umowa powierzenia przetwarzania danych.
 
-Chatbot AI zwykle przetwarza dane osobowe – choćby imię, adres e-mail, numer zamówienia i samą treść rozmowy. Administratorem tych danych jest z reguły firma, która korzysta z chatbota, a dostawca rozwiązania działa jako podmiot przetwarzający. Podstawą takiej współpracy jest umowa powierzenia przetwarzania danych.
+Zanim chatbot zacznie rozmawiać z klientami, ustal w swojej firmie:
 
-Zgodnie z naszą [informacją RODO](https://dialogai.pl/rodo/):
+- jakie dane chatbot ma zbierać – tylko te, które są potrzebne do załatwienia sprawy;
+- jak długo przechowywać treść rozmów i kto ma mieć do nich dostęp;
+- gdzie rozmówca znajdzie informację o przetwarzaniu swoich danych, np. w polityce prywatności Twojej firmy.
 
-- DialogAI przetwarza dane w imieniu klienta jako podmiot przetwarzający, na podstawie umowy powierzenia przetwarzania danych (DPA);
-- dane są przechowywane na serwerach w UE/EOG;
-- dane nie są wykorzystywane do trenowania modeli AI bez wyraźnej zgody klienta.
-
-Pakiet DialogBot Enterprise przewiduje dedykowaną instancję lub wdrożenie on-premise, czyli we własnej infrastrukturze firmy.
+Pakiet DialogBot Enterprise przewiduje dedykowaną instancję lub wdrożenie on-premise, czyli w infrastrukturze Twojej firmy.
 
 Klient powinien wiedzieć, że rozmawia z AI
 
-Unijny akt w sprawie sztucznej inteligencji (AI Act) w art. 50 przewiduje obowiązek informowania osób, że mają do czynienia z systemem AI. Chatbot powinien więc przedstawiać się jako asystent AI już w pierwszej wiadomości. Dobrą praktyką jest też podanie, jak poprosić o rozmowę z człowiekiem.
+Unijny akt w sprawie sztucznej inteligencji (AI Act) w art. 50 przewiduje obowiązek informowania osób, że mają do czynienia z systemem AI. Chatbot powinien więc przedstawiać się jako asystent AI już w pierwszej wiadomości. Warto też od razu podać, jak poprosić o rozmowę z człowiekiem.
 
 Jeśli do osób, których dane kontaktowe zebrał chatbot, chcesz później wysyłać oferty e-mailem lub SMS-em, potrzebujesz ich uprzedniej zgody – wymaga jej Prawo komunikacji elektronicznej. Powyższe informacje mają charakter ogólny i nie zastępują porady prawnej.
 
 ### Kiedy chatbot AI nie jest dobrym rozwiązaniem?
 
-Chatbot AI nie rozwiąże każdego problemu z obsługą klienta. Lepiej odłożyć wdrożenie albo poszukać innego rozwiązania, gdy:
+Chatbot AI nie rozwiąże każdego problemu z obsługą klienta. Lepiej odłożyć wdrożenie albo poszukać innego rozwiązania w pięciu sytuacjach:
 
 - **Zapytań jest niewiele.** Przy kilku pytaniach tygodniowo opłata wdrożeniowa i abonament raczej się nie zwrócą – wystarczy strona z odpowiedziami na częste pytania i formularz kontaktowy.
-- **Wiedza firmy nie jest spisana albo jest nieaktualna.** Chatbot odpowiada na podstawie dokumentów, więc powtórzy także ich błędy i luki. Najpierw warto uporządkować regulaminy, opisy oferty i odpowiedzi na częste pytania.
-- **Sprawy wymagają indywidualnej oceny.** Sporne reklamacje, negocjacje oraz porady medyczne, prawne i finansowe powinien prowadzić człowiek. Chatbot może w nich zebrać informacje i przekazać rozmowę konsultantowi.
-- **Oczekujesz bezbłędności.** Model językowy potrafi sformułować odpowiedź, która brzmi wiarygodnie, a jest nieprawdziwa. Baza wiedzy, testy i przekazywanie trudnych spraw człowiekowi ograniczają to ryzyko, ale go nie usuwają.
+- **Wiedza firmy nie jest spisana albo jest nieaktualna.** Chatbot odpowiada na podstawie dokumentów, więc powieli ich błędy, a luk w nich nie uzupełni. Najpierw warto uporządkować regulaminy, opisy oferty i odpowiedzi na częste pytania.
+- **Sprawy wymagają indywidualnej oceny.** Spornymi reklamacjami, negocjacjami oraz poradami medycznymi, prawnymi i finansowymi powinien zajmować się człowiek. W takich sprawach chatbot może zebrać informacje i przekazać rozmowę konsultantowi.
+- **Oczekujesz bezbłędności.** Chatbot AI może się pomylić – baza wiedzy, testy i przekazywanie trudnych spraw człowiekowi ograniczają to ryzyko, ale go nie usuwają. Jeśli każda błędna odpowiedź oznacza poważne skutki, odpowiedzi powinien zatwierdzać człowiek.
 - **Nikt nie będzie się chatbotem opiekował.** Ktoś w firmie musi przejmować przekazane rozmowy i aktualizować dokumenty, gdy zmienia się oferta.
 
 Jeśli Twoi klienci wolą dzwonić, niż pisać, sprawdź [voicebota AI](https://dialogai.pl/voiceboty-ai/). Jeśli problemem są nie rozmowy, lecz ręczne przepisywanie danych z dokumentów, zobacz [automatyzację procesów z AI](https://dialogai.pl/automatyzacja-procesow-ai/).
@@ -745,31 +743,31 @@ Nie masz pewności, czy chatbot AI pasuje do Twojej firmy? Pierwsza konsultacja 
 
 ### Ile kosztuje chatbot AI dla firmy?
 
-Najtańszy pakiet, DialogBot Starter, kosztuje 1 500 PLN miesięcznie i 15 000 PLN jednorazowo za wdrożenie. DialogBot Professional to 3 500 PLN miesięcznie i 35 000 PLN za wdrożenie, a DialogBot Enterprise – od 8 000 PLN miesięcznie i od 80 000 PLN za wdrożenie. Zakres każdego pakietu pokazuje [cennik chatbotów AI](https://dialogai.pl/cennik/#chatboty).
+W DialogAI za chatbota AI płacisz jednorazową opłatę wdrożeniową i miesięczny abonament: w najtańszym pakiecie, DialogBot Starter, to 15 000 PLN za wdrożenie i 1 500 PLN miesięcznie. DialogBot Professional to 35 000 PLN za wdrożenie i 3 500 PLN miesięcznie, a DialogBot Enterprise – od 80 000 PLN za wdrożenie i od 8 000 PLN miesięcznie. Co zawiera każdy pakiet, porównuje [cennik chatbotów AI](https://dialogai.pl/cennik/#chatboty).
 
 ### Ile trwa wdrożenie chatbota AI?
 
-Wdrożenie chatbota AI trwa od 2 tygodni. Termin zależy od zakresu projektu i liczby integracji – ustalamy go po bezpłatnej konsultacji i analizie potrzeb. Każdy projekt przechodzi przez sześć etapów: konsultację, analizę, prototyp, wdrożenie, testy i wsparcie.
+W DialogAI wdrożenie chatbota AI trwa co najmniej 2 tygodnie. Wyjątkiem są gotowe rozwiązania, które mają własne terminy: chatbot do kwalifikacji leadów (LeadBot) – 1 tydzień, a chatbot dla sklepu internetowego (DialogBot Pro) i asystent AI dla działów IT i HR (HelpDesk AI) – 1–2 tygodnie. Termin zależy od zakresu projektu i liczby integracji – ustalamy go po bezpłatnej konsultacji i analizie potrzeb.
 
 ### Czym chatbot AI różni się od zwykłego chatbota?
 
-Chatbot AI rozumie pytania zadane własnymi słowami, a zwykły chatbot prowadzi użytkownika po ustalonym z góry drzewku decyzyjnym. Chatbot AI opiera się na dużym modelu językowym (LLM) i bazie wiedzy firmy (RAG), dlatego odpowiada także na pytania, których nikt nie rozpisał w scenariuszu. W zamian trzeba się liczyć z ryzykiem błędnej odpowiedzi – ograniczają je testy i przekazywanie złożonych spraw konsultantowi.
+Chatbot AI rozumie pytania zadane własnymi słowami, a zwykły, regułowy chatbot prowadzi użytkownika po ustalonym z góry drzewku decyzyjnym. Chatbot AI opiera się na dużym modelu językowym (LLM) i bazie wiedzy firmy (RAG), dlatego odpowiada także na pytania, których nikt nie rozpisał w scenariuszu. Ceną tej swobody jest ryzyko błędnej odpowiedzi – ograniczają je testy i przekazywanie złożonych spraw konsultantowi.
 
 ### Czy chatbot AI działa na Messengerze i WhatsAppie?
 
-Tak – chatbota AI łączymy m.in. ze stroną WWW, Messengerem, WhatsAppem, Instagramem i Telegramem. Zakres kanałów zależy od pakietu: DialogBot Starter obejmuje widżet czatu na stronie WWW, DialogBot Professional – stronę WWW, Messenger, WhatsApp i Instagram, a DialogBot Enterprise – nieograniczoną liczbę kanałów.
+Tak – w DialogAI łączymy chatbota AI m.in. ze stroną WWW, Messengerem, WhatsAppem, Instagramem i Telegramem. Zakres kanałów zależy od pakietu: DialogBot Starter obejmuje widżet czatu na stronie WWW, DialogBot Professional – stronę WWW, Messenger, WhatsApp i Instagram, a DialogBot Enterprise – nieograniczoną liczbę kanałów.
 
 ### W jakich językach rozmawia chatbot AI?
 
-Chatbot AI rozmawia po polsku, angielsku, ukraińsku i w innych językach. Pakiet DialogBot Starter obejmuje język polski i jeden dodatkowy, a DialogBot Professional – polski i trzy dodatkowe.
+Chatboty AI od DialogAI rozmawiają po polsku, angielsku, ukraińsku i w innych językach. Pakiet DialogBot Starter obejmuje język polski i jeden dodatkowy, a DialogBot Professional – polski i trzy dodatkowe.
 
 ### Czy chatbot AI może podać klientowi błędną odpowiedź?
 
 Tak, to możliwe – model językowy potrafi sformułować odpowiedź, która brzmi wiarygodnie, a jest nieprawdziwa. Ryzyko ograniczają: oparcie odpowiedzi na dokumentach firmy (RAG), testy przed uruchomieniem i przekazywanie złożonych spraw konsultantowi. Nie da się go jednak wykluczyć całkowicie, dlatego odpowiedzi o skutkach prawnych lub finansowych powinien zatwierdzać człowiek.
 
-### Czy rozmowy z chatbotem są wykorzystywane do trenowania modeli AI?
+### Czy chatbot AI jest zgodny z RODO?
 
-Nie – zgodnie z naszą [informacją RODO](https://dialogai.pl/rodo/) dane nie są wykorzystywane do trenowania modeli AI bez wyraźnej zgody klienta, a DialogAI przetwarza je jako podmiot przetwarzający na podstawie umowy powierzenia przetwarzania danych. Chatbot korzysta z dokumentów firmy jak z bazy wiedzy (RAG), a to nie wymaga trenowania modelu.
+Zgodność z RODO zależy od konkretnego wdrożenia, a nie od samej technologii. Firma, która korzysta z chatbota, jest z reguły administratorem danych swoich rozmówców, a firma wdrażająca – taka jak DialogAI – działa jako podmiot przetwarzający (art. 28 RODO). Lokalizację serwerów i dostawców modeli AI określa umowa powierzenia przetwarzania danych. To informacja ogólna, a nie porada prawna.
 
 ---
 
@@ -1398,7 +1396,7 @@ Szkolenia – programy i ceny
 | Strategia AI dla firmy | 1 dzień (8 h) | Zarząd, dyrektorzy | do 8 osób | 8 000 PLN netto |
 | AI w marketingu i sprzedaży | 1 dzień (8 h) | Marketing, e-commerce | do 12 osób | 6 000 PLN netto |
 | AI w obsłudze klienta | 1 dzień (8 h) | Obsługa klienta, contact center | do 12 osób | 6 000 PLN netto |
-| AI dla działów HR | 1 dzień (8 h) | HR, rekrutacja, L&D | do 12 osób | 6 000 PLN netto |
+| AI dla działów HR | 1 dzień (8 h) | HR, rekrutacja, działy szkoleń (L&D) | do 12 osób | 6 000 PLN netto |
 | Budowanie chatbotów – warsztat | 2 dni (16 h) | Zespoły IT, kierownicy projektów | do 10 osób | 12 000 PLN netto |
 | Automatyzacja procesów z AI | 2 dni (16 h) | Operacje, IT | do 10 osób | 12 000 PLN netto |
 | AI Academy – certyfikat | 5 dni (40 h) | Pełna ścieżka | do 12 osób | 25 000 PLN netto |
@@ -1691,7 +1689,7 @@ Napisz do nas przez [formularz kontaktowy] albo na adres [kontakt@dialogai.pl](m
 URL: https://dialogai.pl/chatboty-ai/sklep-internetowy/
 Aktualizacja: 2026-12-24
 
-Chatbot AI dla sklepu internetowego (DialogBot Pro) to dostępny przez całą dobę wirtualny doradca klienta z oferty DialogAI: sprawdza status zamówienia, przyjmuje zgłoszenia reklamacji i zwrotów oraz podpowiada produkty. Jest przeznaczony dla sklepów obsługujących ponad 50 zamówień dziennie i dla platform marketplace. Cena: od 20 000 PLN, wdrożenie: 1–2 tygodnie.
+Chatbot AI dla sklepu internetowego (DialogBot Pro) to rozwiązanie DialogAI: dostępny przez całą dobę wirtualny doradca klienta, który sprawdza status zamówienia, przyjmuje zgłoszenia reklamacji i zwrotów oraz podpowiada produkty. Jest przeznaczony dla sklepów obsługujących ponad 50 zamówień dziennie i dla platform marketplace. Cena: od 20 000 PLN, wdrożenie: 1–2 tygodnie.
 
 - od 20 000 PLN
 - wdrożenie 1–2 tyg.
@@ -1700,20 +1698,18 @@ Chatbot AI dla sklepu internetowego (DialogBot Pro) to dostępny przez całą do
 
 ### Co robi chatbot AI w sklepie internetowym?
 
-Chatbot AI dla sklepu internetowego odpowiada na pytania, które zwykle trafiają do działu obsługi klienta: gdzie jest paczka, jak zwrócić towar, czy produkt jest dostępny. W ofercie DialogAI takie gotowe rozwiązanie nosi nazwę DialogBot Pro. Obsługuje cały cykl zakupowy – od rekomendacji produktów, przez śledzenie zamówień, po reklamacje i zwroty – i odpowiada klientom przez całą dobę.
+Chatbot AI dla sklepu internetowego odpowiada na pytania, które zwykle trafiają do działu obsługi klienta: gdzie jest paczka, jak zwrócić towar, czy produkt jest dostępny. W ofercie DialogAI jest to gotowe rozwiązanie o nazwie DialogBot Pro. Obsługuje cały cykl zakupowy – od rekomendacji produktów, przez śledzenie zamówień, po reklamacje i zwroty – i odpowiada klientom przez całą dobę.
 
-Chatboty DialogAI to nie proste drzewka decyzyjne. Opierają się na dużych modelach językowych (LLM), dlatego rozumieją pytania zadane własnymi słowami, także z literówkami i skrótami. Chatbot sklepu korzysta z dwóch źródeł informacji:
+[Chatboty AI od DialogAI](https://dialogai.pl/chatboty-ai/) to nie proste drzewka decyzyjne. Opierają się na dużych modelach językowych (LLM), dlatego rozumieją pytania zadane własnymi słowami, także z literówkami i skrótami. Chatbot sklepu korzysta z dwóch źródeł informacji:
 
-- **wiedzy Twojego sklepu (RAG)** – wyszukuje odpowiedzi w regulaminach, FAQ i katalogu produktów;
-- **danych z systemów sklepu** – np. status zamówienia pobiera z platformy sklepowej w trakcie rozmowy.
-
-Samą technologię opisujemy na stronie poświęconej [chatbotom AI dla firm](https://dialogai.pl/chatboty-ai/).
+- **wiedzy Twojego sklepu** – odpowiedzi wyszukuje w regulaminach, FAQ i katalogu produktów (technika RAG, Retrieval-Augmented Generation);
+- **danych z systemów sklepu** – np. status zamówienia sprawdza w trakcie rozmowy.
 
 Funkcje
 
 ### Jakie funkcje ma chatbot dla e-commerce?
 
-Siedem funkcji chatbota dla sklepu internetowego (DialogBot Pro) i ósma, wspólna dla chatbotów DialogAI: przekazanie rozmowy konsultantowi.
+Chatbot dla sklepu internetowego (DialogBot Pro) sprawdza status zamówień, przyjmuje reklamacje i zwroty, podpowiada produkty i odpowiada na pytania klientów, a złożone sprawy przekazuje konsultantowi.
 
 -
 
@@ -1743,7 +1739,7 @@ Podpowiada produkty na podstawie historii zakupów i preferencji klienta.
 
 #### Integracja płatności
 
-Obsługuje PayU, Przelewy24 i BLIK – klient może zapłacić w oknie czatu.
+Po połączeniu z systemem płatności (PayU, Przelewy24, BLIK) klient może zapłacić w oknie czatu.
 
 -
 
@@ -1759,9 +1755,9 @@ Działa na stronie WWW, w Messengerze, na WhatsAppie i w wiadomościach prywatny
 
 -
 
-#### Przekazanie do konsultanta
+#### Przekazanie rozmowy konsultantowi
 
-Złożoną sprawę chatbot przekazuje człowiekowi razem z pełnym kontekstem rozmowy.
+Gdy sprawa jest złożona, przejmuje ją konsultant – z pełnym kontekstem rozmowy.
 
 ### Jak wygląda rozmowa klienta z chatbotem sklepu?
 
@@ -1783,17 +1779,17 @@ Możesz je zwrócić na zasadach opisanych w regulaminie sklepu. Jeśli zdecyduj
 
 Wolę porozmawiać z kimś z obsługi.
 
-Oczywiście. Przekazuję rozmowę konsultantowi razem z jej dotychczasową treścią.
+Oczywiście. Przekazuję konsultantowi całą naszą dotychczasową rozmowę.
 
-Dwa szczegóły warto przenieść do prawdziwego wdrożenia. Chatbot przedstawia się jako asystent AI, bo AI Act (art. 50) przewiduje obowiązek informowania rozmówcy, że ma do czynienia z systemem AI. Status podaje dopiero po sprawdzeniu numeru zamówienia i adresu e-mail, żeby informacja nie trafiła do osoby postronnej.
+Dwa szczegóły warto przenieść do prawdziwego wdrożenia. Chatbot przedstawia się jako asystent AI, bo unijny AI Act (art. 50) przewiduje obowiązek informowania rozmówcy, że ma do czynienia z systemem AI. Status podaje dopiero po sprawdzeniu numeru zamówienia i adresu e-mail, żeby informacja nie trafiła do osoby postronnej.
 
 ### Z jakimi platformami sklepowymi i systemami łączymy chatbota?
 
-Chatbota dla sklepu internetowego (DialogBot Pro) łączymy m.in. z platformami Base (dawniej BaseLinker), WooCommerce, Shopify, PrestaShop i Magento, a także z systemami płatności, przewoźnikami i systemami CRM.
+Chatbota dla sklepu internetowego (DialogBot Pro) łączymy m.in. z platformami Base (dawniej BaseLinker), WooCommerce, Shopify, PrestaShop i Magento, a także z systemami płatności, przewoźników i CRM.
 
-Od integracji zależy, co chatbot potrafi: status zamówienia sprawdzi tylko po połączeniu z platformą sklepową. Zakres integracji uzgadniamy po bezpłatnej konsultacji.
+Od integracji zależy, co chatbot potrafi: status zamówienia sprawdzi tylko po połączeniu z systemem, w którym sklep prowadzi zamówienia. Zakres integracji uzgadniamy po bezpłatnej konsultacji.
 
-Połączenie z systemem zamówień oznacza przetwarzanie danych osobowych Twoich klientów. RODO wymaga wtedy umowy powierzenia przetwarzania danych; zasady obowiązujące w naszych usługach opisuje [informacja RODO](https://dialogai.pl/rodo/).
+Połączenie z systemem zamówień oznacza przetwarzanie danych osobowych Twoich klientów. Ich administratorem pozostaje Twój sklep. Zasady przetwarzania danych, w tym lokalizację serwerów i dostawców modeli AI, określa umowa powierzenia przetwarzania danych.
 
 #### Możliwe integracje
 
@@ -1843,16 +1839,16 @@ Chatbot dla sklepu internetowego (DialogBot Pro) kosztuje w DialogAI od 20 000 P
 
 - **Cena i termin:**  od 20 000 PLN · wdrożenie 1–2 tyg.
 - **Pierwszy krok:**  Bezpłatna konsultacja: analiza potrzeb i możliwości. Specyfikację i harmonogram przygotowujemy na etapie analizy.
-- **Zakres i umowa:**  To cena początkowa („od”). Zakres prac uzgadniamy po konsultacji i dopiero potem podpisujemy odrębną umowę lub zamówienie. Wysłanie formularza kontaktowego nie oznacza zawarcia umowy.
-- **Pakiety DialogBot:**  Starter, Professional i Enterprise – ich ceny i zakres pokazuje [cennik chatbotów AI](https://dialogai.pl/cennik/#chatboty).
+- **Wycena:**  Podana kwota to cena minimalna („od”). Ostateczna cena zależy od zakresu prac.
+- **Pakiety DialogBot:**  Starter, Professional i Enterprise mają osobne ceny i zakres – pokazuje je [cennik chatbotów AI](https://dialogai.pl/cennik/#chatboty). Cena na tej stronie dotyczy rozwiązania DialogBot Pro.
 
-#### Co przygotować po stronie sklepu?
+#### Co przygotować przed wdrożeniem chatbota w sklepie?
 
-W praktyce termin zależy też od tego, jak szybko sklep zapewni:
+W praktyce termin zależy też od tego, jak szybko zapewnisz:
 
-- dostęp do platformy sklepowej i innych integrowanych systemów,
-- aktualne treści: regulamin, zasady dostawy, zwrotów i reklamacji, najczęstsze pytania klientów,
-- osobę, która zna obsługę klienta i zdecyduje, które sprawy chatbot przekazuje konsultantom.
+- dostęp do platformy sklepowej i innych systemów łączonych z chatbotem,
+- aktualne treści: regulamin, zasady dostawy, zwrotów i reklamacji oraz najczęstsze pytania klientów,
+- osobę, która zna obsługę klienta i zdecyduje, które sprawy chatbot ma przekazywać konsultantom.
 
 ### Kiedy chatbot w sklepie internetowym nie jest dobrym rozwiązaniem?
 
@@ -1861,28 +1857,28 @@ Chatbot AI nie zastąpi całego działu obsługi klienta: przejmuje pytania powt
 - **zapytań jest niewiele** – przy kilku zamówieniach dziennie zwykle wystarczą dobra strona FAQ i automatyczne powiadomienia o statusie przesyłki;
 - **system sklepu nie udostępnia danych** – bez dostępu do zamówień chatbot nie sprawdzi statusu i odpowie tylko na pytania ogólne;
 - **treści sklepu są nieaktualne** – chatbot powtórzy błędy z regulaminu, opisów produktów czy tabel rozmiarów;
-- **odpowiedź wymaga specjalisty** – model językowy może się pomylić, więc porady dotyczące zdrowia lub bezpieczeństwa i decyzje o reklamacjach powinny należeć do człowieka;
+- **odpowiedź wymaga specjalisty** – model językowy może się pomylić, więc porady dotyczące zdrowia lub bezpieczeństwa i decyzje o reklamacjach trzeba zostawić człowiekowi;
 - **nikt nie będzie dbał o wiedzę chatbota** – ktoś musi pilnować, żeby zmiany w regulaminie, ofercie i zasadach dostawy trafiały do jego bazy wiedzy.
 
 Jeśli Twoi klienci wolą dzwonić niż pisać, lepszym wyborem może być [voicebot AI](https://dialogai.pl/voiceboty-ai/).
 
-## Najczęściej zadawane pytania
+## Najczęstsze pytania o chatbota dla sklepu internetowego
 
 ### Ile kosztuje chatbot AI dla sklepu internetowego?
 
-W DialogAI chatbot AI dla sklepu internetowego (DialogBot Pro) kosztuje od 20 000 PLN. To cena początkowa: zakres prac uzgadniamy po bezpłatnej konsultacji i dopiero potem podpisujemy odrębną umowę lub zamówienie. Pakiety chatbotów DialogBot z miesięcznym abonamentem i jednorazową opłatą wdrożeniową pokazuje [cennik chatbotów AI](https://dialogai.pl/cennik/#chatboty).
+W DialogAI chatbot AI dla sklepu internetowego (DialogBot Pro) kosztuje od 20 000 PLN. To cena minimalna: ostateczna kwota zależy od zakresu prac, który uzgadniamy po bezpłatnej konsultacji. Pakiety DialogBot Starter, Professional i Enterprise mają osobne ceny – pokazuje je [cennik chatbotów AI](https://dialogai.pl/cennik/#chatboty).
 
 ### Ile trwa wdrożenie chatbota w sklepie internetowym?
 
-Wdrożenie chatbota dla sklepu internetowego (DialogBot Pro) trwa 1–2 tygodnie. Harmonogram przygotowujemy na etapie analizy, po bezpłatnej konsultacji. W praktyce termin zależy też od sklepu: od tego, jak szybko zapewni dostęp do swoich systemów i przekaże aktualne treści, np. regulamin oraz zasady dostawy i zwrotów.
+Wdrożenie chatbota dla sklepu internetowego (DialogBot Pro) trwa 1–2 tygodnie. Ten termin dotyczy gotowego rozwiązania dla e-commerce – wdrożenia innych chatbotów opisuje strona [chatboty AI dla firm](https://dialogai.pl/chatboty-ai/). Harmonogram przygotowujemy na etapie analizy, po bezpłatnej konsultacji. W praktyce termin zależy też od tego, jak szybko zapewnisz dostęp do systemów sklepu i przekażesz aktualne treści, np. regulamin oraz zasady dostawy i zwrotów.
 
-### Czy chatbota można połączyć z WooCommerce, Shopify, PrestaShop lub Base (BaseLinker)?
+### Czy chatbota można połączyć z WooCommerce, Shopify, PrestaShop lub Base (dawniej BaseLinker)?
 
-Tak. Chatbota dla sklepu internetowego łączymy m.in. z platformami Base (dawniej BaseLinker), WooCommerce, Shopify, PrestaShop i Magento. Lista możliwych integracji obejmuje też płatności (PayU, Przelewy24, Stripe, BLIK), logistykę (InPost, DPD, DHL, Poczta Polska) i systemy CRM (Salesforce, HubSpot, Pipedrive). Zakres integracji dla Twojego sklepu uzgadniamy po bezpłatnej konsultacji.
+Tak. Chatbota dla sklepu internetowego łączymy m.in. z platformami Base (dawniej BaseLinker), WooCommerce, Shopify, PrestaShop i Magento. Lista możliwych integracji obejmuje też płatności (PayU, Przelewy24, Stripe, BLIK), logistykę (InPost, DPD, DHL, Poczta Polska) i systemy CRM (Salesforce, HubSpot, Pipedrive). Które z nich połączyć w Twoim sklepie, ustalamy przed wdrożeniem.
 
 ### Czy chatbot sprawdzi status zamówienia i przyjmie reklamację lub zwrot?
 
-Tak. Gdy klient pyta o zamówienie, chatbot pobiera jego status z systemu sklepu i odpowiada w rozmowie. Przyjmuje też reklamacje – nadaje zgłoszeniu numer (RMA) i informuje o statusie sprawy – a przy zwrocie udostępnia formularz, generuje etykietę i pozwala śledzić status. Decyzja o uznaniu reklamacji pozostaje po stronie sklepu.
+Tak. Gdy klient pyta o zamówienie, chatbot pobiera jego status z systemu sklepu i odpowiada w rozmowie. Przyjmuje też reklamacje – nadaje zgłoszeniu numer (RMA) i informuje o statusie sprawy – a przy zwrocie udostępnia formularz, generuje etykietę i pozwala śledzić status. Decyzję o uznaniu reklamacji podejmuje sklep.
 
 ### Co się dzieje, gdy sprawa jest zbyt złożona dla chatbota?
 
@@ -1890,11 +1886,11 @@ Złożoną sprawę chatbot przekazuje konsultantowi razem z pełnym kontekstem r
 
 ### W jakich kanałach i językach działa chatbot dla sklepu?
 
-Chatbot dla sklepu internetowego (DialogBot Pro) działa na stronie WWW, w Messengerze, na WhatsAppie i w wiadomościach prywatnych na Instagramie. Chatboty DialogAI rozmawiają po polsku, angielsku, ukraińsku i w innych językach. Które kanały i języki uruchomić w Twoim sklepie, uzgadniamy po bezpłatnej konsultacji.
+Chatbot dla sklepu internetowego (DialogBot Pro) działa na stronie WWW, w Messengerze, na WhatsAppie i w wiadomościach prywatnych na Instagramie. Chatboty DialogAI rozmawiają po polsku, angielsku, ukraińsku i w innych językach. Które kanały i języki uruchomić w Twoim sklepie, ustalamy wspólnie z Tobą.
 
 ### Czy chatbot ma dostęp do danych osobowych klientów sklepu?
 
-Tak – gdy sprawdza status zamówienia albo przyjmuje reklamację, przetwarza dane osobowe klienta. RODO wymaga wtedy umowy powierzenia przetwarzania danych między sklepem a dostawcą chatbota. Zasady przetwarzania danych w naszych usługach opisuje [informacja RODO](https://dialogai.pl/rodo/).
+Tak – gdy sprawdza status zamówienia albo przyjmuje reklamację, przetwarza dane osobowe klienta. Administratorem tych danych pozostaje sklep, a dostawca chatbota przetwarza je w imieniu sklepu. RODO (art. 28) wymaga wtedy umowy powierzenia przetwarzania danych – to ona określa m.in. lokalizację serwerów i dostawców modeli AI.
 
 ---
 
@@ -2743,7 +2739,7 @@ Każda usługa ma własną stronę z opisem, integracjami i cenami pakietów.
 
 #### [Chatboty AI](https://dialogai.pl/chatboty-ai/)
 
-Chatbot AI oparty na LLM i wiedzy Twojej firmy (RAG): strona WWW, Messenger, WhatsApp. Integracje z CRM i e-commerce. Pakiety od 1 500 PLN miesięcznie.
+Chatbot AI dla firm na stronę internetową, a w wyższych pakietach też na Messengera i WhatsAppa. Wdrożenie od 15 000 PLN, abonament od 1 500 PLN miesięcznie.
 
 -
 
@@ -2847,6 +2843,181 @@ Dane rejestrowe
 Dane spółki możesz samodzielnie sprawdzić w publicznej [wyszukiwarce Krajowego Rejestru Sądowego](https://wyszukiwarka-krs.ms.gov.pl/), wpisując numer KRS 0001262480.
 
 W internecie działają też inne, niepowiązane z nami produkty i aplikacje o podobnej nazwie. Oficjalna strona DialogAI to dialogai.pl, a jedyny adres kontaktowy to [kontakt@dialogai.pl](mailto:kontakt@dialogai.pl).
+
+---
+
+# Wdrożenia AI dla firm z Krakowa i Małopolski
+
+URL: https://dialogai.pl/wdrozenia-ai-krakow/
+Aktualizacja: 2026-12-24
+
+DialogAI to marka spółki DIALOG Prosta Spółka Akcyjna z Nawojowej Góry pod Krakowem (gmina Krzeszowice, powiat krakowski). Firmom z Krakowa i Małopolski, a także z pozostałych regionów Polski, DialogAI oferuje wdrożenia chatbotów AI, voicebotów AI i automatyzacji procesów oraz szkolenia AI. Pakiety chatbotów AI zaczynają się od 15 000 PLN za wdrożenie i 1 500 PLN miesięcznie, szkolenia AI – od 5 000 PLN, a pierwsza konsultacja jest bezpłatna.
+
+- siedziba: Nawojowa Góra, powiat krakowski
+- szkolenia u klienta, online lub hybrydowo
+- jawny cennik
+- bezpłatna pierwsza konsultacja
+
+W skrócie
+
+- **Kto:** DialogAI – marka spółki DIALOG Prosta Spółka Akcyjna, KRS 0001262480.
+- **Gdzie:** siedziba w Nawojowej Górze pod Krakowem – gmina Krzeszowice, powiat krakowski, województwo małopolskie.
+- **Co:** chatboty AI, voiceboty AI, automatyzacja procesów i szkolenia AI dla firm z Krakowa, Małopolski i pozostałych regionów Polski.
+- **Za ile:** pakiety chatbotów AI – od 15 000 PLN za wdrożenie i 1 500 PLN miesięcznie; pakiety voicebotów AI – od 25 000 PLN za wdrożenie i 3 000 PLN miesięcznie; pakiety automatyzacji – od 20 000 PLN za wdrożenie i 2 500 PLN miesięcznie; szkolenia AI – od 5 000 PLN.
+- **Jak zacząć:** od bezpłatnej konsultacji – napisz przez [formularz] lub na adres [kontakt@dialogai.pl](mailto:kontakt@dialogai.pl).
+
+### Kim jesteśmy i gdzie mamy siedzibę?
+
+DialogAI to marka spółki DIALOG Prosta Spółka Akcyjna z siedzibą w Nawojowej Górze pod Krakowem. Spółka została wpisana do Krajowego Rejestru Sądowego 25 sierpnia 2026 r. pod numerem KRS 0001262480.
+
+Nawojowa Góra leży w gminie Krzeszowice, poza granicami Krakowa, dlatego piszemy o sobie „firma spod Krakowa”, a nie „z Krakowa”. Ofertę kierujemy do firm z Krakowa i Małopolski oraz z pozostałych regionów Polski. Strona dialogai.pl jest dostępna po polsku i po angielsku.
+
+- **Adres siedziby:** ul. Nawoja 17, 32-065 Nawojowa Góra
+- **Gmina:** Krzeszowice
+- **Powiat:** krakowski
+- **Województwo:** małopolskie
+
+Czy wykonawca wdrożenia AI musi być z Twojego miasta?
+
+Nie musi. Chatbot, voicebot czy automatyzacja to oprogramowanie, które działa w kanałach i systemach Twojej firmy niezależnie od adresu wykonawcy. Przy wyborze zwykle ważniejsze od lokalizacji są zakres prac, łączny koszt, warunki umowy i zasady przetwarzania danych. O co zapytać przed podpisaniem umowy, opisujemy w poradniku o tym, [jak wybrać firmę wdrażającą AI](https://dialogai.pl/wiedza/jak-wybrac-firme-wdrazajaca-ai/).
+
+Oferta
+
+### Co oferujemy firmom z Krakowa i Małopolski?
+
+DialogAI zajmuje się czterema obszarami: chatbotami AI, voicebotami AI, automatyzacją procesów i szkoleniami AI. Cena pakietu składa się z dwóch pozycji: jednorazowej opłaty za wdrożenie i miesięcznego abonamentu; rozwiązania dedykowane wyceniamy indywidualnie.
+
+Ceny podstawowych pakietów i szkolenia wprowadzającego DialogAI
+
+| Usługa | Jednorazowo | Miesięcznie | Pakiet lub program |
+|---|---|---|---|
+| Chatbot AI | 15 000 PLN | 1 500 PLN | DialogBot Starter – widżet czatu na stronie WWW |
+| Voicebot AI | 25 000 PLN | 3 000 PLN | VoiceAssist Starter – umawianie wizyt, FAQ, przekierowania |
+| Automatyzacja procesów | od 20 000 PLN | 2 500 PLN | DocuAI – przetwarzanie dokumentów z OCR |
+| Szkolenie AI | 5 000 PLN | nie dotyczy | „Wprowadzenie do AI w biznesie” – 1 dzień (8 h) |
+
+-
+
+#### [Chatboty AI](https://dialogai.pl/chatboty-ai/)
+
+Chatbot AI dla firm na stronę internetową, a w wyższych pakietach też na Messengera i WhatsAppa. Wdrożenie od 15 000 PLN, abonament od 1 500 PLN miesięcznie.
+
+-
+
+#### [Voiceboty AI](https://dialogai.pl/voiceboty-ai/)
+
+Voicebot AI odbiera i wykonuje połączenia po polsku: infolinia, umawianie i potwierdzanie wizyt, ankiety. Integracje z PBX i CRM. Od 3 000 PLN miesięcznie.
+
+-
+
+#### [Automatyzacja](https://dialogai.pl/automatyzacja-procesow-ai/)
+
+Automatyzacja procesów z AI: faktury i dokumenty, obieg zatwierdzeń, integracje z ERP i RPA. Abonament od 2 500 PLN, wdrożenie od 20 000 PLN.
+
+-
+
+#### [Szkolenia AI](https://dialogai.pl/szkolenia-ai/)
+
+Szkolenia AI dla firm: prompt engineering, AI w marketingu, obsłudze klienta i HR, strategia AI, warsztaty techniczne. Stacjonarnie, online lub hybrydowo.
+
+### Jak wygląda współpraca z DialogAI?
+
+Współpracę zaczynamy od bezpłatnej konsultacji. Napisz przez [formularz kontaktowy] lub na adres [kontakt@dialogai.pl](mailto:kontakt@dialogai.pl) – odpowiemy e-mailem i zaproponujemy termin rozmowy.
+
+Każdy projekt prowadzimy w sześciu etapach – od konsultacji po stałe wsparcie. Wdrożenie chatbota AI trwa od 2 tygodni, a voicebota AI od 3 tygodni, zależnie od zakresu projektu i liczby integracji. Zakres prac i terminy określa indywidualna umowa.
+
+#### W jakiej formie prowadzimy szkolenia AI?
+
+- **Stacjonarnie** – w siedzibie Twojej firmy.
+- **Online** – na żywo przez Zoom lub Teams; w tej formie szkolenia są o 25% tańsze.
+- **Hybrydowo** – część uczestników na miejscu, część online.
+
+Programy i ceny: [szkolenia AI dla firm](https://dialogai.pl/szkolenia-ai/).
+
+1.
+
+#### Konsultacja
+
+Bezpłatne spotkanie, analiza potrzeb i możliwości.
+
+2.
+
+#### Analiza
+
+Specyfikacja, projekt UX/UI, harmonogram.
+
+3.
+
+#### Prototyp
+
+Proof of Concept z testami na danych.
+
+4.
+
+#### Wdrożenie
+
+Iteracyjne wdrożenie z testami i szkoleniem.
+
+5.
+
+#### Testy
+
+Testy akceptacyjne i dokumentacja.
+
+6.
+
+#### Wsparcie
+
+Ciągłe wsparcie, monitoring i rozwój.
+
+### Kiedy wystarczy coś prostszego niż wdrożenie AI?
+
+Nie każda firma potrzebuje chatbota, voicebota czy automatyzacji. Wdrożenie lepiej odłożyć, gdy:
+
+- **klienci piszą rzadko** – przy kilku pytaniach tygodniowo zwykle wystarczy strona z odpowiedziami na częste pytania i formularz kontaktowy;
+- **zespół odbiera telefony na bieżąco** – opłata wdrożeniowa i abonament [voicebota AI](https://dialogai.pl/voiceboty-ai/) mogą się wtedy nie zwrócić;
+- **zespół dopiero poznaje AI** – tańszym pierwszym krokiem może być [szkolenie AI](https://dialogai.pl/szkolenia-ai/) (od 5 000 PLN).
+
+Dane rejestrowe
+
+### Dane spółki – jak nas sprawdzić?
+
+- **Firma:** DIALOG PROSTA SPÓŁKA AKCYJNA
+- **Adres siedziby:** ul. Nawoja 17, 32-065 Nawojowa Góra, Polska
+- **NIP:** 5130313958
+- **REGON:** 545542408
+- **KRS:** 0001262480
+- **E-mail:** [kontakt@dialogai.pl](mailto:kontakt@dialogai.pl)
+
+Dane spółki możesz sprawdzić samodzielnie. W [Portalu Rejestrów Sądowych Ministerstwa Sprawiedliwości](https://prs.ms.gov.pl/krs) znajdziesz Wyszukiwarkę KRS, która nie wymaga logowania: każdy może w niej wyszukać podmiot i uzyskać informację odpowiadającą odpisowi aktualnemu. Nasz numer KRS to 0001262480.
+
+Więcej o spółce i zasadach współpracy znajdziesz na stronie [o DialogAI](https://dialogai.pl/o-nas/).
+
+## Najczęstsze pytania o DialogAI i współpracę
+
+### Czy DialogAI to firma z Krakowa?
+
+Nie z samego Krakowa – DialogAI to firma spod Krakowa. Siedziba spółki DIALOG Prosta Spółka Akcyjna mieści się w Nawojowej Górze, w gminie Krzeszowice, w powiecie krakowskim. Spółka jest wpisana do Krajowego Rejestru Sądowego pod numerem KRS 0001262480.
+
+### Czy szkolenie AI może się odbyć w naszej siedzibie?
+
+Tak – szkolenia stacjonarne DialogAI prowadzi w siedzibie klienta. Dostępne są też dwie inne formy: online na żywo przez Zoom lub Teams (o 25% taniej) oraz hybrydowa, w której część uczestników jest na miejscu, a część łączy się zdalnie. Programy opisuje strona [szkolenia AI dla firm](https://dialogai.pl/szkolenia-ai/).
+
+### Czy pracujecie tylko z firmami z Małopolski?
+
+Nie – oferta DialogAI jest skierowana do firm w całej Polsce, nie tylko w Krakowie i Małopolsce. Siedziba spółki znajduje się w powiecie krakowskim, ale oferta nie jest ograniczona do jednego regionu.
+
+### Ile kosztuje wdrożenie chatbota lub voicebota?
+
+W podstawowym pakiecie chatbota AI (DialogBot Starter) wdrożenie kosztuje 15 000 PLN, a abonament – 1 500 PLN miesięcznie. W podstawowym pakiecie voicebota AI (VoiceAssist Starter) jest to odpowiednio 25 000 PLN i 3 000 PLN miesięcznie. Zakres wszystkich pakietów pokazuje [cennik DialogAI](https://dialogai.pl/cennik/).
+
+### Ile kosztuje szkolenie AI dla pracowników?
+
+Szkolenia AI w DialogAI kosztują od 5 000 PLN za jednodniowe wprowadzenie do AI w biznesie do 25 000 PLN za pięciodniowy program AI Academy. Szkolenia online są o 25% tańsze. Czas trwania, wielkość grupy i cenę każdego programu podaje [cennik szkoleń AI](https://dialogai.pl/cennik/#szkolenia).
+
+### Jak umówić bezpłatną konsultację z DialogAI?
+
+Wypełnij [formularz kontaktowy] na tej stronie albo napisz na adres [kontakt@dialogai.pl](mailto:kontakt@dialogai.pl). Odpowiemy e-mailem i zaproponujemy termin rozmowy. Pierwsza konsultacja jest bezpłatna, a wysłanie formularza nie oznacza zawarcia umowy.
 
 ---
 
@@ -3100,7 +3271,7 @@ do 12 osób
 
 #### AI dla działów HR
 
-HR, rekrutacja, L&D
+HR, rekrutacja, działy szkoleń (L&D)
 
 Automatyzacja rekrutacji, onboarding, chatboty HR.
 
@@ -3153,7 +3324,7 @@ Szkolenia – programy i ceny
 | Strategia AI dla firmy | 1 dzień (8 h) | Zarząd, dyrektorzy | do 8 osób | 8 000 PLN netto |
 | AI w marketingu i sprzedaży | 1 dzień (8 h) | Marketing, e-commerce | do 12 osób | 6 000 PLN netto |
 | AI w obsłudze klienta | 1 dzień (8 h) | Obsługa klienta, contact center | do 12 osób | 6 000 PLN netto |
-| AI dla działów HR | 1 dzień (8 h) | HR, rekrutacja, L&D | do 12 osób | 6 000 PLN netto |
+| AI dla działów HR | 1 dzień (8 h) | HR, rekrutacja, działy szkoleń (L&D) | do 12 osób | 6 000 PLN netto |
 | Budowanie chatbotów – warsztat | 2 dni (16 h) | Zespoły IT, kierownicy projektów | do 10 osób | 12 000 PLN netto |
 | Automatyzacja procesów z AI | 2 dni (16 h) | Operacje, IT | do 10 osób | 12 000 PLN netto |
 | AI Academy – certyfikat | 5 dni (40 h) | Pełna ścieżka | do 12 osób | 25 000 PLN netto |
@@ -3175,6 +3346,220 @@ Nie. Pierwsza konsultacja jest bezpłatna – analizujemy na niej potrzeby i mo�
 ### Ile kosztują szkolenia AI dla firm?
 
 Szkolenia AI kosztują od 5 000 PLN za jednodniowe wprowadzenie do AI w biznesie do 25 000 PLN za pięciodniowy program AI Academy. Przy każdym programie podajemy czas trwania i maksymalną wielkość grupy. Szkolenia online są o 25% tańsze. Wszystkie programy opisuje strona [szkolenia AI dla firm](https://dialogai.pl/szkolenia-ai/).
+
+---
+
+# Najczęstsze pytania o chatboty AI, voiceboty i automatyzację
+
+URL: https://dialogai.pl/faq/
+Aktualizacja: 2026-12-24
+
+DialogAI projektuje i wdraża dla firm chatboty AI, voiceboty AI i automatyzacje procesów oraz prowadzi szkolenia AI. Pakiet chatbota kosztuje od 1 500 PLN miesięcznie i od 15 000 PLN za wdrożenie, a pakiet voicebota – od 3 000 PLN miesięcznie i od 25 000 PLN za wdrożenie; orientacyjny czas wdrożenia to 2–4 tygodnie. Poniżej odpowiadamy na pytania o ceny, przebieg współpracy, integracje, dane i szkolenia.
+
+- chatboty AI od 1 500 PLN miesięcznie
+- voiceboty AI od 3 000 PLN miesięcznie
+- szkolenia AI od 5 000 PLN
+- pierwsza konsultacja bezpłatna
+
+Pytania podzieliliśmy na siedem grup – od cen i pakietów po kontakt. Każdą usługę DialogAI opisujemy szerzej na osobnej stronie: [chatboty AI](https://dialogai.pl/chatboty-ai/), [voiceboty AI](https://dialogai.pl/voiceboty-ai/), [automatyzacja procesów z AI](https://dialogai.pl/automatyzacja-procesow-ai/) i [szkolenia AI dla firm](https://dialogai.pl/szkolenia-ai/), a wszystkie pakiety i ceny zestawia [cennik](https://dialogai.pl/cennik/). Jeśli nie znajdziesz tu odpowiedzi na swoje pytanie, napisz do nas przez [formularz kontaktowy] albo na adres [kontakt@dialogai.pl](mailto:kontakt@dialogai.pl).
+
+## Najczęściej zadawane pytania
+
+### Ile kosztuje chatbot AI dla firmy?
+
+Chatbot AI w pakiecie DialogBot Starter kosztuje 1 500 PLN miesięcznie i 15 000 PLN jednorazowo za wdrożenie. Pakiet DialogBot Professional to 3 500 PLN miesięcznie i 35 000 PLN za wdrożenie, a DialogBot Enterprise – od 8 000 PLN miesięcznie i od 80 000 PLN za wdrożenie („od” oznacza cenę minimalną). Zakres pakietów porównuje [cennik chatbotów AI](https://dialogai.pl/cennik/#chatboty). Gotowe rozwiązania, np. [chatbot dla sklepu internetowego](https://dialogai.pl/chatboty-ai/sklep-internetowy/), mają osobne ceny, podane na ich stronach.
+
+### Czym różnią się pakiety DialogBot Starter, Professional i Enterprise?
+
+Pakiety DialogBot różnią się przede wszystkim liczbą kanałów, języków i integracji, limitem interakcji, poziomem dostępności usługi (SLA) oraz liczbą godzin szkolenia:
+
+- **DialogBot Starter** (dla małych i średnich firm): widżet czatu na stronie WWW, język polski i jeden dodatkowy, jedna integracja (CRM lub e-mail), do 50 interakcji, SLA 99,0%, 2 godziny szkolenia;
+- **DialogBot Professional** (obsługa wielokanałowa): strona WWW, Messenger, WhatsApp i Instagram, język polski i trzy dodatkowe, do 5 integracji (CRM, ERP, płatności), śledzenie zamówień i obsługa reklamacji, do 200 interakcji, SLA 99,5%, 8 godzin szkolenia i dokumentacja;
+- **DialogBot Enterprise** (dla dużych organizacji): nieograniczona liczba interakcji i kanałów, baza wiedzy RAG na danych firmy z dedykowanym API, analiza sentymentu i testy A/B, dedykowana instancja lub wdrożenie on-premise (we własnej infrastrukturze firmy), SLA 99,9%, 16 godzin szkolenia i warsztat.
+
+Ceny wszystkich trzech pakietów podaje [cennik chatbotów AI](https://dialogai.pl/cennik/#chatboty). Który z nich pasuje do skali Twojej firmy, ustalimy podczas bezpłatnej konsultacji.
+
+### Ile kosztuje voicebot AI?
+
+Voicebot AI kosztuje od 3 000 PLN miesięcznie i od 25 000 PLN jednorazowo za wdrożenie, zależnie od pakietu:
+
+- **VoiceAssist Starter** – 3 000 PLN miesięcznie i 25 000 PLN za wdrożenie: do 20 scenariuszy rozmów, do 10 jednoczesnych rozmów, nagrania i transkrypcje;
+- **VoiceAssist Professional** – 6 000 PLN miesięcznie i 55 000 PLN za wdrożenie: do 100 scenariuszy, do 50 jednoczesnych rozmów, kampanie wychodzące, wybór opcji klawiszami telefonu (DTMF);
+- **VoiceAssist Enterprise** – od 12 000 PLN miesięcznie i od 120 000 PLN za wdrożenie: nieograniczona liczba scenariuszy, dedykowany głos lub klonowanie głosu marki, dedykowana instancja.
+
+Pełny zakres pakietów pokazuje [cennik voicebotów AI](https://dialogai.pl/cennik/#voiceboty).
+
+### Ile kosztuje automatyzacja dokumentów i procesów?
+
+Automatyczne przetwarzanie faktur, umów i zamówień (DocuAI) kosztuje 2 500 PLN miesięcznie, a jego wdrożenie – od 20 000 PLN. Automatyzacja przepływów pracy (WorkflowAI), która łączy roboty RPA i AI, to 4 000 PLN miesięcznie i od 30 000 PLN za wdrożenie. Rozwiązania dedykowane wyceniamy indywidualnie, a analiza i wycena są bezpłatne. Zakres pokazuje [cennik automatyzacji](https://dialogai.pl/cennik/#automatyzacja), a działanie obu rozwiązań opisujemy na stronie o [automatyzacji procesów z AI](https://dialogai.pl/automatyzacja-procesow-ai/).
+
+### Jakie SLA i wsparcie obejmują pakiety?
+
+Pakiety chatbotów (DialogBot) i voicebotów (VoiceAssist) przewidują dostępność usługi (SLA) od 99,0% do 99,9%, a forma wsparcia zależy od pakietu:
+
+- pakiety Starter: SLA 99,0% i wsparcie e-mailowe;
+- pakiety Professional: SLA 99,5% i wsparcie telefoniczne, a w DialogBot Professional także e-mailowe;
+- pakiety Enterprise: SLA 99,9% i opiekun 24/7.
+
+W dedykowanych rozwiązaniach automatyzacji SLA jest do uzgodnienia. Przy każdej usłudze tego typu warto zapisać w umowie, jak mierzona jest dostępność i jakie są czasy reakcji. Pakiety porównuje [cennik DialogAI](https://dialogai.pl/cennik/).
+
+### Czy konsultacja i wycena są bezpłatne?
+
+Tak. Pierwsza konsultacja jest bezpłatna – to spotkanie, na którym analizujemy potrzeby i możliwości. Przy dedykowanych rozwiązaniach automatyzacji bezpłatne są także analiza i wycena. Wystarczy wypełnić [formularz kontaktowy]; jego wysłanie nie oznacza zawarcia umowy.
+
+### Ile trwa wdrożenie chatbota, voicebota lub automatyzacji?
+
+Wdrożenie chatbota AI trwa od 2 tygodni, voicebota AI – od 3 tygodni, a automatyzacji procesów – od 2 tygodni. Orientacyjny czas wdrożenia to 2–4 tygodnie. Termin zależy od zakresu projektu i liczby integracji, a harmonogram powstaje na etapie analizy. Gotowe rozwiązania, np. [do przetwarzania dokumentów](https://dialogai.pl/automatyzacja-procesow-ai/przetwarzanie-dokumentow/), mają własne terminy, podane na ich stronach. Szkolenia AI trwają od 1 do 5 dni, zależnie od programu.
+
+### Jak wygląda współpraca z DialogAI krok po kroku?
+
+Współpraca z DialogAI przebiega w sześciu etapach – od bezpłatnej konsultacji po stałe wsparcie:
+
+1. **Konsultacja** – bezpłatne spotkanie, analiza potrzeb i możliwości.
+2. **Analiza** – specyfikacja, projekt interfejsu (UX/UI) i harmonogram.
+3. **Prototyp** – wstępna wersja rozwiązania (Proof of Concept) testowana na danych.
+4. **Wdrożenie** – prowadzone iteracyjnie, z testami i szkoleniem.
+5. **Testy** – testy akceptacyjne i dokumentacja.
+6. **Wsparcie** – ciągłe wsparcie, monitoring i rozwój rozwiązania.
+
+### Dla jakich firm przeznaczone są gotowe rozwiązania DialogAI?
+
+Gotowe rozwiązania DialogAI są przeznaczone m.in. dla sklepów internetowych, firm B2B, działów IT i HR, placówek medycznych i biur rachunkowych:
+
+- [chatbot dla sklepu internetowego](https://dialogai.pl/chatboty-ai/sklep-internetowy/) (DialogBot Pro) – sklepy obsługujące ponad 50 zamówień dziennie i platformy marketplace;
+- [chatbot do kwalifikacji leadów](https://dialogai.pl/chatboty-ai/kwalifikacja-leadow/) (LeadBot) – firmy B2B, agencje, firmy SaaS i usługowe, które pozyskują klientów przez stronę WWW;
+- [asystent AI dla działów IT i HR](https://dialogai.pl/chatboty-ai/helpdesk-it-hr/) (HelpDesk AI) – firmy zatrudniające od 50 pracowników i firmy z rozproszonymi zespołami;
+- [voicebot do obsługi infolinii i umawiania wizyt](https://dialogai.pl/voiceboty-ai/) (VoiceAssist) – m.in. kliniki, gabinety stomatologiczne, serwisy samochodowe, firmy ubezpieczeniowe, call center i firmy windykacyjne;
+- [automatyczne przetwarzanie dokumentów](https://dialogai.pl/automatyzacja-procesow-ai/przetwarzanie-dokumentow/) (DocuAI) – biura rachunkowe, działy księgowości, kancelarie prawne, firmy logistyczne i firmy przetwarzające ponad 200 faktur miesięcznie;
+- [platforma e-learningowa z kursami AI](https://dialogai.pl/szkolenia-ai/#ai-academy-platforma) (AI Academy) – firmy od 20 pracowników.
+
+### Kiedy wdrożenie chatbota, voicebota lub automatyzacji się nie opłaca?
+
+Wdrożenie AI zwykle się nie opłaca, gdy skala jest mała: przy kilku pytaniach tygodniowo albo kilkudziesięciu dokumentach miesięcznie oszczędność czasu raczej nie pokryje kosztów. Lepiej poczekać lub wybrać prostsze rozwiązanie także wtedy, gdy:
+
+- wiedza firmy nie jest spisana albo jest nieaktualna – bot powtórzy błędy i luki z dokumentów;
+- większość spraw wymaga indywidualnej oceny człowieka, np. negocjacje, sporne reklamacje, porady medyczne lub prawne;
+- oczekujesz, że system będzie działał bezbłędnie i bez nadzoru;
+- nikt w firmie nie będzie przejmował trudnych spraw ani aktualizował treści.
+
+Jeśli zespołowi brakuje przede wszystkim umiejętności, a nie narzędzia, lepszym początkiem mogą być [szkolenia AI dla firm](https://dialogai.pl/szkolenia-ai/).
+
+### Czy chatbot może odpowiadać na podstawie dokumentów i danych naszej firmy?
+
+Tak. Chatboty DialogAI opierają się na dużych modelach językowych (LLM) i korzystają z bazy wiedzy firmy w technologii RAG: dokumentów, regulaminów, FAQ i katalogów produktów. RAG (Retrieval-Augmented Generation) polega na tym, że chatbot najpierw wyszukuje w tych materiałach pasujące fragmenty, a potem na ich podstawie formułuje odpowiedź. W cenniku RAG na danych firmy z dedykowanym API jest wymieniony przy pakiecie DialogBot Enterprise, dlatego zakres bazy wiedzy w niższych pakietach potwierdź podczas konsultacji. Więcej piszemy na stronie o [chatbotach AI dla firm](https://dialogai.pl/chatboty-ai/).
+
+### Z jakimi systemami można połączyć chatbota AI?
+
+Chatbota AI można połączyć m.in. z systemami CRM, platformami e-commerce i systemami ERP:
+
+- systemy CRM: Salesforce, HubSpot, Pipedrive;
+- platformy e-commerce: Base (dawniej BaseLinker), WooCommerce, Shopify, PrestaShop;
+- systemy ERP: SAP, Comarch ERP Optima, enova365;
+- w [chatbocie dla sklepu internetowego](https://dialogai.pl/chatboty-ai/sklep-internetowy/) (DialogBot Pro) także: Magento, płatności (PayU, Przelewy24, Stripe, BLIK) i przewoźnicy (InPost, DPD, DHL, Poczta Polska).
+
+Liczba integracji zależy od pakietu: jedna w DialogBot Starter i do pięciu w DialogBot Professional, a DialogBot Enterprise obejmuje dedykowane API. Zakres integracji w konkretnym projekcie ustalamy na etapie analizy.
+
+### W jakich kanałach i językach działa chatbot AI?
+
+Chatbot AI działa na stronie WWW – jako widżet czatu, okno pop-up lub pełnoekranowy asystent – a zależnie od pakietu także w Messengerze, WhatsAppie i na Instagramie. Pakiet DialogBot Starter obejmuje widżet czatu na stronie WWW, DialogBot Professional dodaje Messenger, WhatsApp i Instagram, a w DialogBot Enterprise liczba kanałów jest nieograniczona. Chatbot rozmawia po polsku, angielsku, ukraińsku i w innych językach: pakiet Starter obejmuje język polski i jeden dodatkowy, a Professional – polski i trzy dodatkowe.
+
+### Co się dzieje, gdy chatbot lub voicebot nie potrafi pomóc?
+
+Gdy bot nie potrafi pomóc, sprawę przejmuje człowiek. Chatbot przekazuje złożoną sprawę konsultantowi razem z pełnym kontekstem rozmowy, a voicebot przekierowuje rozmówcę do konsultanta. [Asystent AI dla działów IT i HR](https://dialogai.pl/chatboty-ai/helpdesk-it-hr/) (HelpDesk AI) automatycznie kieruje sprawę do odpowiedniej osoby, gdy sam nie jest w stanie pomóc. Przed uruchomieniem warto ustalić, które sprawy zawsze trafiają do człowieka i co dzieje się z nimi poza godzinami pracy zespołu.
+
+### Czy chatbot lub voicebot AI może się pomylić?
+
+Tak. Model językowy potrafi sformułować odpowiedź, która brzmi wiarygodnie, a jest nieprawdziwa. Voicebot może też źle rozpoznać wypowiedź rozmówcy. Ryzyko ograniczają: oparcie odpowiedzi na dokumentach firmy (RAG), testy przed uruchomieniem i przekazywanie złożonych spraw człowiekowi. Nie da się go jednak całkowicie wykluczyć, dlatego sprawy o skutkach prawnych, finansowych lub zdrowotnych powinien rozstrzygać człowiek.
+
+### Jakie sprawy może obsługiwać voicebot AI?
+
+Voicebot AI może przejąć powtarzalne rozmowy telefoniczne, przychodzące i wychodzące. Jego zadania to m.in.:
+
+- prowadzenie infolinii;
+- [umawianie i potwierdzanie wizyt](https://dialogai.pl/voiceboty-ai/umawianie-wizyt/), np. w placówkach medycznych;
+- przyjmowanie reklamacji i zgłoszeń serwisowych;
+- informowanie o statusie zamówień i przesyłek;
+- przypominanie o płatnościach;
+- ankiety telefoniczne i badania satysfakcji.
+
+Voicebot DialogAI (VoiceAssist) jest przeznaczony m.in. dla klinik, gabinetów stomatologicznych, serwisów samochodowych, firm ubezpieczeniowych i call center. Funkcje i integracje opisujemy na stronie o [voicebotach AI dla firm](https://dialogai.pl/voiceboty-ai/).
+
+### Czy voicebot może sam dzwonić do klientów?
+
+Tak, voicebot obsługuje połączenia przychodzące i wychodzące. Może na przykład zadzwonić przed wizytą, aby ją potwierdzić lub przełożyć, albo przeprowadzić ankietę telefoniczną. Kampanie wychodzące, czyli automatyczne dzwonienie do bazy klientów ze spersonalizowanym przekazem, są w cenniku elementem pakietu VoiceAssist Professional. Połączenia marketingowe wymagają uprzedniej zgody osoby, do której dzwoni voicebot (Prawo komunikacji elektronicznej).
+
+### Z jakimi centralami telefonicznymi i systemami można połączyć voicebota?
+
+Voicebota można połączyć m.in. z centralami telefonicznymi PBX i operatorami VoIP, a także z systemami, z których korzysta firma:
+
+- centrale PBX: Asterisk, FreePBX, 3CX, Avaya;
+- operatorzy VoIP: Twilio, Vonage;
+- systemy rezerwacji: Calendly, Booksy, Moment.pl lub własny system firmy;
+- systemy CRM: Salesforce, HubSpot, Pipedrive;
+- systemy zgłoszeń: Freshdesk, Zendesk;
+- bramki SMS: SMSAPI, SMSPlanet.
+
+Zakres integracji ustalamy dla każdego wdrożenia na etapie analizy.
+
+### Czy chatbot lub voicebot AI jest zgodny z RODO i kto odpowiada za dane klientów?
+
+Zgodność z RODO zależy od konkretnego wdrożenia, a nie od samej technologii. Administratorem danych klientów pozostaje co do zasady Twoja firma, a dostawca, który przetwarza je w jej imieniu, jest podmiotem przetwarzającym (art. 28 RODO). Zasady przetwarzania danych, w tym lokalizację serwerów i dostawców modeli AI, określa umowa powierzenia przetwarzania danych. Przed jej podpisaniem z dowolnym dostawcą sprawdź:
+
+- gdzie znajdują się serwery i czy dane trafiają poza Europejski Obszar Gospodarczy;
+- kim są podwykonawcy, w tym dostawcy modeli AI;
+- czy treść rozmów może służyć do trenowania modeli;
+- jak długo przechowywane są rozmowy, nagrania i transkrypcje;
+- co dzieje się z danymi po zakończeniu umowy.
+
+W cenniku pakiety Enterprise chatbotów i voicebotów przewidują dedykowaną instancję lub wdrożenie on-premise, czyli we własnej infrastrukturze firmy. To informacja ogólna, a nie porada prawna.
+
+### Czy rozmowy z voicebotem są nagrywane?
+
+Tak. Rozmowy z voicebotem DialogAI są nagrywane i automatycznie transkrybowane, a transkrypcje można uzupełnić analizą sentymentu, czyli oceną wydźwięku wypowiedzi. Rozmówca powinien usłyszeć o nagrywaniu na początku połączenia i móc się dowiedzieć, kto i w jakim celu przetwarza jego dane. Treść takiego komunikatu warto uzgodnić z prawnikiem lub inspektorem ochrony danych.
+
+### Czy trzeba informować klientów, że rozmawiają z AI?
+
+Tak, co do zasady osoba, która rozmawia z chatbotem lub voicebotem, powinna wiedzieć, że ma do czynienia z systemem AI – mówi o tym art. 50 unijnego aktu w sprawie sztucznej inteligencji (AI Act). Najprościej przekazać to w pierwszej wiadomości chatbota albo w powitaniu voicebota, razem ze wskazówką, jak skontaktować się z człowiekiem. To informacja ogólna, a nie porada prawna: obowiązki w konkretnym wdrożeniu warto omówić z prawnikiem.
+
+### Jakie szkolenia AI prowadzi DialogAI i ile kosztują?
+
+DialogAI prowadzi dziewięć programów szkoleń AI dla firm, w cenie od 5 000 PLN do 25 000 PLN:
+
+- **Wprowadzenie do AI w biznesie**: 1 dzień, do 15 osób, 5 000 PLN;
+- **Prompt Engineering**: 1 dzień, do 12 osób, 6 000 PLN;
+- **Strategia AI dla firmy**: 1 dzień, do 8 osób, 8 000 PLN;
+- **AI w marketingu i sprzedaży**: 1 dzień, do 12 osób, 6 000 PLN;
+- **AI w obsłudze klienta**: 1 dzień, do 12 osób, 6 000 PLN;
+- **AI dla działów HR**: 1 dzień, do 12 osób, 6 000 PLN;
+- **Budowanie chatbotów – warsztat**: 2 dni, do 10 osób, 12 000 PLN;
+- **Automatyzacja procesów z AI**: 2 dni, do 10 osób, 12 000 PLN;
+- **AI Academy – certyfikat**: 5 dni, do 12 osób, 25 000 PLN.
+
+Szkolenia online są o 25% tańsze. Programy opisujemy na stronie [szkoleń AI dla firm](https://dialogai.pl/szkolenia-ai/), a ceny zestawia [cennik szkoleń AI](https://dialogai.pl/cennik/#szkolenia).
+
+### W jakiej formie odbywają się szkolenia AI i co otrzymują uczestnicy?
+
+Szkolenia AI odbywają się stacjonarnie w siedzibie klienta, online na żywo przez Zoom lub Teams (o 25% taniej) albo hybrydowo. Każde szkolenie obejmuje:
+
+- materiały szkoleniowe w wersji cyfrowej (PDF i nagrania);
+- certyfikat ukończenia dla każdego uczestnika;
+- dostęp do nagrania szkolenia przez 30 dni;
+- godzinną konsultację z trenerem po szkoleniu;
+- szablony promptów i narzędzi omówionych na zajęciach.
+
+O termin i formę zapytaj przez [formularz kontaktowy].
+
+### Czym zajmuje się DialogAI?
+
+DialogAI projektuje i wdraża [chatboty AI](https://dialogai.pl/chatboty-ai/), [voiceboty AI](https://dialogai.pl/voiceboty-ai/) i [automatyzacje procesów](https://dialogai.pl/automatyzacja-procesow-ai/) oraz prowadzi [szkolenia AI dla firm](https://dialogai.pl/szkolenia-ai/). Automatyzacja obejmuje m.in. przetwarzanie dokumentów (DocuAI) i przepływy pracy (WorkflowAI). Ostatni etap współpracy to stałe wsparcie, monitoring i rozwój rozwiązania.
+
+### Jaka firma stoi za marką DialogAI?
+
+DialogAI to marka spółki DIALOG Prosta Spółka Akcyjna z Nawojowej Góry pod Krakowem, wpisanej do Krajowego Rejestru Sądowego w 2026 r. Dane spółki: ul. Nawoja 17, 32-065 Nawojowa Góra, NIP 5130313958, REGON 545542408, KRS 0001262480. Więcej o firmie piszemy na stronie [O DialogAI](https://dialogai.pl/o-nas/).
+
+### Jak umówić bezpłatną konsultację?
+
+Wypełnij [formularz kontaktowy] na tej stronie albo napisz na adres [kontakt@dialogai.pl](mailto:kontakt@dialogai.pl). Opisz krótko swoją firmę i to, co chcesz usprawnić – odpowiemy e-mailem i zaproponujemy termin rozmowy. Co warto przygotować wcześniej, podpowiadamy na stronie [Kontakt](https://dialogai.pl/kontakt/).
 
 ---
 
@@ -3228,7 +3613,7 @@ Tematy
 
 #### [Chatboty AI](https://dialogai.pl/chatboty-ai/)
 
-Chatbot AI oparty na LLM i wiedzy Twojej firmy (RAG): strona WWW, Messenger, WhatsApp. Integracje z CRM i e-commerce. Pakiety od 1 500 PLN miesięcznie.
+Chatbot AI dla firm na stronę internetową, a w wyższych pakietach też na Messengera i WhatsAppa. Wdrożenie od 15 000 PLN, abonament od 1 500 PLN miesięcznie.
 
 -
 

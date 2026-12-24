@@ -16,7 +16,7 @@ Najważniejsze fakty:
 
 ## Usługi
 
-- [Chatboty AI](https://dialogai.pl/chatboty-ai/): Chatbot AI oparty na LLM i wiedzy Twojej firmy (RAG): strona WWW, Messenger, WhatsApp. Integracje z CRM i e-commerce. Pakiety od 1 500 PLN miesięcznie.
+- [Chatboty AI](https://dialogai.pl/chatboty-ai/): Chatbot AI dla firm na stronę internetową, a w wyższych pakietach też na Messengera i WhatsAppa. Wdrożenie od 15 000 PLN, abonament od 1 500 PLN miesięcznie.
 - [Voiceboty AI](https://dialogai.pl/voiceboty-ai/): Voicebot AI odbiera i wykonuje połączenia po polsku: infolinia, umawianie i potwierdzanie wizyt, ankiety. Integracje z PBX i CRM. Od 3 000 PLN miesięcznie.
 - [Automatyzacja](https://dialogai.pl/automatyzacja-procesow-ai/): Automatyzacja procesów z AI: faktury i dokumenty, obieg zatwierdzeń, integracje z ERP i RPA. Abonament od 2 500 PLN, wdrożenie od 20 000 PLN.
 - [Szkolenia AI](https://dialogai.pl/szkolenia-ai/): Szkolenia AI dla firm: prompt engineering, AI w marketingu, obsłudze klienta i HR, strategia AI, warsztaty techniczne. Stacjonarnie, online lub hybrydowo.
@@ -32,13 +32,15 @@ Najważniejsze fakty:
 ## Firma
 
 - [O nas](https://dialogai.pl/o-nas/): DialogAI to marka spółki DIALOG Prosta Spółka Akcyjna z Nawojowej Góry pod Krakowem (KRS 0001262480). Kim jesteśmy, jak pracujemy i jak nas sprawdzić.
+- [Kraków i Małopolska](https://dialogai.pl/wdrozenia-ai-krakow/): DialogAI – firma AI spod Krakowa (Nawojowa Góra): chatboty AI, voiceboty, automatyzacje i szkolenia AI dla firm z Krakowa i Małopolski. Jawny cennik.
 - [Cennik](https://dialogai.pl/cennik/): Ile kosztuje chatbot AI, voicebot i automatyzacja? Cennik DialogAI: wdrożenie od 15 000 PLN, abonament od 1 500 PLN miesięcznie, szkolenia AI od 5 000 PLN.
+- [FAQ](https://dialogai.pl/faq/): Odpowiedzi na najczęstsze pytania: ile kosztuje chatbot AI i voicebot, ile trwa wdrożenie, jakie są integracje, kto odpowiada za dane, jak wyglądają szkolenia.
 - [Kontakt](https://dialogai.pl/kontakt/): Skontaktuj się z DialogAI: formularz i e-mail kontakt@dialogai.pl. DIALOG P.S.A., ul. Nawoja 17, 32-065 Nawojowa Góra pod Krakowem. Bezpłatna konsultacja.
 
 ## English
 
-- [Home](https://dialogai.pl/en/): DialogAI, based near Kraków, Poland, designs and deploys AI chatbots, voicebots and process automation and trains teams in AI. Public pricing, free consultation.
-- [About](https://dialogai.pl/en/about/): DialogAI is the brand of DIALOG Prosta Spółka Akcyjna, based in Nawojowa Góra near Kraków, Poland (KRS 0001262480). Who we are, how we work and how to verify us.
+- [Home](https://dialogai.pl/en/): DialogAI, near Kraków, Poland, builds and deploys AI chatbots, voicebots and process automation and trains teams in AI. Public pricing, free consultation.
+- [About](https://dialogai.pl/en/about/): DialogAI is the brand of DIALOG Prosta Spółka Akcyjna from Nawojowa Góra near Kraków, Poland (KRS 0001262480). Who we are, how we work, how to verify us.
 - [Contact](https://dialogai.pl/en/contact/): Contact DialogAI: contact form and e-mail kontakt@dialogai.pl. DIALOG P.S.A., ul. Nawoja 17, 32-065 Nawojowa Góra near Kraków, Poland. Free consultation.
 - [Pricing](https://dialogai.pl/en/pricing/): How much does an AI chatbot, voicebot or automation cost? DialogAI pricing: setup from PLN 15,000, subscription from PLN 1,500 a month, training from PLN 5,000.
 

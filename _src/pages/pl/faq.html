@@ -5,7 +5,7 @@
   "url": "/faq/",
   "template": "faq",
   "title": "FAQ: chatboty AI, voiceboty, ceny i wdrożenie | DialogAI",
-  "description": "Odpowiedzi na najczęstsze pytania: ile kosztuje chatbot AI i voicebot, ile trwa wdrożenie, jakie integracje, gdzie są dane, jak wyglądają szkolenia AI.",
+  "description": "Odpowiedzi na najczęstsze pytania: ile kosztuje chatbot AI i voicebot, ile trwa wdrożenie, jakie są integracje, kto odpowiada za dane, jak wyglądają szkolenia.",
   "h1": "Najczęstsze pytania o chatboty AI, voiceboty i automatyzację",
   "nav_label": "FAQ",
   "related": [
@@ -16,14 +16,154 @@
   "schema": {
     "page_type": "FAQPage"
   },
-  "lead": "",
-  "updated": "2026-12-24"
+  "lead": "DialogAI projektuje i wdraża dla firm chatboty AI, voiceboty AI i automatyzacje procesów oraz prowadzi szkolenia AI. Pakiet chatbota kosztuje od 1 500 PLN miesięcznie i od 15 000 PLN za wdrożenie, a pakiet voicebota – od 3 000 PLN miesięcznie i od 25 000 PLN za wdrożenie; orientacyjny czas wdrożenia to 2–4 tygodnie. Poniżej odpowiadamy na pytania o ceny, przebieg współpracy, integracje, dane i szkolenia.",
+  "facts": [
+    "chatboty AI od 1 500 PLN miesięcznie",
+    "voiceboty AI od 3 000 PLN miesięcznie",
+    "szkolenia AI od 5 000 PLN",
+    "pierwsza konsultacja bezpłatna"
+  ],
+  "updated": "2026-12-24",
+  "faq": [
+    {
+      "group": "Ceny i pakiety",
+      "q": "Ile kosztuje chatbot AI dla firmy?",
+      "a": "<p>Chatbot AI w pakiecie DialogBot Starter kosztuje {{price:plan.dialogbot-starter.monthly}} miesięcznie i {{price:plan.dialogbot-starter.setup}} jednorazowo za wdrożenie. Pakiet DialogBot Professional to {{price:plan.dialogbot-professional.monthly}} miesięcznie i {{price:plan.dialogbot-professional.setup}} za wdrożenie, a DialogBot Enterprise – {{price:plan.dialogbot-enterprise.monthly}} miesięcznie i {{price:plan.dialogbot-enterprise.setup}} za wdrożenie („od” oznacza cenę minimalną). Zakres pakietów porównuje <a href=\"{{url:pricing#chatboty}}\">cennik chatbotów AI</a>. Gotowe rozwiązania, np. <a href=\"{{url:usecase-ecommerce}}\">chatbot dla sklepu internetowego</a>, mają osobne ceny, podane na ich stronach.</p>"
+    },
+    {
+      "group": "Ceny i pakiety",
+      "q": "Czym różnią się pakiety DialogBot Starter, Professional i Enterprise?",
+      "a": "<p>Pakiety DialogBot różnią się przede wszystkim liczbą kanałów, języków i integracji, limitem interakcji, poziomem dostępności usługi (SLA) oraz liczbą godzin szkolenia:</p><ul><li><strong>DialogBot Starter</strong> (dla małych i średnich firm): widżet czatu na stronie WWW, język polski i jeden dodatkowy, jedna integracja (CRM lub e-mail), do 50 interakcji, SLA 99,0%, 2 godziny szkolenia;</li><li><strong>DialogBot Professional</strong> (obsługa wielokanałowa): strona WWW, Messenger, WhatsApp i Instagram, język polski i trzy dodatkowe, do 5 integracji (CRM, ERP, płatności), śledzenie zamówień i obsługa reklamacji, do 200 interakcji, SLA 99,5%, 8 godzin szkolenia i dokumentacja;</li><li><strong>DialogBot Enterprise</strong> (dla dużych organizacji): nieograniczona liczba interakcji i kanałów, baza wiedzy RAG na danych firmy z dedykowanym API, analiza sentymentu i testy A/B, dedykowana instancja lub wdrożenie on-premise (we własnej infrastrukturze firmy), SLA 99,9%, 16 godzin szkolenia i warsztat.</li></ul><p>Ceny wszystkich trzech pakietów podaje <a href=\"{{url:pricing#chatboty}}\">cennik chatbotów AI</a>. Który z nich pasuje do skali Twojej firmy, ustalimy podczas bezpłatnej konsultacji.</p>"
+    },
+    {
+      "group": "Ceny i pakiety",
+      "q": "Ile kosztuje voicebot AI?",
+      "a": "<p>Voicebot AI kosztuje od {{price:plan.voiceassist-starter.monthly}} miesięcznie i od {{price:plan.voiceassist-starter.setup}} jednorazowo za wdrożenie, zależnie od pakietu:</p><ul><li><strong>VoiceAssist Starter</strong> – {{price:plan.voiceassist-starter.monthly}} miesięcznie i {{price:plan.voiceassist-starter.setup}} za wdrożenie: do 20 scenariuszy rozmów, do 10 jednoczesnych rozmów, nagrania i transkrypcje;</li><li><strong>VoiceAssist Professional</strong> – {{price:plan.voiceassist-professional.monthly}} miesięcznie i {{price:plan.voiceassist-professional.setup}} za wdrożenie: do 100 scenariuszy, do 50 jednoczesnych rozmów, kampanie wychodzące, wybór opcji klawiszami telefonu (DTMF);</li><li><strong>VoiceAssist Enterprise</strong> – {{price:plan.voiceassist-enterprise.monthly}} miesięcznie i {{price:plan.voiceassist-enterprise.setup}} za wdrożenie: nieograniczona liczba scenariuszy, dedykowany głos lub klonowanie głosu marki, dedykowana instancja.</li></ul><p>Pełny zakres pakietów pokazuje <a href=\"{{url:pricing#voiceboty}}\">cennik voicebotów AI</a>.</p>"
+    },
+    {
+      "group": "Ceny i pakiety",
+      "q": "Ile kosztuje automatyzacja dokumentów i procesów?",
+      "a": "<p>Automatyczne przetwarzanie faktur, umów i zamówień (DocuAI) kosztuje {{price:plan.docuai.monthly}} miesięcznie, a jego wdrożenie – {{price:plan.docuai.setup}}. Automatyzacja przepływów pracy (WorkflowAI), która łączy roboty RPA i AI, to {{price:plan.workflowai.monthly}} miesięcznie i {{price:plan.workflowai.setup}} za wdrożenie. Rozwiązania dedykowane wyceniamy indywidualnie, a analiza i wycena są bezpłatne. Zakres pokazuje <a href=\"{{url:pricing#automatyzacja}}\">cennik automatyzacji</a>, a działanie obu rozwiązań opisujemy na stronie o <a href=\"{{url:service-automation}}\">automatyzacji procesów z AI</a>.</p>"
+    },
+    {
+      "group": "Ceny i pakiety",
+      "q": "Jakie SLA i wsparcie obejmują pakiety?",
+      "a": "<p>Pakiety chatbotów (DialogBot) i voicebotów (VoiceAssist) przewidują dostępność usługi (SLA) od 99,0% do 99,9%, a forma wsparcia zależy od pakietu:</p><ul><li>pakiety Starter: SLA 99,0% i wsparcie e-mailowe;</li><li>pakiety Professional: SLA 99,5% i wsparcie telefoniczne, a w DialogBot Professional także e-mailowe;</li><li>pakiety Enterprise: SLA 99,9% i opiekun 24/7.</li></ul><p>W dedykowanych rozwiązaniach automatyzacji SLA jest do uzgodnienia. Przy każdej usłudze tego typu warto zapisać w umowie, jak mierzona jest dostępność i jakie są czasy reakcji. Pakiety porównuje <a href=\"{{url:pricing}}\">cennik DialogAI</a>.</p>"
+    },
+    {
+      "group": "Ceny i pakiety",
+      "q": "Czy konsultacja i wycena są bezpłatne?",
+      "a": "<p>Tak. Pierwsza konsultacja jest bezpłatna – to spotkanie, na którym analizujemy potrzeby i możliwości. Przy dedykowanych rozwiązaniach automatyzacji bezpłatne są także analiza i wycena. Wystarczy wypełnić <a href=\"#kontakt\">formularz kontaktowy</a>; jego wysłanie nie oznacza zawarcia umowy.</p>"
+    },
+    {
+      "group": "Wdrożenie",
+      "q": "Ile trwa wdrożenie chatbota, voicebota lub automatyzacji?",
+      "a": "<p>Wdrożenie chatbota AI trwa od 2 tygodni, voicebota AI – od 3 tygodni, a automatyzacji procesów – od 2 tygodni. Orientacyjny czas wdrożenia to 2–4 tygodnie. Termin zależy od zakresu projektu i liczby integracji, a harmonogram powstaje na etapie analizy. Gotowe rozwiązania, np. <a href=\"{{url:usecase-documents}}\">do przetwarzania dokumentów</a>, mają własne terminy, podane na ich stronach. Szkolenia AI trwają od 1 do 5 dni, zależnie od programu.</p>"
+    },
+    {
+      "group": "Wdrożenie",
+      "q": "Jak wygląda współpraca z DialogAI krok po kroku?",
+      "a": "<p>Współpraca z DialogAI przebiega w sześciu etapach – od bezpłatnej konsultacji po stałe wsparcie:</p><ol><li><strong>Konsultacja</strong> – bezpłatne spotkanie, analiza potrzeb i możliwości.</li><li><strong>Analiza</strong> – specyfikacja, projekt interfejsu (UX/UI) i harmonogram.</li><li><strong>Prototyp</strong> – wstępna wersja rozwiązania (Proof of Concept) testowana na danych.</li><li><strong>Wdrożenie</strong> – prowadzone iteracyjnie, z testami i szkoleniem.</li><li><strong>Testy</strong> – testy akceptacyjne i dokumentacja.</li><li><strong>Wsparcie</strong> – ciągłe wsparcie, monitoring i rozwój rozwiązania.</li></ol>"
+    },
+    {
+      "group": "Wdrożenie",
+      "q": "Dla jakich firm przeznaczone są gotowe rozwiązania DialogAI?",
+      "a": "<p>Gotowe rozwiązania DialogAI są przeznaczone m.in. dla sklepów internetowych, firm B2B, działów IT i HR, placówek medycznych i biur rachunkowych:</p><ul><li><a href=\"{{url:usecase-ecommerce}}\">chatbot dla sklepu internetowego</a> (DialogBot Pro) – sklepy obsługujące ponad 50 zamówień dziennie i platformy marketplace;</li><li><a href=\"{{url:usecase-leads}}\">chatbot do kwalifikacji leadów</a> (LeadBot) – firmy B2B, agencje, firmy SaaS i usługowe, które pozyskują klientów przez stronę WWW;</li><li><a href=\"{{url:usecase-helpdesk}}\">asystent AI dla działów IT i HR</a> (HelpDesk AI) – firmy zatrudniające od 50 pracowników i firmy z rozproszonymi zespołami;</li><li><a href=\"{{url:service-voicebots}}\">voicebot do obsługi infolinii i umawiania wizyt</a> (VoiceAssist) – m.in. kliniki, gabinety stomatologiczne, serwisy samochodowe, firmy ubezpieczeniowe, call center i firmy windykacyjne;</li><li><a href=\"{{url:usecase-documents}}\">automatyczne przetwarzanie dokumentów</a> (DocuAI) – biura rachunkowe, działy księgowości, kancelarie prawne, firmy logistyczne i firmy przetwarzające ponad 200 faktur miesięcznie;</li><li><a href=\"{{url:service-training#ai-academy-platforma}}\">platforma e-learningowa z kursami AI</a> (AI Academy) – firmy od 20 pracowników.</li></ul>"
+    },
+    {
+      "group": "Wdrożenie",
+      "q": "Kiedy wdrożenie chatbota, voicebota lub automatyzacji się nie opłaca?",
+      "a": "<p>Wdrożenie AI zwykle się nie opłaca, gdy skala jest mała: przy kilku pytaniach tygodniowo albo kilkudziesięciu dokumentach miesięcznie oszczędność czasu raczej nie pokryje kosztów. Lepiej poczekać lub wybrać prostsze rozwiązanie także wtedy, gdy:</p><ul><li>wiedza firmy nie jest spisana albo jest nieaktualna – bot powtórzy błędy i luki z dokumentów;</li><li>większość spraw wymaga indywidualnej oceny człowieka, np. negocjacje, sporne reklamacje, porady medyczne lub prawne;</li><li>oczekujesz, że system będzie działał bezbłędnie i bez nadzoru;</li><li>nikt w firmie nie będzie przejmował trudnych spraw ani aktualizował treści.</li></ul><p>Jeśli zespołowi brakuje przede wszystkim umiejętności, a nie narzędzia, lepszym początkiem mogą być <a href=\"{{url:service-training}}\">szkolenia AI dla firm</a>.</p>"
+    },
+    {
+      "group": "Chatboty AI",
+      "q": "Czy chatbot może odpowiadać na podstawie dokumentów i danych naszej firmy?",
+      "a": "<p>Tak. Chatboty DialogAI opierają się na dużych modelach językowych (LLM) i korzystają z bazy wiedzy firmy w technologii RAG: dokumentów, regulaminów, FAQ i katalogów produktów. RAG (Retrieval-Augmented Generation) polega na tym, że chatbot najpierw wyszukuje w tych materiałach pasujące fragmenty, a potem na ich podstawie formułuje odpowiedź. W cenniku RAG na danych firmy z dedykowanym API jest wymieniony przy pakiecie DialogBot Enterprise, dlatego zakres bazy wiedzy w niższych pakietach potwierdź podczas konsultacji. Więcej piszemy na stronie o <a href=\"{{url:service-chatbots}}\">chatbotach AI dla firm</a>.</p>"
+    },
+    {
+      "group": "Chatboty AI",
+      "q": "Z jakimi systemami można połączyć chatbota AI?",
+      "a": "<p>Chatbota AI można połączyć m.in. z systemami CRM, platformami e-commerce i systemami ERP:</p><ul><li>systemy CRM: Salesforce, HubSpot, Pipedrive;</li><li>platformy e-commerce: Base (dawniej BaseLinker), WooCommerce, Shopify, PrestaShop;</li><li>systemy ERP: SAP, Comarch ERP Optima, enova365;</li><li>w <a href=\"{{url:usecase-ecommerce}}\">chatbocie dla sklepu internetowego</a> (DialogBot Pro) także: Magento, płatności (PayU, Przelewy24, Stripe, BLIK) i przewoźnicy (InPost, DPD, DHL, Poczta Polska).</li></ul><p>Liczba integracji zależy od pakietu: jedna w DialogBot Starter i do pięciu w DialogBot Professional, a DialogBot Enterprise obejmuje dedykowane API. Zakres integracji w konkretnym projekcie ustalamy na etapie analizy.</p>"
+    },
+    {
+      "group": "Chatboty AI",
+      "q": "W jakich kanałach i językach działa chatbot AI?",
+      "a": "<p>Chatbot AI działa na stronie WWW – jako widżet czatu, okno pop-up lub pełnoekranowy asystent – a zależnie od pakietu także w Messengerze, WhatsAppie i na Instagramie. Pakiet DialogBot Starter obejmuje widżet czatu na stronie WWW, DialogBot Professional dodaje Messenger, WhatsApp i Instagram, a w DialogBot Enterprise liczba kanałów jest nieograniczona. Chatbot rozmawia po polsku, angielsku, ukraińsku i w innych językach: pakiet Starter obejmuje język polski i jeden dodatkowy, a Professional – polski i trzy dodatkowe.</p>"
+    },
+    {
+      "group": "Chatboty AI",
+      "q": "Co się dzieje, gdy chatbot lub voicebot nie potrafi pomóc?",
+      "a": "<p>Gdy bot nie potrafi pomóc, sprawę przejmuje człowiek. Chatbot przekazuje złożoną sprawę konsultantowi razem z pełnym kontekstem rozmowy, a voicebot przekierowuje rozmówcę do konsultanta. <a href=\"{{url:usecase-helpdesk}}\">Asystent AI dla działów IT i HR</a> (HelpDesk AI) automatycznie kieruje sprawę do odpowiedniej osoby, gdy sam nie jest w stanie pomóc. Przed uruchomieniem warto ustalić, które sprawy zawsze trafiają do człowieka i co dzieje się z nimi poza godzinami pracy zespołu.</p>"
+    },
+    {
+      "group": "Chatboty AI",
+      "q": "Czy chatbot lub voicebot AI może się pomylić?",
+      "a": "<p>Tak. Model językowy potrafi sformułować odpowiedź, która brzmi wiarygodnie, a jest nieprawdziwa. Voicebot może też źle rozpoznać wypowiedź rozmówcy. Ryzyko ograniczają: oparcie odpowiedzi na dokumentach firmy (RAG), testy przed uruchomieniem i przekazywanie złożonych spraw człowiekowi. Nie da się go jednak całkowicie wykluczyć, dlatego sprawy o skutkach prawnych, finansowych lub zdrowotnych powinien rozstrzygać człowiek.</p>"
+    },
+    {
+      "group": "Voiceboty AI",
+      "q": "Jakie sprawy może obsługiwać voicebot AI?",
+      "a": "<p>Voicebot AI może przejąć powtarzalne rozmowy telefoniczne, przychodzące i wychodzące. Jego zadania to m.in.:</p><ul><li>prowadzenie infolinii;</li><li><a href=\"{{url:usecase-appointments}}\">umawianie i potwierdzanie wizyt</a>, np. w placówkach medycznych;</li><li>przyjmowanie reklamacji i zgłoszeń serwisowych;</li><li>informowanie o statusie zamówień i przesyłek;</li><li>przypominanie o płatnościach;</li><li>ankiety telefoniczne i badania satysfakcji.</li></ul><p>Voicebot DialogAI (VoiceAssist) jest przeznaczony m.in. dla klinik, gabinetów stomatologicznych, serwisów samochodowych, firm ubezpieczeniowych i call center. Funkcje i integracje opisujemy na stronie o <a href=\"{{url:service-voicebots}}\">voicebotach AI dla firm</a>.</p>"
+    },
+    {
+      "group": "Voiceboty AI",
+      "q": "Czy voicebot może sam dzwonić do klientów?",
+      "a": "<p>Tak, voicebot obsługuje połączenia przychodzące i wychodzące. Może na przykład zadzwonić przed wizytą, aby ją potwierdzić lub przełożyć, albo przeprowadzić ankietę telefoniczną. Kampanie wychodzące, czyli automatyczne dzwonienie do bazy klientów ze spersonalizowanym przekazem, są w cenniku elementem pakietu VoiceAssist Professional. Połączenia marketingowe wymagają uprzedniej zgody osoby, do której dzwoni voicebot (Prawo komunikacji elektronicznej).</p>"
+    },
+    {
+      "group": "Voiceboty AI",
+      "q": "Z jakimi centralami telefonicznymi i systemami można połączyć voicebota?",
+      "a": "<p>Voicebota można połączyć m.in. z centralami telefonicznymi PBX i operatorami VoIP, a także z systemami, z których korzysta firma:</p><ul><li>centrale PBX: Asterisk, FreePBX, 3CX, Avaya;</li><li>operatorzy VoIP: Twilio, Vonage;</li><li>systemy rezerwacji: Calendly, Booksy, Moment.pl lub własny system firmy;</li><li>systemy CRM: Salesforce, HubSpot, Pipedrive;</li><li>systemy zgłoszeń: Freshdesk, Zendesk;</li><li>bramki SMS: SMSAPI, SMSPlanet.</li></ul><p>Zakres integracji ustalamy dla każdego wdrożenia na etapie analizy.</p>"
+    },
+    {
+      "group": "Dane i bezpieczeństwo",
+      "q": "Czy chatbot lub voicebot AI jest zgodny z RODO i kto odpowiada za dane klientów?",
+      "a": "<p>Zgodność z RODO zależy od konkretnego wdrożenia, a nie od samej technologii. Administratorem danych klientów pozostaje co do zasady Twoja firma, a dostawca, który przetwarza je w jej imieniu, jest podmiotem przetwarzającym (art. 28 RODO). Zasady przetwarzania danych, w tym lokalizację serwerów i dostawców modeli AI, określa umowa powierzenia przetwarzania danych. Przed jej podpisaniem z dowolnym dostawcą sprawdź:</p><ul><li>gdzie znajdują się serwery i czy dane trafiają poza Europejski Obszar Gospodarczy;</li><li>kim są podwykonawcy, w tym dostawcy modeli AI;</li><li>czy treść rozmów może służyć do trenowania modeli;</li><li>jak długo przechowywane są rozmowy, nagrania i transkrypcje;</li><li>co dzieje się z danymi po zakończeniu umowy.</li></ul><p>W cenniku pakiety Enterprise chatbotów i voicebotów przewidują dedykowaną instancję lub wdrożenie on-premise, czyli we własnej infrastrukturze firmy. To informacja ogólna, a nie porada prawna.</p>"
+    },
+    {
+      "group": "Dane i bezpieczeństwo",
+      "q": "Czy rozmowy z voicebotem są nagrywane?",
+      "a": "<p>Tak. Rozmowy z voicebotem DialogAI są nagrywane i automatycznie transkrybowane, a transkrypcje można uzupełnić analizą sentymentu, czyli oceną wydźwięku wypowiedzi. Rozmówca powinien usłyszeć o nagrywaniu na początku połączenia i móc się dowiedzieć, kto i w jakim celu przetwarza jego dane. Treść takiego komunikatu warto uzgodnić z prawnikiem lub inspektorem ochrony danych.</p>"
+    },
+    {
+      "group": "Dane i bezpieczeństwo",
+      "q": "Czy trzeba informować klientów, że rozmawiają z AI?",
+      "a": "<p>Tak, co do zasady osoba, która rozmawia z chatbotem lub voicebotem, powinna wiedzieć, że ma do czynienia z systemem AI – mówi o tym art. 50 unijnego aktu w sprawie sztucznej inteligencji (AI Act). Najprościej przekazać to w pierwszej wiadomości chatbota albo w powitaniu voicebota, razem ze wskazówką, jak skontaktować się z człowiekiem. To informacja ogólna, a nie porada prawna: obowiązki w konkretnym wdrożeniu warto omówić z prawnikiem.</p>"
+    },
+    {
+      "group": "Szkolenia AI",
+      "q": "Jakie szkolenia AI prowadzi DialogAI i ile kosztują?",
+      "a": "<p>DialogAI prowadzi dziewięć programów szkoleń AI dla firm, w cenie od {{price:training.wprowadzenie-do-ai-w-biznesie}} do {{price:training.ai-academy-certyfikat}}:</p><ul><li><strong>Wprowadzenie do AI w biznesie</strong>: 1 dzień, do 15 osób, {{price:training.wprowadzenie-do-ai-w-biznesie}};</li><li><strong>Prompt Engineering</strong>: 1 dzień, do 12 osób, {{price:training.prompt-engineering}};</li><li><strong>Strategia AI dla firmy</strong>: 1 dzień, do 8 osób, {{price:training.strategia-ai-dla-firmy}};</li><li><strong>AI w marketingu i sprzedaży</strong>: 1 dzień, do 12 osób, {{price:training.ai-w-marketingu-i-sprzedazy}};</li><li><strong>AI w obsłudze klienta</strong>: 1 dzień, do 12 osób, {{price:training.ai-w-obsludze-klienta}};</li><li><strong>AI dla działów HR</strong>: 1 dzień, do 12 osób, {{price:training.ai-dla-dzialow-hr}};</li><li><strong>Budowanie chatbotów – warsztat</strong>: 2 dni, do 10 osób, {{price:training.budowanie-chatbotow-warsztat}};</li><li><strong>Automatyzacja procesów z AI</strong>: 2 dni, do 10 osób, {{price:training.automatyzacja-procesow-z-ai}};</li><li><strong>AI Academy – certyfikat</strong>: 5 dni, do 12 osób, {{price:training.ai-academy-certyfikat}}.</li></ul><p>Szkolenia online są o 25% tańsze. Programy opisujemy na stronie <a href=\"{{url:service-training}}\">szkoleń AI dla firm</a>, a ceny zestawia <a href=\"{{url:pricing#szkolenia}}\">cennik szkoleń AI</a>.</p>"
+    },
+    {
+      "group": "Szkolenia AI",
+      "q": "W jakiej formie odbywają się szkolenia AI i co otrzymują uczestnicy?",
+      "a": "<p>Szkolenia AI odbywają się stacjonarnie w siedzibie klienta, online na żywo przez Zoom lub Teams (o 25% taniej) albo hybrydowo. Każde szkolenie obejmuje:</p><ul><li>materiały szkoleniowe w wersji cyfrowej (PDF i nagrania);</li><li>certyfikat ukończenia dla każdego uczestnika;</li><li>dostęp do nagrania szkolenia przez 30 dni;</li><li>godzinną konsultację z trenerem po szkoleniu;</li><li>szablony promptów i narzędzi omówionych na zajęciach.</li></ul><p>O termin i formę zapytaj przez <a href=\"#kontakt\" data-service=\"training\">formularz kontaktowy</a>.</p>"
+    },
+    {
+      "group": "Kontakt",
+      "q": "Czym zajmuje się DialogAI?",
+      "a": "<p>DialogAI projektuje i wdraża <a href=\"{{url:service-chatbots}}\">chatboty AI</a>, <a href=\"{{url:service-voicebots}}\">voiceboty AI</a> i&nbsp;<a href=\"{{url:service-automation}}\">automatyzacje procesów</a> oraz prowadzi <a href=\"{{url:service-training}}\">szkolenia AI dla firm</a>. Automatyzacja obejmuje m.in. przetwarzanie dokumentów (DocuAI) i przepływy pracy (WorkflowAI). Ostatni etap współpracy to stałe wsparcie, monitoring i rozwój rozwiązania.</p>"
+    },
+    {
+      "group": "Kontakt",
+      "q": "Jaka firma stoi za marką DialogAI?",
+      "a": "<p>DialogAI to marka spółki {{site:legal_name_prose}} z Nawojowej Góry pod Krakowem, wpisanej do Krajowego Rejestru Sądowego w 2026 r. Dane spółki: {{site:address.street}}, {{site:address.postal_code}} {{site:address.city}}, NIP {{site:nip}}, REGON {{site:regon}}, KRS {{site:krs}}. Więcej o firmie piszemy na stronie <a href=\"{{url:about}}\">O DialogAI</a>.</p>"
+    },
+    {
+      "group": "Kontakt",
+      "q": "Jak umówić bezpłatną konsultację?",
+      "a": "<p>Wypełnij <a href=\"#kontakt\">formularz kontaktowy</a> na tej stronie albo napisz na adres <a href=\"mailto:{{site:email}}\">{{site:email}}</a>. Opisz krótko swoją firmę i to, co chcesz usprawnić – odpowiemy e-mailem i zaproponujemy termin rozmowy. Co warto przygotować wcześniej, podpowiadamy na stronie <a href=\"{{url:contact}}\">Kontakt</a>.</p>"
+    }
+  ]
 }
 -->
-<section class="section">
+<section class="section section--alt section--tight" id="wprowadzenie" aria-label="Wprowadzenie">
   <div class="container container--narrow">
     <div class="prose">
-      <p>[W PRZYGOTOWANIU]</p>
+      <p>Pytania podzieliliśmy na siedem grup – od cen i pakietów po kontakt. Każdą usługę DialogAI opisujemy szerzej na osobnej stronie: <a href="{{url:service-chatbots}}">chatboty AI</a>, <a href="{{url:service-voicebots}}">voiceboty AI</a>, <a href="{{url:service-automation}}">automatyzacja procesów z AI</a> i&nbsp;<a href="{{url:service-training}}">szkolenia AI dla firm</a>, a wszystkie pakiety i ceny zestawia <a href="{{url:pricing}}">cennik</a>. Jeśli nie znajdziesz tu odpowiedzi na swoje pytanie, napisz do nas przez <a href="#kontakt">formularz kontaktowy</a> albo na adres <a href="mailto:{{site:email}}">{{site:email}}</a>.</p>
     </div>
   </div>
 </section>
+
+{{faq}}

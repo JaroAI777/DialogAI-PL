@@ -7,10 +7,10 @@
 .page-hero::after{content:'';position:absolute;width:560px;height:560px;border-radius:50%;top:-260px;right:-140px;background:var(--primary-500);filter:blur(110px);opacity:.35;pointer-events:none}
 .page-hero .container{position:relative;z-index:1}
 .page-hero--compact{padding:8rem 0 3rem}
-.breadcrumb{display:flex;flex-wrap:wrap;gap:.25rem .5rem;list-style:none;font-size:.875rem;color:rgba(255,255,255,.85);margin-bottom:1.5rem}
+.breadcrumb{display:flex;flex-wrap:wrap;gap:0 .5rem;list-style:none;font-size:.875rem;color:rgba(255,255,255,.85);margin-bottom:1.25rem}
 .breadcrumb li{display:inline-flex;align-items:center;gap:.5rem}
 .breadcrumb li+li::before{content:'/';color:rgba(255,255,255,.55)}
-.breadcrumb a{color:rgba(255,255,255,.9);text-decoration:none}
+.breadcrumb a{display:inline-block;padding:.25rem 0;color:rgba(255,255,255,.9);text-decoration:none}
 .breadcrumb a:hover{color:var(--white);text-decoration:underline}
 .breadcrumb [aria-current]{color:var(--white);font-weight:600}
 .page-kicker{display:inline-flex;align-items:center;gap:.5rem;font-size:.8125rem;font-weight:700;color:var(--primary-200);text-transform:uppercase;letter-spacing:.12em;margin-bottom:1rem}
@@ -52,7 +52,7 @@
 .callout>*:last-child{margin-bottom:0}
 .callout-title{font-family:var(--font-display);font-weight:700;color:var(--gray-900);margin-bottom:.5rem;font-size:1.0625rem}
 .callout--promo{border:2px solid var(--primary-500);border-radius:16px;background:var(--white);text-align:center;font-weight:700;font-size:1.0625rem}
-.tag{display:inline-block;background:var(--primary-600);color:var(--white);padding:.2rem .75rem;border-radius:50px;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-right:.5rem;vertical-align:middle}
+.tag{display:inline-block;background:var(--primary-600);color:var(--white);padding:.2rem .75rem;border-radius:50px;font-size:.8125rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-right:.5rem;vertical-align:middle}
 
 .table-wrap{overflow-x:auto;margin:1.5rem 0 2rem;border:1px solid var(--gray-200);border-radius:14px;background:var(--white)}
 .table-wrap:focus-visible{outline-offset:0}
@@ -138,10 +138,10 @@
 .link-grid--2{grid-template-columns:repeat(2,1fr)}
 .link-card{position:relative;display:flex;flex-direction:column;background:var(--white);border:1px solid var(--gray-200);border-radius:18px;padding:1.75rem;transition:border-color var(--transition-base),box-shadow var(--transition-base),transform var(--transition-base)}
 .link-card:hover,.link-card:focus-within{border-color:var(--primary-500);box-shadow:var(--shadow-blue);transform:translateY(-4px)}
-.card-kicker{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--primary-700);margin-bottom:.625rem}
+.card-kicker{font-size:.8125rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--primary-700);margin-bottom:.625rem}
 .card-title{font-family:var(--font-display);font-size:1.125rem;font-weight:700;color:var(--gray-900);line-height:1.4;margin-bottom:.5rem}
 .card-text{font-size:.9375rem;color:var(--gray-600);line-height:1.7;flex-grow:1}
-.card-meta{font-size:.8125rem;color:var(--gray-600);margin-top:.875rem}
+.card-meta{font-size:.875rem;color:var(--gray-600);margin-top:.875rem}
 
 /* Pas z wezwaniem do działania */
 .cta-band{background:var(--gradient-primary);color:var(--white);border-radius:24px;padding:2.5rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap}
