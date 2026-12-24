@@ -29,6 +29,10 @@ MUST_INDEX = ("/", "/chatboty-ai/", "/voiceboty-ai/", "/automatyzacja-procesow-a
 UNMANAGED_HTML_OK = {"email/podpis.html"}
 # Budżet szybkości: tyle bajtów (gzip) mieści się w pierwszej porcji danych z serwera, więc nagłówek strony widać od razu.
 MAX_TO_H1, MAX_IMAGE, MAX_FONTS = 14000, 100000, 60000
+IMAGE_RE = re.compile(r"\.(?:png|jpe?g|webp|avif|gif|svg)$", re.I)
+CSS_FILE_RE = re.compile(r"""(?:url\(\s*["']?|@import\s+["'])([^"')\s]+)""")
+# Text in elements with such class names is thrown away by the text extractors that AI companies use (e.g. trafilatura).
+DROPPED_CLASS_RE = re.compile(r"meta|rating|timestamp|byline|embed|widget|overlay|social|sidebar|banner|button|menu|(?:^|\s)(?:hide|print|share)")
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 
 
@@ -43,6 +47,7 @@ class _Scan(HTMLParser):
         self.jsonld = []
         self.blank_targets = []
         self._in_ld = False
+        self._in_style = False
         self._buf = []
         self._heading = None
         self.text = []
@@ -62,9 +67,8 @@ class _Scan(HTMLParser):
             self._heading = [int(tag[1]), []]
         if tag == "img":
             self.images.append(a)
-            self.files += [part.split()[0] for part in (a.get("srcset") or "").split(",") if part.strip()]
-        if tag in ("img", "script", "source") and a.get("src"):
-            self.files.append(a["src"])
+        self.files += [part.split()[0] for part in (a.get("srcset") or "").split(",") if part.strip()]
+        self.files += [a[key] for key in ("src", "poster") if a.get(key)] + CSS_FILE_RE.findall(a.get("style") or "")
         if tag == "link" and a.get("rel") in ("icon", "apple-touch-icon", "manifest", "preload", "stylesheet"):
             self.files.append(a.get("href") or "")
         if tag == "script":
@@ -74,6 +78,7 @@ class _Scan(HTMLParser):
             self._skip += 1
         if tag in ("style", "svg"):
             self._skip += 1
+            self._in_style = tag == "style"
         if tag == "label" and a.get("for"):
             self.labels_for.add(a["for"])
         if tag in ("input", "select", "textarea") and a.get("type") != "hidden":
@@ -87,6 +92,9 @@ class _Scan(HTMLParser):
             self._skip -= 1
         if tag in ("style", "svg"):
             self._skip -= 1
+            self._in_style = False
+        if tag in ("p", "li", "dt", "dd", "td", "th", "div", "h1", "h2", "h3", "h4", "h5", "h6"):
+            self.text.append("\n")      # neighbouring table cells do not run together
         if tag in ("h1", "h2", "h3", "h4", "h5", "h6") and self._heading:
             self.headings.append((self._heading[0], " ".join("".join(self._heading[1]).split())))
             self._heading = None
@@ -95,6 +103,8 @@ class _Scan(HTMLParser):
         if self._in_ld:
             self._buf.append(data)
             return
+        if self._in_style:
+            self.files += CSS_FILE_RE.findall(data)
         if self._skip:
             return
         if self._heading is not None:
@@ -112,16 +122,6 @@ def _link_without_note(text, path, note):
     return any(not match.group(1) for match in pattern.finditer(text))
 
 
-def _check_product_plans(site, errors):
-    """A ready-made solution that is also a plan of the price list must not show a different price."""
-    plans = {p["id"]: p for cat in site.pricing["categories"].values() for p in cat["plans"]}
-    for prod in site.offer["products"]:
-        if "plan" in prod:
-            plan = plans.get(prod["plan"])
-            if plan is None or plan["setup"] != prod["from_price"]:
-                errors.append(f'offer.json: rozwiązanie „{prod["title"]}” ma inną cenę niż pakiet „{prod["plan"]}” w pricing.json (albo nie ma takiego pakietu)')
-
-
 def _check_questions(site, errors):
     """One question, one page: the same question answered on two pages makes them compete in search results."""
     seen = {}
@@ -133,12 +133,30 @@ def _check_questions(site, errors):
             seen[key] = page.rel
 
 
+def _check_typed_prices(site, amounts, errors):
+    """Our own prices are written as {{price:…}}: an amount typed by hand would stay when the price changes."""
+    for page in site.pages:
+        texts = [("treść", page.body_src)] + [(f"pole {f}", str(page.source_meta.get(f) or "")) for f in ("title", "description", "og_title", "card_text", "lead", "facts")]
+        texts += [("odpowiedź FAQ", qa["a"]) for qa in page.source_meta.get("faq") or []]
+        for source, text in texts if page.template != "legal" else []:
+            for match in AMOUNT_RE.finditer(text.replace("\\xa0", " ")):
+                value = int(re.sub(r"[^\d]", "", match.group(1) or match.group(2)))
+                if "PLN" in match.group(0) and value in amounts and value not in (page.get("allow_amounts") or []):
+                    errors.append(f"{page.rel}: {source}: cena „{match.group(0)}” wpisana ręcznie – użyj znacznika {{{{price:…}}}} (lista w AUTHORING.md)")
+
+
 def reminders(site):
     """Things to do from time to time. They never stop the build."""
     today = datetime.date.today()
+    out = []
+    expires = datetime.date.fromisoformat(site.cfg["security_txt"]["expires"][:10])
+    if (expires - today).days < 60:
+        out.append(f"data/site.json: security_txt.expires ({expires}) mija za {(expires - today).days} dni – przesuń datę o rok")
     old = [p.rel for p in site.pages if p.get("allow_amounts") and p.get("updated")
            and (today - datetime.date.fromisoformat(p.get("updated"))).days > PRICE_CHECK_DAYS]
-    return [f"ceny innych firm sprawdzono ponad {PRICE_CHECK_DAYS} dni temu – sprawdź źródła i popraw datę: {', '.join(sorted(old))}"] if old else []
+    if old:
+        out.append(f"ceny innych firm sprawdzono ponad {PRICE_CHECK_DAYS} dni temu – sprawdź źródła i popraw datę: {', '.join(sorted(old))}")
+    return out
 
 
 def allowed_amounts(site):
@@ -190,7 +208,8 @@ def _check_structured_data(site, outputs, graphs, errors):
             if "Service" in types and "availableLanguage" in node:
                 errors.append(f"{page.rel}: schema.org nie zna właściwości availableLanguage dla typu Service (użyj availableChannel)")
             if ident and ("Offer" in types or "Course" in types):      # nested nodes count as references to their @id
-                slim = {k: v["@id"] if isinstance(v, dict) and "@id" in v else v for k, v in node.items()}
+                # (an offer lists what the plan includes only where the page shows it)
+                slim = {k: v["@id"] if isinstance(v, dict) and "@id" in v else v for k, v in node.items() if k != "description"}
                 variants.setdefault((ident, page.lang), {}).setdefault(json.dumps(slim, sort_keys=True), page.rel)
     for ident, rel in sorted(referenced.items()):
         if ident not in defined:
@@ -208,8 +227,8 @@ def run(site, outputs, stale=()):
     graphs = []
     titles, descs = {}, {}
     amounts_ok = allowed_amounts(site)
-    _check_product_plans(site, errors)
     _check_questions(site, errors)
+    _check_typed_prices(site, amounts_ok, errors)
 
     for rel, (page, text) in outputs.items():
         if page is None or not rel.endswith(".html") or page.template == "redirect":
@@ -247,8 +266,14 @@ def run(site, outputs, stale=()):
                 warnings.append(f"{where}: tytuł ma {len(title)} znaków (zalecane do {TITLE_MAX})")
             if not DESC_MIN <= len(desc) <= DESC_MAX:
                 warnings.append(f"{where}: opis ma {len(desc)} znaków (zalecane {DESC_MIN}–{DESC_MAX})")
+            if (page.get("updated") or "") > datetime.date.today().isoformat():
+                warnings.append(f"{where}: data aktualizacji ({page.get('updated')}) jest w przyszłości")
             if not page.get("updated"):
                 errors.append(f"{where}: brak pola 'updated' (data ostatniej zmiany, RRRR-MM-DD)")
+
+        for cls, more in re.findall(r'<(?:p|div|section|span)\b[^>]*?\bclass="([^"]*)"([^>]*)>', text[text.find("<main"):text.find("</main>")]):
+            if DROPPED_CLASS_RE.search(cls) and "aria-hidden" not in more:
+                warnings.append(f"{where}: klasa „{cls}” – czytniki AI pomijają treść elementów z taką nazwą klasy, nazwij ją inaczej")
 
         for img in scan.images:
             if "alt" not in img:
@@ -309,14 +334,19 @@ def run(site, outputs, stale=()):
     for page in site.pages:
         if page.template not in TEMPLATES:
             errors.append(f"{page.rel}: nieznany szablon „{page.template}” (dozwolone: {', '.join(sorted(TEMPLATES))})")
+    images = set(glob.glob(os.path.join(ROOT, "assets", "img", "*.*")))
     for url, scan in scans.items():
         page = next(p for p in site.pages if p.url == url)
         for ref in sorted(set(scan.files)):
             path = ref.split("?")[0]
             if re.match(r"(https?:)?//", ref):
                 errors.append(f"{page.rel}: plik wczytywany z obcego serwera: {ref} (skopiuj go do assets/)")
-            elif path.startswith("/") and path not in generated and not os.path.isfile(os.path.join(ROOT, path.lstrip("/"))):
-                errors.append(f"{page.rel}: plik nie istnieje: {ref}")
+            elif path.startswith("/") and path not in generated:
+                local = os.path.join(ROOT, path.lstrip("/"))
+                if not os.path.isfile(local):
+                    errors.append(f"{page.rel}: plik nie istnieje: {ref}")
+                elif IMAGE_RE.search(path):
+                    images.add(local)
     inbound = {url: 0 for url in scans}
     foreign = {}
     unfinished = {}
@@ -354,6 +384,9 @@ def run(site, outputs, stale=()):
                 if target_url.endswith("/index.html"):
                     errors.append(f"{page.rel}: link do pliku index.html (duplikat adresu katalogu): {href}")
             else:
+                if target_url.lstrip("/") in stale or target_url.strip("/") + "/index.html" in stale:
+                    errors.append(f"{page.rel}: link do strony, którą to budowanie usuwa: {href}")
+                    continue
                 target_fs = os.path.join(ROOT, target_url.lstrip("/"))
                 if os.path.isfile(target_fs):
                     continue
@@ -382,7 +415,7 @@ def run(site, outputs, stale=()):
             continue
         image = page.meta["og_image"]
         name = image.rsplit("/", 1)[-1]
-        headline = page.get("og_title") or page.get("h1") or page.meta["title"]      # the same rule as in make-og.js
+        headline = page.get("og_title") or page.get("h1") or re.sub(r"\s*\|\s*DialogAI\s*$", "", page.meta["title"])      # the same rule as in make-og.js
         if image_size(os.path.join(ROOT, image.lstrip("/"))) != (1200, 630):
             warnings.append(f"{page.rel}: obrazek udostępniania {image} powinien mieć 1200 × 630 px")
         elif name == f"{page.key}-{page.lang}.jpg" and site.og_cards.get(name) != headline:
@@ -417,12 +450,11 @@ def run(site, outputs, stale=()):
     # --- files that would be published next to the generated pages ------------
     if os.path.exists(os.path.join(ROOT, ".nojekyll")):
         errors.append(".nojekyll: usuń ten plik – wyłącza Jekylla i publikuje katalog _src/ (źródła stron jako zduplikowane podstrony)")
-    fonts, images = (sorted(glob.glob(os.path.join(ROOT, "assets", folder, "*.*"))) for folder in ("fonts", "img"))
-    if sum(os.path.getsize(f) for f in fonts if f.endswith(".woff2")) > MAX_FONTS:
+    if sum(os.path.getsize(f) for f in glob.glob(os.path.join(ROOT, "assets", "fonts", "*.woff2"))) > MAX_FONTS:
         errors.append(f"assets/fonts: pliki czcionek ważą razem ponad {MAX_FONTS // 1000} kB")
-    for path in images:
+    for path in sorted(images):
         if os.path.getsize(path) > MAX_IMAGE:
-            errors.append(f"assets/img/{os.path.basename(path)}: obrazek waży ponad {MAX_IMAGE // 1000} kB – zmniejsz go")
+            errors.append(f"{os.path.relpath(path, ROOT)}: obrazek waży ponad {MAX_IMAGE // 1000} kB – zmniejsz go")
     for folder, dirs, names in os.walk(ROOT):
         dirs[:] = [d for d in dirs if not d.startswith(("_", ".")) and d not in ("node_modules", "vendor")]
         for name in names:
@@ -433,15 +465,6 @@ def run(site, outputs, stale=()):
                 errors.append(f"{rel}: plik HTML spoza generatora – zostanie opublikowany bez adresu kanonicznego i może trafić do indeksu (usuń go albo zastąp stroną w _src/pages)")
             elif name.endswith((".md", ".markdown")) and rel not in ("README.md", "CLAUDE.md"):
                 warnings.append(f"{rel}: Jekyll zamieni ten plik Markdown na publiczną stronę HTML – przenieś go do _src/ albo dopisz do exclude w _config.yml")
-
-    # --- security.txt expiry -------------------------------------------------------
-    expires = (site.cfg.get("security_txt") or {}).get("expires", "")
-    try:
-        left = (datetime.date.fromisoformat(expires[:10]) - datetime.date.today()).days
-        if left < 60:
-            warnings.append(f"data/site.json: security_txt.expires ({expires[:10]}) mija za {left} dni – przesuń datę o rok")
-    except ValueError:
-        errors.append("data/site.json: security_txt.expires musi mieć postać RRRR-MM-DDTHH:MM:SSZ")
 
     # --- language pairs -------------------------------------------------------
     for page in site.pages:

@@ -5,7 +5,7 @@
   "url": "/en/ai-process-automation/",
   "template": "service",
   "title": "AI Process Automation for Business | DialogAI",
-  "description": "AI process automation: invoice and contract data capture, document workflows, ERP data entry. Subscription from PLN 2,500 a month, setup from PLN 20,000.",
+  "description": "AI process automation: invoice and contract data capture, document workflows, ERP data entry. Subscription from {{price:plan.docuai.monthly}} a month, setup {{price:plan.docuai.setup}}.",
   "h1": "AI process automation for business",
   "kicker": "Service",
   "nav_label": "Automation",
@@ -20,13 +20,12 @@
   ],
   "schema": {
     "type": "Service",
-    "service_type": "AI process automation for business",
-    "offers_category": "automation"
+    "service_type": "AI process automation for business"
   },
-  "lead": "AI process automation combines classic automation (RPA) with artificial intelligence: software reads documents, classifies them and passes the data to your ERP system, or guides each case through its approval stages. DialogAI designs and implements these solutions for companies where manual data entry takes up a lot of time – including accounting firms and accounts departments. The subscription starts from PLN 2,500 per month, the one-off setup fee from PLN 20,000, and implementation takes 2 weeks or more (the ready-made solution for documents: 1–2 weeks).",
+  "lead": "AI process automation combines classic automation (RPA) with artificial intelligence: software reads documents, classifies them and passes the data to your ERP system, or guides each case through its approval stages. DialogAI designs and implements these solutions for companies where manual data entry takes up a lot of time – including accounting firms and accounts departments. The subscription starts from {{price:plan.docuai.monthly}} per month, the one-off setup fee {{price:plan.docuai.setup}}, and implementation takes 2 weeks or more (the ready-made solution for documents: 1–2 weeks).",
   "facts": [
-    "subscription from PLN 2,500 per month",
-    "setup fee from PLN 20,000",
+    "subscription from {{price:plan.docuai.monthly}} per month",
+    "setup fee {{price:plan.docuai.setup}}",
     "implementation from 2 weeks",
     "free consultation"
   ],
@@ -136,19 +135,19 @@
         <div class="feature-icon">{{icon:document}}</div>
         <h3>Automated processing of invoices and other documents (DocuAI)</h3>
         <p>DocuAI automatically reads and classifies invoices, contracts, forms and correspondence, then extracts data from them – including from scans, photos and documents with an unusual layout. It checks that NIP numbers (Polish tax IDs) and amounts are correct, detects duplicates and passes the data to the ERP system.</p>
-        <p class="card-meta"><strong>{{price:plan.docuai.monthly}} per month · setup {{price:plan.docuai.setup}}</strong></p>
+        <p class="card-price"><strong>{{price:plan.docuai.monthly}} per month · setup {{price:plan.docuai.setup}}</strong></p>
       </li>
       <li class="feature-card">
         <div class="feature-icon">{{icon:refresh}}</div>
         <h3>Automated document routing and workflows (WorkflowAI)</h3>
         <p>WorkflowAI guides each case from one stage to the next: it routes documents to the right people, collects approvals and sends notifications. It uses RPA robots (UiPath or Power Automate) and system APIs (REST, SOAP). The package also includes a dashboard with KPIs (key performance indicators) and alerts, and a quarterly performance review.</p>
-        <p class="card-meta"><strong>{{price:plan.workflowai.monthly}} per month · setup {{price:plan.workflowai.setup}}</strong></p>
+        <p class="card-price"><strong>{{price:plan.workflowai.monthly}} per month · setup {{price:plan.workflowai.setup}}</strong></p>
       </li>
       <li class="feature-card">
         <div class="feature-icon">{{icon:puzzle}}</div>
         <h3>Custom solution</h3>
         <p>A project for processes that the ready-made solutions do not cover. We start with a free analysis and quote. The scope includes a full process analysis and integrations with your systems. The SLA (service level agreement) terms are agreed with you.</p>
-        <p class="card-meta"><strong>Custom pricing</strong></p>
+        <p class="card-price"><strong>Custom pricing</strong></p>
       </li>
     </ul>
   </div>

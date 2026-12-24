@@ -38,8 +38,8 @@ Każda strona to jeden plik w `_src/pages/<język>/…html`: nagłówek `<!--met
 <section class="section"> … </section>
 ```
 
-W JSON nie ma komentarzy (powyższe `//` to tylko objaśnienia). `lead`, `facts`, `h1`, pytania FAQ to zwykły
-tekst (bez HTML i bez znaczników `{{…}}`). Odpowiedzi FAQ (`a`) to HTML i mogą zawierać znaczniki.
+W JSON nie ma komentarzy (powyższe `//` to tylko objaśnienia). `title`, `description`, `card_text`, `lead`, `facts`, `h1`
+i pytania FAQ to zwykły tekst bez HTML. W pierwszych pięciu działa jeden znacznik: cena `{{price:…}}`. Odpowiedzi FAQ (`a`) to HTML i mogą zawierać znaczniki.
 To samo pytanie może stać tylko na jednej stronie w danym języku – powtórka zatrzymuje budowanie.
 
 Pod nagłówkiem stron usług i cennika generator sam wypisuje, czyja to oferta (dane z `site.json`), i datę
@@ -68,9 +68,9 @@ aktualizacji z pola `updated`; na stronach `page` i prawnych tylko datę. Nie po
 | `{{faq}}` | miejsce na sekcję FAQ z nagłówka (domyślnie trafia na koniec treści) |
 | `{{contact_form}}` | miejsce na formularz kontaktowy (domyślnie trafia na koniec strony) |
 
-**Cen nigdy nie wpisuj ręcznie w treści** — używaj znaczników. W polach zwykłego tekstu (`description`, `lead`,
-`facts`, pytania FAQ) kwotę wolno wpisać tylko wtedy, gdy dokładnie zgadza się z danymi; generator to sprawdza
-i przerywa budowanie, gdy kwoty nie ma w cenniku.
+**Naszych cen nigdy nie wpisuj ręcznie** – ani w treści, ani w nagłówku pliku (`title`, `description`, `card_text`,
+`lead`, `facts`). Używaj znaczników: wtedy cena zmieniona w danych zmienia się na całej stronie. Generator przerywa
+budowanie, gdy znajdzie naszą cenę wpisaną ręcznie albo kwotę, której nie ma w cenniku.
 
 ## 3. Klocki HTML
 

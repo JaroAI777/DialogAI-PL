@@ -21,10 +21,10 @@ DialogAI projektuje i wdraża chatboty AI, voiceboty i automatyzacje procesów o
 
 Odpowiada AI, nie człowiek. Technologia: ElevenLabs.
 
-- 4 – obszary: chatboty, voiceboty, automatyzacja i szkolenia
-- 24/7 – boty odpowiadają klientom całą dobę
-- od 2 tyg. – wdrożenie chatbota AI
-- 9 – programów szkoleń AI
+- 4 obszary: chatboty, voiceboty, automatyzacja i szkolenia
+- 24/7 boty odpowiadają klientom całą dobę
+- od 2 tyg. wdrożenie chatbota AI
+- 9 programów szkoleń AI
 
 Nasze usługi
 
@@ -1428,7 +1428,7 @@ Zacznij od jednego procesu, który często się powtarza i ma jasne zasady – n
 URL: https://dialogai.pl/szkolenia-ai/
 Aktualizacja: 2026-12-24
 
-DialogAI prowadzi szkolenia AI dla firm: dziewięć programów dla zarządów, menedżerów oraz zespołów marketingu, sprzedaży, obsługi klienta, HR i IT – od jednodniowego wprowadzenia do AI w biznesie po pięciodniowy program „AI Academy – certyfikat”. Szkolenie trwa od 1 do 5 dni i kosztuje od 5 000 do 25 000 PLN, zależnie od programu. Zajęcia prowadzimy u klienta, online na żywo lub hybrydowo.
+DialogAI prowadzi szkolenia AI dla firm: dziewięć programów dla zarządów, menedżerów oraz zespołów marketingu, sprzedaży, obsługi klienta, HR i IT – od jednodniowego wprowadzenia do AI w biznesie po pięciodniowy program „AI Academy – certyfikat”. Szkolenie trwa od 1 do 5 dni i kosztuje od 5 000 PLN do 25 000 PLN, zależnie od programu. Zajęcia prowadzimy u klienta, online na żywo lub hybrydowo.
 
 - 9 programów szkoleń
 - od 1 do 5 dni
@@ -1947,7 +1947,7 @@ Tak – gdy sprawdza status zamówienia albo przyjmuje reklamację, przetwarza d
 URL: https://dialogai.pl/chatboty-ai/kwalifikacja-leadow/
 Aktualizacja: 2026-12-24
 
-Chatbot AI do kwalifikacji leadów (LeadBot) to rozwiązanie DialogAI, które rozmawia z odwiedzającymi stronę WWW, zadaje pytania kwalifikujące, ocenia gotowość zakupową i zapisuje kontakt w systemie CRM razem z kontekstem rozmowy. Jest przeznaczone dla firm B2B, agencji, firm SaaS i firm usługowych, dla których strona internetowa jest kluczowym kanałem sprzedaży. Cena: od 12 000 PLN, wdrożenie: 1 tydzień.
+Chatbot AI do kwalifikacji leadów (LeadBot) to rozwiązanie DialogAI, które rozmawia z odwiedzającymi stronę WWW, zadaje pytania kwalifikujące, ocenia gotowość zakupową i zapisuje kontakt w systemie CRM razem z kontekstem rozmowy. Jest przeznaczone dla firm B2B, agencji, firm SaaS i firm usługowych, dla których strona internetowa jest kluczowym kanałem sprzedaży. Cena: od 12 000 PLN, wdrożenie: 1 tydzień.
 
 - od 12 000 PLN
 - wdrożenie: 1 tydzień

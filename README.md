@@ -31,8 +31,9 @@ Wystarczy Python 3.8 lub nowszy, bez żadnych dodatkowych bibliotek. Do repozyto
 
 Jak pisać strony (format pliku, znaczniki, gotowe klocki, zasady treści): [`_src/AUTHORING.md`](_src/AUTHORING.md).
 
-Ceny wpisuje się tylko w `_src/data/pricing.json` – wszystkie strony, tabele, dane strukturalne i pliki
-`llms.txt` biorą je stamtąd, więc cena zmieniona w jednym miejscu zmienia się wszędzie.
+Ceny pakietów i szkoleń wpisuje się tylko w `_src/data/pricing.json`. Ceny „od” rozwiązań, których nie ma w cenniku
+(DialogBot Pro, LeadBot, HelpDesk AI, AI Academy), stoją w `_src/data/offer.json` w polu `from_price`. Wszystkie strony,
+tabele, dane strukturalne i pliki `llms.txt` biorą ceny stamtąd, więc cena zmieniona w jednym miejscu zmienia się wszędzie.
 
 ## Co generator robi sam
 
@@ -72,7 +73,8 @@ opublikowałby katalog `_src/` ze źródłami.
 Po każdej zmianie GitHub sam uruchamia dwa automaty (zakładka **Actions** w repozytorium):
 
 - **Sprawdzenie strony** – porównuje opublikowane pliki ze źródłami i uruchamia kontrole jakości. Czerwony znak
-  przy zmianie oznacza, że ktoś poprawił gotowy plik ręcznie zamiast źródła albo źródło ma błąd.
+  przy zmianie oznacza, że ktoś poprawił gotowy plik ręcznie zamiast źródła albo w źródle jest błąd lub ostrzeżenie
+  (np. za długi tytuł). Wiersze „PRZYPOMNIENIE” nie zmieniają koloru znaku.
 - **IndexNow** – po publikacji zgłasza do wyszukiwarek, które obsługują IndexNow (m.in. Bing), strony nowe, usunięte
   i te, w których zmieniła się treść (sama zmiana wyglądu lub skryptu się nie liczy).
   Google z tego nie korzysta – dla Google służy `sitemap.xml` i Search Console.

@@ -156,7 +156,7 @@ main:focus{outline:none}
 .product-icon svg{width:24px;height:24px;color:var(--primary-600)}
 .product-title{font-family:var(--font-display);font-size:1.25rem;font-weight:700;color:var(--gray-900);margin-bottom:.25rem}
 .product-name{font-size:.9375rem;font-weight:600;color:var(--primary-700);margin-bottom:.5rem}
-.product-meta{font-size:.875rem;color:var(--gray-600);margin-bottom:.75rem;font-weight:600}
+.product-price{font-size:.875rem;color:var(--gray-600);margin-bottom:.75rem;font-weight:600}
 .product-description{font-size:.9375rem;color:var(--gray-600);line-height:1.7;margin-bottom:1.5rem;flex-grow:1}
 .product-link{display:block;text-align:center;padding:.875rem;border-radius:12px;font-weight:600;font-size:.9375rem;border:2px solid var(--primary-600);color:var(--primary-700);margin-top:auto;transition:background-color var(--transition-base),color var(--transition-base),box-shadow var(--transition-base)}
 .product-card:hover .product-link{background:var(--primary-600);color:var(--white);box-shadow:var(--shadow-blue)}

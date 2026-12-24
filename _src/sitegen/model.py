@@ -1,4 +1,5 @@
 """Site model: data files + page sources."""
+import datetime
 import glob
 import json
 import os
@@ -9,6 +10,7 @@ from .util import SRC, read, read_json
 META_RE = re.compile(r"\A\s*<!--meta\s*(\{.*?\})\s*-->\s*", re.S)
 
 REQUIRED = ("key", "lang", "url", "title", "description")
+DATES = ("updated", "published", "reviewed_on")
 
 # A page whose source still contains one of these markers is unfinished: it is built (so it can be previewed)
 # but gets "noindex" and is left out of the menu, footer, cards, sitemap and llms files.
@@ -17,6 +19,13 @@ DRAFT_MARKERS = ("[W PRZYGOTOWANIU]", "[DO POTWIERDZENIA]")
 
 class BuildError(Exception):
     pass
+
+
+def _is_date(value):
+    try:
+        return datetime.date.fromisoformat(value).isoformat() == value
+    except (TypeError, ValueError):
+        return False
 
 
 class Page:
@@ -34,6 +43,11 @@ class Page:
         for field in REQUIRED:
             if not self.meta.get(field):
                 raise BuildError(f"{self.rel}: brak pola '{field}' w nagłówku meta")
+        for field in DATES:
+            value = self.meta.get(field)
+            if value and not _is_date(value):
+                raise BuildError(f"{self.rel}: pole '{field}' ma wartość „{value}”, a data musi mieć postać RRRR-MM-DD, np. 2026-12-24")
+        self.source_meta = json.loads(m.group(1))      # as typed by the author, before the {{price:…}} tags are expanded
         self.body_src = raw[m.end():]
         self.key = self.meta["key"]
         self.lang = self.meta["lang"]
@@ -79,6 +93,7 @@ class Site:
         self.i18n = read_json(os.path.join(d, "i18n.json"))
         self.nav = read_json(os.path.join(d, "nav.json"))
         self.og_cards = read_json(os.path.join(d, "og_cards.json"))   # {file name: headline on the share card}
+        self._derive_prices()
         self.base = self.cfg["base_url"].rstrip("/")
         self.pages = []
         self.by_key = {}
@@ -97,6 +112,21 @@ class Site:
         for page in self.pages:
             if page.template == "hub" and not self.children(page.key, page.lang):
                 page.empty_hub = True
+
+    def _derive_prices(self):
+        """Prices live in pricing.json only. The "from" price of a service line is its cheapest set-up fee (or training) and a
+        ready-made solution that is also a plan costs what the plan costs; other solutions have "from_price" in offer.json."""
+        categories = self.pricing["categories"]
+        plans = {plan["id"]: plan for group in categories.values() for plan in group["plans"]}
+        lowest = {key: min(p["setup"] for p in group["plans"] if p.get("setup")) for key, group in categories.items()}
+        lowest["trainings"] = min(tr["price"] for tr in self.pricing["trainings"]["items"])
+        for item in self.offer["services"]:
+            item["from_price"] = lowest[item["category"]]
+        for item in self.offer["products"]:
+            if "plan" in item:
+                if item["plan"] not in plans:
+                    raise BuildError(f"data/offer.json: rozwiązanie „{item['title']}” wskazuje pakiet „{item['plan']}”, którego nie ma w pricing.json")
+                item["from_price"] = plans[item["plan"]]["setup"]
 
     # --- lookups -----------------------------------------------------------
     def t(self, key, lang):

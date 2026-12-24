@@ -318,9 +318,6 @@ def pricing_tabs(site, lang):
 
 
 # --------------------------------------------------------------------------- offer cards
-SERVICE_PAGE = {"chatboty": "service-chatbots", "voiceboty": "service-voicebots", "szkolenia": "service-training", "automatyzacja": "service-automation"}
-
-
 def _offer_href(site, lang, item):
     """URL of the page (optionally with #fragment) an offer card links to, or None when that page does not exist."""
     ref = (item.get("link") or {}).get(lang)
@@ -365,10 +362,10 @@ def products_grid(site, lang, level=3, only=None):
         plan = next((p for c in site.pricing["categories"].values() for p in c["plans"] if p["id"] == prod.get("plan")), None)
         if plan:       # the same solution is also in the price list: show its monthly fee as well
             price += f' + {fmt_price(plan["monthly"], lang)}{site.t("per_month", lang).replace("/ ", "/")}'
-        meta = f'<p class="product-meta">{esc(price)} · {esc(prod["lead_time"][lang])}</p>'
+        cost = f'<p class="product-price">{esc(price)} · {esc(prod["lead_time"][lang])}</p>'
         cards.append(
             f'<article class="product-card animate-on-scroll" id="rozwiazanie-{attr(prod["id"])}"><div class="product-icon">{icon(None, "", prod["icon_path"])}</div>'
-            f'<h{level} class="product-title">{title}</h{level}><p class="product-name">{esc(prod["title"])}</p>{meta}'
+            f'<h{level} class="product-title">{title}</h{level}><p class="product-name">{esc(prod["title"])}</p>{cost}'
             f'<p class="product-description">{esc(prod["desc"][lang])}</p>{more}</article>')
     return f'<div class="products-grid{" products-grid--2" if len(cards) in (2, 4) else ""}">{"".join(cards)}</div>'
 

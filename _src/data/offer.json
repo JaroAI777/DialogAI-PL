@@ -2,11 +2,11 @@
   "services": [
     {
       "id": "chatboty",
+      "category": "chatbots",
       "title": {
         "pl": "Chatboty AI",
         "en": "AI chatbots"
       },
-      "from_price": 15000,
       "desc": {
         "pl": "Inteligentni asystenci konwersacyjni, którzy rozumieją naturalny język i udzielają spersonalizowanych odpowiedzi Twoim klientom przez całą dobę.",
         "en": "Intelligent conversational assistants that understand natural language and provide personalised responses 24/7."
@@ -31,11 +31,11 @@
     },
     {
       "id": "voiceboty",
+      "category": "voicebots",
       "title": {
         "pl": "Voiceboty AI",
         "en": "AI voicebots"
       },
-      "from_price": 25000,
       "desc": {
         "pl": "Zaawansowane voiceboty, które obsługują połączenia telefoniczne z naturalnym głosem i inteligentnym rozumieniem kontekstu.",
         "en": "Advanced voicebots that handle phone calls with natural voice and intelligent context understanding."
@@ -60,11 +60,11 @@
     },
     {
       "id": "szkolenia",
+      "category": "trainings",
       "title": {
         "pl": "Szkolenia AI",
         "en": "AI training"
       },
-      "from_price": 5000,
       "desc": {
         "pl": "Kompleksowe programy szkoleniowe dla Twojego zespołu, obejmujące praktyczne wykorzystanie AI w biznesie.",
         "en": "Comprehensive training programmes for your team on the practical use of AI in business."
@@ -89,11 +89,11 @@
     },
     {
       "id": "automatyzacja",
+      "category": "automation",
       "title": {
         "pl": "Automatyzacja procesów",
         "en": "Process automation"
       },
-      "from_price": 20000,
       "desc": {
         "pl": "Automatyzacja powtarzalnych procesów z wykorzystaniem AI: odczyt dokumentów, obieg spraw i zapis danych w systemach firmy.",
         "en": "Automation of repetitive processes with AI: reading documents, routing cases and saving data in your company's systems."
@@ -191,7 +191,6 @@
         "pl": "Voicebot do infolinii i umawiania wizyt",
         "en": "Voicebot for helplines and appointment booking"
       },
-      "from_price": 25000,
       "lead_time": {
         "pl": "wdrożenie od 3 tyg.",
         "en": "from 3 weeks"
@@ -214,7 +213,6 @@
         "pl": "Automatyczne przetwarzanie dokumentów",
         "en": "Automatic document processing"
       },
-      "from_price": 20000,
       "lead_time": {
         "pl": "wdrożenie 1–2 tyg.",
         "en": "1–2 weeks"

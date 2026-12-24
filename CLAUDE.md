@@ -12,7 +12,8 @@ Static site for DialogAI (brand of DIALOG Prosta Spółka Akcyjna, Poland), serv
   shortcodes). File layout mirrors the URLs. The same `key` in `pl` and `en` makes the pages language
   alternates (hreflang).
 - `_src/data/` – prices (`pricing.json`), offer (`offer.json`), company data and flags (`site.json`),
-  navigation (`nav.json`), interface texts (`i18n.json`).
+  navigation (`nav.json`), interface texts (`i18n.json`), headlines of the share images (`og_cards.json`, written by
+  `_src/tools/make-og.js`).
 - `_src/sitegen/` – generator: `render.py` (pages, head), `components.py` (nav, footer, form, cards, FAQ),
   `schema.py` (JSON-LD graph), `outputs.py` (sitemap, robots, llms.txt, security.txt), `checks.py`
   (build-time quality gates).
@@ -22,7 +23,8 @@ Static site for DialogAI (brand of DIALOG Prosta Spółka Akcyjna, Poland), serv
 
 - Nothing invented: no clients, numbers, results, awards, guarantees, team members or capabilities that the
   owner has not supplied. Facts about the offer come from `_src/data/` and existing page text.
-- Prices only through shortcodes (`{{price:…}}`); the build fails on an amount that is not in the price data.
+- Prices only through shortcodes (`{{price:…}}`), also in the title, description, lead and facts of a page. The build
+  fails on our own price typed by hand and on an amount that is not in the price data.
 - Polish is the primary language; English pages mirror Polish ones.
 - Legal pages (privacy policy, terms, GDPR, cookies) are changed only when the owner asks for it.
 
@@ -43,6 +45,7 @@ Static site for DialogAI (brand of DIALOG Prosta Spółka Akcyjna, Poland), serv
 - Each page inlines only the CSS rules it uses (`purge_css` in `sitegen/util.py`). A class that the script adds
   to an element must appear in `_src/js/site.js` as a plain string, or its rule is treated as unused.
 - Class names in the templates are read by text extractors that AI companies use (e.g. trafilatura): `<main>` must keep
-  the class `page-content`, and content must not sit in elements whose class starts with `hide-`, `meta` or `print`.
+  the class `page-content`, content must not sit in elements whose class contains `meta`, `widget`, `banner` and the like
+  (`DROPPED_CLASS_RE` in `checks.py`), and text inside `<time>` is lost, so a date stands next to an empty `<time>`.
 - `site.json` `csp` is empty on purpose: a Content-Security-Policy may only be switched on together with a
   real test conversation with the voice assistant (the widget loads an audio worklet from a CDN during a call).

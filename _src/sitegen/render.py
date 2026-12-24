@@ -66,20 +66,22 @@ def _url(site, page, arg):
     return site.url(key.strip(), page.lang) + (("#" + frag.strip()) if frag else "")
 
 
+def _time(iso, lang):
+    """A date as plain text, followed by an empty <time> for machines: text extractors delete <time> together with its text."""
+    return f'{esc(fmt_date(iso, lang))}<time datetime="{attr(iso)}"></time>'
+
+
 def _children(site, page, arg):
     kids = site.children(arg or page.key, page.lang)
     cards = []
     for kid in kids:
-        meta = ""
-        if kid.get("published"):
-            meta = (f'<p class="card-meta"><time datetime="{attr(kid.get("published"))}">'
-                    f'{esc(fmt_date(kid.get("published"), page.lang))}</time></p>')
+        date = f'<p class="card-date">{_time(kid.get("published"), page.lang)}</p>' if kid.get("published") else ""
         kick = kid.get("card_kicker") or kid.get("kicker") or ""
         kick_html = f'<p class="card-kicker">{esc(kick)}</p>' if kick else ""
         cards.append(
             f'<li class="link-card">{kick_html}<h2 class="card-title"><a class="stretched" href="{attr(kid.url)}">'
             f'{esc(kid.get("card_title") or kid.get("h1") or kid.nav_label)}</a></h2>'
-            f'<p class="card-text">{esc(kid.get("card_text") or kid.meta["description"])}</p>{meta}</li>')
+            f'<p class="card-text">{esc(kid.get("card_text") or kid.meta["description"])}</p>{date}</li>')
     return f'<ul class="link-grid link-grid--2">{"".join(cards)}</ul>' if cards else ""
 
 
@@ -175,8 +177,7 @@ def reading_minutes(html_text):
 
 def _date(site, page, key, label=None):
     value = page.get(key)
-    return (f' <span>{esc(site.t(label or key, page.lang))}: <time datetime="{attr(value)}">'
-            f'{esc(fmt_date(value, page.lang))}</time></span>') if value else ""
+    return f' <span>{esc(site.t(label or key, page.lang))}: {_time(value, page.lang)}</span>' if value else ""
 
 
 def _ai_note(site, page):
@@ -246,9 +247,24 @@ def add_heading_ids(body):
     return H2_RE.sub(repl, body), toc
 
 
+# Header fields that may carry {{price:…}}, so that a price changed in _src/data changes there as well.
+PRICE_FIELDS = ("title", "description", "card_text", "lead", "facts")
+
+
 def prepare(site):
-    """Expand shortcodes inside FAQ answers once, before any page or JSON-LD is rendered."""
+    """Expand prices in the page headers and shortcodes in FAQ answers once, before any page or JSON-LD is rendered."""
     for page in site.pages:
+        for field in PRICE_FIELDS:
+            value = page.get(field)
+            if not value:
+                continue
+            texts = [re.sub(r"\{\{price:([^}]+)\}\}", lambda m: _price(site, page, m.group(1).strip()), text)
+                     for text in (value if isinstance(value, list) else [value])]
+            if any("{{" in text for text in texts):
+                raise BuildError(f"{page.rel}: w polu '{field}' działa tylko znacznik {{{{price:…}}}}")
+            if field not in ("lead", "facts"):      # plain text for search results: ordinary spaces
+                texts = [text.replace("\u00a0", " ") for text in texts]
+            page.meta[field] = texts if isinstance(value, list) else texts[0]
         for qa in page.get("faq") or []:
             qa["a"] = expand(site, page, qa["a"], {})
 
@@ -424,6 +440,8 @@ def head(site, page, assets, body_html):
         f'<meta property="og:image:alt" content="{attr(og_alt)}">',
         '<meta name="twitter:card" content="summary_large_image">',
     ]
+    if page.template != "article" and page.get("updated"):      # without it some readers take the founding date for the page date
+        lines.append(f'<meta property="og:updated_time" content="{attr(page.get("updated"))}">')
     if page.template == "article":
         if page.get("published"):
             lines.append(f'<meta property="article:published_time" content="{attr(page.get("published"))}">')

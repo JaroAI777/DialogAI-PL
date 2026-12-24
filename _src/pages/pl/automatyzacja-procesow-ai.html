@@ -5,7 +5,7 @@
   "url": "/automatyzacja-procesow-ai/",
   "template": "service",
   "title": "Automatyzacja procesów biznesowych z AI | DialogAI",
-  "description": "Automatyzacja procesów z AI: odczyt faktur i umów, obieg dokumentów, zapis danych w ERP. Abonament od 2 500 PLN miesięcznie, wdrożenie od 20 000 PLN.",
+  "description": "Automatyzacja procesów z AI: odczyt faktur i umów, obieg dokumentów, zapis danych w ERP. Abonament od {{price:plan.docuai.monthly}} miesięcznie, wdrożenie {{price:plan.docuai.setup}}.",
   "h1": "Automatyzacja procesów biznesowych z AI",
   "kicker": "Usługa",
   "nav_label": "Automatyzacja",
@@ -17,13 +17,12 @@
   "related": ["usecase-documents", "kb-ksef", "pricing"],
   "schema": {
     "type": "Service",
-    "service_type": "Automatyzacja procesów biznesowych z AI",
-    "offers_category": "automation"
+    "service_type": "Automatyzacja procesów biznesowych z AI"
   },
-  "lead": "Automatyzacja procesów biznesowych z AI łączy klasyczną automatyzację (RPA) ze sztuczną inteligencją: oprogramowanie odczytuje dokumenty, klasyfikuje je i przekazuje dane do systemu ERP albo prowadzi sprawę przez kolejne etapy zatwierdzania. DialogAI projektuje i wdraża takie rozwiązania dla firm, w których dużo czasu zajmuje ręczne wprowadzanie danych – m.in. dla biur rachunkowych i działów księgowości. Abonament kosztuje od 2 500 PLN miesięcznie, jednorazowa opłata wdrożeniowa – od 20 000 PLN, a wdrożenie trwa od 2 tygodni (gotowe rozwiązanie do dokumentów: 1–2 tygodnie).",
+  "lead": "Automatyzacja procesów biznesowych z AI łączy klasyczną automatyzację (RPA) ze sztuczną inteligencją: oprogramowanie odczytuje dokumenty, klasyfikuje je i przekazuje dane do systemu ERP albo prowadzi sprawę przez kolejne etapy zatwierdzania. DialogAI projektuje i wdraża takie rozwiązania dla firm, w których dużo czasu zajmuje ręczne wprowadzanie danych – m.in. dla biur rachunkowych i działów księgowości. Abonament kosztuje od {{price:plan.docuai.monthly}} miesięcznie, jednorazowa opłata wdrożeniowa – {{price:plan.docuai.setup}}, a wdrożenie trwa od 2 tygodni (gotowe rozwiązanie do dokumentów: 1–2 tygodnie).",
   "facts": [
-    "abonament od 2 500 PLN miesięcznie",
-    "opłata wdrożeniowa od 20 000 PLN",
+    "abonament od {{price:plan.docuai.monthly}} miesięcznie",
+    "opłata wdrożeniowa {{price:plan.docuai.setup}}",
     "wdrożenie od 2 tygodni",
     "bezpłatna konsultacja"
   ],
@@ -134,19 +133,19 @@
         <div class="feature-icon">{{icon:document}}</div>
         <h3>Automatyzacja faktur i innych dokumentów (DocuAI)</h3>
         <p>DocuAI automatycznie odczytuje i klasyfikuje faktury, umowy, formularze i korespondencję, a potem wyodrębnia z nich dane – także ze skanów, zdjęć i dokumentów o nietypowym układzie. Sprawdza poprawność numerów NIP i kwot, wykrywa duplikaty i przekazuje dane do systemu ERP.</p>
-        <p class="card-meta"><strong>{{price:plan.docuai.monthly}} miesięcznie · wdrożenie {{price:plan.docuai.setup}}</strong><br><a href="{{url:usecase-documents}}">Zobacz, jak działa automatyczne przetwarzanie dokumentów</a></p>
+        <p class="card-price"><strong>{{price:plan.docuai.monthly}} miesięcznie · wdrożenie {{price:plan.docuai.setup}}</strong><br><a href="{{url:usecase-documents}}">Zobacz, jak działa automatyczne przetwarzanie dokumentów</a></p>
       </li>
       <li class="feature-card">
         <div class="feature-icon">{{icon:refresh}}</div>
         <h3>Automatyzacja obiegu dokumentów i przepływów pracy (WorkflowAI)</h3>
         <p>WorkflowAI prowadzi sprawę przez kolejne etapy: kieruje dokumenty do właściwych osób, zbiera zatwierdzenia i wysyła powiadomienia. Korzysta z robotów RPA (UiPath lub Power Automate) i z API systemów (REST, SOAP). Pakiet obejmuje też panel z KPI (kluczowymi wskaźnikami efektywności) i alertami oraz kwartalną analizę efektywności.</p>
-        <p class="card-meta"><strong>{{price:plan.workflowai.monthly}} miesięcznie · wdrożenie {{price:plan.workflowai.setup}}</strong></p>
+        <p class="card-price"><strong>{{price:plan.workflowai.monthly}} miesięcznie · wdrożenie {{price:plan.workflowai.setup}}</strong></p>
       </li>
       <li class="feature-card">
         <div class="feature-icon">{{icon:puzzle}}</div>
         <h3>Rozwiązanie dedykowane</h3>
         <p>Projekt dla procesów, które nie mieszczą się w gotowych rozwiązaniach. Zaczynamy od bezpłatnej analizy i wyceny. Zakres obejmuje pełną analizę procesów i integracje z Twoimi systemami. Warunki SLA (umowy o poziomie usług) są do uzgodnienia.</p>
-        <p class="card-meta"><strong>Wycena indywidualna</strong></p>
+        <p class="card-price"><strong>Wycena indywidualna</strong></p>
       </li>
     </ul>
   </div>

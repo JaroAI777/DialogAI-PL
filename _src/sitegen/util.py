@@ -27,14 +27,11 @@ def read(path):
 def read_json(path):
     try:
         return json.loads(read(path))
+    except FileNotFoundError:
+        raise SystemExit(f"BŁĄD: brak pliku {os.path.relpath(path, SRC)}") from None
     except json.JSONDecodeError as exc:
         raise SystemExit(f"BŁĄD: {os.path.relpath(path, SRC)}: błąd składni JSON – wiersz {exc.lineno}, kolumna {exc.colno} ({exc.msg}). "
                          "Najczęściej brakuje przecinka albo cudzysłowu w tym wierszu lub w wierszu powyżej.") from None
-
-
-def nbsp(text):
-    """Keep short Polish/English one-letter words and number groups from wrapping badly."""
-    return str(text).replace(" ", "\u00a0")
 
 
 _TYPO_SPLIT = re.compile(

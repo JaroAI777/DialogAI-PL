@@ -73,12 +73,16 @@ class Shown:
     def __init__(self, page_html):
         self.ids = set(re.findall(r'\bid="([^"]+)"', page_html))
         self.text = visible_text(page_html)
+        self.blocks = [visible_text(part) for part in re.split(r"</?(?:p|li|tr|dt|dd|h[1-6]|div|section|article)\b[^>]*>", page_html)]
 
     def plan(self, plan, lang):
-        """The card of the plan (id = plan id), or its name together with all of its prices."""
+        """The card of the plan (id = plan id), or its name and all of its prices in one paragraph, list item or table row."""
         prices = [plan[k] for k in ("monthly", "setup") if plan.get(k)]
-        return plan["id"] in self.ids or (bool(prices) and plan["name"][lang] in self.text
-                                          and all(shows_amount(self.text, p) for p in prices))
+        return self.card(plan) or (bool(prices) and any(
+            plan["name"][lang] in block and all(shows_amount(block, p) for p in prices) for block in self.blocks))
+
+    def card(self, plan):
+        return plan["id"] in self.ids
 
     def training(self, tr, lang):
         return tr["title"][lang] in self.text and shows_amount(self.text, tr["price"])
@@ -144,7 +148,8 @@ def category_label(site, lang, category):
     return group["label"][lang]
 
 
-def plan_offer(site, plan, lang, category):
+def plan_offer(site, plan, lang, category, with_features):
+    """with_features: the page shows the card of the plan, so the markup may repeat what the plan includes."""
     ids = Ids(site, lang)
     specs = []
     if plan.get("monthly"):
@@ -158,13 +163,14 @@ def plan_offer(site, plan, lang, category):
         "@type": "Offer",
         "@id": f"{ids.pricing}#{plan['id']}",
         "name": plan["name"][lang],
-        "description": plan["desc"][lang] + " " + "; ".join(plan["features"][lang]) + ".",
         "category": category_label(site, lang, category),
         "url": f"{ids.pricing}#{plan['id']}",
         "itemOffered": {"@id": ids.service(category)},
         "seller": {"@id": ids.org},
         "areaServed": site.cfg["address"]["country_code"],
     }
+    if with_features:
+        offer["description"] = plan["desc"][lang] + " " + "; ".join(plan["features"][lang]) + "."
     if specs:
         offer["priceSpecification"] = specs
     return offer
@@ -190,7 +196,7 @@ def category_offers(site, lang, category, shown):
     """Offers of one service line that the page shows."""
     if category == "trainings":
         return [training_offer(site, tr, lang) for tr in site.pricing["trainings"]["items"] if shown.training(tr, lang)]
-    return [plan_offer(site, p, lang, category) for p in site.pricing["categories"][category]["plans"] if shown.plan(p, lang)]
+    return [plan_offer(site, p, lang, category, shown.card(p)) for p in site.pricing["categories"][category]["plans"] if shown.plan(p, lang)]
 
 
 def offer_catalog(site, lang, shown):
@@ -218,11 +224,11 @@ def courses(site, lang, shown, offers_written):
             "url": f"{ids.trainings}#{tr['id']}",
             "provider": {"@id": ids.org},
             "audience": {"@type": "Audience", "audienceType": tr["target"][lang]},
-            # on site, live online or hybrid: section "forma" of the training page
-            "hasCourseInstance": [{"@type": "CourseInstance", "courseMode": ["Onsite", "Online", "Blended"],
-                                   "courseWorkload": f"PT{tr['hours']}H"}],
             "offers": {"@id": offer["@id"]} if offers_written else offer,
         }
+        if tr.get("hours"):      # on site, live online or hybrid: section "forma" of the training page
+            node["hasCourseInstance"] = [{"@type": "CourseInstance", "courseMode": ["Onsite", "Online", "Blended"],
+                                          "courseWorkload": f"PT{tr['hours']}H"}]
         if lang == site.cfg["default_language"]:   # nothing confirms that trainings are held in other languages
             node["inLanguage"] = LANG_TAG[lang]
         out.append(node)
@@ -236,7 +242,7 @@ def service_names(site, lang, category):
     if page is not None:
         sch = page.get("schema") or {}
         return sch.get("name") or page.get("h1"), sch.get("service_type") or page.nav_label
-    title = next(s for s in site.offer["services"] if s["link"][lang] == SERVICE_PAGE[category])["title"][lang]
+    title = next(s for s in site.offer["services"] if s["category"] == category)["title"][lang]
     return title, title
 
 
@@ -289,7 +295,7 @@ def service(site, page, shown):
         product = next((p for p in site.offer["products"] if p["link"].get(lang) == page.key), None)
         if product and not any(product["id"] == plan["id"] for plan in site.pricing["categories"][parent]["plans"]) \
                 and shows_amount(shown.text, product["from_price"]):
-            offers.insert(0, {"@type": "Offer", "@id": url + "#offer", "url": url, "itemOffered": {"@id": url + "#service"},
+            offers.insert(0, {"@type": "Offer", "@id": url + "#offer", "name": product["title"], "url": url, "itemOffered": {"@id": url + "#service"},
                               "seller": {"@id": ids.org},
                               "priceSpecification": {"@type": "PriceSpecification", "priceCurrency": "PLN",
                                                      "minPrice": product["from_price"]}})
@@ -365,9 +371,10 @@ def build(site, page, page_html):
     if sch.get("courses"):
         nodes = courses(site, lang, shown, offers_written=bool(sch.get("offer_catalog")))
         graph.extend(nodes)
-        graph.append({"@type": "ItemList", "@id": url + "#courses", "name": COURSE_LIST_NAME[lang], "numberOfItems": len(nodes),
-                      "itemListElement": [{"@type": "ListItem", "position": i, "item": {"@id": n["@id"]}}
-                                          for i, n in enumerate(nodes, 1)]})
+        if nodes:
+            graph.append({"@type": "ItemList", "@id": url + "#courses", "name": COURSE_LIST_NAME[lang], "numberOfItems": len(nodes),
+                          "itemListElement": [{"@type": "ListItem", "position": i, "item": {"@id": n["@id"]}}
+                                              for i, n in enumerate(nodes, 1)]})
     if kind == "Article":
         article = {
             "@type": sch.get("article_type", "Article"),

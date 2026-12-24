@@ -309,11 +309,11 @@ def llms(site):
         first = cats[cat_key]["plans"][0]
         lines.append(
             f"- {label}: abonament od {fmt_price(first['monthly'], lang)} miesięcznie, "
-            f"wdrożenie od {fmt_price(first['setup'], lang)} (pakiet {first['name'][lang]})".replace("\u00a0", " "))
+            f"wdrożenie od {fmt_price(first['setup'], lang)} (pakiet {first['name'][lang]})")
     trainings = site.pricing["trainings"]["items"]
     lines.append(
         f"- Szkolenia AI dla firm: {len(trainings)} programów, od {fmt_price(min(t['price'] for t in trainings), lang)} "
-        f"do {fmt_price(max(t['price'] for t in trainings), lang)}".replace("\u00a0", " "))
+        f"do {fmt_price(max(t['price'] for t in trainings), lang)}")
     lines += [
         f"- Kontakt: {cfg['email']} (formularz: {site.abs(site.url('contact', lang))})",
         f"- Dane rejestrowe: {cfg['legal_name']}, {a['street']}, {a['postal_code']} {a['city']}, NIP {cfg['nip']}, "
@@ -340,7 +340,7 @@ def llms(site):
     lines += ["## Optional", "",
               f"- [Pełna treść strony w jednym pliku (Markdown)]({site.base}/llms-full.txt): wszystkie usługi, produkty, cennik, FAQ i artykuły",
               f"- [Mapa strony XML]({site.base}/sitemap.xml)", ""]
-    return "\n".join(lines)
+    return "\n".join(lines).replace("\u00a0", " ")
 
 
 def llms_full(site):
@@ -369,4 +369,4 @@ def llms_full(site):
     chunks = ["\n".join(head)]
     for page in pages:
         chunks.append(page_markdown(site, page))
-    return "\n\n---\n\n".join(chunk.strip() for chunk in chunks) + "\n"
+    return ("\n\n---\n\n".join(chunk.strip() for chunk in chunks) + "\n").replace("\u00a0", " ")
