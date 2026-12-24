@@ -94,6 +94,9 @@ z nich opis obrazka i ostrzega, gdy plansza pokazuje stary nagłówek.
 
 ## Asystent głosowy
 
+Pasek asystenta sam ustępuje miejsca: znika, gdy na ekranie jest formularz, a na telefonie także przyciski z nagłówka
+strony i dane kontaktowe. Widżet dostawcy wczytuje się dopiero po kliknięciu.
+
 Przycisk „Rozpocznij rozmowę” wczytuje widżet ElevenLabs dopiero po kliknięciu. Wersja widżetu jest przypięta,
 a jego plik sprawdzany sumą kontrolną (SRI) – ustawienia w `_src/data/site.json`: `voice_widget_version`,
 `voice_widget_src`, `voice_widget_sri`, `voice_agent_id`.

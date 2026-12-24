@@ -43,5 +43,7 @@ Static site for DialogAI (brand of DIALOG Prosta Spółka Akcyjna, Poland), serv
 - The voice widget is pinned to a version with an SRI hash (`site.json`); see README for the update steps.
 - Each page inlines only the CSS rules it uses (`purge_css` in `sitegen/util.py`). A class that the script adds
   to an element must appear in `_src/js/site.js` as a plain string, or its rule is treated as unused.
+- Class names in the templates are read by text extractors that AI companies use (e.g. trafilatura): `<main>` must keep
+  the class `page-content`, and content must not sit in elements whose class starts with `hide-`, `meta` or `print`.
 - `site.json` `csp` is empty on purpose: a Content-Security-Policy may only be switched on together with a
   real test conversation with the voice assistant (the widget loads an audio worklet from a CDN during a call).

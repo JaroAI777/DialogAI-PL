@@ -31,6 +31,7 @@
 
 /* Sekcje strony głównej */
 .services,.pricing{padding:7rem 0;background:var(--white)}
+.services{position:relative}   /* nad poświatą z hero: bez tego automatyczne testy kontrastu biorą ją za tło nagłówka */
 .products{padding:7rem 0;background:var(--gray-50)}
 .process{padding:7rem 0;background:var(--gray-900);color:var(--white)}
 .process .section-eyebrow{color:var(--primary-300)}

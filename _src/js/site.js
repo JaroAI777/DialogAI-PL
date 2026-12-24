@@ -148,7 +148,11 @@
     doc.addEventListener('click', function (e) {
       var el = e.target.closest ? e.target.closest('[data-service],[data-msg],a[href$="#kontakt"]') : null;
       if (!el || form.contains(el)) return;
-      if (form.classList.contains('is-sent')) { form.classList.remove('is-sent'); say(''); }   /* po wysłaniu można napisać ponownie */
+      if (form.classList.contains('is-sent')) {   /* po wysłaniu można napisać ponownie */
+        form.classList.remove('is-sent');
+        form.style.minHeight = '';
+        say('');
+      }
       if (service && el.dataset.service) service.value = el.dataset.service;
       if (message && el.dataset.msg && (message.value === '' || message.value === autoMsg)) {
         message.value = el.dataset.msg;
@@ -160,7 +164,7 @@
     var say = function (text, cls) {
       status.className = 'cf-status' + (cls ? ' ' + cls : '');
       setMessage(status, text);
-      if (cls) status.scrollIntoView({ block: 'nearest' });
+      if (cls) status.scrollIntoView({ block: 'nearest', behavior: 'instant' });
     };
     var sending = false;
     if (window.fetch && window.FormData) {
@@ -177,6 +181,7 @@
             if (!r.ok) throw new Error('HTTP ' + r.status);
             form.reset();
             autoMsg = '';
+            form.style.minHeight = form.offsetHeight + 'px';   /* strona się nie skraca, więc komunikat nie ucieka z ekranu */
             form.classList.add('is-sent');
             say(form.dataset.ok, 'ok');
             status.tabIndex = -1;
