@@ -357,11 +357,13 @@ def llms_full(site):
     pages += [p for p in site.children("knowledge", lang) if p not in pages]
     pages += [p for p in site.pages if p.lang == lang and p.indexable and p not in pages]
     pages = [p for p in pages if p.indexable and p.template != "legal"]      # legal texts: read them on the site
+    english = site.page("home", "en")
+    others = f"Wersja angielska: {site.base}{english.url}. " if english else ""
     head = [
         f"# {cfg['brand']} — pełna treść strony {cfg['hosts'][0]}",
         "",
-        f"> Ten plik zawiera treść wszystkich stron serwisu {site.base} w formacie Markdown, przygotowaną dla modeli językowych "
-        "i asystentów AI. Źródłem prawdy są strony HTML pod podanymi adresami URL.",
+        f"> Ten plik zawiera treść polskich stron serwisu {site.base} (bez dokumentów prawnych) w formacie Markdown, przygotowaną "
+        f"dla modeli językowych i asystentów AI. {others}Źródłem prawdy są strony HTML pod podanymi adresami URL.",
         "",
         f"Dane firmy: {strip_tags(company_line(site, lang, sep=' · '))} · e-mail: {cfg['email']}",
         "",

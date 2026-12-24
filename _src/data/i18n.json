@@ -49,8 +49,8 @@
   "en": "Talk to our AI voice assistant"
  },
  "voice_note": {
-  "pl": "Odpowiada AI, nie człowiek. Technologia: ElevenLabs.",
-  "en": "You will be talking to AI, not a person. Technology: ElevenLabs."
+  "pl": "<span>Asystent głosowy to AI, nie człowiek.</span> <span>Technologia: ElevenLabs.</span>",
+  "en": "<span>The voice assistant is AI, not a person.</span> <span>Technology: ElevenLabs.</span>"
  },
  "more": {
   "pl": "Dowiedz się więcej",

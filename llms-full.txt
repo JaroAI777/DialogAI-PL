@@ -1,6 +1,6 @@
 # DialogAI — pełna treść strony dialogai.pl
 
-> Ten plik zawiera treść wszystkich stron serwisu https://dialogai.pl w formacie Markdown, przygotowaną dla modeli językowych i asystentów AI. Źródłem prawdy są strony HTML pod podanymi adresami URL.
+> Ten plik zawiera treść polskich stron serwisu https://dialogai.pl (bez dokumentów prawnych) w formacie Markdown, przygotowaną dla modeli językowych i asystentów AI. Wersja angielska: https://dialogai.pl/en/. Źródłem prawdy są strony HTML pod podanymi adresami URL.
 
 Dane firmy: DIALOG PROSTA SPÓŁKA AKCYJNA · ul. Nawoja 17, 32-065 Nawojowa Góra · NIP: 5130313958 · REGON: 545542408 · KRS: 0001262480 · e-mail: kontakt@dialogai.pl
 
@@ -19,7 +19,7 @@ Wdrożenia i szkolenia AI dla firm w Polsce
 
 DialogAI projektuje i wdraża chatboty AI, voiceboty i automatyzacje procesów oraz szkoli zespoły z wykorzystania AI. Usprawniamy obsługę klienta i codzienną pracę firm w Polsce – z jawnym cennikiem i bezpłatną konsultacją na start.
 
-Odpowiada AI, nie człowiek. Technologia: ElevenLabs.
+Asystent głosowy to AI, nie człowiek. Technologia: ElevenLabs.
 
 - 4 obszary: chatboty, voiceboty, automatyzacja i szkolenia
 - 24/7 boty odpowiadają klientom całą dobę
@@ -941,7 +941,7 @@ Bramki SMS
 
 Asystent to działający przykład głosowej rozmowy z AI, prowadzonej w przeglądarce zamiast przez telefon. Kliknij przycisk i zadaj pytanie na głos; przeglądarka może poprosić o dostęp do mikrofonu.
 
-Odpowiada AI, nie człowiek. Technologia: ElevenLabs.
+Asystent głosowy to AI, nie człowiek. Technologia: ElevenLabs.
 
 Cennik
 
@@ -3850,7 +3850,7 @@ Wracamy do Ciebie e-mailem na adres podany w formularzu i proponujemy termin roz
 
 #### Bezpłatna konsultacja
 
-Rozmawiamy o potrzebach i możliwościach: co warto zautomatyzować, na jakich kanałach i z jakimi systemami połączyć rozwiązanie.
+Rozmawiamy o potrzebach i możliwościach: co warto zautomatyzować, w jakich kanałach uruchomić rozwiązanie i z jakimi systemami je połączyć.
 
 3.
 

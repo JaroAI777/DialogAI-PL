@@ -128,7 +128,7 @@
       "from_price": 20000,
       "lead_time": {
         "pl": "wdrożenie 1–2 tyg.",
-        "en": "1–2 weeks"
+        "en": "implementation in 1–2 weeks"
       },
       "desc": {
         "pl": "Zaawansowany chatbot dla e-commerce z integracją płatności, śledzeniem zamówień i automatyczną obsługą reklamacji.",
@@ -150,7 +150,7 @@
       "from_price": 12000,
       "lead_time": {
         "pl": "wdrożenie 1 tyg.",
-        "en": "1 week"
+        "en": "implementation in 1 week"
       },
       "desc": {
         "pl": "Chatbot kwalifikujący leady ze strony WWW. Integracja z CRM. Ocena leadów (scoring).",
@@ -172,7 +172,7 @@
       "from_price": 18000,
       "lead_time": {
         "pl": "wdrożenie 1–2 tyg.",
-        "en": "1–2 weeks"
+        "en": "implementation in 1–2 weeks"
       },
       "desc": {
         "pl": "Asystent AI dla IT/HR. Zgłoszenia, FAQ, onboarding nowych pracowników.",
@@ -193,7 +193,7 @@
       },
       "lead_time": {
         "pl": "wdrożenie od 3 tyg.",
-        "en": "from 3 weeks"
+        "en": "implementation from 3 weeks"
       },
       "desc": {
         "pl": "Inteligentny voicebot do obsługi infolinii, umawiania wizyt i przeprowadzania ankiet telefonicznych.",
@@ -215,7 +215,7 @@
       },
       "lead_time": {
         "pl": "wdrożenie 1–2 tyg.",
-        "en": "1–2 weeks"
+        "en": "implementation in 1–2 weeks"
       },
       "desc": {
         "pl": "System automatycznego przetwarzania dokumentów z OCR i ekstrakcją danych do Twojego systemu ERP.",
@@ -238,7 +238,7 @@
       "from_price": 15000,
       "lead_time": {
         "pl": "wdrożenie 3–5 dni",
-        "en": "3–5 days"
+        "en": "implementation in 3–5 days"
       },
       "desc": {
         "pl": "Platforma e-learningowa z kursami AI dla pracowników, dostosowana do poziomu zaawansowania uczestników.",
