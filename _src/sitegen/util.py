@@ -81,6 +81,97 @@ def minify_css(css):
     return css.strip()
 
 
+# ---------------------------------------------------------------------------- CSS purge
+_FUNC_PSEUDO_RE = re.compile(r":(?:not|is|where|has)\((?:[^()]|\([^()]*\))*\)")
+_ATTR_SEL_RE = re.compile(r"\[[^\]]*\]")
+_CLASS_SEL_RE = re.compile(r"\.(-?[A-Za-z_][\w-]*)")
+_ID_SEL_RE = re.compile(r"#(-?[A-Za-z_][\w-]*)")
+_KEYFRAMES_RE = r"@keyframes {name}\{{(?:[^{{}}]|\{{[^{{}}]*\}})*\}}"
+
+
+def css_blocks(css):
+    """Top-level blocks of minified CSS as (prelude, body) pairs; body is the text inside the outer braces."""
+    out, i, n = [], 0, len(css)
+    while i < n:
+        j = css.find("{", i)
+        if j == -1:
+            break
+        depth, k = 1, j + 1
+        while k < n and depth:
+            if css[k] == "{":
+                depth += 1
+            elif css[k] == "}":
+                depth -= 1
+            k += 1
+        out.append((css[i:j], css[j + 1:k - 1]))
+        i = k
+    return out
+
+
+def css_selectors(prelude):
+    """Split a selector list on top-level commas (commas inside :is(), :not() or [attr] stay)."""
+    parts, depth, cur = [], 0, []
+    for ch in prelude:
+        if ch in "([":
+            depth += 1
+        elif ch in ")]":
+            depth -= 1
+        if ch == "," and depth == 0:
+            parts.append("".join(cur))
+            cur = []
+        else:
+            cur.append(ch)
+    parts.append("".join(cur))
+    return [p for p in parts if p.strip()]
+
+
+def css_class_names(css):
+    """Every class name used in the selectors of a stylesheet."""
+    names = set()
+    for prelude, body in css_blocks(css):
+        p = prelude.strip()
+        if p.startswith(("@media", "@supports", "@container", "@layer")):
+            names |= css_class_names(body)
+        elif not p.startswith("@"):
+            names.update(_CLASS_SEL_RE.findall(_ATTR_SEL_RE.sub("", p)))
+    return names
+
+
+def purge_css(css, classes, ids):
+    """Keep only the rules that can match: every class and id a selector requires must be in the given sets.
+
+    Conservative by design: classes inside :not()/:is()/:where()/:has() and attribute selectors are never
+    required, element names are never checked, @font-face and other at-rules are kept, @keyframes are kept when
+    a surviving rule still uses them. A selector list keeps only its matching selectors.
+    """
+    def walk(text):
+        out = []
+        for prelude, body in css_blocks(text):
+            p = prelude.strip()
+            if p.startswith(("@media", "@supports", "@container", "@layer")):
+                inner = walk(body)
+                if inner:
+                    out.append(f"{p}{{{inner}}}")
+            elif p.startswith("@"):
+                out.append(f"{p}{{{body}}}")
+            else:
+                kept = []
+                for selector in css_selectors(p):
+                    bare = _ATTR_SEL_RE.sub("", _FUNC_PSEUDO_RE.sub("", selector))
+                    if set(_CLASS_SEL_RE.findall(bare)) <= classes and set(_ID_SEL_RE.findall(bare)) <= ids:
+                        kept.append(selector)
+                if kept:
+                    out.append(f"{','.join(kept)}{{{body}}}")
+        return "".join(out)
+
+    result = walk(css)
+    for name in set(re.findall(r"@keyframes ([\w-]+)", result)):
+        block = re.compile(_KEYFRAMES_RE.format(name=re.escape(name)))
+        if not re.search(r"animation(?:-name)?:[^;}]*\b" + re.escape(name) + r"\b", block.sub("", result)):
+            result = block.sub("", result)
+    return result
+
+
 def minify_js(js):
     """Conservative JS minifier: strips /* */ comments, indentation and blank lines; line breaks are kept."""
     js = re.sub(r"/\*.*?\*/", "", js, flags=re.S)

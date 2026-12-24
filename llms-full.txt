@@ -828,9 +828,298 @@ Nie – zgodnie z naszą [informacją RODO](https://dialogai.pl/rodo/) dane nie 
 URL: https://dialogai.pl/voiceboty-ai/
 Aktualizacja: 2026-12-24
 
-Voicebot AI odbiera i wykonuje połączenia po polsku: infolinia, umawianie i potwierdzanie wizyt, ankiety. Integracje z PBX i CRM. Od 3 000 PLN miesięcznie.
+Voicebot AI to system głosowy, który odbiera i wykonuje połączenia telefoniczne po polsku: prowadzi infolinię, umawia i potwierdza wizyty, przeprowadza ankiety i przypomina o płatnościach. DialogAI projektuje i wdraża voiceboty z myślą o firmach, do których klienci często dzwonią – m.in. klinikach, gabinetach, serwisach samochodowych i call center. Abonament zaczyna się od 3 000 PLN miesięcznie, jednorazowa opłata wdrożeniowa – od 25 000 PLN, a wdrożenie trwa od 3 tygodni.
 
-[W PRZYGOTOWANIU]
+- abonament od 3 000 PLN miesięcznie
+- opłata wdrożeniowa od 25 000 PLN
+- wdrożenie od 3 tygodni
+- połączenia przychodzące i wychodzące
+
+### Co to jest voicebot AI i jak działa?
+
+Voicebot AI – nazywany też agentem głosowym AI albo asystentem telefonicznym AI – to oprogramowanie, które samodzielnie prowadzi rozmowy telefoniczne: odbiera połączenia przychodzące i wykonuje wychodzące. Voiceboty DialogAI wykorzystują rozpoznawanie mowy (ASR) i syntezę mowy (TTS) dostosowane do języka polskiego.
+
+W uproszczeniu każda wymiana zdań w takiej rozmowie składa się z trzech kroków:
+
+1. **Rozpoznawanie mowy (ASR)** – system zamienia wypowiedź rozmówcy na tekst.
+2. **Rozpoznawanie intencji** – system ustala, w jakiej sprawie dzwoni rozmówca, i wybiera kolejny krok: odpowiedź, pytanie uzupełniające, działanie w systemie (np. rezerwację terminu) albo przekazanie rozmowy konsultantowi.
+3. **Synteza mowy (TTS)** – system wypowiada odpowiedź naturalnie brzmiącym głosem.
+
+Od klasycznej infolinii IVR („wybierz 1, aby…”) voicebot AI różni się tym, że rozmówca mówi własnymi słowami, zamiast przechodzić przez kolejne poziomy menu. Rozmowa toczy się według scenariusza, który wyznacza jej cel i kolejne kroki, a sztuczna inteligencja rozumie swobodne wypowiedzi i formułuje odpowiedzi.
+
+Możliwości
+
+### Co potrafi voicebot AI?
+
+Najważniejsze funkcje voicebotów DialogAI. Zakres zależy od pakietu.
+
+-
+
+#### Naturalnie brzmiący głos
+
+Voicebot mówi płynną, naturalnie brzmiącą polszczyzną (synteza mowy, TTS). Pakiet Enterprise obejmuje dedykowany głos lub klonowanie głosu marki.
+
+-
+
+#### Rozumienie swobodnej mowy
+
+Voicebot rozpoznaje intencję rozmówcy, prowadzi wielowątkowe rozmowy i dobiera kolejny krok na podstawie kontekstu.
+
+-
+
+#### Scenariusze rozmów
+
+Rozmowy przebiegają według elastycznych scenariuszy z odpowiedziami generowanymi przez AI. Pakiet Professional obejmuje też wybór opcji klawiszami telefonu (DTMF).
+
+-
+
+#### Przekazanie rozmowy konsultantowi
+
+Voicebot odpowiada na najczęstsze pytania, a złożone sprawy przekierowuje do konsultanta.
+
+-
+
+#### Wiele rozmów jednocześnie
+
+Voicebot prowadzi wiele rozmów naraz: do 10 jednoczesnych rozmów w pakiecie Starter i do 50 w pakiecie Professional.
+
+-
+
+#### Nagrania i transkrypcje
+
+Rozmowy są nagrywane i automatycznie transkrybowane. Transkrypcje można uzupełnić analizą sentymentu, czyli oceną wydźwięku wypowiedzi rozmówcy.
+
+### Do czego firmy używają voicebota AI?
+
+Voicebot AI służy do automatyzacji infolinii: przejmuje powtarzalne rozmowy telefoniczne – takie, które da się opisać scenariuszem. Voicebot DialogAI może obsługiwać m.in. następujące sprawy:
+
+- **Infolinia:**  Odpowiada na najczęstsze pytania, a złożone sprawy przekierowuje do konsultanta.
+- **Umawianie wizyt:**  Sprawdza dostępność w kalendarzu, rezerwuje termin i wysyła SMS z potwierdzeniem.
+- **Potwierdzanie wizyt:**  Dzwoni przed wizytą i daje możliwość jej przełożenia.
+- **Reklamacje i zgłoszenia serwisowe:**  Obsługuje połączenia dotyczące reklamacji i zgłoszeń serwisowych.
+- **Zamówienia i przesyłki:**  Odpowiada na pytania o zamówienie i status przesyłki.
+- **Przypomnienia o płatnościach:**  Dzwoni z przypomnieniem o płatności (tzw. windykacja miękka).
+- **Ankiety telefoniczne:**  Prowadzi badania satysfakcji i NPS (wskaźnik rekomendacji), zbiera opinie po wizycie lub zakupie.
+- **Kampanie wychodzące:**  Automatycznie dzwoni do bazy klientów ze spersonalizowanym przekazem (pakiet Professional).
+
+#### Dla jakich firm jest voicebot AI?
+
+Voicebot do obsługi infolinii, umawiania wizyt i ankiet telefonicznych (VoiceAssist) jest przeznaczony m.in. dla klinik medycznych, gabinetów stomatologicznych, serwisów samochodowych, firm ubezpieczeniowych, call center i firm windykacyjnych. Warto go rozważyć zwłaszcza wtedy, gdy ponad 30% połączeń pozostaje nieodebranych albo czas oczekiwania na linii przekracza 2 minuty.
+
+Jedno z zastosowań opisujemy na osobnej stronie: [voicebot do umawiania i potwierdzania wizyt](https://dialogai.pl/voiceboty-ai/umawianie-wizyt/).
+
+### Z czym łączymy voicebota AI?
+
+Żeby odbierać połączenia, voicebot AI musi być podłączony do telefonii: centrali PBX albo operatora VoIP. Żeby załatwić sprawę do końca, potrzebuje też dostępu do systemów, z których korzysta Twoja firma – kalendarza, CRM czy systemu zgłoszeń.
+
+Voicebota łączymy m.in. z centralami telefonicznymi, operatorami VoIP, systemami rezerwacji i CRM, systemami zgłoszeń oraz bramkami SMS. To lista możliwych integracji – ich zakres w konkretnym wdrożeniu ustalamy na etapie analizy.
+
+Korzystasz z innej centrali lub innego systemu? Możliwość połączenia sprawdzimy podczas bezpłatnej konsultacji.
+
+#### Systemy, z którymi łączymy voicebota
+
+Centrale telefoniczne (PBX)
+
+- Asterisk
+- FreePBX
+- 3CX
+- Avaya
+
+Operatorzy VoIP
+
+- Twilio
+- Vonage
+
+Systemy rezerwacji
+
+- Calendly
+- Booksy
+- Moment.pl
+- własny system firmy
+
+Systemy CRM
+
+- Salesforce
+- HubSpot
+- Pipedrive
+
+Systemy zgłoszeń
+
+- Freshdesk
+- Zendesk
+
+Bramki SMS
+
+- SMSAPI
+- SMSPlanet
+
+### Porozmawiaj z asystentem głosowym na tej stronie
+
+Asystent głosowy AI na tej stronie to działający przykład rozmowy głosowej z AI – tyle że prowadzonej w przeglądarce, a nie przez telefon. Kliknij przycisk i zadaj pytanie na głos; przeglądarka może poprosić o dostęp do mikrofonu.
+
+Cennik
+
+### Ile kosztuje voicebot AI?
+
+Cena voicebota AI składa się z jednorazowej opłaty wdrożeniowej i miesięcznego abonamentu: od 25 000 PLN za wdrożenie i od 3 000 PLN miesięcznie. Do wyboru są trzy pakiety VoiceAssist.
+
+#### VoiceAssist Starter
+
+Umawianie wizyt, FAQ, przekierowania.
+
+3 000 PLN / miesiąc
+
+Wdrożenie: 25 000 PLN
+
+- Do 20 scenariuszy
+- Do 10 jednoczesnych rozmów
+- Naturalny głos AI
+- Nagrania + transkrypcje
+- SLA 99,0% · e-mail 24 h
+
+[Umów konsultację]
+
+#### VoiceAssist Professional
+
+Infolinia + CRM + kampanie wychodzące.
+
+6 000 PLN / miesiąc
+
+Wdrożenie: 55 000 PLN
+
+- Do 100 scenariuszy
+- Do 50 jednoczesnych rozmów
+- Kampanie wychodzące + DTMF
+- Testy A/B skuteczności
+- SLA 99,5% · telefon 4 h
+
+[Umów konsultację]
+
+#### VoiceAssist Enterprise
+
+Klonowanie głosu marki, on-premise.
+
+od 12 000 PLN / miesiąc
+
+Wdrożenie: od 120 000 PLN
+
+- Nieograniczone scenariusze
+- Dedykowany głos (TTS) / klonowanie głosu
+- Dedykowana instancja
+- Szyfrowanie, audyt, PCI DSS
+- SLA 99,9% · opiekun 24/7
+
+[Umów konsultację]
+
+Pakiety różnią się liczbą scenariuszy i jednoczesnych rozmów, zakresem funkcji i poziomem SLA. Pełne porównanie znajdziesz w [cenniku voicebotów AI](https://dialogai.pl/cennik/#voiceboty).
+
+### Jak przebiega wdrożenie voicebota AI i ile trwa?
+
+Wdrożenie voicebota AI trwa od 3 tygodni. Termin zależy od zakresu projektu i liczby integracji, a harmonogram powstaje na etapie analizy.
+
+Każdy projekt prowadzimy w sześciu etapach – od bezpłatnej konsultacji po stałe wsparcie.
+
+#### Co przygotować przed wdrożeniem voicebota?
+
+- Listę spraw, w których klienci dzwonią najczęściej – to punkt wyjścia do scenariuszy rozmów.
+- Informację, z jakiej centrali telefonicznej lub jakiego operatora VoIP korzystasz.
+- Dostęp do kalendarza, CRM lub systemu zgłoszeń, z którymi voicebot ma współpracować.
+- Zasady przekazywania rozmów konsultantom: kiedy, do kogo i w jakich godzinach.
+- Treść powitania z informacją o AI i o nagrywaniu rozmowy.
+
+1.
+
+#### Konsultacja
+
+Bezpłatne spotkanie, analiza potrzeb i możliwości.
+
+2.
+
+#### Analiza
+
+Specyfikacja, projekt UX/UI, harmonogram.
+
+3.
+
+#### Prototyp
+
+Proof of Concept z testami na danych.
+
+4.
+
+#### Wdrożenie
+
+Iteracyjne wdrożenie z testami i szkoleniem.
+
+5.
+
+#### Testy
+
+Testy akceptacyjne i dokumentacja.
+
+6.
+
+#### Wsparcie
+
+Ciągłe wsparcie, monitoring i rozwój.
+
+### Co z nagrywaniem rozmów, RODO i informacją, że rozmawia AI?
+
+Voicebot AI przetwarza głos i dane rozmówców, dlatego zasady warto ustalić przed pierwszym połączeniem. Najważniejsze kwestie:
+
+- **Informacja o AI.** Zgodnie z art. 50 unijnego aktu o sztucznej inteligencji (AI Act) osoba, która rozmawia z systemem AI, powinna zostać o tym poinformowana. Voicebot powinien więc na początku rozmowy przedstawić się jako automatyczny asystent. Warto też od razu powiedzieć rozmówcy, jak połączyć się z konsultantem.
+- **Nagrywanie.** Rozmowy z voicebotem są nagrywane i transkrybowane. Rozmówca powinien usłyszeć o tym na początku połączenia i móc się dowiedzieć, kto i w jakim celu przetwarza jego dane.
+- **Role według RODO.** Administratorem danych rozmówców jest co do zasady Twoja firma. Zgodnie z [naszą informacją RODO](https://dialogai.pl/rodo/) DialogAI przetwarza te dane w imieniu klienta jako podmiot przetwarzający, na podstawie umowy powierzenia przetwarzania danych.
+- **Serwery i trenowanie modeli.** Zgodnie z naszą informacją RODO dane są przechowywane na serwerach w UE/EOG i nie są wykorzystywane do trenowania modeli AI bez wyraźnej zgody klienta. Pakiet VoiceAssist Enterprise przewiduje dedykowaną instancję lub wdrożenie on-premise, czyli we własnej infrastrukturze firmy.
+- **Połączenia wychodzące.** Połączenia marketingowe wymagają uprzedniej zgody osoby, do której dzwoni voicebot (Prawo komunikacji elektronicznej).
+- **Dane o zdrowiu.** W placówkach medycznych rozmowa może dotyczyć zdrowia, a takie dane RODO chroni szczególnie. Voicebot powinien więc zbierać tylko informacje niezbędne do załatwienia sprawy, np. umówienia wizyty.
+
+To informacje ogólne, a nie porada prawna – treść komunikatów i dokumentów warto skonsultować z prawnikiem lub inspektorem ochrony danych.
+
+### Kiedy voicebot AI nie jest dobrym rozwiązaniem?
+
+Voicebot AI sprawdza się w powtarzalnych rozmowach, które da się opisać scenariuszem. Nie będzie dobrym wyborem, gdy:
+
+- **dzwoni niewiele osób** – jeśli zespół odbiera połączenia na bieżąco, opłata wdrożeniowa i abonament mogą się nie zwrócić;
+- **każda rozmowa jest inna** – negocjacje, trudne reklamacje i sprawy wymagające empatii lepiej poprowadzi człowiek, a voicebot może je najwyżej rozpoznać i przekazać konsultantowi;
+- **nie ma na czym oprzeć rozmowy** – bez aktualnego kalendarza w systemie, ustalonych odpowiedzi i jasnych procedur voicebot nie załatwi sprawy;
+- **systemów nie da się połączyć** – jeśli kalendarz lub CRM nie udostępnia integracji, voicebot nie zarezerwuje terminu samodzielnie;
+- **w grę wchodzą sytuacje nagłe** – zgłoszenia dotyczące zagrożenia zdrowia lub życia powinny od razu trafiać do człowieka;
+- **chcesz dzwonić z ofertą bez zgody odbiorców** – takiej kampanii nie należy uruchamiać niezależnie od technologii.
+
+Jeśli Twoi klienci wolą pisać niż dzwonić, lepszym początkiem może być [chatbot AI](https://dialogai.pl/chatboty-ai/). Nie masz pewności, czy voicebot pasuje do Twojej firmy? Podczas bezpłatnej konsultacji przeanalizujemy Twoje potrzeby i możliwości.
+
+[Umów bezpłatną konsultację]
+
+## Najczęstsze pytania o voiceboty AI
+
+### Ile kosztuje voicebot AI?
+
+Voicebot AI w pakiecie VoiceAssist Starter kosztuje 3 000 PLN miesięcznie, a jego wdrożenie 25 000 PLN. Pakiet VoiceAssist Professional to 6 000 PLN miesięcznie i 55 000 PLN za wdrożenie, a VoiceAssist Enterprise – od 12 000 PLN miesięcznie i od 120 000 PLN za wdrożenie. Zakres pakietów porównuje [cennik voicebotów AI](https://dialogai.pl/cennik/#voiceboty).
+
+### Ile trwa wdrożenie voicebota AI?
+
+Wdrożenie voicebota AI trwa od 3 tygodni. Termin zależy od zakresu projektu i liczby integracji – na przykład z centralą telefoniczną, kalendarzem czy systemem CRM. Harmonogram ustalamy na etapie analizy, po bezpłatnej konsultacji.
+
+### Czym voicebot AI różni się od infolinii IVR?
+
+Voicebot AI rozumie swobodne wypowiedzi, a klasyczny system IVR prowadzi rozmówcę przez menu wybierane klawiszami („wybierz 1, aby…”). Rozmówca mówi voicebotowi własnymi słowami, w jakiej sprawie dzwoni, a system rozpoznaje intencję i prowadzi rozmowę według scenariusza. Wybór opcji klawiszami telefonu (DTMF) pozostaje uzupełnieniem – w cenniku jest elementem pakietu VoiceAssist Professional.
+
+### Czy voicebot może sam dzwonić do klientów?
+
+Tak, voicebot obsługuje połączenia przychodzące i wychodzące. Może dzwonić przed wizytą, aby ją potwierdzić lub przełożyć, przypominać o płatnościach i prowadzić ankiety telefoniczne. Kampanie wychodzące są w cenniku elementem pakietu VoiceAssist Professional, a połączenia marketingowe wymagają uprzedniej zgody osoby, do której voicebot dzwoni (Prawo komunikacji elektronicznej).
+
+### Co się dzieje, gdy voicebot nie potrafi pomóc rozmówcy?
+
+Voicebot przekierowuje złożone sprawy do konsultanta. Sam odpowiada na najczęstsze pytania i załatwia powtarzalne sprawy, a zasady przekazywania rozmów – kiedy i do kogo – zapisuje się w scenariuszu. Warto też z góry ustalić, co voicebot ma zrobić, gdy konsultanci są niedostępni.
+
+### Czy rozmowy z voicebotem są nagrywane?
+
+Tak, rozmowy z voicebotem są nagrywane i automatycznie transkrybowane. Rozmówca powinien usłyszeć o nagrywaniu na początku połączenia – razem z informacją, że rozmawia z systemem AI, o której mówi art. 50 unijnego aktu o sztucznej inteligencji (AI Act). Zasady przetwarzania danych w usługach DialogAI opisuje [informacja RODO](https://dialogai.pl/rodo/).
+
+### Z jakimi centralami telefonicznymi i systemami łączycie voicebota?
+
+Voicebota łączymy m.in. z centralami PBX (Asterisk, FreePBX, 3CX, Avaya) i operatorami VoIP (Twilio, Vonage). Może też współpracować z systemami rezerwacji (Calendly, Booksy, Moment.pl lub własny system firmy), systemami CRM (Salesforce, HubSpot, Pipedrive), systemami zgłoszeń (Freshdesk, Zendesk) i bramkami SMS (SMSAPI, SMSPlanet). Zakres integracji ustalamy dla każdego wdrożenia na etapie analizy.
 
 ---
 
@@ -1153,11 +1442,333 @@ Zacznij od jednego procesu, który jest częsty, powtarzalny i ma jasne zasady �
 URL: https://dialogai.pl/szkolenia-ai/
 Aktualizacja: 2026-12-24
 
-Szkolenia AI dla firm: prompt engineering, AI w marketingu, obsłudze klienta i HR, strategia AI, warsztaty techniczne. Stacjonarnie, online lub hybrydowo.
+DialogAI prowadzi szkolenia AI dla firm: dziewięć programów dla zarządów, menedżerów oraz zespołów marketingu, sprzedaży, obsługi klienta, HR i IT – od jednodniowego wprowadzenia do AI w biznesie po pięciodniowy program AI Academy. Szkolenie trwa od 1 do 5 dni i kosztuje od 5 000 do 25 000 PLN, zależnie od programu. Zajęcia prowadzimy u klienta, online na żywo lub hybrydowo.
 
-[W PRZYGOTOWANIU]
+- 9 programów szkoleń
+- od 1 do 5 dni
+- od 5 000 PLN
+- u klienta, online lub hybrydowo
 
-### AI Academy – platforma e-learningowa
+Szkolenia online 25% taniej – ucz się z dowolnego miejsca
+
+9 programów
+
+### Jakie szkolenia AI prowadzi DialogAI i ile kosztują?
+
+Sześć szkoleń jednodniowych, dwa dwudniowe warsztaty i pięciodniowy program AI Academy. Uczymy przede wszystkim praktycznego zastosowania AI w codziennej pracy.
+
+| Szkolenie | Czas trwania | Dla kogo | Grupa | Cena |
+|---|---|---|---|---|
+| Wprowadzenie do AI w biznesie | 1 dzień (8 h) | Kadra zarządzająca, menedżerowie | do 15 osób | 5 000 PLN netto |
+| Prompt Engineering | 1 dzień (8 h) | Marketing, sprzedaż, biuro | do 12 osób | 6 000 PLN netto |
+| Strategia AI dla firmy | 1 dzień (8 h) | Zarząd, dyrektorzy | do 8 osób | 8 000 PLN netto |
+| AI w marketingu i sprzedaży | 1 dzień (8 h) | Marketing, e-commerce | do 12 osób | 6 000 PLN netto |
+| AI w obsłudze klienta | 1 dzień (8 h) | Obsługa klienta, contact center | do 12 osób | 6 000 PLN netto |
+| AI dla działów HR | 1 dzień (8 h) | HR, rekrutacja, L&D | do 12 osób | 6 000 PLN netto |
+| Budowanie chatbotów – warsztat | 2 dni (16 h) | Zespoły IT, kierownicy projektów | do 10 osób | 12 000 PLN netto |
+| Automatyzacja procesów z AI | 2 dni (16 h) | Operacje, IT | do 10 osób | 12 000 PLN netto |
+| AI Academy – certyfikat | 5 dni (40 h) | Pełna ścieżka | do 12 osób | 25 000 PLN netto |
+
+Szkolenia online są o 25% tańsze. Ceny szkoleń i pozostałych usług zestawia [cennik DialogAI](https://dialogai.pl/cennik/#szkolenia).
+
+#### Które szkolenie AI wybrać?
+
+Szkolenie AI dla zarządu wygląda inaczej niż szkolenie AI dla pracowników marketingu czy warsztaty AI dla programistów. Wybór zależy od tego, kto ma się szkolić:
+
+- **zarząd i menedżerowie** – [Wprowadzenie do AI w biznesie] jako przegląd możliwości AI albo [Strategia AI dla firmy], gdy potrzebny jest plan wdrożeń i budżet;
+- **zespoły, które mają na co dzień pracować z narzędziami AI** – szkolenie [Prompt Engineering] albo program dla konkretnego działu: [AI w marketingu i sprzedaży], [AI w obsłudze klienta], [AI dla działów HR];
+- **zespoły IT i operacyjne** – dwudniowe warsztaty: [Budowanie chatbotów] lub [Automatyzacja procesów z AI];
+- **zespół złożony z osób z różnych działów** – pięciodniowy program [AI Academy – certyfikat], czyli pełna ścieżka od podstaw po strategię.
+
+Szkolenie jednodniowe
+
+#### Wprowadzenie do AI w biznesie
+
+**Dla kogo:** kadra zarządzająca, menedżerowie, dyrektorzy i właściciele firm – osoby, które decydują o inwestycjach w technologię.
+
+**Czego się nauczysz:**
+
+- jak działa AI – przystępnie, bez technicznego żargonu;
+- jakie są globalne trendy AI;
+- jakie narzędzia AI są dostępne na rynku (ChatGPT, Claude, Gemini, Copilot) i które wybrać w jakiej sytuacji;
+- jak wskazać obszary firmy o największym potencjale wdrożenia AI;
+- co się sprawdza, a co nie – na przykładach zastosowań AI w biznesie;
+- jak liczyć ROI z inwestycji w AI – wskaźniki i metody;
+- jak przygotować uzasadnienie biznesowe dla zarządu.
+
+**Efekt:** uczestnicy opracowują wstępną mapę możliwości AI dla swojej organizacji, listę priorytetowych wdrożeń oraz pierwsze szacunki kosztów i korzyści.
+
+**1 dzień (8 h) · do 15 osób · 5 000 PLN**
+
+[Zapytaj o termin]
+
+Szkolenie jednodniowe
+
+#### Prompt Engineering
+
+**Dla kogo:** pracownicy marketingu, sprzedaży i administracji oraz analitycy – wszyscy, którzy chcą skutecznie korzystać z modeli AI w codziennej pracy.
+
+**Czego się nauczysz:**
+
+- technik chain-of-thought i tree-of-thought – prowadzenia modelu przez logiczne rozumowanie;
+- technik few-shot i zero-shot learning – pisania poleceń z przykładami i bez przykładów;
+- budowania złożonych, wieloetapowych promptów;
+- tworzenia promptów systemowych dla zespołu – wspólnego standardu jakości;
+- ograniczania halucynacji, czyli odpowiedzi zmyślanych przez model;
+- automatyzacji powtarzalnych zadań za pomocą promptów;
+- integracji z API – automatycznego przetwarzania danych.
+
+**Efekt:** każdy uczestnik tworzy bibliotekę promptów gotową do użycia we własnej pracy. Warsztaty praktyczne zajmują 70% czasu szkolenia – pracujemy na żywo z aktualnymi modelami GPT i Claude.
+
+**1 dzień (8 h) · do 12 osób · 6 000 PLN**
+
+[Zapytaj o termin]
+
+Szkolenie jednodniowe
+
+#### Strategia AI dla firmy
+
+**Dla kogo:** członkowie zarządu, dyrektorzy i kierownicy działów – osoby odpowiedzialne za transformację cyfrową i strategię firmy.
+
+**Czego się nauczysz:**
+
+- audytu dojrzałości AI w organizacji – gdzie firma jest dziś i dokąd zmierza;
+- budowania planu wdrożeń AI na 6–18 miesięcy;
+- szacowania budżetu i zasobów – ile naprawdę kosztuje AI;
+- zarządzania zmianą i oporem pracowników wobec AI;
+- budowania zespołu AI – kiedy własne kompetencje, a kiedy outsourcing;
+- aspektów prawnych i etycznych AI (RODO, AI Act, odpowiedzialność);
+- określania KPI i mierzenia efektów wdrożeń AI;
+- analizy konkurencji pod kątem wykorzystania AI.
+
+**Efekt:** uczestnicy opracowują strategię AI dla swojej firmy – plan wdrożeń, budżet, priorytety i plan komunikacji.
+
+**1 dzień (8 h) · do 8 osób · 8 000 PLN**
+
+[Zapytaj o termin]
+
+Szkolenie jednodniowe
+
+#### AI w marketingu i sprzedaży
+
+**Dla kogo:** specjaliści ds. marketingu, menedżerowie e-commerce, handlowcy, twórcy treści i osoby prowadzące media społecznościowe.
+
+**Czego się nauczysz:**
+
+- generowania treści marketingowych: postów, artykułów, opisów produktów i newsletterów;
+- personalizacji komunikacji na dużą skalę – segmentacji i targetowania;
+- automatyzacji kampanii reklamowych – Google Ads i Meta Ads z AI;
+- analizy sentymentu i monitoringu marki w mediach społecznościowych;
+- tworzenia person klientów z pomocą AI;
+- optymalizacji lejka sprzedażowego – od budowania świadomości marki do konwersji;
+- [kwalifikacji leadów przez chatbota](https://dialogai.pl/chatboty-ai/kwalifikacja-leadow/) – automatycznej oceny leadów (scoringu).
+
+**Efekt:** każdy uczestnik tworzy własną kampanię marketingową z użyciem narzędzi AI.
+
+**1 dzień (8 h) · do 12 osób · 6 000 PLN**
+
+[Zapytaj o termin]
+
+Szkolenie jednodniowe
+
+#### AI w obsłudze klienta
+
+**Dla kogo:** kierownicy obsługi klienta i contact center, specjaliści ds. doświadczeń klienta (CX) oraz osoby kierujące zespołami wsparcia.
+
+**Czego się nauczysz:**
+
+- projektowania rozmów [chatbota AI](https://dialogai.pl/chatboty-ai/) – przebiegu, tonu wypowiedzi, scenariuszy;
+- budowania bazy wiedzy dla AI: FAQ, regulaminów, procedur, katalogów;
+- automatyzacji odpowiedzi na najczęstsze pytania;
+- analizy sentymentu rozmów w czasie rzeczywistym;
+- integracji chatbota z systemami zgłoszeń (Zendesk, Freshdesk);
+- mierzenia skuteczności AI w obsłudze wskaźnikami CSAT, FCR i AHT;
+- przekazywania rozmowy konsultantowi – kiedy i jak.
+
+**Efekt:** uczestnicy projektują pełną ścieżkę obsługi klienta z AI – od pierwszego kontaktu, przez rozwiązanie problemu, po działania następcze.
+
+**1 dzień (8 h) · do 12 osób · 6 000 PLN**
+
+[Zapytaj o termin]
+
+Szkolenie jednodniowe
+
+#### AI dla działów HR
+
+**Dla kogo:** menedżerowie i kierownicy działów HR, rekruterzy, specjaliści ds. rozwoju pracowników oraz HR business partnerzy.
+
+**Czego się nauczysz:**
+
+- wykorzystania AI w rekrutacji: wstępnej selekcji CV, chatbota rekrutacyjnego, dopasowywania kandydatów;
+- automatyzacji wdrażania nowych pracowników (onboardingu) – list kontrolnych, materiałów, dostępów;
+- zastosowania [chatbotów HR](https://dialogai.pl/chatboty-ai/helpdesk-it-hr/), które odpowiadają na pytania pracowników o urlopy, benefity i regulaminy;
+- analizy zaangażowania i przewidywania odejść pracowników;
+- personalizacji ścieżek rozwoju z pomocą AI – indywidualnych planów szkoleń;
+- automatyzacji dokumentacji kadrowej: umów, aneksów, zaświadczeń;
+- aspektów prawnych AI w HR (RODO, dyskryminacja algorytmiczna, przejrzystość).
+
+**Efekt:** uczestnicy wskazują 3–5 procesów HR, które można zautomatyzować w pierwszej kolejności, i przygotowują plan wdrożenia AI w swoim dziale.
+
+**1 dzień (8 h) · do 12 osób · 6 000 PLN**
+
+[Zapytaj o termin]
+
+Warsztat dwudniowy
+
+#### Budowanie chatbotów – warsztat
+
+**Dla kogo:** programiści, analitycy techniczni, inżynierowie DevOps i techniczni kierownicy projektów – osoby z podstawową znajomością Pythona.
+
+**Czego się nauczysz:**
+
+- architektury chatbotów opartych na dużych modelach językowych (LLM) – od projektu do wdrożenia;
+- praktycznej pracy z LangChain i LlamaIndex;
+- implementacji RAG (Retrieval-Augmented Generation) – chatbota, który korzysta z własnych danych;
+- budowania baz wektorowych (Pinecone, ChromaDB);
+- tworzenia agentów AI z dostępem do narzędzi i API;
+- testowania i ewaluacji chatbotów – metryk, benchmarków, przypadków brzegowych;
+- wdrożenia produkcyjnego i monitoringu (Docker, CI/CD);
+- zasad bezpieczeństwa i optymalizacji kosztów API.
+
+**Efekt:** każdy uczestnik buduje od zera działającego chatbota z RAG i integracjami.
+
+**Wymagania:** podstawowa znajomość Pythona, laptop z dostępem do internetu oraz konto OpenAI lub Anthropic (klucze API udostępniamy podczas szkolenia).
+
+**2 dni (16 h) · do 10 osób · 12 000 PLN**
+
+[Zapytaj o termin]
+
+Warsztat dwudniowy
+
+#### Automatyzacja procesów z AI
+
+**Dla kogo:** specjaliści ds. operacji, analitycy procesów, dyrektorzy operacyjni i zespoły IT odpowiedzialne za automatyzację. To praktyczny warsztat łączący RPA (zrobotyzowaną automatyzację procesów) z AI.
+
+**Czego się nauczysz:**
+
+- mapowania procesów – wyboru tych, które warto automatyzować;
+- OCR i ekstrakcji danych z dokumentów: faktur, umów, formularzy;
+- [automatyzacji przetwarzania faktur i umów](https://dialogai.pl/automatyzacja-procesow-ai/przetwarzanie-dokumentow/) – od skanu do systemu ERP;
+- budowania przepływów pracy z decyzjami podejmowanymi przez AI;
+- integracji z systemami ERP (Comarch ERP, SAP, enova365);
+- automatyzacji raportów i paneli analitycznych – Power BI z AI;
+- monitoringu procesów i alertów – wykrywania anomalii;
+- obliczania oszczędności i ROI automatyzacji.
+
+**Efekt:** uczestnicy pracują na realnym procesie ze swojej firmy – automatyzują go podczas szkolenia, liczą ROI i przygotowują plan wdrożenia.
+
+**2 dni (16 h) · do 10 osób · 12 000 PLN**
+
+[Zapytaj o termin]
+
+Program pięciodniowy
+
+#### AI Academy – certyfikat
+
+Najdłuższy i najbardziej intensywny program szkoleniowy DialogAI: pięć dni zajęć łączy kluczowe kompetencje AI – od podstaw, przez prompt engineering, budowanie chatbotów i automatyzację, po strategię. To nie to samo co [platforma e-learningowa AI Academy].
+
+**Dla kogo:** firmy, które chcą kompleksowo zbudować kompetencje AI, i zespoły złożone z osób z różnych działów – zwłaszcza organizacje na początku wdrażania AI.
+
+**Program dzień po dniu:**
+
+- **dzień 1:** podstawy AI i analiza potencjału – wprowadzenie, narzędzia, przykłady zastosowań;
+- **dzień 2:** zaawansowany prompt engineering – techniki, automatyzacja, API;
+- **dzień 3:** AI w praktyce biznesowej – marketing, sprzedaż, obsługa klienta, HR;
+- **dzień 4:** budowanie chatbotów i automatyzacja – warsztat techniczny;
+- **dzień 5:** strategia i egzamin – plan wdrożeń AI, obrona projektu, certyfikat.
+
+**Efekt:** plan wdrożenia AI przygotowany dla własnej organizacji. Program kończy się egzaminem praktycznym i obroną projektu.
+
+**Absolwenci otrzymują:** certyfikat ukończenia, 3 miesiące wsparcia mentorskiego, nagrania wszystkich sesji i materiały cyfrowe oraz indywidualną informację zwrotną od trenera.
+
+**5 dni (40 h) · do 12 osób · 25 000 PLN**
+
+[Zapytaj o termin]
+
+### W jakiej formie odbywają się szkolenia AI?
+
+Szkolenia AI prowadzimy w trzech formach:
+
+- **stacjonarnie** – w siedzibie Twojej firmy;
+- **online** – na żywo przez Zoom lub Teams, z pełną interakcją; w tej formie szkolenia są o 25% tańsze;
+- **hybrydowo** – część uczestników bierze udział na miejscu, a część online.
+
+O termin i formę szkolenia zapytaj przez [formularz kontaktowy].
+
+### Co otrzymują uczestnicy szkolenia?
+
+Każde szkolenie AI obejmuje:
+
+- materiały szkoleniowe w wersji cyfrowej (PDF i nagrania);
+- certyfikat ukończenia dla każdego uczestnika;
+- dostęp do nagrania szkolenia przez 30 dni;
+- godzinną konsultację z trenerem po szkoleniu;
+- szablony promptów i narzędzi omówionych na zajęciach.
+
+### Czym jest AI Academy – platforma e-learningowa?
+
+AI Academy to platforma e-learningowa z kursami AI dla firm, które chcą systematycznie budować kompetencje AI w zespole. Platforma dostosowuje poziom trudności do uczestnika – od początkujących po zaawansowanych – i oferuje ścieżki rozwoju dopasowane do ról: marketing, HR, IT, sprzedaż, zarząd.
+
+Platforma obejmuje:
+
+- kursy wideo w języku polskim;
+- quizy i egzaminy sprawdzające wiedzę po każdym module;
+- projekty praktyczne z wykorzystaniem narzędzi AI;
+- panel menedżera z podglądem postępów zespołu i raportami z ukończonych kursów;
+- dostęp do konsultacji z ekspertem AI.
+
+**Dla kogo:** firmy od 20 pracowników – w tym korporacje z programami rozwoju pracowników i firmy przechodzące transformację cyfrową.
+
+**od 15 000 PLN · wdrożenie 3–5 dni**
+
+Platforma AI Academy a program „AI Academy – certyfikat”
+
+To dwie różne pozycje w ofercie. Platforma to e-learning dla pracowników, a [AI Academy – certyfikat] to pięciodniowe szkolenie z trenerem: 40 godzin zajęć dla grupy do 12 osób w cenie 25 000 PLN.
+
+[Zapytaj o platformę AI Academy]
+
+### Kiedy szkolenie AI nie jest dobrym rozwiązaniem?
+
+Szkolenie uczy ludzi pracy z AI, ale nie zastąpi wdrożenia ani porady prawnej. Rozważ inne rozwiązanie albo inną kolejność działań, gdy:
+
+- **potrzebujesz działającego systemu, a nie nowych umiejętności** – na przykład bota odpowiadającego klientom; wtedy lepszym wyborem jest wdrożenie: [chatbot AI](https://dialogai.pl/chatboty-ai/), [voicebot AI](https://dialogai.pl/voiceboty-ai/) lub [automatyzacja procesów](https://dialogai.pl/automatyzacja-procesow-ai/);
+- **firma nie ustaliła zasad korzystania z AI** – bez jasności, z jakich narzędzi wolno korzystać i jakich danych nie można do nich wprowadzać, trudno stosować w pracy to, czego uczy szkolenie;
+- **zespół nie będzie miał czasu na ćwiczenia po zajęciach** – umiejętności utrwalają się dopiero w codziennej pracy;
+- **jedno szkolenie ma objąć osoby o zupełnie różnych potrzebach** – zarząd oczekuje czego innego niż programiści, dlatego lepiej wybrać osobne programy;
+- **na warsztat techniczny mają trafić osoby, które nie programują** – „Budowanie chatbotów – warsztat” wymaga podstawowej znajomości Pythona;
+- **szukasz opinii prawnej** – część programów obejmuje aspekty prawne AI (m.in. RODO i AI Act), ale szkolenie to nie porada prawna.
+
+Nie masz pewności, co wybrać? Opisz swoją sytuację w [formularzu kontaktowym] – pierwsza konsultacja jest bezpłatna.
+
+## Najczęstsze pytania o szkolenia AI
+
+### Ile kosztuje szkolenie AI dla firmy?
+
+Szkolenie AI w DialogAI kosztuje od 5 000 PLN do 25 000 PLN, zależnie od programu. Szkolenia jednodniowe kosztują od 5 000 PLN do 8 000 PLN, dwudniowe warsztaty – 12 000 PLN, a pięciodniowy program AI Academy – 25 000 PLN. Szkolenia online są o 25% tańsze. Ceny wszystkich programów podaje [cennik szkoleń AI](https://dialogai.pl/cennik/#szkolenia).
+
+### Ile trwa szkolenie AI i ile osób może w nim uczestniczyć?
+
+Szkolenie AI trwa od 1 do 5 dni, a maksymalna wielkość grupy to – zależnie od programu – od 8 do 15 osób. Sześć programów to szkolenia jednodniowe (8 h), dwa to dwudniowe warsztaty (16 h), a program „AI Academy – certyfikat” trwa 5 dni (40 h). Największą grupę, do 15 osób, przewiduje „Wprowadzenie do AI w biznesie”, a najmniejszą, do 8 osób – „Strategia AI dla firmy”.
+
+### Czy szkolenie AI może odbyć się online?
+
+Tak. Szkolenia prowadzimy także online – na żywo przez Zoom lub Teams, z pełną interakcją – i w tej formie są o 25% tańsze. Do wyboru jest też szkolenie stacjonarne w siedzibie Twojej firmy oraz forma hybrydowa, w której część uczestników bierze udział na miejscu, a część online.
+
+### Czy uczestnicy szkolenia AI otrzymują certyfikat?
+
+Tak. Każdy uczestnik otrzymuje certyfikat ukończenia szkolenia. Szkolenie obejmuje też materiały w wersji cyfrowej, dostęp do nagrania przez 30 dni, godzinną konsultację z trenerem po zajęciach oraz szablony promptów i narzędzi omówionych na szkoleniu. Pięciodniowy program „AI Academy – certyfikat” kończy się egzaminem praktycznym i obroną projektu.
+
+### Czym różni się program „AI Academy – certyfikat” od platformy AI Academy?
+
+To dwie różne pozycje w ofercie DialogAI. „AI Academy – certyfikat” to pięciodniowe szkolenie z trenerem (40 h, grupa do 12 osób) w cenie 25 000 PLN. Platforma AI Academy to e-learning z kursami AI dla pracowników, przeznaczony dla firm od 20 pracowników (od 15 000 PLN · wdrożenie 3–5 dni).
+
+### Czy do udziału w szkoleniu AI potrzebna jest wiedza techniczna?
+
+To zależy od programu. „Wprowadzenie do AI w biznesie” wyjaśnia działanie AI przystępnie, bez technicznego żargonu, a szkolenia dla marketingu, sprzedaży, obsługi klienta i HR są przeznaczone dla osób pracujących w tych działach. Podstawowej znajomości Pythona wymaga „Budowanie chatbotów – warsztat” – jego uczestnicy potrzebują też laptopa z dostępem do internetu.
+
+### Jak zamówić szkolenie AI i ustalić termin?
+
+Napisz do nas przez [formularz kontaktowy] albo na adres [kontakt@dialogai.pl](mailto:kontakt@dialogai.pl). Podaj wybrany program, liczbę uczestników i preferowaną formę: stacjonarną, online lub hybrydową. Odpowiemy e-mailem i ustalimy z Tobą termin oraz szczegóły. Wysłanie formularza nie oznacza zawarcia umowy.
 
 ---
 
@@ -1789,9 +2400,209 @@ Chatboty DialogAI obsługują wiele języków: polski, angielski, ukraiński i i
 URL: https://dialogai.pl/voiceboty-ai/umawianie-wizyt/
 Aktualizacja: 2026-12-24
 
-Voicebot AI umawia, potwierdza i przekłada wizyty przez telefon. Dla przychodni, gabinetów stomatologicznych i serwisów samochodowych.
+Voicebot AI do umawiania wizyt to automatyczny asystent telefoniczny: odbiera połączenia, sprawdza wolne terminy w kalendarzu, rezerwuje wizytę i wysyła SMS z potwierdzeniem, a przed wizytą dzwoni, aby ją potwierdzić lub przełożyć. DialogAI oferuje takie rozwiązanie (VoiceAssist) przychodniom, gabinetom stomatologicznym i serwisom samochodowym. Abonament zaczyna się od 3 000 PLN miesięcznie, jednorazowa opłata wdrożeniowa od 25 000 PLN, a wdrożenie trwa od 3 tygodni.
 
-[W PRZYGOTOWANIU]
+- abonament od 3 000 PLN miesięcznie
+- opłata wdrożeniowa od 25 000 PLN
+- wdrożenie od 3 tygodni
+- połączenia przychodzące i wychodzące
+
+Jak to działa
+
+### Jak voicebot umawia wizyty przez telefon?
+
+Voicebot DialogAI do umawiania wizyt (VoiceAssist) korzysta z rozpoznawania mowy (ASR) i naturalnie brzmiącej syntezy mowy (TTS), dostosowanych do języka polskiego.
+
+1.
+
+#### Odbiera połączenie
+
+Voicebot odbiera telefon, rozpoznaje mowę i rozumie prośby wypowiadane zwykłym językiem.
+
+2.
+
+#### Sprawdza wolne terminy
+
+Dzięki integracji z systemem rezerwacji sprawdza dostępność w kalendarzu i uzgadnia z rozmówcą termin.
+
+3.
+
+#### Rezerwuje wizytę i wysyła SMS
+
+Wybrany termin rezerwuje w kalendarzu, a rozmówcy wysyła SMS z potwierdzeniem.
+
+4.
+
+#### Sprawy złożone przekazuje recepcji
+
+Rozmowę, która wykracza poza umówienie wizyty lub proste pytanie, przekierowuje do pracownika.
+
+Przykładowa rozmowa telefoniczna (scenariusz poglądowy)
+
+Dzień dobry, tu rejestracja przychodni. Jestem automatycznym asystentem AI, a rozmowa jest nagrywana. W czym mogę pomóc?
+
+Chciałabym umówić wizytę u internisty w przyszłym tygodniu, po szesnastej.
+
+Sprawdzam kalendarz. Wolne terminy to wtorek o 16:30 i czwartek o 17:15. Który Pani wybiera?
+
+Czwartek o 17:15.
+
+Rezerwuję czwartek, 17:15. Potwierdzenie wyślę SMS-em. Czy mogę pomóc w czymś jeszcze?
+
+Tak, chcę jeszcze zapytać o wyniki badań.
+
+W tej sprawie połączę Panią z pracownikiem rejestracji.
+
+Funkcje
+
+### Co potrafi voicebot do umawiania wizyt?
+
+Voicebot obsługuje połączenia przychodzące i wychodzące. Zakres funkcji ustalamy osobno dla każdej firmy.
+
+-
+
+#### Umawianie wizyt
+
+Sprawdza dostępność w kalendarzu, rezerwuje termin i wysyła SMS z potwierdzeniem.
+
+-
+
+#### Potwierdzanie i przekładanie wizyt
+
+Przed wizytą automatycznie dzwoni, przypomina o terminie i prosi o potwierdzenie. W tej samej rozmowie można przełożyć wizytę.
+
+-
+
+#### Odpowiedzi na najczęstsze pytania
+
+Odpowiada na powtarzalne pytania rozmówców, np. o godziny otwarcia lub dojazd.
+
+-
+
+#### Przekazanie rozmowy pracownikowi
+
+Złożone sprawy przekierowuje do konsultanta – w placówce zwykle do recepcji.
+
+-
+
+#### Wiele rozmów jednocześnie
+
+Prowadzi kilka rozmów naraz, więc odbiera telefon także wtedy, gdy recepcja jest zajęta. Limit jednoczesnych rozmów zależy od [pakietu].
+
+-
+
+#### Nagrania i transkrypcje
+
+Każda rozmowa jest nagrywana i automatycznie transkrybowana – można sprawdzić, co ustalono.
+
+### Z jakimi systemami łączymy voicebota do umawiania wizyt?
+
+Żeby zarezerwować termin, voicebot potrzebuje dostępu do Twojego kalendarza i do telefonii, przez którą odbiera połączenia. Dlatego voicebota DialogAI łączymy m.in. z systemami rezerwacji, bramkami SMS, centralami telefonicznymi i systemami CRM. Lista pokazuje możliwe połączenia – zakres integracji ustalamy podczas analizy przed wdrożeniem.
+
+Twojego systemu nie ma na liście?
+
+Połączenie jest zwykle możliwe, jeśli program do rejestracji udostępnia interfejs (API), przez który voicebot odczyta wolne terminy i zapisze rezerwację. Sprawdzamy to na bezpłatnej konsultacji.
+
+Systemy rezerwacji
+
+- Calendly
+- Booksy
+- Moment.pl
+- własne systemy
+
+SMS
+
+- SMSAPI
+- SMSPlanet
+
+Centrale telefoniczne (PBX)
+
+- Asterisk
+- FreePBX
+- 3CX
+- Avaya
+
+Operatorzy VoIP
+
+- Twilio
+- Vonage
+
+CRM
+
+- Salesforce
+- HubSpot
+- Pipedrive
+
+### Dla kogo jest voicebot do umawiania wizyt?
+
+Voicebot do umawiania wizyt jest przeznaczony dla firm, w których terminy ustala się przez telefon. To przede wszystkim:
+
+- przychodnie i kliniki medyczne – jako automatyczna rejestracja telefoniczna,
+- gabinety stomatologiczne,
+- serwisy samochodowe,
+- inne firmy usługowe, które umawiają klientów na konkretne godziny.
+
+Rozwiązanie ma najwięcej sensu, gdy ponad 30% połączeń pozostaje nieodebranych lub czas oczekiwania na linii przekracza 2 minuty. Inny sygnał: recepcja odbiera telefony kosztem osób czekających na miejscu.
+
+### Ile kosztuje voicebot do umawiania wizyt i ile trwa wdrożenie?
+
+Voicebota do umawiania wizyt DialogAI wycenia według pakietów VoiceAssist – tak jak pozostałe [voiceboty AI dla firm](https://dialogai.pl/voiceboty-ai/). Każdy pakiet to jednorazowa opłata wdrożeniowa i miesięczny abonament.
+
+- **Umawianie wizyt:**  Pakiet VoiceAssist Starter: 3 000 PLN miesięcznie i 25 000 PLN za wdrożenie. Według cennika obejmuje umawianie wizyt, FAQ i przekierowania.
+- **Potwierdzanie wizyt:**  Wymaga połączeń wychodzących. Kampanie wychodzące cennik wymienia w pakiecie VoiceAssist Professional: 6 000 PLN miesięcznie i 55 000 PLN za wdrożenie. Dlatego przed wyceną ustalamy, który pakiet obejmie potrzebny Ci zakres.
+- **Termin:**  Od 3 tygodni. Zależy od zakresu projektu i liczby integracji – ustalamy go po bezpłatnej konsultacji i analizie potrzeb.
+- **Limity pakietów:**  Liczbę scenariuszy i jednoczesnych rozmów w każdym pakiecie podaje [cennik voicebotów AI](https://dialogai.pl/cennik/#voiceboty).
+
+[Umów bezpłatną konsultację]
+
+### Co z RODO, nagrywaniem rozmów i informowaniem o AI?
+
+Voicebot przetwarza dane Twoich pacjentów lub klientów, a Ty pozostajesz administratorem tych danych. Przed uruchomieniem warto ustalić pięć spraw:
+
+- **Informacja o AI.** Rozmówca powinien na początku połączenia usłyszeć, że rozmawia z automatem. Obowiązek informowania o kontakcie z systemem AI przewiduje art. 50 unijnego aktu w sprawie sztucznej inteligencji (AI Act).
+- **Nagrywanie.** Rozmowy z voicebotem są nagrywane i transkrybowane, dlatego o nagrywaniu również trzeba poinformować – najprościej w powitaniu.
+- **Powierzenie danych.** Zgodnie z naszą [informacją RODO](https://dialogai.pl/rodo/) DialogAI przetwarza dane z rozmów w imieniu klienta jako podmiot przetwarzający, na podstawie umowy powierzenia przetwarzania danych i wyłącznie w celu realizacji usługi.
+- **Dane o zdrowiu.** W placówce medycznej rozmowa o wizycie może ujawniać informacje o stanie zdrowia, czyli dane szczególnej kategorii w rozumieniu RODO. Voicebot powinien pytać tylko o to, co potrzebne do rezerwacji.
+- **Połączenia wychodzące.** Przypomnienie powinno dotyczyć wyłącznie umówionej wizyty. Połączenia marketingowe wymagają wcześniejszej zgody odbiorcy – tak stanowi Prawo komunikacji elektronicznej.
+
+To informacje ogólne, nie porada prawna – szczegóły omów z inspektorem ochrony danych lub prawnikiem.
+
+### Kiedy voicebot do umawiania wizyt nie jest dobrym rozwiązaniem?
+
+Voicebot nie w każdej firmie się opłaca. Rozważ inne rozwiązanie, gdy:
+
+- **połączeń jest niewiele** – jeśli recepcja bez trudu odbiera wszystkie telefony, opłata wdrożeniowa i abonament mogą się nie zwrócić;
+- **nie prowadzisz kalendarza w systemie** – przy zapisach w zeszycie lub w programie bez możliwości integracji voicebot nie sprawdzi wolnych terminów;
+- **rozmowa wymaga oceny człowieka** – objawy i pilność wizyty powinien oceniać personel, nie automat;
+- **Twoi klienci wolą pisać niż dzwonić** – wtedy lepszym kanałem może być rezerwacja online lub [chatbot AI na stronie WWW](https://dialogai.pl/chatboty-ai/).
+
+Ograniczenie samej technologii: rozpoznawanie mowy może zawieść przy słabej jakości połączenia lub nietypowych nazwiskach. Dlatego scenariusz powinien potwierdzać kluczowe dane i zostawiać rozmówcy możliwość połączenia z człowiekiem.
+
+## Najczęściej zadawane pytania
+
+### Ile kosztuje voicebot do umawiania wizyt?
+
+W DialogAI pakiet VoiceAssist Starter, który obejmuje umawianie wizyt, kosztuje 3 000 PLN miesięcznie, a jego wdrożenie 25 000 PLN. Pakiet VoiceAssist Professional, w którym cennik wymienia kampanie wychodzące, to 6 000 PLN miesięcznie i 55 000 PLN za wdrożenie. Zakres każdego pakietu pokazuje [cennik voicebotów AI](https://dialogai.pl/cennik/#voiceboty).
+
+### Ile trwa wdrożenie voicebota do rejestracji telefonicznej?
+
+W DialogAI wdrożenie voicebota AI trwa od 3 tygodni. Termin zależy od zakresu projektu i liczby integracji, np. z systemem rezerwacji i centralą telefoniczną – ustalamy go po bezpłatnej konsultacji i analizie potrzeb.
+
+### Z jakimi systemami rezerwacji łączy się voicebot?
+
+Voicebota DialogAI łączymy m.in. z systemami rezerwacji Calendly, Booksy i Moment.pl, a także z własnym systemem rezerwacji firmy. Do wysyłki SMS-ów służą integracje z SMSAPI i SMSPlanet, a po stronie telefonii – z centralami Asterisk, FreePBX, 3CX i Avaya. Zakres integracji ustalamy podczas analizy przed wdrożeniem.
+
+### Czy voicebot zastąpi recepcję?
+
+Nie. Voicebot przejmuje powtarzalne rozmowy – umawianie i potwierdzanie wizyt oraz odpowiedzi na najczęstsze pytania – a złożone sprawy przekierowuje do pracownika. Recepcja nadal obsługuje osoby na miejscu i rozmowy, które wymagają decyzji człowieka.
+
+### Czy trzeba informować pacjentów, że rozmawiają z voicebotem AI?
+
+Tak. Unijny akt w sprawie sztucznej inteligencji (AI Act) w art. 50 przewiduje obowiązek informowania rozmówcy, że ma do czynienia z systemem AI. Najprościej zrobić to w powitaniu, np. „Jestem automatycznym asystentem rejestracji”. Rozmowy z voicebotem są nagrywane, więc o nagrywaniu również trzeba poinformować – najwygodniej w tym samym komunikacie.
+
+### Czy rozmowy z voicebotem są nagrywane?
+
+Tak. Każda rozmowa jest nagrywana i automatycznie transkrybowana, dlatego rozmówcę trzeba o tym poinformować na początku połączenia. Zgodnie z naszą [informacją RODO](https://dialogai.pl/rodo/) DialogAI przetwarza dane z rozmów w imieniu klienta jako podmiot przetwarzający, na podstawie umowy powierzenia przetwarzania danych.
 
 ---
 

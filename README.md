@@ -41,6 +41,9 @@ Ceny wpisuje się tylko w `_src/data/pricing.json` – wszystkie strony, tabele,
 - dane strukturalne JSON-LD (organizacja, usługi, oferty, FAQ, okruszki);
 - `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, `site.webmanifest`, `.well-known/security.txt`,
   plik klucza IndexNow;
+- style i skrypt: każda strona dostaje wbudowane tylko te reguły CSS, których faktycznie używa (reszta jest
+  odcinana przy budowaniu), a skrypt jest zmniejszany. Uwaga dla programisty: klasa, którą skrypt dodaje do
+  elementu, musi występować w `_src/js/site.js` jako zwykły napis – inaczej jej styl zostanie uznany za nieużywany;
 - kontrola jakości – budowanie zostaje przerwane, gdy np. strona ma dwa nagłówki H1, link prowadzi donikąd,
   dwie strony mają ten sam tytuł albo w treści pojawia się kwota, której nie ma w cenniku.
 

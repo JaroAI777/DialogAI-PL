@@ -20,14 +20,215 @@
     "service_type": "Wdrożenie voicebota AI",
     "offers_category": "voicebots"
   },
-  "lead": "",
+  "lead": "Voicebot AI to system głosowy, który odbiera i wykonuje połączenia telefoniczne po polsku: prowadzi infolinię, umawia i potwierdza wizyty, przeprowadza ankiety i przypomina o płatnościach. DialogAI projektuje i wdraża voiceboty z myślą o firmach, do których klienci często dzwonią – m.in. klinikach, gabinetach, serwisach samochodowych i call center. Abonament zaczyna się od 3 000 PLN miesięcznie, jednorazowa opłata wdrożeniowa – od 25 000 PLN, a wdrożenie trwa od 3 tygodni.",
+  "facts": [
+    "abonament od 3 000 PLN miesięcznie",
+    "opłata wdrożeniowa od 25 000 PLN",
+    "wdrożenie od 3 tygodni",
+    "połączenia przychodzące i wychodzące"
+  ],
+  "faq_title": "Najczęstsze pytania o voiceboty AI",
+  "faq": [
+    {
+      "q": "Ile kosztuje voicebot AI?",
+      "a": "<p>Voicebot AI w pakiecie VoiceAssist Starter kosztuje {{price:plan.voiceassist-starter.monthly}} miesięcznie, a jego wdrożenie {{price:plan.voiceassist-starter.setup}}. Pakiet VoiceAssist Professional to {{price:plan.voiceassist-professional.monthly}} miesięcznie i {{price:plan.voiceassist-professional.setup}} za wdrożenie, a VoiceAssist Enterprise – {{price:plan.voiceassist-enterprise.monthly}} miesięcznie i {{price:plan.voiceassist-enterprise.setup}} za wdrożenie. Zakres pakietów porównuje <a href=\"{{url:pricing#voiceboty}}\">cennik voicebotów AI</a>.</p>"
+    },
+    {
+      "q": "Ile trwa wdrożenie voicebota AI?",
+      "a": "<p>Wdrożenie voicebota AI trwa od 3 tygodni. Termin zależy od zakresu projektu i liczby integracji – na przykład z centralą telefoniczną, kalendarzem czy systemem CRM. Harmonogram ustalamy na etapie analizy, po bezpłatnej konsultacji.</p>"
+    },
+    {
+      "q": "Czym voicebot AI różni się od infolinii IVR?",
+      "a": "<p>Voicebot AI rozumie swobodne wypowiedzi, a klasyczny system IVR prowadzi rozmówcę przez menu wybierane klawiszami („wybierz 1, aby…”). Rozmówca mówi voicebotowi własnymi słowami, w jakiej sprawie dzwoni, a system rozpoznaje intencję i prowadzi rozmowę według scenariusza. Wybór opcji klawiszami telefonu (DTMF) pozostaje uzupełnieniem – w cenniku jest elementem pakietu VoiceAssist Professional.</p>"
+    },
+    {
+      "q": "Czy voicebot może sam dzwonić do klientów?",
+      "a": "<p>Tak, voicebot obsługuje połączenia przychodzące i wychodzące. Może dzwonić przed wizytą, aby ją potwierdzić lub przełożyć, przypominać o płatnościach i prowadzić ankiety telefoniczne. Kampanie wychodzące są w cenniku elementem pakietu VoiceAssist Professional, a połączenia marketingowe wymagają uprzedniej zgody osoby, do której voicebot dzwoni (Prawo komunikacji elektronicznej).</p>"
+    },
+    {
+      "q": "Co się dzieje, gdy voicebot nie potrafi pomóc rozmówcy?",
+      "a": "<p>Voicebot przekierowuje złożone sprawy do konsultanta. Sam odpowiada na najczęstsze pytania i załatwia powtarzalne sprawy, a zasady przekazywania rozmów – kiedy i do kogo – zapisuje się w scenariuszu. Warto też z góry ustalić, co voicebot ma zrobić, gdy konsultanci są niedostępni.</p>"
+    },
+    {
+      "q": "Czy rozmowy z voicebotem są nagrywane?",
+      "a": "<p>Tak, rozmowy z voicebotem są nagrywane i automatycznie transkrybowane. Rozmówca powinien usłyszeć o nagrywaniu na początku połączenia – razem z informacją, że rozmawia z systemem AI, o której mówi art. 50 unijnego aktu o sztucznej inteligencji (AI Act). Zasady przetwarzania danych w usługach DialogAI opisuje <a href=\"{{url:gdpr}}\">informacja RODO</a>.</p>"
+    },
+    {
+      "q": "Z jakimi centralami telefonicznymi i systemami łączycie voicebota?",
+      "a": "<p>Voicebota łączymy m.in. z centralami PBX (Asterisk, FreePBX, 3CX, Avaya) i operatorami VoIP (Twilio, Vonage). Może też współpracować z systemami rezerwacji (Calendly, Booksy, Moment.pl lub własny system firmy), systemami CRM (Salesforce, HubSpot, Pipedrive), systemami zgłoszeń (Freshdesk, Zendesk) i bramkami SMS (SMSAPI, SMSPlanet). Zakres integracji ustalamy dla każdego wdrożenia na etapie analizy.</p>"
+    }
+  ],
   "updated": "2026-12-24"
 }
 -->
-<section class="section">
+<section class="section" id="co-to-jest" aria-labelledby="co-to-jest-h">
   <div class="container container--narrow">
     <div class="prose">
-      <p>[W PRZYGOTOWANIU]</p>
+      <h2 id="co-to-jest-h">Co to jest voicebot AI i jak działa?</h2>
+      <p>Voicebot AI – nazywany też agentem głosowym AI albo asystentem telefonicznym AI – to oprogramowanie, które samodzielnie prowadzi rozmowy telefoniczne: odbiera połączenia przychodzące i wykonuje wychodzące. Voiceboty DialogAI wykorzystują rozpoznawanie mowy (ASR) i syntezę mowy (TTS) dostosowane do języka polskiego.</p>
+      <p>W uproszczeniu każda wymiana zdań w takiej rozmowie składa się z trzech kroków:</p>
+      <ol>
+        <li><strong>Rozpoznawanie mowy (ASR)</strong> – system zamienia wypowiedź rozmówcy na tekst.</li>
+        <li><strong>Rozpoznawanie intencji</strong> – system ustala, w jakiej sprawie dzwoni rozmówca, i wybiera kolejny krok: odpowiedź, pytanie uzupełniające, działanie w systemie (np. rezerwację terminu) albo przekazanie rozmowy konsultantowi.</li>
+        <li><strong>Synteza mowy (TTS)</strong> – system wypowiada odpowiedź naturalnie brzmiącym głosem.</li>
+      </ol>
+      <p>Od klasycznej infolinii IVR („wybierz 1, aby…”) voicebot AI różni się tym, że rozmówca mówi własnymi słowami, zamiast przechodzić przez kolejne poziomy menu. Rozmowa toczy się według scenariusza, który wyznacza jej cel i kolejne kroki, a sztuczna inteligencja rozumie swobodne wypowiedzi i formułuje odpowiedzi.</p>
     </div>
+  </div>
+</section>
+
+<section class="section section--alt" id="funkcje" aria-labelledby="funkcje-h">
+  <div class="container">
+    <header class="section-header">
+      <p class="section-eyebrow">Możliwości</p>
+      <h2 class="section-title" id="funkcje-h">Co potrafi voicebot AI?</h2>
+      <p class="section-subtitle">Najważniejsze funkcje voicebotów DialogAI. Zakres zależy od pakietu.</p>
+    </header>
+    <ul class="feature-grid">
+      <li class="feature-card"><div class="feature-icon">{{icon:mic}}</div><h3>Naturalnie brzmiący głos</h3><p>Voicebot mówi płynną, naturalnie brzmiącą polszczyzną (synteza mowy, TTS). Pakiet Enterprise obejmuje dedykowany głos lub klonowanie głosu marki.</p></li>
+      <li class="feature-card"><div class="feature-icon">{{icon:chats}}</div><h3>Rozumienie swobodnej mowy</h3><p>Voicebot rozpoznaje intencję rozmówcy, prowadzi wielowątkowe rozmowy i dobiera kolejny krok na podstawie kontekstu.</p></li>
+      <li class="feature-card"><div class="feature-icon">{{icon:clipboard}}</div><h3>Scenariusze rozmów</h3><p>Rozmowy przebiegają według elastycznych scenariuszy z odpowiedziami generowanymi przez AI. Pakiet Professional obejmuje też wybór opcji klawiszami telefonu (DTMF).</p></li>
+      <li class="feature-card"><div class="feature-icon">{{icon:users}}</div><h3>Przekazanie rozmowy konsultantowi</h3><p>Voicebot odpowiada na najczęstsze pytania, a złożone sprawy przekierowuje do konsultanta.</p></li>
+      <li class="feature-card"><div class="feature-icon">{{icon:phone}}</div><h3>Wiele rozmów jednocześnie</h3><p>Voicebot prowadzi wiele rozmów naraz: do 10 jednoczesnych rozmów w pakiecie Starter i do 50 w pakiecie Professional.</p></li>
+      <li class="feature-card"><div class="feature-icon">{{icon:document}}</div><h3>Nagrania i transkrypcje</h3><p>Rozmowy są nagrywane i automatycznie transkrybowane. Transkrypcje można uzupełnić analizą sentymentu, czyli oceną wydźwięku wypowiedzi rozmówcy.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="zastosowania" aria-labelledby="zastosowania-h">
+  <div class="container container--narrow">
+    <div class="prose">
+      <h2 id="zastosowania-h">Do czego firmy używają voicebota AI?</h2>
+      <p>Voicebot AI służy do automatyzacji infolinii: przejmuje powtarzalne rozmowy telefoniczne – takie, które da się opisać scenariuszem. Voicebot DialogAI może obsługiwać m.in. następujące sprawy:</p>
+      <dl class="data-list fact-box">
+        <dt>Infolinia</dt>
+        <dd>Odpowiada na najczęstsze pytania, a złożone sprawy przekierowuje do konsultanta.</dd>
+        <dt>Umawianie wizyt</dt>
+        <dd>Sprawdza dostępność w kalendarzu, rezerwuje termin i wysyła SMS z potwierdzeniem.</dd>
+        <dt>Potwierdzanie wizyt</dt>
+        <dd>Dzwoni przed wizytą i daje możliwość jej przełożenia.</dd>
+        <dt>Reklamacje i zgłoszenia serwisowe</dt>
+        <dd>Obsługuje połączenia dotyczące reklamacji i zgłoszeń serwisowych.</dd>
+        <dt>Zamówienia i przesyłki</dt>
+        <dd>Odpowiada na pytania o zamówienie i status przesyłki.</dd>
+        <dt>Przypomnienia o płatnościach</dt>
+        <dd>Dzwoni z przypomnieniem o płatności (tzw. windykacja miękka).</dd>
+        <dt>Ankiety telefoniczne</dt>
+        <dd>Prowadzi badania satysfakcji i NPS (wskaźnik rekomendacji), zbiera opinie po wizycie lub zakupie.</dd>
+        <dt>Kampanie wychodzące</dt>
+        <dd>Automatycznie dzwoni do bazy klientów ze spersonalizowanym przekazem (pakiet Professional).</dd>
+      </dl>
+      <h3 id="dla-kogo">Dla jakich firm jest voicebot AI?</h3>
+      <p>Voicebot do obsługi infolinii, umawiania wizyt i ankiet telefonicznych (VoiceAssist) jest przeznaczony m.in. dla klinik medycznych, gabinetów stomatologicznych, serwisów samochodowych, firm ubezpieczeniowych, call center i firm windykacyjnych. Warto go rozważyć zwłaszcza wtedy, gdy ponad 30% połączeń pozostaje nieodebranych albo czas oczekiwania na linii przekracza 2 minuty.</p>
+      <p>Jedno z zastosowań opisujemy na osobnej stronie: <a href="{{url:usecase-appointments}}">voicebot do umawiania i potwierdzania wizyt</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" id="integracje" aria-labelledby="integracje-h">
+  <div class="container">
+    <div class="split">
+      <div class="prose">
+        <h2 id="integracje-h">Z czym łączymy voicebota AI?</h2>
+        <p>Żeby odbierać połączenia, voicebot AI musi być podłączony do telefonii: centrali PBX albo operatora VoIP. Żeby załatwić sprawę do końca, potrzebuje też dostępu do systemów, z których korzysta Twoja firma – kalendarza, CRM czy systemu zgłoszeń.</p>
+        <p>Voicebota łączymy m.in. z centralami telefonicznymi, operatorami VoIP, systemami rezerwacji i CRM, systemami zgłoszeń oraz bramkami SMS. To lista możliwych integracji – ich zakres w konkretnym wdrożeniu ustalamy na etapie analizy.</p>
+        <p>Korzystasz z innej centrali lub innego systemu? Możliwość połączenia sprawdzimy podczas bezpłatnej konsultacji.</p>
+      </div>
+      <div class="panel">
+        <h3>Systemy, z którymi łączymy voicebota</h3>
+        <div class="chip-groups">
+          <div><p class="chip-group-title">Centrale telefoniczne (PBX)</p><ul class="chips"><li>Asterisk</li><li>FreePBX</li><li>3CX</li><li>Avaya</li></ul></div>
+          <div><p class="chip-group-title">Operatorzy VoIP</p><ul class="chips"><li>Twilio</li><li>Vonage</li></ul></div>
+          <div><p class="chip-group-title">Systemy rezerwacji</p><ul class="chips"><li>Calendly</li><li>Booksy</li><li>Moment.pl</li><li>własny system firmy</li></ul></div>
+          <div><p class="chip-group-title">Systemy CRM</p><ul class="chips"><li>Salesforce</li><li>HubSpot</li><li>Pipedrive</li></ul></div>
+          <div><p class="chip-group-title">Systemy zgłoszeń</p><ul class="chips"><li>Freshdesk</li><li>Zendesk</li></ul></div>
+          <div><p class="chip-group-title">Bramki SMS</p><ul class="chips"><li>SMSAPI</li><li>SMSPlanet</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="asystent-glosowy" aria-labelledby="asystent-glosowy-h">
+  <div class="container container--narrow">
+    <div class="cta-band">
+      <div>
+        <h2 id="asystent-glosowy-h">Porozmawiaj z asystentem głosowym na tej stronie</h2>
+        <p>Asystent głosowy AI na tej stronie to działający przykład rozmowy głosowej z AI – tyle że prowadzonej w przeglądarce, a nie przez telefon. Kliknij przycisk i zadaj pytanie na głos; przeglądarka może poprosić o dostęp do mikrofonu.</p>
+      </div>
+      {{voice_cta}}
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" id="cennik" aria-labelledby="cennik-h">
+  <div class="container">
+    <header class="section-header">
+      <p class="section-eyebrow">Cennik</p>
+      <h2 class="section-title" id="cennik-h">Ile kosztuje voicebot AI?</h2>
+      <p class="section-subtitle">Cena voicebota AI składa się z jednorazowej opłaty wdrożeniowej i miesięcznego abonamentu: od {{price:plan.voiceassist-starter.setup}} za wdrożenie i od {{price:plan.voiceassist-starter.monthly}} miesięcznie. Do wyboru są trzy pakiety VoiceAssist.</p>
+    </header>
+    {{pricing_cards:voicebots}}
+    <p class="pricing-note">Pakiety różnią się liczbą scenariuszy i jednoczesnych rozmów, zakresem funkcji i poziomem SLA. Pełne porównanie znajdziesz w&nbsp;<a href="{{url:pricing#voiceboty}}">cenniku voicebotów AI</a>.</p>
+  </div>
+</section>
+
+<section class="section section--light" id="wdrozenie" aria-labelledby="wdrozenie-h">
+  <div class="container">
+    <div class="split">
+      <div class="prose">
+        <h2 id="wdrozenie-h">Jak przebiega wdrożenie voicebota AI i ile trwa?</h2>
+        <p>Wdrożenie voicebota AI trwa od 3 tygodni. Termin zależy od zakresu projektu i liczby integracji, a harmonogram powstaje na etapie analizy.</p>
+        <p>Każdy projekt prowadzimy w sześciu etapach – od bezpłatnej konsultacji po stałe wsparcie.</p>
+      </div>
+      <div class="panel">
+        <h3>Co przygotować przed wdrożeniem voicebota?</h3>
+        <ul class="checklist">
+          <li>Listę spraw, w których klienci dzwonią najczęściej – to punkt wyjścia do scenariuszy rozmów.</li>
+          <li>Informację, z jakiej centrali telefonicznej lub jakiego operatora VoIP korzystasz.</li>
+          <li>Dostęp do kalendarza, CRM lub systemu zgłoszeń, z którymi voicebot ma współpracować.</li>
+          <li>Zasady przekazywania rozmów konsultantom: kiedy, do kogo i w jakich godzinach.</li>
+          <li>Treść powitania z informacją o AI i o nagrywaniu rozmowy.</li>
+        </ul>
+      </div>
+    </div>
+    {{process_steps}}
+  </div>
+</section>
+
+<section class="section section--alt" id="dane-i-rodo" aria-labelledby="dane-i-rodo-h">
+  <div class="container container--narrow">
+    <div class="prose">
+      <h2 id="dane-i-rodo-h">Co z nagrywaniem rozmów, RODO i informacją, że rozmawia AI?</h2>
+      <p>Voicebot AI przetwarza głos i dane rozmówców, dlatego zasady warto ustalić przed pierwszym połączeniem. Najważniejsze kwestie:</p>
+      <ul>
+        <li><strong>Informacja o AI.</strong> Zgodnie z art. 50 unijnego aktu o sztucznej inteligencji (AI Act) osoba, która rozmawia z systemem AI, powinna zostać o tym poinformowana. Voicebot powinien więc na początku rozmowy przedstawić się jako automatyczny asystent. Warto też od razu powiedzieć rozmówcy, jak połączyć się z konsultantem.</li>
+        <li><strong>Nagrywanie.</strong> Rozmowy z voicebotem są nagrywane i transkrybowane. Rozmówca powinien usłyszeć o tym na początku połączenia i móc się dowiedzieć, kto i w jakim celu przetwarza jego dane.</li>
+        <li><strong>Role według RODO.</strong> Administratorem danych rozmówców jest co do zasady Twoja firma. Zgodnie z&nbsp;<a href="{{url:gdpr}}">naszą informacją RODO</a> DialogAI przetwarza te dane w imieniu klienta jako podmiot przetwarzający, na podstawie umowy powierzenia przetwarzania danych.</li>
+        <li><strong>Serwery i trenowanie modeli.</strong> Zgodnie z naszą informacją RODO dane są przechowywane na serwerach w UE/EOG i nie są wykorzystywane do trenowania modeli AI bez wyraźnej zgody klienta. Pakiet VoiceAssist Enterprise przewiduje dedykowaną instancję lub wdrożenie on-premise, czyli we własnej infrastrukturze firmy.</li>
+        <li><strong>Połączenia wychodzące.</strong> Połączenia marketingowe wymagają uprzedniej zgody osoby, do której dzwoni voicebot (Prawo komunikacji elektronicznej).</li>
+        <li><strong>Dane o zdrowiu.</strong> W placówkach medycznych rozmowa może dotyczyć zdrowia, a takie dane RODO chroni szczególnie. Voicebot powinien więc zbierać tylko informacje niezbędne do załatwienia sprawy, np. umówienia wizyty.</li>
+      </ul>
+      <p>To informacje ogólne, a nie porada prawna – treść komunikatów i dokumentów warto skonsultować z prawnikiem lub inspektorem ochrony danych.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="kiedy-nie" aria-labelledby="kiedy-nie-h">
+  <div class="container container--narrow">
+    <div class="prose">
+      <h2 id="kiedy-nie-h">Kiedy voicebot AI nie jest dobrym rozwiązaniem?</h2>
+      <p>Voicebot AI sprawdza się w powtarzalnych rozmowach, które da się opisać scenariuszem. Nie będzie dobrym wyborem, gdy:</p>
+      <ul>
+        <li><strong>dzwoni niewiele osób</strong> – jeśli zespół odbiera połączenia na bieżąco, opłata wdrożeniowa i abonament mogą się nie zwrócić;</li>
+        <li><strong>każda rozmowa jest inna</strong> – negocjacje, trudne reklamacje i sprawy wymagające empatii lepiej poprowadzi człowiek, a voicebot może je najwyżej rozpoznać i przekazać konsultantowi;</li>
+        <li><strong>nie ma na czym oprzeć rozmowy</strong> – bez aktualnego kalendarza w systemie, ustalonych odpowiedzi i jasnych procedur voicebot nie załatwi sprawy;</li>
+        <li><strong>systemów nie da się połączyć</strong> – jeśli kalendarz lub CRM nie udostępnia integracji, voicebot nie zarezerwuje terminu samodzielnie;</li>
+        <li><strong>w grę wchodzą sytuacje nagłe</strong> – zgłoszenia dotyczące zagrożenia zdrowia lub życia powinny od razu trafiać do człowieka;</li>
+        <li><strong>chcesz dzwonić z ofertą bez zgody odbiorców</strong> – takiej kampanii nie należy uruchamiać niezależnie od technologii.</li>
+      </ul>
+      <p>Jeśli Twoi klienci wolą pisać niż dzwonić, lepszym początkiem może być <a href="{{url:service-chatbots}}">chatbot AI</a>. Nie masz pewności, czy voicebot pasuje do Twojej firmy? Podczas bezpłatnej konsultacji przeanalizujemy Twoje potrzeby i możliwości.</p>
+    </div>
+    <p class="section-more"><a class="btn btn-solid" href="#kontakt" data-service="voicebot" data-msg="Chcę omówić, czy voicebot AI sprawdzi się w mojej firmie. Proszę o kontakt.">Umów bezpłatną konsultację{{icon:arrow-right}}</a></p>
   </div>
 </section>

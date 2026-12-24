@@ -8,7 +8,8 @@ from . import components as C
 from . import schema
 from .icons import icon
 from .model import BuildError
-from .util import (typography, ROOT, SRC, attr, esc, fmt_date, fmt_price, json_ld, minify_css, minify_js, png_size, read, slugify,
+from .util import (typography, ROOT, SRC, attr, css_class_names, esc, fmt_date, fmt_price, json_ld, minify_css, minify_js, png_size,
+                   purge_css, read, slugify,
                    strip_tags)
 
 SHORT_RE = re.compile(r"\{\{\s*([a-z_]+)\s*(?::\s*([^{}]*?))?\s*\}\}")
@@ -280,19 +281,34 @@ class Assets:
         self.css = {}
         for name in ("base", "page", "home", "pricing"):
             self.css[name] = minify_css(read(os.path.join(SRC, "styles", name + ".css")))
-        js = minify_js(read(os.path.join(SRC, "js", "site.js")))
+        source_js = read(os.path.join(SRC, "js", "site.js"))
+        js = minify_js(source_js)
         self.js = js
+        # Classes that the script can put on elements (menu-open, scrolled, visible, is-hidden ...): every class
+        # name of the stylesheets that occurs anywhere in site.js, plus names built from a literal prefix.
+        tokens = set(re.findall(r"[A-Za-z_][\w-]*", source_js))
+        prefixes = set(re.findall(r"""['"]([A-Za-z_][\w-]*-)['"]""", source_js))
+        every = set().union(*(css_class_names(css) for css in self.css.values()))
+        self.dynamic_classes = {c for c in every if c in tokens or any(c.startswith(p) for p in prefixes)} | {"js"}
         self.js_hash = hashlib.sha1(js.encode("utf-8")).hexdigest()[:10]
         logo = os.path.join(ROOT, "assets", "img", "logo-dialogai.png")
         self.logo_size = png_size(logo) if os.path.exists(logo) else (431, 120)
 
-    def css_for(self, html_main, page):
+    def css_for(self, body_html, page):
+        """Inline CSS of one page: the modules it needs, minus every rule that cannot match on this page."""
         mods = ["base", "page"]
-        if page.template == "home" or re.search(r'class="[^"]*\b(hero|process-steps|process)\b', html_main):
+        if page.template == "home" or re.search(r'class="[^"]*\b(hero|process-steps|process)\b', body_html):
             mods.append("home")
-        if re.search(r'class="[^"]*\b(pricing-grid|training-grid|pricing-tabs)\b', html_main):
+        if re.search(r'class="[^"]*\b(pricing-grid|training-grid|pricing-tabs)\b', body_html):
             mods.append("pricing")
-        return "".join(self.css[m] for m in mods)
+        css = "".join(self.css[m] for m in mods)
+        if not self.site.cfg["flags"].get("purge_css", True):
+            return css
+        classes = set(self.dynamic_classes)
+        for value in re.findall(r'\bclass="([^"]*)"', body_html):
+            classes.update(value.split())
+        ids = set(re.findall(r'\bid="([^"]*)"', body_html))
+        return purge_css(css, classes, ids)
 
     def og_image(self, page):
         if page.get("og_image"):
@@ -312,7 +328,7 @@ HEAD_JS_HASH = "sha256-" + base64.b64encode(hashlib.sha256(HEAD_JS.encode("utf-8
 ROBOTS_INDEX = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
 
 
-def head(site, page, assets, main_html):
+def head(site, page, assets, body_html):
     cfg = site.cfg
     lang = page.lang
     url = site.abs(page.url)
@@ -378,7 +394,7 @@ def head(site, page, assets, main_html):
         if page.get("updated"):
             lines.append(f'<meta property="article:modified_time" content="{attr(page.get("updated"))}">')
     lines.append(f"<script>{HEAD_JS}</script>")
-    lines.append(f"<style>{assets.css_for(main_html, page)}</style>")
+    lines.append(f"<style>{assets.css_for(body_html, page)}</style>")
     if page.indexable:
         lines.append(f'<script type="application/ld+json">{json_ld(schema.build(site, page))}</script>')
     voice = cfg.get("voice_agent_id") or {}
@@ -416,10 +432,11 @@ def render(site, page, assets):
             f"<script>location.replace({target!r}+location.search+location.hash)</script>\n</head>\n"
             f'<body>\n<p><a href="{attr(target)}">{label}</a></p>\n</body>\n</html>\n')
     main_html = typography(tidy(build_main(site, page)), lang)
-    head_html = head(site, page, assets, main_html)
-    return (
-        f'<!DOCTYPE html>\n{banner}\n<html lang="{LANG_TAG[lang]}">\n<head>\n{head_html}\n</head>\n<body>\n'
+    body_html = (
         f'<a class="skip-link" href="#main">{esc(site.t("skip", lang))}</a>\n'
         f"{C.nav(site, page)}\n"
         f'<main id="main">\n{main_html}\n</main>\n'
-        f"{C.footer(site, page)}\n{C.voice_dock(site, page)}</body>\n</html>\n")
+        f"{C.footer(site, page)}\n{C.voice_dock(site, page)}")
+    head_html = head(site, page, assets, body_html)
+    return (f'<!DOCTYPE html>\n{banner}\n<html lang="{LANG_TAG[lang]}">\n<head>\n{head_html}\n</head>\n<body>\n'
+            f"{body_html}</body>\n</html>\n")

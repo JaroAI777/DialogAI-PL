@@ -51,10 +51,11 @@
   "email": "kontakt@dialogai.pl",
   "phone": "+48 735 147 095",
   "flags": {
-    "_comment": "Przełączniki decyzji właściciela. show_phone: numer telefonu na stronie WWW i w danych strukturalnych. show_court_capital: sąd rejestrowy i kapitał akcyjny w stopce (art. 300(61) KSH). hide_widget_branding: ukrywanie napisu dostawcy w widżecie głosowym (przeniesione z poprzedniej wersji strony; sprawdź warunki planu ElevenLabs).",
+    "_comment": "Przełączniki decyzji właściciela. show_phone: numer telefonu na stronie WWW i w danych strukturalnych. show_court_capital: sąd rejestrowy i kapitał akcyjny w stopce (art. 300(61) KSH). hide_widget_branding: ukrywanie napisu dostawcy w widżecie głosowym (przeniesione z poprzedniej wersji strony; sprawdź warunki planu ElevenLabs). purge_css: każda strona dostaje tylko te style, których używa (ustawienie techniczne, zostaw true).",
     "show_phone": false,
     "show_court_capital": false,
-    "hide_widget_branding": true
+    "hide_widget_branding": true,
+    "purge_css": true
   },
   "form_endpoint": "https://formspree.io/f/xykgbdwo",
   "voice_agent_id": {
