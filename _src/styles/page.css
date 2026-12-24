@@ -61,16 +61,17 @@
 .table-wrap table{width:100%;border-collapse:collapse;font-size:.9375rem;line-height:1.55;min-width:560px}
 .table-wrap caption{caption-side:top;text-align:left;font-weight:700;color:var(--gray-900);padding:1rem 1.125rem .5rem}
 .table-wrap th,.table-wrap td{padding:.8125rem 1.125rem;border-bottom:1px solid var(--gray-200);text-align:left;vertical-align:top}
-.table-wrap thead th{background:var(--gray-50);font-family:var(--font-display);font-weight:700;font-size:.875rem;color:var(--gray-900);white-space:nowrap}
+.table-wrap thead th{background:var(--gray-50);font-family:var(--font-display);font-weight:700;font-size:.875rem;color:var(--gray-900)}
 .table-wrap tbody th{font-weight:700;color:var(--gray-900)}
 .table-wrap tbody tr:last-child th,.table-wrap tbody tr:last-child td{border-bottom:0}
-.table-wrap td.num,.table-wrap th.num{text-align:right;white-space:nowrap}
+.table-wrap td.num,.table-wrap th.num{text-align:right}
+@media (min-width:901px){.table-wrap table:not(.cols-2,.cols-3) td.num{white-space:nowrap}}
+@media (max-width:900px){.table-wrap :is(th,td){padding-inline:.75rem}}
+@media (max-width:720px){.table-wrap .wide-only{display:none}}
 /* Telefon: tabele do 3 kolumn mieszczą się w ekranie; szersze przewijają się w bok z przyklejoną pierwszą kolumną */
 @media (max-width:640px){
-  .table-wrap .wide-only{display:none}
   .table-wrap table:is(.cols-2,.cols-3,.sm-3){min-width:0;font-size:.875rem}
   .table-wrap table:is(.cols-2,.cols-3,.sm-3) :is(th,td){padding:.625rem .5rem;overflow-wrap:break-word;hyphens:auto}
-  .table-wrap table:is(.cols-2,.cols-3,.sm-3) :is(thead th,td.num,th.num){white-space:normal}
   .table-wrap table:is(.cols-2,.cols-3,.sm-3) caption{padding:.75rem .625rem .375rem}
   .table-wrap table:not(.cols-2,.cols-3,.sm-3) tbody th{position:sticky;left:0;background:var(--white);box-shadow:1px 0 0 var(--gray-200);max-width:42vw}
   .table-wrap{background:linear-gradient(to left,var(--white),rgba(255,255,255,0)) right/28px 100% no-repeat local,linear-gradient(to left,rgba(15,23,42,.14),rgba(15,23,42,0)) right/12px 100% no-repeat scroll,var(--white)}
@@ -80,6 +81,7 @@
   .table-wrap table:is(.cols-2,.cols-3,.sm-3) thead th{font-size:.8125rem}
   .table-wrap table:is(.cols-2,.cols-3,.sm-3) :is(th,td){padding:.625rem .4375rem}
 }
+@media (max-width:380px){.table-wrap table:is(.cols-2,.cols-3,.sm-3) :is(th,td){padding-inline:.3125rem}}
 
 /* Układ: treść + panel boczny */
 .layout-aside{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:4rem;align-items:start}

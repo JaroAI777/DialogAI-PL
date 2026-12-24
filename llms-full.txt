@@ -1129,7 +1129,7 @@ RPA a AI – czym się różnią?
 
 | Cecha | Klasyczna automatyzacja (RPA) | Automatyzacja z AI |
 |---|---|---|
-| Dane wejściowe | Uporządkowane: pola w systemie, arkusze, pliki o stałym układzie | Także nieuporządkowane: skany, zdjęcia, pliki PDF, treść e-maili |
+| Dane wejściowe | Pola w systemie, arkusze, pliki o stałym układzie | Także skany, zdjęcia, pliki PDF i treść e-maili |
 | Sposób działania | Stałe reguły typu „jeśli…, to…” | Modele, które rozpoznają tekst i jego znaczenie |
 | Nietypowy przypadek | Robot zwykle zatrzymuje się albo popełnia błąd, jeśli wyjątku nie przewidziano w regułach | Model często sobie poradzi, ale może się pomylić – wątpliwy wynik powinien sprawdzić człowiek |
 | Typowe zadanie | Przeniesienie danych z jednego systemu do drugiego | Odczytanie numeru NIP, kwot i dat z zeskanowanej faktury |
@@ -2955,12 +2955,12 @@ DialogAI oferuje chatboty AI, voiceboty AI, automatyzację procesów i szkolenia
 
 Przykładowe ceny z cennika DialogAI: trzy pakiety i szkolenie wprowadzające
 
-| Usługa | Pakiet lub program | Opłata jednorazowa | Abonament miesięczny |
-|---|---|---|---|
-| [Chatbot AI](https://dialogai.pl/chatboty-ai/) | DialogBot Starter – widżet czatu na stronie WWW | 15 000 PLN | 1 500 PLN |
-| [Voicebot AI](https://dialogai.pl/voiceboty-ai/) | VoiceAssist Starter – umawianie wizyt, FAQ, przekierowania | 25 000 PLN | 3 000 PLN |
-| [Automatyzacja procesów](https://dialogai.pl/automatyzacja-procesow-ai/) | DocuAI – przetwarzanie dokumentów z OCR | od 20 000 PLN | 2 500 PLN |
-| [Szkolenie AI](https://dialogai.pl/szkolenia-ai/) | „Wprowadzenie do AI w biznesie” – 1 dzień (8 h) | 5 000 PLN | nie dotyczy |
+| Usługa | Pakiet lub program | Cena |
+|---|---|---|
+| [Chatbot AI](https://dialogai.pl/chatboty-ai/) | DialogBot Starter – widżet czatu na stronie WWW | 15 000 PLN za wdrożenie i 1 500 PLN miesięcznie |
+| [Voicebot AI](https://dialogai.pl/voiceboty-ai/) | VoiceAssist Starter – umawianie wizyt, FAQ, przekierowania | 25 000 PLN za wdrożenie i 3 000 PLN miesięcznie |
+| [Automatyzacja procesów](https://dialogai.pl/automatyzacja-procesow-ai/) | DocuAI – przetwarzanie dokumentów z OCR | od 20 000 PLN za wdrożenie i 2 500 PLN miesięcznie |
+| [Szkolenie AI](https://dialogai.pl/szkolenia-ai/) | „Wprowadzenie do AI w biznesie” – 1 dzień (8 h) | 5 000 PLN |
 
 -
 
@@ -3990,7 +3990,7 @@ Chatbot a agent AI – ceny według zakresu (pięciu wykonawców, stan na 24 gru
 | Poziom 2. Mały chatbot z bazą wiedzy | **od 3 990 zł netto** [7]; **od 6 000 zł netto** [10]; **5 000–15 000 zł netto** z kwalifikacją leadów i wpisem do CRM [8][9]; **od 7 490 zł netto** z umawianiem spotkań albo statusem zamówienia [7] | opieka od 249 zł netto, obowiązkowa przez min. 3 miesiące, a do tego koszty technologii [7] |
 | Poziom 2. Agent AI do jednego celu lub procesu | **5 000–15 000 zł netto** [8]; **od 6 490 zł netto** – 1–2 narzędzia, wynik zatwierdza człowiek [6]; **od 8 000 zł netto** [10] | opieka od 490 zł netto, obowiązkowa przez min. 3 miesiące [6], albo od 500 zł netto, opcjonalna [11]; osobno zużycie modelu oraz platforma lub serwer [6][8][11] |
 | Poziom 3. Chatbot AI z integracją CRM lub ERP | **15 000–40 000 zł*** [13]; u innego wykonawcy samo połączenie AI z CRM lub ERP **od 15 000 zł netto** [14] | utrzymanie i rozwój: 500–3 000 zł* [13] |
-| Poziom 3. Agent z wieloma narzędziami albo kilka agentów | **od 10 490 zł netto** – agent wielonarzędziowy [6]; **15 000–35 000 zł netto** – wieloetapowe planowanie i integracje [10]; **20 000–80 000 zł netto** – kilka agentów połączonych z ERP albo CRM [8] | te same pozycje co przy agencie do jednego procesu [6][8][11] |
+| Poziom 3. Agent z wieloma narzędziami albo kilka agentów | **od 10 490 zł netto** – agent z wieloma narzędziami [6]; **15 000–35 000 zł netto** – wieloetapowe planowanie i integracje [10]; **20 000–80 000 zł netto** – kilka agentów połączonych z ERP albo CRM [8] | te same pozycje co przy agencie do jednego procesu [6][8][11] |
 | Poziom 3. Agent AI budowany dla jednej firmy | **10 000–40 000 zł*** na platformie low-code; **40 000–300 000 zł*** od zera [12] | utrzymanie na platformie low-code: 500–2 000 zł*; łącznie z modelem, serwerem i opieką w firmie średniej wielkości: 3 000–10 000 zł* [12] |
 
 Kwoty [12] i [13] są orientacyjne i pochodzą od jednego wykonawcy; widełki [13] opiera on na własnych projektach i cennikach rynkowych. Platforma low-code to narzędzie, w którym rozwiązanie składa się głównie z gotowych bloków. Granica między drugim a trzecim poziomem jest płynna.
@@ -4735,7 +4735,7 @@ Przykład poglądowy: trzy fikcyjne firmy i ich kontakty z czterech tygodni
 
 | Firma i typowe sprawy | Kontakty | Pierwszy krok |
 |---|---|---|
-| Gabinet stomatologiczny: umówienie lub przełożenie wizyty | 400 telefonów (200 nieodebranych), 40 wiadomości | [voicebot do umawiania wizyt](https://dialogai.pl/voiceboty-ai/umawianie-wizyt/) |
+| Gabinet dentystyczny: umówienie lub przełożenie wizyty | 400 telefonów (200 nieodebranych), 40 wiadomości | [voicebot do umawiania wizyt](https://dialogai.pl/voiceboty-ai/umawianie-wizyt/) |
 | Sklep internetowy: status zamówienia, zwroty | 60 telefonów (5 nieodebranych), 900 wiadomości | [chatbot dla sklepu internetowego](https://dialogai.pl/chatboty-ai/sklep-internetowy/) |
 | Małe biuro projektowe: za każdym razem inna sprawa | 50 telefonów (3 nieodebrane), 70 wiadomości | FAQ i formularz, bez bota |
 
