@@ -98,7 +98,9 @@ def footer(site, page):
             cur = ' aria-current="page"' if target.url == page.url else ""
             links.append(f'<li class="footer-link"><a href="{attr(target.url)}"{cur}>{esc(target.nav_label)}</a></li>')
         if links:
-            cols.append(f'<div><h2 class="footer-heading">{esc(col["heading"][lang])}</h2><ul class="footer-links">{"".join(links)}</ul></div>')
+            hid = f"footer-col-{len(cols) + 1}"
+            cols.append(f'<div><p class="footer-heading" id="{hid}">{esc(col["heading"][lang])}</p>'
+                        f'<ul class="footer-links" aria-labelledby="{hid}">{"".join(links)}</ul></div>')
     contact = f'<a href="mailto:{attr(c["email"])}">{esc(c["email"])}</a>'
     if c["flags"].get("show_phone"):
         tel = c["phone"].replace(" ", "")
@@ -128,7 +130,7 @@ def voice_dock(site, page):
         f'<div class="voice-dock" id="voiceDock" data-loading="{attr(t("voice_loading"))}" data-error="{attr(error)}">'
         f'<p class="voice-dock-msg" role="status" aria-live="polite"></p>'
         f'<div class="voice-dock-bar"><span class="voice-orb" aria-hidden="true"></span>'
-        f'<button type="button" class="voice-dock-call" data-voice="call" title="{attr(t("voice_hint"))}">{icon("phone", "")}<span>{esc(t("voice_call"))}</span></button>'
+        f'<button type="button" class="voice-dock-call" data-voice="call" title="{attr(t("voice_hint"))}">{icon("phone", "")}<span class="vl-long">{esc(t("voice_call"))}</span><span class="vl-short">{esc(t("voice_call_short"))}</span></button>'
         f'<button type="button" class="voice-dock-text" data-voice="text" aria-label="{attr(t("voice_text"))}" title="{attr(t("voice_text"))}">{icon("chat", "")}</button>'
         f'</div></div>\n')
 

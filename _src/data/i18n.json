@@ -265,16 +265,20 @@
   "en": "See the solution"
  },
  "voice_call": {
-  "pl": "Rozpocznij rozmowę",
-  "en": "Start a call"
+  "pl": "Porozmawiaj z asystentem AI",
+  "en": "Talk to the AI assistant"
+ },
+ "voice_call_short": {
+  "pl": "Asystent AI",
+  "en": "AI assistant"
  },
  "voice_text": {
   "pl": "Napisz wiadomość do asystenta AI",
   "en": "Send a message to the AI assistant"
  },
  "voice_hint": {
-  "pl": "Rozmowa głosowa z asystentem AI. Po kliknięciu wczytamy widżet dostawcy (ElevenLabs).",
-  "en": "Voice conversation with the AI assistant. Clicking loads the provider's widget (ElevenLabs)."
+  "pl": "Rozmawiasz z asystentem AI, nie z człowiekiem. Po kliknięciu wczytamy widżet dostawcy (ElevenLabs).",
+  "en": "You will talk to an AI assistant, not a person. Clicking loads the provider's widget (ElevenLabs)."
  },
  "voice_error": {
   "pl": "Asystent głosowy jest chwilowo niedostępny. Napisz do nas: {email}",

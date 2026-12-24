@@ -415,6 +415,20 @@ def tidy(markup):
     return "\n".join(line.strip() for line in markup.splitlines() if line.strip())
 
 
+def mark_other_language_links(site, page, markup):
+    """A link from an English page to a page that exists only in Polish gets hreflang="pl"."""
+    by_url = {p.url: p for p in site.pages}
+
+    def repl(match):
+        tag = match.group(0)
+        target = by_url.get(match.group(1).split("#")[0].split("?")[0])
+        if target is None or target.lang == page.lang or "hreflang=" in tag:
+            return tag
+        return f'{tag[:-1]} hreflang="{target.lang}">'
+
+    return re.sub(r'<a\b[^>]*?\bhref="(/[^"]*)"[^>]*>', repl, markup)
+
+
 def render(site, page, assets):
     lang = page.lang
     banner = (f"<!-- Plik wygenerowany automatycznie ze źródła _src/{page.rel.replace(os.sep, '/')} — nie edytuj go ręcznie. "
@@ -431,7 +445,7 @@ def render(site, page, assets):
             f'<meta name="viewport" content="width=device-width, initial-scale=1">\n'
             f"<script>location.replace({target!r}+location.search+location.hash)</script>\n</head>\n"
             f'<body>\n<p><a href="{attr(target)}">{label}</a></p>\n</body>\n</html>\n')
-    main_html = typography(tidy(build_main(site, page)), lang)
+    main_html = mark_other_language_links(site, page, typography(tidy(build_main(site, page)), lang))
     body_html = (
         f'<a class="skip-link" href="#main">{esc(site.t("skip", lang))}</a>\n'
         f"{C.nav(site, page)}\n"

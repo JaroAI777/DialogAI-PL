@@ -275,5 +275,7 @@ body:has(#contactForm :is(input,textarea,select):focus) .voice-dock{opacity:0;po
 .voice-dock-msg:empty{display:none}
 .voice-dock.is-loading .voice-orb{animation:voiceSpin 1.2s linear infinite}
 @keyframes voiceSpin{to{transform:rotate(360deg)}}
-@media (max-width:768px){.voice-dock{right:0;left:0;bottom:32px;align-items:center}}
+.vl-short{display:none}
+/* Telefon: mały przycisk w prawym dolnym rogu z krótkim napisem, żeby nie zasłaniał treści */
+@media (max-width:768px){.voice-dock{right:12px;left:auto;bottom:16px;align-items:flex-end}.voice-dock-bar{padding:6px;gap:6px}.voice-orb{width:32px;height:32px}.vl-long{display:none}.vl-short{display:inline}}
 @media print{.voice-dock,.nav-toggle,.skip-link{display:none!important}}

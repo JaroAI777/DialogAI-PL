@@ -182,6 +182,7 @@ def run(site, outputs):
     generated = {("/" + rel).replace("/index.html", "/"): rel for rel in outputs}
     generated.update({"/" + rel: rel for rel in outputs})
     inbound = {url: 0 for url in scans}
+    foreign = {}
     for url, scan in scans.items():
         page = next(p for p in site.pages if p.url == url)
         for href in scan.links:
@@ -203,6 +204,10 @@ def run(site, outputs):
             if target_url in scans:
                 if target_url != url:
                     inbound[target_url] += 1
+                other = next(p for p in site.pages if p.url == target_url)
+                # (the language switch links to the same page or to the other language's home page: not reported)
+                if other.lang != page.lang and page.template != "redirect" and other.key not in (page.key, "home"):
+                    foreign.setdefault(page.rel, set()).add(target_url)
                 if frag and frag not in scans[target_url].ids:
                     errors.append(f"{page.rel}: kotwica #{frag} nie istnieje na stronie {target_url}")
             elif target_url in generated or os.path.exists(os.path.join(ROOT, target_url.lstrip("/"))):
@@ -242,6 +247,10 @@ def run(site, outputs):
         page = next(p for p in site.pages if p.url == url)
         if count == 0 and page.indexable and page.key != "home":
             warnings.append(f"{page.rel}: żadna inna strona nie linkuje do {url}")
+
+    for rel, targets in sorted(foreign.items()):
+        warnings.append(f"{rel}: linki do stron w innym języku ({', '.join(sorted(targets))}) – dodaj wersję językową "
+                        "albo dopisek przy linku, np. „(page in Polish)”")
 
     # --- llms-full.txt: plain text for AI assistants must be clean -------------------------
     full = (outputs.get("llms-full.txt") or (None, ""))[1]
