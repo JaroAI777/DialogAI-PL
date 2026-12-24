@@ -69,8 +69,8 @@
   "en": "Setup"
  },
  "popular": {
-  "pl": "Popularny",
-  "en": "Popular"
+  "pl": "Polecany",
+  "en": "Recommended"
  },
  "net": {
   "pl": "netto",
@@ -163,6 +163,22 @@
  "contact_heading": {
   "pl": "Gotowy na AI<br>w Twojej firmie?",
   "en": "Ready for AI<br>in your business?"
+ },
+ "contact_heading_chatbot": {
+  "pl": "Porozmawiajmy o chatbocie AI<br>dla Twojej firmy",
+  "en": "Let's talk about an AI chatbot<br>for your company"
+ },
+ "contact_heading_voicebot": {
+  "pl": "Porozmawiajmy o voicebocie AI<br>dla Twojej firmy",
+  "en": "Let's talk about an AI voicebot<br>for your company"
+ },
+ "contact_heading_automation": {
+  "pl": "Porozmawiajmy o automatyzacji<br>w Twojej firmie",
+  "en": "Let's talk about automation<br>in your company"
+ },
+ "contact_heading_training": {
+  "pl": "Porozmawiajmy o szkoleniu AI<br>dla Twojego zespołu",
+  "en": "Let's talk about AI training<br>for your team"
  },
  "contact_desc": {
   "pl": "Bezpłatna konsultacja – sprawdź, jak AI może usprawnić obsługę klienta i codzienną pracę Twojej firmy.",
@@ -269,8 +285,8 @@
   "en": "Back to the home page"
  },
  "voice_loading": {
-  "pl": "Łączenie z asystentem…",
-  "en": "Connecting to the assistant…"
+  "pl": "Łączenie z asystentem… Wczytujemy widżet dostawcy (ElevenLabs).",
+  "en": "Connecting to the assistant… Loading the provider's widget (ElevenLabs)."
  },
  "more_solution": {
   "pl": "Zobacz rozwiązanie",
@@ -307,5 +323,25 @@
  "faq_nav": {
   "pl": "Tematy pytań",
   "en": "Question topics"
+ },
+ "og_image_alt": {
+  "pl": "Grafika DialogAI z logo i hasłem: {title}",
+  "en": "DialogAI card with the logo and the headline: {title}"
+ },
+ "f_required_note": {
+  "pl": "pola wymagane",
+  "en": "required fields"
+ },
+ "voice_label": {
+  "pl": "Asystent głosowy AI",
+  "en": "AI voice assistant"
+ },
+ "pricing_tabs_label": {
+  "pl": "Cennik – wybierz obszar",
+  "en": "Pricing – choose an area"
+ },
+ "provider_line": {
+  "pl": "{brand} – marka spółki {legal_name}, {city} pod Krakowem",
+  "en": "{brand} – a brand of {legal_name}, {city} near Kraków, Poland"
  }
 }

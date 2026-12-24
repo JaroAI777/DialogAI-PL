@@ -6,15 +6,20 @@ from . import render
 from .components import company_line
 from .util import esc, fmt_price, strip_tags
 
-# AI crawlers and assistants that are explicitly welcome (training + search + user-triggered fetches).
+# AI crawlers and assistants that are explicitly welcome (training, search and fetches started by a user).
+# Only names documented by their operators; before adding one, check the page given next to it.
 AI_AGENTS = [
-    "GPTBot", "OAI-SearchBot", "ChatGPT-User",
-    "ClaudeBot", "Claude-SearchBot", "Claude-User", "anthropic-ai",
-    "PerplexityBot", "Perplexity-User",
-    "Google-Extended", "GoogleOther",
-    "Applebot", "Applebot-Extended",
-    "Bingbot", "CCBot", "Amazonbot", "DuckAssistBot", "MistralAI-User",
-    "meta-externalagent", "Meta-ExternalFetcher",
+    "GPTBot", "OAI-SearchBot", "ChatGPT-User",              # https://developers.openai.com/api/docs/bots
+    "ClaudeBot", "Claude-SearchBot", "Claude-User",         # https://support.claude.com/en/articles/8896518
+    "PerplexityBot", "Perplexity-User",                     # https://docs.perplexity.ai/docs/resources/perplexity-crawlers
+    "Google-Extended", "GoogleOther",                       # https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers
+    "Bingbot",                                              # https://www.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0
+    "Applebot", "Applebot-Extended",                        # https://support.apple.com/en-us/119829
+    "Amazonbot", "Amzn-SearchBot", "Amzn-User",             # https://developer.amazon.com/docs/amazonbot/amazonbot
+    "MistralAI-User", "MistralAI-Index", "MistralAI-Training",  # https://docs.mistral.ai/robots
+    "DuckAssistBot",                                        # https://duckduckgo.com/duckduckgo-help-pages/results/duckassistbot
+    "CCBot",                                                # https://commoncrawl.org/ccbot
+    "meta-externalagent", "meta-externalfetcher",           # https://developers.facebook.com/docs/sharing/webmasters/web-crawlers
 ]
 
 
@@ -70,6 +75,7 @@ def security_txt(site):
 def manifest(site):
     cfg = site.cfg
     data = {
+        "id": "/",
         "name": f'{cfg["brand"]} – {cfg["tagline"][cfg["default_language"]]}',
         "short_name": cfg["brand"],
         "description": site.cfg["tagline"][site.cfg["default_language"]] + ".",
@@ -82,6 +88,7 @@ def manifest(site):
         "icons": [
             {"src": "/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png"},
             {"src": "/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png"},
+            {"src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
         ],
     }
     return json.dumps(data, ensure_ascii=False, indent=2) + "\n"
@@ -103,6 +110,7 @@ class _Markdown(HTMLParser):
         self.cell = None
         self.row = None
         self.table = None
+        self.chat = False   # inside an example conversation: its screen-reader labels say who speaks, so they are kept
 
     def _text(self, text):
         if self.cell is not None:
@@ -123,7 +131,8 @@ class _Markdown(HTMLParser):
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         classes = (a.get("class") or "").split()
-        skip_me = tag in self.SKIP or "sr-only" in classes or "card-more" in classes or "pricing-ribbon" in classes \
+        self.chat = self.chat or "chat-demo" in classes
+        skip_me = tag in self.SKIP or ("sr-only" in classes and not self.chat) or "card-more" in classes or "pricing-ribbon" in classes \
             or "product-link" in classes or a.get("aria-hidden") == "true" \
             or (tag == "a" and ("btn" in classes or "pb" in classes or "data-msg" in a))   # buttons are not content
         self.stack.append((tag, skip_me))
@@ -185,6 +194,8 @@ class _Markdown(HTMLParser):
                 break
         if self.skip:
             return
+        if tag == "figure":
+            self.chat = False
         if tag in ("h1", "h2", "h3", "h4", "h5", "p", "summary", "caption"):
             self._nl()
         elif tag in ("ul", "ol"):

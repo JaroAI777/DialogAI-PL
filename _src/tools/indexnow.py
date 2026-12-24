@@ -33,16 +33,35 @@ def url_for(path):
     return ORIGIN + "/" + path
 
 
+CORE = re.compile(r'<title>.*?</title>|<meta name="description"[^>]*>|<script[^>]*application/ld\+json[^>]*>.*?</script>|<main\b.*?</main>', re.S)
+
+
+def core(markup):
+    """Część strony, której zmiana jest zmianą treści: tytuł, opis, dane strukturalne i <main> (bez stylów, skryptów i wersji plików)."""
+    kept = " ".join(CORE.findall(markup))
+    return re.sub(r"\s+", " ", re.sub(r"<script\b(?![^>]*ld\+json).*?</script>", "", kept, flags=re.S))
+
+
 def changed_urls(before):
     diff = subprocess.run(["git", "diff", "--name-status", "--no-renames", before, "HEAD", "--", "*.html"],
                           capture_output=True, text=True, cwd=ROOT)
     if diff.returncode != 0:
         return None
+    previous = subprocess.run(["git", "show", f"{before}:sitemap.xml"], capture_output=True, text=True, cwd=ROOT)
+    was_listed = set(re.findall(r"<loc>\s*(.*?)\s*</loc>", previous.stdout)) if previous.returncode == 0 else set()
     urls = set()
     for line in diff.stdout.splitlines():
         status, path = line.split("\t", 1)
         url = url_for(path)
-        if status == "D" or url in SITEMAP:    # usunięte strony też zgłaszamy (zwracają teraz 404)
+        if url not in SITEMAP:                 # strona usunięta (zwraca teraz 404) albo wyłączona z indeksu (noindex):
+            if url in was_listed:              # zgłaszamy tylko adresy, które były w poprzedniej mapie – nie pliki źródłowe z _src/
+                urls.add(url)
+        else:
+            if status == "M" and url in was_listed:   # zmiana samego CSS lub skryptu przepisuje każdy plik HTML – to nie jest zmiana treści
+                old = subprocess.run(["git", "show", f"{before}:{path}"], capture_output=True, text=True, cwd=ROOT)
+                with open(os.path.join(ROOT, path), encoding="utf-8") as fh:
+                    if old.returncode == 0 and core(old.stdout) == core(fh.read()):
+                        continue
             urls.add(url)
     return sorted(urls)
 
@@ -52,7 +71,7 @@ def main():
     urls = None
     if os.environ.get("ALL") != "true" and before and set(before) != {"0"}:
         urls = changed_urls(before)
-    if urls is None:                           # ręczne uruchomienie, pierwszy push albo zmieniona historia
+    if urls is None:                           # ALL=true, pierwszy push albo zmieniona historia
         urls = sorted(SITEMAP)
     if not urls:
         print("Żadna indeksowana strona się nie zmieniła. Nie ma czego zgłaszać.")

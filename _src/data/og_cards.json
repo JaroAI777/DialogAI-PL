@@ -1,0 +1,9 @@
+{
+  "_comment": "Hasła na planszach assets/og/*.jpg. Plik zapisuje _src/tools/make-og.js – nie edytuj ręcznie.",
+  "default-en.jpg": "AI chatbots, voicebots and process automation for business",
+  "default-pl.jpg": "Chatboty AI, voiceboty i automatyzacja procesów dla firm",
+  "home-en.jpg": "DialogAI – AI chatbots, voicebots and business automation",
+  "home-pl.jpg": "DialogAI – chatboty, voiceboty i automatyzacje AI dla firm",
+  "pricing-en.jpg": "Pricing: AI chatbots, voicebots, automation and training",
+  "pricing-pl.jpg": "Cennik: chatboty AI, voiceboty, automatyzacje i szkolenia"
+}

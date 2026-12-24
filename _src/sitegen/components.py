@@ -1,5 +1,4 @@
 """Reusable HTML components: navigation, footer, contact form, pricing, cards, FAQ."""
-import datetime
 
 from .icons import icon
 from .util import attr, esc, fmt_amount, fmt_price, slugify
@@ -9,6 +8,8 @@ from .util import attr, esc, fmt_amount, fmt_price, slugify
 LOGO = ('<img src="/assets/img/logo-dialogai.png" srcset="/assets/img/logo-dialogai-144.png 1x, '
         '/assets/img/logo-dialogai-288.png 2x, /assets/img/logo-dialogai.png 3x" '
         'width="432" height="120" alt="DialogAI"{extra}>')
+LOGO_EAGER = LOGO.format(extra=' fetchpriority="high"')
+LOGO_LAZY = LOGO.format(extra=' loading="lazy" decoding="async"')
 
 
 # --------------------------------------------------------------------------- navigation
@@ -47,7 +48,7 @@ def nav(site, page):
         if code == lang:
             langs.append(f'<a class="lang-btn active" href="{attr(page.url)}" lang="{code}" hreflang="{code}" aria-current="true" title="{names[code]}">{code.upper()}</a>')
             continue
-        alt = site.page(page.key, code) if page.indexable else None
+        alt = site.listed(page.key, code) if page.template != "notfound" else None   # także strony prawne z noindex
         alt = alt or site.page("home", code)
         if alt is None:
             continue
@@ -58,7 +59,7 @@ def nav(site, page):
     home = site.url("home", lang)
     return (
         f'<header class="nav" id="nav"><div class="nav-container">'
-        f'<a href="{attr(home)}" class="nav-logo" aria-label="{attr(t("home_aria"))}">{LOGO.format(extra=" fetchpriority=\"high\"")}</a>'
+        f'<a href="{attr(home)}" class="nav-logo" aria-label="{attr(t("home_aria"))}">{LOGO_EAGER}</a>'
         f'<button type="button" class="nav-toggle" id="navToggle" aria-label="{attr(t("menu"))}" aria-expanded="false" aria-controls="navMenu"><span></span><span></span><span></span></button>'
         f'<nav class="nav-menu-wrap" id="navMenu" aria-label="{attr(t("nav_aria"))}"><ul class="nav-menu">{"".join(items)}</ul></nav>'
         f'</div></header>')
@@ -105,10 +106,10 @@ def footer(site, page):
     if c["flags"].get("show_phone"):
         tel = c["phone"].replace(" ", "")
         contact += f'<br><a href="tel:{attr(tel)}">{esc(c["phone"])}</a>'
-    year = datetime.date.today().year
+    year = max(p.get("updated") or p.get("published") or "" for p in site.pages)[:4]   # rok ostatniej aktualizacji treści, nie dzień budowania
     return (
         f'<footer class="footer"><div class="footer-container"><div class="footer-grid">'
-        f'<div class="footer-brand"><a href="{attr(site.url("home", lang))}" class="footer-logo" aria-label="{attr(t("home_aria"))}">{LOGO.format(extra=" loading=\"lazy\" decoding=\"async\"")}</a>'
+        f'<div class="footer-brand"><a href="{attr(site.url("home", lang))}" class="footer-logo" aria-label="{attr(t("home_aria"))}">{LOGO_LAZY}</a>'
         f'<p class="footer-tagline">{esc(t("footer_tagline"))}</p><p class="footer-contact">{contact}</p></div>'
         f'{"".join(cols)}</div>'
         f'<div class="footer-bottom"><div><p class="footer-copyright">&copy; {year} {esc(c["brand"])}. {esc(t("footer_rights"))}</p>'
@@ -127,12 +128,13 @@ def voice_dock(site, page):
     t = lambda k: site.t(k, lang)
     error = t("voice_error").format(email=cfg["email"])
     return (
-        f'<div class="voice-dock" id="voiceDock" data-loading="{attr(t("voice_loading"))}" data-error="{attr(error)}">'
+        f'<aside class="voice-dock" id="voiceDock" aria-label="{attr(t("voice_label"))}" data-loading="{attr(t("voice_loading"))}" data-error="{attr(error)}">'
         f'<p class="voice-dock-msg" role="status" aria-live="polite"></p>'
         f'<div class="voice-dock-bar"><span class="voice-orb" aria-hidden="true"></span>'
-        f'<button type="button" class="voice-dock-call" data-voice="call" title="{attr(t("voice_hint"))}">{icon("phone", "")}<span class="vl-long">{esc(t("voice_call"))}</span><span class="vl-short">{esc(t("voice_call_short"))}</span></button>'
+        f'<button type="button" class="voice-dock-call" data-voice="call" aria-describedby="voiceHint" title="{attr(t("voice_hint"))}">{icon("phone", "")}<span class="vl-long">{esc(t("voice_call"))}</span><span class="vl-short">{esc(t("voice_call_short"))}</span></button>'
         f'<button type="button" class="voice-dock-text" data-voice="text" aria-label="{attr(t("voice_text"))}" title="{attr(t("voice_text"))}">{icon("chat", "")}</button>'
-        f'</div></div>\n')
+        f'<span class="sr-only" id="voiceHint">{esc(t("voice_hint"))}</span>'
+        f'</div></aside>\n')
 
 
 # --------------------------------------------------------------------------- contact form
@@ -141,7 +143,8 @@ def contact_section(site, page):
     t = lambda k: site.t(k, lang)
     c = site.cfg
     preset = page.get("contact_service", "")
-    heading = page.get("contact_heading") or t("contact_heading")
+    heading_key = f"contact_heading_{preset}" if f"contact_heading_{preset}" in site.i18n else "contact_heading"
+    heading = (page.get("contact_heading") or t(heading_key)).replace("<br>", " <br>")   # the space keeps the words apart in plain text
     desc = page.get("contact_desc") or t("contact_desc")
     opts = [("", t("f_service_ph"))] + [(v, t(f"f_opt_{v}")) for v in ("chatbot", "voicebot", "automation", "training", "other")]
     options = "".join(
@@ -161,6 +164,7 @@ def contact_section(site, page):
         f'<input type="hidden" name="_subject" value="{attr(t("f_subject"))}">'
         f'<input type="hidden" name="page" value="{attr(site.abs(page.url))}">'
         f'<div class="cf-hp" aria-hidden="true"><label>{esc(t("form_hp"))} <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>'
+        f'<p class="cf-req-note"><span aria-hidden="true">*</span> {esc(t("f_required_note"))}</p>'
         f'<div class="cfr">'
         f'<div class="cfg"><label class="cfl" for="name">{esc(t("f_name"))} {req}</label><input type="text" class="cfi" id="name" name="name" autocomplete="name" required></div>'
         f'<div class="cfg"><label class="cfl" for="company">{esc(t("f_company"))}</label><input type="text" class="cfi" id="company" name="company" autocomplete="organization"></div>'
@@ -170,13 +174,15 @@ def contact_section(site, page):
         f'</div>'
         f'<div class="cfg"><label class="cfl" for="service">{esc(t("f_service"))}</label><select class="cfi cfs" id="service" name="service">{options}</select></div>'
         f'<div class="cfg"><label class="cfl" for="message">{esc(t("f_message"))} {req}</label><textarea class="cfi cft" id="message" name="message" rows="4" placeholder="{attr(t("f_message_ph"))}" required></textarea></div>'
-        f'<button type="submit" class="cf-btn">{esc(t("cta_consult"))}{icon("arrow-right", "")}</button>'
         f'<p class="cf-status" role="status" aria-live="polite"></p>'
+        f'<button type="submit" class="cf-btn">{esc(t("cta_consult"))}{icon("arrow-right", "")}</button>'
         f'<p class="cf-note">{note}</p>'
         f'</form></div></div></div></div></section>')
 
 
 # --------------------------------------------------------------------------- pricing
+# In every card the heading comes first in the source, so that a price or a label read as plain text belongs to its
+# heading; the styles put the label above the heading.
 def _plan_price(site, plan, lang):
     """(amount_html, suffix_html) for the big price line of a plan card."""
     if plan.get("monthly"):
@@ -217,8 +223,8 @@ def pricing_cards(site, lang, category, level=3):
         ribbon = f'<span class="pricing-ribbon">{esc(site.t("popular", lang))}</span>' if plan.get("featured") else ""
         feats = "".join(f'<li class="pfi">{esc(f)}</li>' for f in plan["features"][lang])
         cards.append(
-            f'<article class="pricing-card{" featured" if plan.get("featured") else ""} animate-on-scroll" id="{attr(plan["id"])}">{ribbon}'
-            f'<h{level} class="pn">{esc(plan["name"][lang])}</h{level}>'
+            f'<article class="pricing-card{" featured" if plan.get("featured") else ""} animate-on-scroll" id="{attr(plan["id"])}">'
+            f'<h{level} class="pn">{esc(plan["name"][lang])}</h{level}>{ribbon}'
             f'<p class="pd">{esc(plan["desc"][lang])}</p>'
             f'<p class="pp">{_plan_price(site, plan, lang)}</p>'
             f'<p class="ps">{plan_setup_html(site, plan, lang)}</p>'
@@ -239,15 +245,15 @@ def pricing_table(site, lang, category):
             f'<tr><th scope="row">{esc(plan["name"][lang])}</th>'
             f'<td class="num">{esc(plan_monthly_text(site, plan, lang))}</td>'
             f'<td class="num">{esc(plan_setup_text(site, plan, lang, with_label=False))}</td>'
-            f'<td class="hide-sm">{esc(plan["desc"][lang])}</td><td class="hide-sm">{esc(feats)}</td></tr>')
+            f'<td class="wide-only">{esc(plan["desc"][lang])}</td><td class="wide-only">{esc(feats)}</td></tr>')
     caption = f'{cat["label"][lang]} – {t("plans_compared")}'
     # On phones only the three price columns are shown (the cards above carry the descriptions).
     return (
         f'<div class="table-wrap" tabindex="0" role="region" aria-label="{attr(caption)}"><table class="sm-3">'
         f'<caption>{esc(caption)}</caption>'
         f'<thead><tr><th scope="col">{esc(t("plan"))}</th><th scope="col" class="num">{esc(t("monthly_fee"))}</th>'
-        f'<th scope="col" class="num">{esc(t("setup_fee"))}</th><th scope="col" class="hide-sm">{esc(t("for_whom"))}</th>'
-        f'<th scope="col" class="hide-sm">{esc(t("includes"))}</th></tr></thead>'
+        f'<th scope="col" class="num">{esc(t("setup_fee"))}</th><th scope="col" class="wide-only">{esc(t("for_whom"))}</th>'
+        f'<th scope="col" class="wide-only">{esc(t("includes"))}</th></tr></thead>'
         f'<tbody>{"".join(rows)}</tbody></table></div>')
 
 
@@ -257,8 +263,8 @@ def training_cards(site, lang, level=3, only=None):
         if only and tr["id"] not in only:
             continue
         cards.append(
-            f'<article class="tc animate-on-scroll" id="{attr(tr["id"])}"><p class="tb">{esc(tr["duration"][lang])}</p>'
-            f'<h{level} class="tt">{esc(tr["title"][lang])}</h{level}>'
+            f'<article class="tc animate-on-scroll" id="{attr(tr["id"])}">'
+            f'<h{level} class="tt">{esc(tr["title"][lang])}</h{level}><p class="tb">{esc(tr["duration"][lang])}</p>'
             f'<p class="ttar">{esc(tr["target"][lang])}</p><p class="tdesc">{esc(tr["desc"][lang])}</p>'
             f'<div class="tf"><p class="tpr">{esc(fmt_price(tr["price"], lang))} <span>{esc(site.t("net", lang))}</span></p>'
             f'<p class="tgr">{esc(tr["group"][lang])}</p></div>'
@@ -273,15 +279,15 @@ def training_table(site, lang):
     for tr in site.pricing["trainings"]["items"]:
         rows.append(
             f'<tr><th scope="row">{esc(tr["title"][lang])}</th><td>{esc(tr["duration"][lang])}</td>'
-            f'<td class="hide-sm">{esc(tr["target"][lang])}</td><td class="hide-sm">{esc(tr["group"][lang])}</td>'
+            f'<td class="wide-only">{esc(tr["target"][lang])}</td><td class="wide-only">{esc(tr["group"][lang])}</td>'
             f'<td class="num">{esc(fmt_price(tr["price"], lang))} {esc(t("net"))}</td></tr>')
     caption = f'{site.pricing["trainings"]["label"][lang]} – {t("programs_prices")}'
     return (
         f'<div class="table-wrap" tabindex="0" role="region" aria-label="{attr(caption)}"><table class="sm-3">'
         f'<caption>{esc(caption)}</caption>'
         f'<thead><tr><th scope="col">{esc(t("training"))}</th><th scope="col">{esc(t("duration"))}</th>'
-        f'<th scope="col" class="hide-sm">{esc(t("audience"))}</th>'
-        f'<th scope="col" class="hide-sm">{esc(t("group"))}</th><th scope="col" class="num">{esc(t("price"))}</th></tr></thead>'
+        f'<th scope="col" class="wide-only">{esc(t("audience"))}</th>'
+        f'<th scope="col" class="wide-only">{esc(t("group"))}</th><th scope="col" class="num">{esc(t("price"))}</th></tr></thead>'
         f'<tbody>{"".join(rows)}</tbody></table></div>')
 
 
@@ -299,7 +305,7 @@ def pricing_tabs(site, lang):
         panels.append(
             f'<div class="pricing-content{"" if i == 0 else " is-hidden"}" id="pricing-{key}" role="tabpanel" aria-labelledby="tab-{key}" tabindex="0">'
             f'<h3 class="pricing-content-title">{esc(label)}</h3>{body}</div>')
-    return f'<div class="pricing-tabs" role="tablist" aria-label="{attr(site.t("cta_pricing", lang))}">{"".join(tabs)}</div>{"".join(panels)}'
+    return f'<div class="pricing-tabs" role="tablist" aria-label="{attr(site.t("pricing_tabs_label", lang))}">{"".join(tabs)}</div>{"".join(panels)}'
 
 
 # --------------------------------------------------------------------------- offer cards
@@ -329,8 +335,8 @@ def services_grid(site, lang, level=3):
         more = (f'<span class="card-more" aria-hidden="true">{esc(site.t("more", lang))}{icon("arrow-right", "")}</span>' if href else "")
         cards.append(
             f'<article class="service-card animate-on-scroll"><div class="service-icon">{icon(None, "", svc["icon_path"])}</div>'
-            f'<p class="price-badge">{esc(fmt_price(svc["from_price"], lang, True))}</p>'
             f'<h{level} class="service-title">{title}</h{level}>'
+            f'<p class="price-badge">{esc(fmt_price(svc["from_price"], lang, True))}</p>'
             f'<p class="service-description">{esc(svc["desc"][lang])}</p>'
             f'<ul class="service-features">{feats}</ul>{more}</article>')
     return f'<div class="services-grid">{"".join(cards)}</div>'

@@ -27,10 +27,11 @@ Każda strona to jeden plik w `_src/pages/<język>/…html`: nagłówek `<!--met
   "parent": "service-chatbots",         // klucz strony nadrzędnej (okruszki), opcjonalnie
   "updated": "2026-12-24",              // data ostatniej zmiany treści (wymagana)
   "published": "2026-12-24",            // tylko artykuły
-  "contact_service": "chatbot",         // wstępny wybór w formularzu: chatbot | voicebot | automation | training | other
+  "contact_service": "chatbot",         // wstępny wybór w formularzu: chatbot | voicebot | automation | training | other; dobiera też nagłówek sekcji kontaktu
+  "contact_heading": "…",               // opcjonalnie własny nagłówek sekcji kontaktu (łamanie wiersza: <br>)
   "related": ["pricing", "faq"],        // karty „Zobacz też” na dole (klucze stron)
   "faq": [ {"q": "Pytanie?", "a": "<p>Odpowiedź w HTML.</p>"} ],   // opcjonalnie "group": "Nazwa grupy" (strona FAQ)
-  "schema": {"type": "Service", "service_type": "Wdrożenie chatbota AI", "offers_category": "chatbots"}
+  "schema": {"type": "Service", "service_type": "Wdrożenie chatbota AI"}   // oferty i ceny generator dobiera sam
 }
 -->
 <section class="section"> … </section>
@@ -38,6 +39,9 @@ Każda strona to jeden plik w `_src/pages/<język>/…html`: nagłówek `<!--met
 
 W JSON nie ma komentarzy (powyższe `//` to tylko objaśnienia). `lead`, `facts`, `h1`, pytania FAQ to zwykły
 tekst (bez HTML i bez znaczników `{{…}}`). Odpowiedzi FAQ (`a`) to HTML i mogą zawierać znaczniki.
+
+Pod nagłówkiem stron usług i cennika generator sam wypisuje, czyja to oferta (dane z `site.json`), i datę
+aktualizacji z pola `updated`; na stronach `page` i prawnych tylko datę. Nie powtarzaj tego w treści.
 
 ## 2. Znaczniki `{{…}}`
 
@@ -178,4 +182,5 @@ python3 _src/build.py --strict   # ostrzeżenia traktuje jak błędy
 ```
 
 Generator sam sprawdza m.in.: jeden H1, unikalne tytuły i opisy, długości tytułów i opisów, poprawność linków
-wewnętrznych i kotwic, atrybuty obrazków, zgodność kwot z cennikiem, poprawność JSON-LD.
+wewnętrznych i kotwic, atrybuty obrazków, zgodność kwot z cennikiem, poprawność JSON-LD, brak plików z obcych
+serwerów, wagę obrazków i czcionek.

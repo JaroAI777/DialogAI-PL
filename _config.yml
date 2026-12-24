@@ -5,12 +5,17 @@
 # publikowany, bo jego nazwa zaczyna się od podkreślenia. Nie dodawaj pliku .nojekyll:
 # opublikowałby on katalog _src.
 
+# Bez motywu: GitHub nie dokłada wtedy do strony pliku /assets/css/style.css domyślnego motywu.
+theme: null
+
 # Katalogi z kropką są domyślnie pomijane – ten musi być publiczny (security.txt).
 include:
   - .well-known
 
 # Pliki pomocnicze repozytorium, których nie publikujemy.
+# Własna lista zastępuje domyślną listę GitHuba, dlatego CNAME trzeba wymienić tutaj.
 exclude:
+  - CNAME
   - README.md
   - CLAUDE.md
   - LICENSE

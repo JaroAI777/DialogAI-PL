@@ -8,7 +8,7 @@ from . import components as C
 from . import schema
 from .icons import icon
 from .model import BuildError
-from .util import (typography, ROOT, SRC, attr, css_class_names, esc, fmt_date, fmt_price, json_ld, minify_css, minify_js, png_size,
+from .util import (typography, ROOT, SRC, attr, css_class_names, esc, fmt_date, fmt_price, image_size, json_ld, minify_css, minify_js,
                    purge_css, read, slugify,
                    strip_tags)
 
@@ -147,7 +147,7 @@ def _actions(site, page):
         if C.has_contact(page):
             actions.append({"label": site.t("cta_consult", lang), "href": "#kontakt", "style": "primary"})
         pricing = site.page("pricing", lang)
-        if pricing is not None and page.key != "pricing" and page.template in ("service", "product"):
+        if pricing is not None and page.key != "pricing" and page.template == "service":
             actions.append({"label": site.t("cta_pricing", lang), "href": pricing.url, "style": "secondary"})
     out = []
     for act in actions:
@@ -167,6 +167,12 @@ def reading_minutes(html_text):
     return max(1, round(words / 200))
 
 
+def _date(site, page, key, label=None):
+    value = page.get(key)
+    return (f' <span>{esc(site.t(label or key, page.lang))}: <time datetime="{attr(value)}">'
+            f'{esc(fmt_date(value, page.lang))}</time></span>') if value else ""
+
+
 def page_hero(site, page, body_html=""):
     lang = page.lang
     compact = page.template in ("article", "legal", "notfound", "faq", "contact") or page.get("hero") == "compact"
@@ -180,20 +186,19 @@ def page_hero(site, page, body_html=""):
     if facts:
         parts.append('<ul class="page-facts">' + "".join(f"<li>{esc(f)}</li>" for f in facts) + "</ul>")
     if page.template == "article":
-        meta = [f'<span>{esc(site.t("author_team", lang))}</span>']
-        if page.get("published"):
-            meta.append(f'<span>{esc(site.t("published", lang))}: <time datetime="{attr(page.get("published"))}">{esc(fmt_date(page.get("published"), lang))}</time></span>')
-        if page.get("updated") and page.get("updated") != page.get("published"):
-            meta.append(f'<span>{esc(site.t("updated", lang))}: <time datetime="{attr(page.get("updated"))}">{esc(fmt_date(page.get("updated"), lang))}</time></span>')
-        meta.append(f'<span>{reading_minutes(body_html)} {esc(site.t("reading_time", lang))}</span>')
-        parts.append(f'<p class="page-meta">{"".join(meta)}</p>')
-    elif page.template == "legal" and page.get("updated"):
-        parts.append(f'<p class="page-meta"><span>{esc(site.t("updated", lang))}: <time datetime="{attr(page.get("updated"))}">{esc(fmt_date(page.get("updated"), lang))}</time></span></p>')
-    elif page.template == "pricing" and page.get("updated"):
-        parts.append(f'<p class="page-meta"><span>{esc(site.t("pricing_updated", lang))}: <time datetime="{attr(page.get("updated"))}">'
-                     f'{esc(fmt_date(page.get("updated"), lang))}</time></span></p>')
-    if page.template not in ("article", "legal"):
+        parts.append(f'<p class="page-info"><span>{esc(site.t("author_team", lang))}</span>{_date(site, page, "published")}'
+                     f'{_date(site, page, "updated") if page.get("updated") != page.get("published") else ""}'
+                     f' <span>{reading_minutes(body_html)} {esc(site.t("reading_time", lang))}</span></p>')
+    elif page.template != "legal":
         parts.append(_actions(site, page))
+    if page.template in ("service", "pricing"):
+        # Who offers it, from where and as of when: readers and AI assistants often see only this one page.
+        provider = site.t("provider_line", lang).format(
+            brand=site.cfg["brand"], legal_name=site.cfg["legal_name_prose"], city=site.cfg["address"]["city"])
+        updated = _date(site, page, "updated", "pricing_updated" if page.template == "pricing" else None)
+        parts.append(f'<p class="page-info"><span>{esc(provider)}</span>{updated}</p>')
+    elif page.template in ("legal", "page"):
+        parts.append(f'<p class="page-info">{_date(site, page, "updated")}</p>')
     cls = "page-hero page-hero--compact" if compact else "page-hero"
     return f'<section class="{cls}"><div class="container">{"".join(parts)}</div></section>'
 
@@ -294,8 +299,6 @@ class Assets:
         every = set().union(*(css_class_names(css) for css in self.css.values()))
         self.dynamic_classes = {c for c in every if c in tokens or any(c.startswith(p) for p in prefixes)} | {"js"}
         self.js_hash = hashlib.sha1(js.encode("utf-8")).hexdigest()[:10]
-        logo = os.path.join(ROOT, "assets", "img", "logo-dialogai.png")
-        self.logo_size = png_size(logo) if os.path.exists(logo) else (432, 120)
 
     def css_for(self, body_html, page):
         """Inline CSS of one page: the modules it needs, minus every rule that cannot match on this page."""
@@ -314,15 +317,20 @@ class Assets:
         return purge_css(css, classes, ids)
 
     def og_image(self, page):
-        if page.get("og_image"):
-            return page.get("og_image")
-        for candidate in (f"/assets/og/{page.key}-{page.lang}.jpg", f"/assets/og/default-{page.lang}.jpg"):
+        """Share image: the one named in the page header, else the card of the page, else the default card."""
+        named = page.get("og_image")
+        candidates = [named] if named else [f"/assets/og/{page.key}-{page.lang}.jpg", f"/assets/og/default-{page.lang}.jpg"]
+        for candidate in candidates:
             if os.path.exists(os.path.join(ROOT, candidate.lstrip("/"))):
                 return candidate
-        return f"/assets/og/default-{page.lang}.jpg"
+        raise BuildError(f"{page.rel}: brak obrazka udostępniania {candidates[-1]} (uruchom: node _src/tools/make-og.js)")
 
 
-HEAD_JS = ("document.documentElement.className='js';"
+# The class "js" hides blocks until they are revealed on scroll. If site.js is blocked, throws an error or does not arrive
+# within 4 s, the class is taken off again and the visitor gets the page exactly as it looks without JavaScript.
+HEAD_JS = ("(function(d){d.className='js';function f(){if(!window.dialogaiReady)d.className=''}"
+           "addEventListener('error',function(e){if((e.filename||e.target.src||'').indexOf('/js/site.js')>0)f()},true);"
+           "setTimeout(f,4000)})(document.documentElement);"
            "if(location.protocol==='http:'&&/(^|\\.)dialogai\\.pl$/.test(location.hostname))"
            "location.replace('https://'+location.host+location.pathname+location.search+location.hash);")
 
@@ -381,14 +389,18 @@ def head(site, page, assets, body_html):
         if code != lang:
             lines.append(f'<meta property="og:locale:alternate" content="{attr(cfg["locale"][code])}">')
     og_title = page.get("og_title") or title
+    og_width, og_height = image_size(os.path.join(ROOT, og_image.lstrip("/")))
+    # The alternative text says what the card really shows: the headline recorded when the card was made.
+    headline = site.og_cards.get(og_image.rsplit("/", 1)[-1])
+    og_alt = page.get("og_image_alt") or (site.t("og_image_alt", lang).format(title=headline) if headline else og_title)
     lines += [
         f'<meta property="og:title" content="{attr(og_title)}">',
         f'<meta property="og:description" content="{attr(desc)}">',
         f'<meta property="og:url" content="{attr(url)}">',
         f'<meta property="og:image" content="{attr(site.abs(og_image))}">',
-        '<meta property="og:image:width" content="1200">',
-        '<meta property="og:image:height" content="630">',
-        f'<meta property="og:image:alt" content="{attr(og_title)}">',
+        f'<meta property="og:image:width" content="{og_width}">',
+        f'<meta property="og:image:height" content="{og_height}">',
+        f'<meta property="og:image:alt" content="{attr(og_alt)}">',
         '<meta name="twitter:card" content="summary_large_image">',
     ]
     if page.template == "article":
@@ -398,8 +410,6 @@ def head(site, page, assets, body_html):
             lines.append(f'<meta property="article:modified_time" content="{attr(page.get("updated"))}">')
     lines.append(f"<script>{HEAD_JS}</script>")
     lines.append(f"<style>{assets.css_for(body_html, page)}</style>")
-    if page.indexable:
-        lines.append(f'<script type="application/ld+json">{json_ld(schema.build(site, page))}</script>')
     voice = cfg.get("voice_agent_id") or {}
     agent = voice.get(lang, "") if isinstance(voice, dict) else voice
     data = ""
@@ -429,7 +439,8 @@ def mark_table_columns(markup):
         first_row = re.search(r"<tr\b[^>]*>(.*?)</tr>", inner, re.S)
         if not first_row:
             return match.group(0)
-        cls = f"cols-{min(len(re.findall(r'<t[hd]\b', first_row.group(1))), 6)}"
+        cols = len(re.findall(r"<t[hd]\b", first_row.group(1)))
+        cls = f"cols-{min(cols, 6)}"
         if 'class="' in attrs:
             attrs = attrs.replace('class="', f'class="{cls} ', 1)
         else:
@@ -469,12 +480,16 @@ def render(site, page, assets):
             f'<meta name="viewport" content="width=device-width, initial-scale=1">\n'
             f"<script>location.replace({target!r}+location.search+location.hash)</script>\n</head>\n"
             f'<body>\n<p><a href="{attr(target)}">{label}</a></p>\n</body>\n</html>\n')
+    # Class names matter to the text extractors used by AI companies (e.g. trafilatura). "page-content" has no styles: without it
+    # they take the first <article> (one price card) for the whole page. They skip elements named "meta…", "hide-…" or "print…".
     main_html = mark_table_columns(mark_other_language_links(site, page, typography(tidy(build_main(site, page)), lang)))
     body_html = (
         f'<a class="skip-link" href="#main">{esc(site.t("skip", lang))}</a>\n'
         f"{C.nav(site, page)}\n"
-        f'<main id="main">\n{main_html}\n</main>\n'
+        f'<main class="page-content" id="main" tabindex="-1">\n{main_html}\n</main>\n'
         f"{C.footer(site, page)}\n{C.voice_dock(site, page)}")
     head_html = head(site, page, assets, body_html)
+    # Structured data goes last: it is up to 23 KB that a browser on a slow connection would otherwise read before the first heading.
+    graph = f'<script type="application/ld+json">{json_ld(schema.build(site, page, body_html))}</script>\n' if page.indexable else ""
     return (f'<!DOCTYPE html>\n{banner}\n<html lang="{LANG_TAG[lang]}">\n<head>\n{head_html}\n</head>\n<body>\n'
-            f"{body_html}</body>\n</html>\n")
+            f"{body_html}{graph}</body>\n</html>\n")

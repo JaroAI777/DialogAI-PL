@@ -19,8 +19,8 @@
 .page-facts{display:flex;flex-wrap:wrap;gap:.625rem;margin-top:1.75rem;list-style:none}
 .page-facts li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);padding:.5rem 1rem;border-radius:50px;font-size:.9375rem;font-weight:600;color:var(--white)}
 .page-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem}
-.page-meta{margin-top:1.5rem;font-size:.9375rem;color:rgba(255,255,255,.85)}
-.page-meta span+span::before{content:'·';margin:0 .5rem}
+.page-info{margin-top:1.5rem;font-size:.9375rem;color:rgba(255,255,255,.85)}
+.page-info span+span::before{content:'·';margin:0 .5rem 0 .25rem}
 
 /* Treść */
 .prose{font-size:1.0625rem;line-height:1.8;color:var(--gray-700)}
@@ -65,7 +65,7 @@
 .table-wrap td.num,.table-wrap th.num{text-align:right;white-space:nowrap}
 /* Telefon: tabele do 3 kolumn mieszczą się w ekranie; szersze przewijają się w bok z przyklejoną pierwszą kolumną */
 @media (max-width:640px){
-  .table-wrap .hide-sm{display:none}
+  .table-wrap .wide-only{display:none}
   .table-wrap table:is(.cols-2,.cols-3,.sm-3){min-width:0;font-size:.875rem}
   .table-wrap table:is(.cols-2,.cols-3,.sm-3) :is(th,td){padding:.625rem .5rem;overflow-wrap:break-word;hyphens:auto}
   .table-wrap table:is(.cols-2,.cols-3,.sm-3) :is(thead th,td.num,th.num){white-space:normal}
@@ -76,7 +76,7 @@
 @media (max-width:400px){
   .table-wrap table:is(.cols-2,.cols-3,.sm-3){font-size:.8125rem}
   .table-wrap table:is(.cols-2,.cols-3,.sm-3) thead th{font-size:.8125rem}
-  .table-wrap table:is(.cols-2,.cols-3,.sm-3) :is(th,td){padding-inline:.4375rem}
+  .table-wrap table:is(.cols-2,.cols-3,.sm-3) :is(th,td){padding:.625rem .4375rem}
 }
 
 /* Układ: treść + panel boczny */

@@ -43,7 +43,14 @@ def build(check_only=False, strict=False):
     if key:
         files[f"{key}.txt"] = (None, key)
 
-    errors, warnings = checks.run(site, files)
+    try:
+        with open(MANIFEST, encoding="utf-8") as fh:
+            previous = set(json.load(fh))
+    except (FileNotFoundError, ValueError):
+        previous = set()
+    stale = sorted(previous - set(files))     # pliki usuniętych stron: skasujemy je po udanym zbudowaniu
+
+    errors, warnings = checks.run(site, files, stale)
     for message in warnings:
         print("OSTRZEŻENIE:", message)
     for message in errors:
@@ -51,13 +58,6 @@ def build(check_only=False, strict=False):
     if errors or (strict and warnings):
         print(f"\nBudowanie przerwane: {len(errors)} błędów, {len(warnings)} ostrzeżeń.")
         return 1
-
-    try:
-        with open(MANIFEST, encoding="utf-8") as fh:
-            previous = set(json.load(fh))
-    except (FileNotFoundError, ValueError):
-        previous = set()
-    stale = sorted(previous - set(files))
 
     if check_only:
         diff = []

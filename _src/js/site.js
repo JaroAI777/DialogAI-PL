@@ -6,6 +6,18 @@
   var cfg = (doc.currentScript && doc.currentScript.dataset) || {};
   var nav = doc.getElementById('nav');
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || doc).querySelectorAll(sel)); };
+  /* Komunikat, w którym adres e-mail jest klikalnym linkiem */
+  var setMessage = function (el, text) {
+    var parts = (text || '').split(/([\w.+-]+@[\w-]+(?:\.[\w-]+)+)/);
+    el.textContent = '';
+    parts.forEach(function (part, i) {
+      if (i % 2 === 0) { if (part) el.appendChild(doc.createTextNode(part)); return; }
+      var a = doc.createElement('a');
+      a.href = 'mailto:' + part;
+      a.textContent = part;
+      el.appendChild(a);
+    });
+  };
 
   /* ---------- Nawigacja: tło po przewinięciu, menu mobilne, podmenu ---------- */
   if (nav) {
@@ -17,6 +29,8 @@
     var setMenu = function (open) {
       nav.classList.toggle('menu-open', open);
       if (toggle) toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      /* Treść pod otwartym menu nie przyjmuje fokusu ani dotyku */
+      $$('main, .footer, #voiceDock').forEach(function (el) { el.inert = open; });
       if (!open) closeSubs();
     };
     var subs = $$('.nav-item.has-sub', nav);
@@ -48,8 +62,10 @@
       item.addEventListener('focusout', function (e) { if (desktop.matches && !item.contains(e.relatedTarget)) openSub(item, false); });
     });
     if (toggle) toggle.addEventListener('click', function () { setMenu(!nav.classList.contains('menu-open')); });
+    var wide = window.matchMedia('(min-width: 1200px)');
+    if (wide.addEventListener) wide.addEventListener('change', function () { setMenu(false); });
     doc.addEventListener('click', function (e) {
-      if (!nav.contains(e.target)) { closeSubs(); return; }
+      if (!nav.contains(e.target)) { if (nav.classList.contains('menu-open')) setMenu(false); else closeSubs(); return; }
       var link = e.target.closest ? e.target.closest('a') : null;
       if (link) setMenu(false);
     });
@@ -130,8 +146,9 @@
     var autoMsg = '';
     /* Przyciski „Umów konsultację” przy pakietach wstępnie wypełniają formularz */
     doc.addEventListener('click', function (e) {
-      var el = e.target.closest ? e.target.closest('[data-service],[data-msg]') : null;
+      var el = e.target.closest ? e.target.closest('[data-service],[data-msg],a[href$="#kontakt"]') : null;
       if (!el || form.contains(el)) return;
+      if (form.classList.contains('is-sent')) { form.classList.remove('is-sent'); say(''); }   /* po wysłaniu można napisać ponownie */
       if (service && el.dataset.service) service.value = el.dataset.service;
       if (message && el.dataset.msg && (message.value === '' || message.value === autoMsg)) {
         message.value = el.dataset.msg;
@@ -141,24 +158,36 @@
     var status = form.querySelector('.cf-status');
     var btn = form.querySelector('.cf-btn');
     var say = function (text, cls) {
-      if (!status) return;
-      status.textContent = text;
       status.className = 'cf-status' + (cls ? ' ' + cls : '');
+      setMessage(status, text);
+      if (cls) status.scrollIntoView({ block: 'nearest' });
     };
+    var sending = false;
     if (window.fetch && window.FormData) {
       form.addEventListener('submit', function (e) {
         e.preventDefault();
-        if (btn) btn.disabled = true;
-        say(form.dataset.sending || '', '');
-        fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+        if (sending) return;
+        sending = true;
+        btn.setAttribute('aria-disabled', 'true');   /* nie „disabled”: przycisk zachowuje fokus klawiatury */
+        say(form.dataset.sending);
+        var abort = window.AbortController ? new AbortController() : null;
+        var timer = setTimeout(function () { if (abort) abort.abort(); }, 15000);
+        fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' }, signal: abort ? abort.signal : undefined })
           .then(function (r) {
             if (!r.ok) throw new Error('HTTP ' + r.status);
             form.reset();
             autoMsg = '';
-            say(form.dataset.ok || '', 'ok');
+            form.classList.add('is-sent');
+            say(form.dataset.ok, 'ok');
+            status.tabIndex = -1;
+            status.focus({ preventScroll: true });
           })
-          .catch(function () { say(form.dataset.err || '', 'err'); })
-          .then(function () { if (btn) btn.disabled = false; });
+          .catch(function () { say(form.dataset.err, 'err'); })
+          .then(function () {
+            clearTimeout(timer);
+            sending = false;
+            btn.removeAttribute('aria-disabled');
+          });
       });
     }
   }
@@ -170,6 +199,26 @@
   var widgetSrc = cfg.voiceSrc;
   var dock = doc.getElementById('voiceDock');
   var dockMsg = dock ? dock.querySelector('.voice-dock-msg') : null;
+  /* Pasek asystenta ustępuje miejsca: znika, gdy na ekranie jest formularz albo – na małym ekranie – przyciski z nagłówka
+     strony lub dane kontaktowe. Dla formularza reguła CSS oparta na fokusie nie wystarcza: przy naciśnięciu „Wyślij” fokus opuszcza pole
+     i pasek wracałby prosto pod palec. */
+  var placeDock = function () {};
+  if (dock && 'IntersectionObserver' in window) {
+    var small = window.matchMedia('(max-width: 768px), (max-height: 520px)');
+    var onScreen = [];
+    placeDock = function () {
+      var talking = dock.classList.contains('is-loading') || dock.classList.contains('is-error');
+      dock.classList.toggle('is-away', onScreen.some(function (el) { return el.id === 'contactForm' || (small.matches && !talking); }));
+    };
+    var dockWatch = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        onScreen = onScreen.filter(function (el) { return el !== entry.target; });
+        if (entry.isIntersecting) onScreen.push(entry.target);
+      });
+      placeDock();
+    });
+    $$('#contactForm, .contact-details, .hero-actions, .page-actions').forEach(function (el) { dockWatch.observe(el); });
+  }
   var widgetState = 0; /* 0 = nie wczytany, 1 = wczytywanie, 2 = gotowy, 3 = błąd */
   var pending = null;  /* 'call' albo 'text' — co kliknąć, gdy widżet będzie gotowy */
   var widgetEl = null;
@@ -203,8 +252,9 @@
     if (!dock) return;
     dock.classList.toggle('is-loading', name === 'loading');
     dock.classList.toggle('is-error', name === 'error');
-    $$('button', dock).forEach(function (b) { b.disabled = name === 'loading'; });
-    if (dockMsg) dockMsg.textContent = name === 'loading' ? (dock.dataset.loading || '') : name === 'error' ? (dock.dataset.error || '') : '';
+    $$('button', dock).forEach(function (b) { b.setAttribute('aria-disabled', name === 'loading' ? 'true' : 'false'); });
+    setMessage(dockMsg, name === 'loading' ? dock.dataset.loading : name === 'error' ? dock.dataset.error : '');
+    placeDock();
   };
   var widgetFailed = function () {
     widgetState = 3;
@@ -241,9 +291,11 @@
         clearInterval(iv);
         widgetState = 2;
         dockState('');
-        if (dock) dock.hidden = true;
         var target = pickButton(pending);
         pending = null;
+        /* Fokus klawiatury przechodzi z naszego paska na przycisk widżetu */
+        if (target && dock && dock.contains(doc.activeElement)) target.focus({ preventScroll: true });
+        if (dock) dock.hidden = true;
         if (target) target.click();
       } else if (tries > 80) { /* 20 s */
         clearInterval(iv);
@@ -267,4 +319,6 @@
     e.preventDefault();
     window.openVoiceAgent(el.getAttribute('data-voice'));
   });
+  /* Musi być ostatnią instrukcją: skrypt w <head> poznaje po niej, że cały plik wykonał się bez błędu */
+  window.dialogaiReady = true;
 })();

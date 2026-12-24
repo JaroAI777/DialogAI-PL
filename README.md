@@ -38,14 +38,17 @@ Ceny wpisuje się tylko w `_src/data/pricing.json` – wszystkie strony, tabele,
 
 - wspólne menu, stopka, formularz kontaktowy, okruszki nawigacyjne;
 - znaczniki dla wyszukiwarek: tytuł, opis, adres kanoniczny, wersje językowe (hreflang), Open Graph;
-- dane strukturalne JSON-LD (organizacja, usługi, oferty, FAQ, okruszki);
+- dane strukturalne JSON-LD (organizacja, usługi, oferty, szkolenia, FAQ, okruszki) – tylko z tym, co widać na danej
+  stronie; cena albo pytanie, którego na stronie nie ma, zatrzymuje budowanie;
 - `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, `site.webmanifest`, `.well-known/security.txt`,
   plik klucza IndexNow;
 - style i skrypt: każda strona dostaje wbudowane tylko te reguły CSS, których faktycznie używa (reszta jest
   odcinana przy budowaniu), a skrypt jest zmniejszany. Uwaga dla programisty: klasa, którą skrypt dodaje do
   elementu, musi występować w `_src/js/site.js` jako zwykły napis – inaczej jej styl zostanie uznany za nieużywany;
 - kontrola jakości – budowanie zostaje przerwane, gdy np. strona ma dwa nagłówki H1, link prowadzi donikąd,
-  dwie strony mają ten sam tytuł albo w treści pojawia się kwota, której nie ma w cenniku.
+  dwie strony mają ten sam tytuł, w treści pojawia się kwota, której nie ma w cenniku, kluczowa strona (strona
+  główna, usługi, cennik, kontakt, o nas) zniknęłaby z wyszukiwarek, w repozytorium leży plik HTML spoza generatora
+  albo strona wczytywałaby plik z obcego serwera, za ciężki obrazek (ponad 100 kB) lub za ciężkie czcionki.
 
 Przed publikacją warto uruchomić wersję ścisłą, która zatrzymuje się także na ostrzeżeniach:
 
@@ -70,7 +73,8 @@ Po każdej zmianie GitHub sam uruchamia dwa automaty (zakładka **Actions** w re
 
 - **Sprawdzenie strony** – porównuje opublikowane pliki ze źródłami i uruchamia kontrole jakości. Czerwony znak
   przy zmianie oznacza, że ktoś poprawił gotowy plik ręcznie zamiast źródła albo źródło ma błąd.
-- **IndexNow** – po publikacji zgłasza zmienione adresy do wyszukiwarek, które obsługują IndexNow (m.in. Bing).
+- **IndexNow** – po publikacji zgłasza do wyszukiwarek, które obsługują IndexNow (m.in. Bing), strony nowe, usunięte
+  i te, w których zmieniła się treść (sama zmiana wyglądu lub skryptu się nie liczy).
   Google z tego nie korzysta – dla Google służy `sitemap.xml` i Search Console.
 
 ## Poradniki (baza wiedzy)
@@ -85,7 +89,8 @@ końcu. Gdy zmieniają się przepisy albo ceny na rynku, popraw treść i ustaw 
 Obrazek, który pokazuje się po wklejeniu linku np. na LinkedInie lub w komunikatorze (1200 × 630 px), powstaje
 z tytułu strony: `node _src/tools/make-og.js` (wymaga Node.js i Playwright). Pliki trafiają do `assets/og/`.
 Po dodaniu strony albo zmianie jej tytułu uruchom to polecenie i zbuduj stronę ponownie. Strona bez własnego
-obrazka dostaje obrazek domyślny.
+obrazka dostaje obrazek domyślny. Polecenie zapisuje też hasła z plansz w `_src/data/og_cards.json`: generator robi
+z nich opis obrazka i ostrzega, gdy plansza pokazuje stary nagłówek.
 
 ## Asystent głosowy
 
@@ -111,7 +116,7 @@ Przy testach nie wysyłaj formularza bez potrzeby – każda wysyłka to prawdzi
 ## Pliki spoza generatora
 
 `CNAME` (domena), `_config.yml` (ustawienia publikacji), ikony (`favicon*`, `apple-touch-icon.png`,
-`android-chrome-*.png`), `assets/fonts/`, `assets/img/`, `assets/og/` oraz `email/` (podpis do poczty) są
+`android-chrome-*.png`, `icon-maskable-512.png`), `assets/fonts/`, `assets/img/`, `assets/og/` oraz `email/` (podpis do poczty) są
 zwykłymi plikami – generator ich nie zmienia.
 
 `toto.png` w katalogu głównym to oryginał logo (826 × 230 px). Powstały z niego pliki `assets/img/logo-dialogai*.png`;

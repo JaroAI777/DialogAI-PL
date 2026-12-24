@@ -1,17 +1,30 @@
 """Build-time quality gates. Errors stop the build; warnings are printed."""
 import datetime
+import glob
+import gzip
 import json
 import os
 import re
 from html.parser import HTMLParser
 
 from .model import DRAFT_MARKERS as MODEL_DRAFT_MARKERS
-from .util import ROOT, strip_tags
+from .util import ROOT, image_size, shows_amount, strip_tags, visible_text
 
 TITLE_MAX = 65
 DESC_MIN, DESC_MAX = 70, 165
 AMOUNT_RE = re.compile(r"(?:(\d{1,3}(?:[ \u00a0.,]\d{3})+|\d{3,})[ \u00a0]?(?:PLN|zł)\b)|(?:PLN[ \u00a0](\d{1,3}(?:[ \u00a0.,]\d{3})+|\d{3,}))")
+VAT_RE = re.compile(r"\bVAT[ (]{0,2}23\s*%|\b23\s*%\s*VAT\b")
 DRAFT_MARKERS = MODEL_DRAFT_MARKERS + ("TODO", "Lorem ipsum")
+TEMPLATES = {"home", "page", "service", "pricing", "article", "hub", "faq", "about", "contact", "legal", "notfound", "redirect"}
+# Pola nagłówka strony ze zwykłym tekstem, których nie widać w treści strony (kwoty w nich też muszą się zgadzać z cennikiem).
+META_TEXT = ("title", "description", "og_title", "card_text")
+# Adresy, które nie mogą zniknąć z wyszukiwarek: zapomniany znacznik roboczy, „noindex” albo zmiana adresu to błąd, nie ostrzeżenie.
+MUST_INDEX = ("/", "/chatboty-ai/", "/voiceboty-ai/", "/automatyzacja-procesow-ai/", "/szkolenia-ai/", "/cennik/", "/kontakt/", "/o-nas/",
+              "/en/", "/en/pricing/", "/en/contact/", "/en/about/")
+# Pliki HTML, które świadomie leżą w repozytorium poza generatorem (muszą mieć własne noindex).
+UNMANAGED_HTML_OK = {"email/podpis.html"}
+# Budżet szybkości: tyle bajtów (gzip) mieści się w pierwszej porcji danych z serwera, więc nagłówek strony widać od razu.
+MAX_TO_H1, MAX_IMAGE, MAX_FONTS = 14000, 100000, 60000
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 
 
@@ -22,6 +35,7 @@ class _Scan(HTMLParser):
         self.links = []
         self.headings = []
         self.images = []
+        self.files = []
         self.jsonld = []
         self.blank_targets = []
         self._in_ld = False
@@ -44,6 +58,11 @@ class _Scan(HTMLParser):
             self._heading = [int(tag[1]), []]
         if tag == "img":
             self.images.append(a)
+            self.files += [part.split()[0] for part in (a.get("srcset") or "").split(",") if part.strip()]
+        if tag in ("img", "script", "source") and a.get("src"):
+            self.files.append(a["src"])
+        if tag == "link" and a.get("rel") in ("icon", "apple-touch-icon", "manifest", "preload", "stylesheet"):
+            self.files.append(a.get("href") or "")
         if tag == "script":
             if a.get("type") == "application/ld+json":
                 self._in_ld = True
@@ -104,10 +123,54 @@ def allowed_amounts(site):
     return amounts
 
 
-def run(site, outputs):
-    """outputs: {relative_path: (page_or_None, text)} of generated files. Returns (errors, warnings)."""
+def _nodes(value):
+    """Every dict inside a JSON-LD value."""
+    if isinstance(value, dict):
+        yield value
+        for child in value.values():
+            yield from _nodes(child)
+    elif isinstance(value, list):
+        for child in value:
+            yield from _nodes(child)
+
+
+def _check_structured_data(site, outputs, graphs, errors):
+    """The markup must describe what the page shows, and the @id links between the nodes must work."""
+    defined, referenced, variants = set(), {}, {}
+    for page, docs in graphs:
+        text = visible_text(outputs[page.out_path][1])
+        for node in _nodes(docs):
+            types = node.get("@type") or []
+            types = types if isinstance(types, list) else [types]
+            ident = node.get("@id")
+            if ident and types:
+                defined.add(ident)
+            elif ident:
+                referenced.setdefault(ident, page.rel)
+            for key in ("price", "minPrice", "lowPrice"):
+                if key in node and not shows_amount(text, node[key]):
+                    errors.append(f"{page.rel}: cena {node[key]} z danych strukturalnych ({'/'.join(types)}) nie jest widoczna na stronie")
+            if "Question" in types and " ".join(node["name"].split()) not in text:
+                errors.append(f"{page.rel}: pytanie z danych strukturalnych nie występuje na stronie: {node['name']}")
+            if "Service" in types and "availableLanguage" in node:
+                errors.append(f"{page.rel}: schema.org nie zna właściwości availableLanguage dla typu Service (użyj availableChannel)")
+            if ident and ("Offer" in types or "Course" in types):      # nested nodes count as references to their @id
+                slim = {k: v["@id"] if isinstance(v, dict) and "@id" in v else v for k, v in node.items()}
+                variants.setdefault((ident, page.lang), {}).setdefault(json.dumps(slim, sort_keys=True), page.rel)
+    for ident, rel in sorted(referenced.items()):
+        if ident not in defined:
+            errors.append(f"{rel}: dane strukturalne wskazują @id, którego nie opisuje żadna strona: {ident}")
+    for (ident, _), found in sorted(variants.items()):
+        if len(found) > 1:
+            errors.append(f"dane strukturalne: {ident} ma różną treść na stronach {', '.join(sorted(found.values()))}")
+
+
+def run(site, outputs, stale=()):
+    """outputs: {relative_path: (page_or_None, text)} of generated files; stale: files of removed pages that the
+    build is about to delete. Returns (errors, warnings)."""
     errors, warnings = [], []
     scans = {}
+    graphs = []
     titles, descs = {}, {}
     amounts_ok = allowed_amounts(site)
 
@@ -122,6 +185,9 @@ def run(site, outputs):
         h1 = [h for h in scan.headings if h[0] == 1]
         if len(h1) != 1:
             errors.append(f"{where}: strona musi mieć dokładnie jeden <h1> (ma {len(h1)})")
+        to_h1 = len(gzip.compress(text.split("</h1>")[0].encode("utf-8"), 6))
+        if to_h1 > MAX_TO_H1:
+            warnings.append(f"{where}: do końca nagłówka H1 jest {to_h1} B po kompresji (budżet {MAX_TO_H1} B) – strona pokaże się później")
         prev = 0
         for level, label in scan.headings:
             if prev and level > prev + 1:
@@ -155,7 +221,7 @@ def run(site, outputs):
 
         for raw in scan.jsonld:
             try:
-                json.loads(raw)
+                graphs.append((page, json.loads(raw)))
             except json.JSONDecodeError as exc:
                 errors.append(f"{where}: niepoprawny JSON-LD: {exc}")
 
@@ -172,27 +238,45 @@ def run(site, outputs):
 
         visible = "".join(scan.text)
         allow = set(page.get("allow_amounts") or [])
-        for match in AMOUNT_RE.finditer(visible):
-            raw = match.group(1) or match.group(2)
-            value = int(re.sub(r"[^\d]", "", raw))
-            if value < 100:
-                continue
-            if value not in amounts_ok and value not in allow:
-                ctx = visible[max(0, match.start() - 40):match.end() + 20].replace("\n", " ")
-                errors.append(f"{where}: kwota {raw} PLN nie występuje w danych cennika (_src/data) — kontekst: „…{ctx}…”")
+        for source, text in [("treść", visible)] + [(f"pole {field}", str(page.get(field) or "")) for field in META_TEXT]:
+            for match in AMOUNT_RE.finditer(text):
+                raw = match.group(1) or match.group(2)
+                value = int(re.sub(r"[^\d]", "", raw))
+                if value >= 100 and value not in amounts_ok and value not in allow:
+                    ctx = text[max(0, match.start() - 40):match.end() + 20].replace("\n", " ")
+                    errors.append(f"{where}: kwota {raw} PLN nie występuje w danych cennika (_src/data) — {source}: „…{ctx}…”")
 
         plain = visible.replace("\u00a0", " ")
         for marker in DRAFT_MARKERS:
             if marker in plain:
                 warnings.append(f"{where}: treść robocza – znacznik „{marker}” (strona nie jest gotowa do publikacji)")
-        if re.search(r"\bVAT\s*23\s*%", strip_tags(visible)) and page.template != "legal":
+        if VAT_RE.search(strip_tags(visible)) and page.template != "legal":
             errors.append(f"{where}: treść zawiera stawkę VAT — właściciel usunął tę informację ze strony")
+
+    # --- key pages must stay in search engines --------------------------------
+    indexed = {p.url for p in site.pages if p.indexable}
+    for url in MUST_INDEX:
+        if url not in indexed:
+            errors.append(f"{url}: ta strona musi istnieć i być widoczna dla wyszukiwarek, a ma noindex albo jej brakuje "
+                          "(sprawdź znaczniki robocze i pole noindex w źródle; przy zmianie adresu dodaj stronę przekierowującą i popraw MUST_INDEX)")
 
     # --- links and anchors ---------------------------------------------------
     generated = {("/" + rel).replace("/index.html", "/"): rel for rel in outputs}
     generated.update({"/" + rel: rel for rel in outputs})
+    for page in site.pages:
+        if page.template not in TEMPLATES:
+            errors.append(f"{page.rel}: nieznany szablon „{page.template}” (dozwolone: {', '.join(sorted(TEMPLATES))})")
+    for url, scan in scans.items():
+        page = next(p for p in site.pages if p.url == url)
+        for ref in sorted(set(scan.files)):
+            path = ref.split("?")[0]
+            if re.match(r"(https?:)?//", ref):
+                errors.append(f"{page.rel}: plik wczytywany z obcego serwera: {ref} (skopiuj go do assets/)")
+            elif path.startswith("/") and path not in generated and not os.path.isfile(os.path.join(ROOT, path.lstrip("/"))):
+                errors.append(f"{page.rel}: plik nie istnieje: {ref}")
     inbound = {url: 0 for url in scans}
     foreign = {}
+    unfinished = {}
     for url, scan in scans.items():
         page = next(p for p in site.pages if p.url == url)
         for href in scan.links:
@@ -221,38 +305,46 @@ def run(site, outputs):
                     foreign.setdefault(page.rel, set()).add(target_url)
                 if frag and frag not in scans[target_url].ids:
                     errors.append(f"{page.rel}: kotwica #{frag} nie istnieje na stronie {target_url}")
-            elif target_url in generated or os.path.exists(os.path.join(ROOT, target_url.lstrip("/"))):
-                continue
+                if other.unpublished and not page.unpublished:
+                    unfinished.setdefault(page.rel, set()).add(target_url)
+            elif target_url in generated:
+                if target_url.endswith("/index.html"):
+                    errors.append(f"{page.rel}: link do pliku index.html (duplikat adresu katalogu): {href}")
             else:
-                errors.append(f"{page.rel}: martwy link wewnętrzny: {href}")
-    # --- JSON-LD: every "url" that points into this site must exist, anchor included ----------
-    def ld_urls(node):
-        if isinstance(node, dict):
-            for key, value in node.items():
-                if key == "url" and isinstance(value, str):
-                    yield value
-                else:
-                    yield from ld_urls(value)
-        elif isinstance(node, list):
-            for item in node:
-                yield from ld_urls(item)
-
-    for url, scan in scans.items():
-        page = next(p for p in site.pages if p.url == url)
-        for raw in scan.jsonld:
-            try:
-                doc = json.loads(raw)
-            except json.JSONDecodeError:
-                continue
-            for target in sorted(set(ld_urls(doc))):
-                if not target.startswith(site.base + "/"):
+                target_fs = os.path.join(ROOT, target_url.lstrip("/"))
+                if os.path.isfile(target_fs):
                     continue
-                path, _, frag = target[len(site.base):].partition("#")
-                if path in scans:
-                    if frag and frag not in scans[path].ids:
-                        errors.append(f"{page.rel}: dane strukturalne wskazują kotwicę #{frag}, której nie ma na stronie {path}")
-                elif path not in generated and not os.path.exists(os.path.join(ROOT, path.lstrip("/"))):
-                    errors.append(f"{page.rel}: dane strukturalne wskazują nieistniejący adres {target}")
+                if os.path.isdir(target_fs) and os.path.isfile(os.path.join(target_fs, "index.html")):
+                    if not target_url.endswith("/"):
+                        errors.append(f"{page.rel}: link bez końcowego ukośnika (GitHub Pages odpowie przekierowaniem 301): {href}")
+                    continue
+                errors.append(f"{page.rel}: martwy link wewnętrzny: {href}")
+    # --- JSON-LD: every address that points into this site must exist, anchor included ----------
+    for page, doc in graphs:
+        targets = {node[key] for node in _nodes(doc) for key in ("url", "serviceUrl", "item") if isinstance(node.get(key), str)}
+        for target in sorted(targets):
+            if not target.startswith(site.base + "/"):
+                continue
+            path, _, frag = target[len(site.base):].partition("#")
+            if path in scans:
+                if frag and frag not in scans[path].ids:
+                    errors.append(f"{page.rel}: dane strukturalne wskazują kotwicę #{frag}, której nie ma na stronie {path}")
+            elif path not in generated and not os.path.exists(os.path.join(ROOT, path.lstrip("/"))):
+                errors.append(f"{page.rel}: dane strukturalne wskazują nieistniejący adres {target}")
+    _check_structured_data(site, outputs, graphs, errors)
+
+    # --- share cards (og:image) ------------------------------------------------
+    for page in site.pages:
+        if not page.indexable:
+            continue
+        image = page.meta["og_image"]
+        name = image.rsplit("/", 1)[-1]
+        headline = page.get("og_title") or page.get("h1") or page.meta["title"]      # the same rule as in make-og.js
+        if image_size(os.path.join(ROOT, image.lstrip("/"))) != (1200, 630):
+            warnings.append(f"{page.rel}: obrazek udostępniania {image} powinien mieć 1200 × 630 px")
+        elif name == f"{page.key}-{page.lang}.jpg" and site.og_cards.get(name) != headline:
+            warnings.append(f"{page.rel}: plansza {name} pokazuje „{site.og_cards.get(name)}”, a nagłówek strony to „{headline}” "
+                            f"(uruchom: node _src/tools/make-og.js {page.key})")
 
     for url, count in inbound.items():
         page = next(p for p in site.pages if p.url == url)
@@ -262,6 +354,10 @@ def run(site, outputs):
     for rel, targets in sorted(foreign.items()):
         warnings.append(f"{rel}: linki do stron w innym języku ({', '.join(sorted(targets))}) – dodaj wersję językową "
                         f"albo dopisek zaraz po linku: „{LANG_NOTE['en']}” / „{LANG_NOTE['pl']}”")
+
+    for rel, targets in sorted(unfinished.items()):
+        warnings.append(f"{rel}: link do niegotowej strony ({', '.join(sorted(targets))}) – ta strona ma noindex i nie ma jej w menu; "
+                        "usuń link albo dokończ stronę")
 
     # --- llms-full.txt: plain text for AI assistants must be clean -------------------------
     full = (outputs.get("llms-full.txt") or (None, ""))[1]
@@ -274,6 +370,26 @@ def run(site, outputs):
     buttons = re.findall(r"^\[[^\]\n]{2,60}\]$", full, flags=re.M)
     if buttons:
         warnings.append(f"llms-full.txt: tekst przycisku zamiast treści (np. „{buttons[0]}”)")
+
+    # --- files that would be published next to the generated pages ------------
+    if os.path.exists(os.path.join(ROOT, ".nojekyll")):
+        errors.append(".nojekyll: usuń ten plik – wyłącza Jekylla i publikuje katalog _src/ (źródła stron jako zduplikowane podstrony)")
+    fonts, images = (sorted(glob.glob(os.path.join(ROOT, "assets", folder, "*.*"))) for folder in ("fonts", "img"))
+    if sum(os.path.getsize(f) for f in fonts if f.endswith(".woff2")) > MAX_FONTS:
+        errors.append(f"assets/fonts: pliki czcionek ważą razem ponad {MAX_FONTS // 1000} kB")
+    for path in images:
+        if os.path.getsize(path) > MAX_IMAGE:
+            errors.append(f"assets/img/{os.path.basename(path)}: obrazek waży ponad {MAX_IMAGE // 1000} kB – zmniejsz go")
+    for folder, dirs, names in os.walk(ROOT):
+        dirs[:] = [d for d in dirs if not d.startswith(("_", ".")) and d not in ("node_modules", "vendor")]
+        for name in names:
+            rel = os.path.relpath(os.path.join(folder, name), ROOT).replace(os.sep, "/")
+            if re.fullmatch(r"(google|yandex_)[0-9a-z]{8,}\.html", rel):   # plik weryfikacyjny Search Console / Yandex Webmaster
+                continue
+            if name.endswith((".html", ".htm")) and rel not in outputs and rel not in stale and rel not in UNMANAGED_HTML_OK:
+                errors.append(f"{rel}: plik HTML spoza generatora – zostanie opublikowany bez adresu kanonicznego i może trafić do indeksu (usuń go albo zastąp stroną w _src/pages)")
+            elif name.endswith((".md", ".markdown")) and rel not in ("README.md", "CLAUDE.md"):
+                warnings.append(f"{rel}: Jekyll zamieni ten plik Markdown na publiczną stronę HTML – przenieś go do _src/ albo dopisz do exclude w _config.yml")
 
     # --- security.txt expiry -------------------------------------------------------
     expires = (site.cfg.get("security_txt") or {}).get("expires", "")
