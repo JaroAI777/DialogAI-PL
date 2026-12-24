@@ -167,6 +167,12 @@ def reading_minutes(html_text):
     return max(1, round(words / 200))
 
 
+def _date(site, page, key, label=None):
+    value = page.get(key)
+    return (f' <span>{esc(site.t(label or key, page.lang))}: <time datetime="{attr(value)}">'
+            f'{esc(fmt_date(value, page.lang))}</time></span>') if value else ""
+
+
 def page_hero(site, page, body_html=""):
     lang = page.lang
     compact = page.template in ("article", "legal", "notfound", "faq", "contact") or page.get("hero") == "compact"
@@ -180,20 +186,19 @@ def page_hero(site, page, body_html=""):
     if facts:
         parts.append('<ul class="page-facts">' + "".join(f"<li>{esc(f)}</li>" for f in facts) + "</ul>")
     if page.template == "article":
-        meta = [f'<span>{esc(site.t("author_team", lang))}</span>']
-        if page.get("published"):
-            meta.append(f'<span>{esc(site.t("published", lang))}: <time datetime="{attr(page.get("published"))}">{esc(fmt_date(page.get("published"), lang))}</time></span>')
-        if page.get("updated") and page.get("updated") != page.get("published"):
-            meta.append(f'<span>{esc(site.t("updated", lang))}: <time datetime="{attr(page.get("updated"))}">{esc(fmt_date(page.get("updated"), lang))}</time></span>')
-        meta.append(f'<span>{reading_minutes(body_html)} {esc(site.t("reading_time", lang))}</span>')
-        parts.append(f'<p class="page-meta">{"".join(meta)}</p>')
-    elif page.template == "legal" and page.get("updated"):
-        parts.append(f'<p class="page-meta"><span>{esc(site.t("updated", lang))}: <time datetime="{attr(page.get("updated"))}">{esc(fmt_date(page.get("updated"), lang))}</time></span></p>')
-    elif page.template == "pricing" and page.get("updated"):
-        parts.append(f'<p class="page-meta"><span>{esc(site.t("pricing_updated", lang))}: <time datetime="{attr(page.get("updated"))}">'
-                     f'{esc(fmt_date(page.get("updated"), lang))}</time></span></p>')
-    if page.template not in ("article", "legal"):
+        parts.append(f'<p class="page-info"><span>{esc(site.t("author_team", lang))}</span>{_date(site, page, "published")}'
+                     f'{_date(site, page, "updated") if page.get("updated") != page.get("published") else ""}'
+                     f' <span>{reading_minutes(body_html)} {esc(site.t("reading_time", lang))}</span></p>')
+    elif page.template != "legal":
         parts.append(_actions(site, page))
+    if page.template in ("service", "pricing"):
+        # Who offers it, from where and as of when: readers and AI assistants often see only this one page.
+        provider = site.t("provider_line", lang).format(
+            brand=site.cfg["brand"], legal_name=site.cfg["legal_name_prose"], city=site.cfg["address"]["city"])
+        updated = _date(site, page, "updated", "pricing_updated" if page.template == "pricing" else None)
+        parts.append(f'<p class="page-info"><span>{esc(provider)}</span>{updated}</p>')
+    elif page.template in ("legal", "page"):
+        parts.append(f'<p class="page-info">{_date(site, page, "updated")}</p>')
     cls = "page-hero page-hero--compact" if compact else "page-hero"
     return f'<section class="{cls}"><div class="container">{"".join(parts)}</div></section>'
 
@@ -477,11 +482,13 @@ def render(site, page, assets):
             f'<meta name="viewport" content="width=device-width, initial-scale=1">\n'
             f"<script>location.replace({target!r}+location.search+location.hash)</script>\n</head>\n"
             f'<body>\n<p><a href="{attr(target)}">{label}</a></p>\n</body>\n</html>\n')
+    # Class names matter to the text extractors used by AI companies (e.g. trafilatura). "page-content" has no styles: without it
+    # they take the first <article> (one price card) for the whole page. They skip elements named "meta…", "hide-…" or "print…".
     main_html = mark_table_columns(mark_other_language_links(site, page, typography(tidy(build_main(site, page)), lang)))
     body_html = (
         f'<a class="skip-link" href="#main">{esc(site.t("skip", lang))}</a>\n'
         f"{C.nav(site, page)}\n"
-        f'<main id="main" tabindex="-1">\n{main_html}\n</main>\n'
+        f'<main class="page-content" id="main" tabindex="-1">\n{main_html}\n</main>\n'
         f"{C.footer(site, page)}\n{C.voice_dock(site, page)}")
     head_html = head(site, page, assets, body_html)
     return (f'<!DOCTYPE html>\n{banner}\n<html lang="{LANG_TAG[lang]}">\n<head>\n{head_html}\n</head>\n<body>\n'

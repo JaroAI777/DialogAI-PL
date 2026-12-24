@@ -39,6 +39,9 @@ Każda strona to jeden plik w `_src/pages/<język>/…html`: nagłówek `<!--met
 W JSON nie ma komentarzy (powyższe `//` to tylko objaśnienia). `lead`, `facts`, `h1`, pytania FAQ to zwykły
 tekst (bez HTML i bez znaczników `{{…}}`). Odpowiedzi FAQ (`a`) to HTML i mogą zawierać znaczniki.
 
+Pod nagłówkiem stron usług i cennika generator sam wypisuje, czyja to oferta (dane z `site.json`), i datę
+aktualizacji z pola `updated`; na stronach `page` i prawnych tylko datę. Nie powtarzaj tego w treści.
+
 ## 2. Znaczniki `{{…}}`
 
 | Znacznik | Wynik |

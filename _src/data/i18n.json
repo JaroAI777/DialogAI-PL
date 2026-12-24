@@ -323,5 +323,9 @@
  "pricing_tabs_label": {
   "pl": "Cennik – wybierz obszar",
   "en": "Pricing – choose an area"
+ },
+ "provider_line": {
+  "pl": "{brand} – marka spółki {legal_name}, {city} pod Krakowem",
+  "en": "{brand} – a brand of {legal_name}, {city} near Kraków, Poland"
  }
 }

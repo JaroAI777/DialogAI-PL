@@ -6,15 +6,20 @@ from . import render
 from .components import company_line
 from .util import esc, fmt_price, strip_tags
 
-# AI crawlers and assistants that are explicitly welcome (training + search + user-triggered fetches).
+# AI crawlers and assistants that are explicitly welcome (training, search and fetches started by a user).
+# Only names documented by their operators; before adding one, check the page given next to it.
 AI_AGENTS = [
-    "GPTBot", "OAI-SearchBot", "ChatGPT-User",
-    "ClaudeBot", "Claude-SearchBot", "Claude-User", "anthropic-ai",
-    "PerplexityBot", "Perplexity-User",
-    "Google-Extended", "GoogleOther",
-    "Applebot", "Applebot-Extended",
-    "Bingbot", "CCBot", "Amazonbot", "DuckAssistBot", "MistralAI-User",
-    "meta-externalagent", "Meta-ExternalFetcher",
+    "GPTBot", "OAI-SearchBot", "ChatGPT-User",              # https://developers.openai.com/api/docs/bots
+    "ClaudeBot", "Claude-SearchBot", "Claude-User",         # https://support.claude.com/en/articles/8896518
+    "PerplexityBot", "Perplexity-User",                     # https://docs.perplexity.ai/docs/resources/perplexity-crawlers
+    "Google-Extended", "GoogleOther",                       # https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers
+    "Bingbot",                                              # https://www.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0
+    "Applebot", "Applebot-Extended",                        # https://support.apple.com/en-us/119829
+    "Amazonbot", "Amzn-SearchBot", "Amzn-User",             # https://developer.amazon.com/docs/amazonbot/amazonbot
+    "MistralAI-User", "MistralAI-Index", "MistralAI-Training",  # https://docs.mistral.ai/robots
+    "DuckAssistBot",                                        # https://duckduckgo.com/duckduckgo-help-pages/results/duckassistbot
+    "CCBot",                                                # https://commoncrawl.org/ccbot
+    "meta-externalagent", "meta-externalfetcher",           # https://developers.facebook.com/docs/sharing/webmasters/web-crawlers
 ]
 
 

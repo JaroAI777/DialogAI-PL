@@ -30,9 +30,9 @@ Nasze usługi
 
 Od chatbota na stronie WWW po automatyzację obiegu dokumentów – dobieramy rozwiązanie oparte na sztucznej inteligencji do procesów i systemów Twojej firmy.
 
-od 15 000 PLN
-
 #### [Chatboty AI](https://dialogai.pl/chatboty-ai/)
+
+od 15 000 PLN
 
 Inteligentni asystenci konwersacyjni, którzy rozumieją naturalny język i udzielają spersonalizowanych odpowiedzi Twoim klientom przez całą dobę.
 
@@ -40,9 +40,9 @@ Inteligentni asystenci konwersacyjni, którzy rozumieją naturalny język i udzi
 - Obsługa wielu języków
 - Integracja z systemami CRM
 
-od 25 000 PLN
-
 #### [Voiceboty AI](https://dialogai.pl/voiceboty-ai/)
+
+od 25 000 PLN
 
 Zaawansowane voiceboty, które obsługują połączenia telefoniczne z naturalnym głosem i inteligentnym rozumieniem kontekstu.
 
@@ -50,9 +50,9 @@ Zaawansowane voiceboty, które obsługują połączenia telefoniczne z naturalny
 - Rozpoznawanie intencji
 - Integracja z centralami telefonicznymi
 
-od 5 000 PLN
-
 #### [Szkolenia AI](https://dialogai.pl/szkolenia-ai/)
+
+od 5 000 PLN
 
 Kompleksowe programy szkoleniowe dla Twojego zespołu, obejmujące praktyczne wykorzystanie AI w biznesie.
 
@@ -60,9 +60,9 @@ Kompleksowe programy szkoleniowe dla Twojego zespołu, obejmujące praktyczne wy
 - Certyfikat ukończenia
 - Wsparcie po szkoleniu
 
-od 20 000 PLN
-
 #### [Automatyzacja procesów](https://dialogai.pl/automatyzacja-procesow-ai/)
+
+od 20 000 PLN
 
 Inteligentna automatyzacja procesów biznesowych z wykorzystaniem AI, która zwiększa efektywność i redukuje koszty.
 
@@ -223,9 +223,9 @@ Bezpłatna analiza i wycena
 
 #### Szkolenia
 
-1 dzień (8 h)
-
 ##### Wprowadzenie do AI w biznesie
+
+1 dzień (8 h)
 
 Kadra zarządzająca, menedżerowie
 
@@ -235,9 +235,9 @@ Przegląd możliwości AI, praktyki wdrażania, analiza przypadków użycia i RO
 
 do 15 osób
 
-1 dzień (8 h)
-
 ##### Prompt Engineering
+
+1 dzień (8 h)
 
 Marketing, sprzedaż, biuro
 
@@ -247,9 +247,9 @@ Chain-of-thought, few-shot learning, praca z aktualnymi modelami GPT i Claude.
 
 do 12 osób
 
-1 dzień (8 h)
-
 ##### Strategia AI dla firmy
+
+1 dzień (8 h)
 
 Zarząd, dyrektorzy
 
@@ -259,9 +259,9 @@ Plan wdrożenia, budżetowanie, zarządzanie zmianą.
 
 do 8 osób
 
-1 dzień (8 h)
-
 ##### AI w marketingu i sprzedaży
+
+1 dzień (8 h)
 
 Marketing, e-commerce
 
@@ -271,9 +271,9 @@ Automatyzacja kampanii, personalizacja, generowanie leadów.
 
 do 12 osób
 
-1 dzień (8 h)
-
 ##### AI w obsłudze klienta
+
+1 dzień (8 h)
 
 Obsługa klienta, contact center
 
@@ -283,9 +283,9 @@ Chatboty w praktyce, automatyzacja FAQ, analiza sentymentu.
 
 do 12 osób
 
-1 dzień (8 h)
-
 ##### AI dla działów HR
+
+1 dzień (8 h)
 
 HR, rekrutacja, działy szkoleń (L&D)
 
@@ -295,9 +295,9 @@ Automatyzacja rekrutacji, onboarding, chatboty HR.
 
 do 12 osób
 
-2 dni (16 h)
-
 ##### Budowanie chatbotów – warsztat
+
+2 dni (16 h)
 
 Zespoły IT, kierownicy projektów
 
@@ -307,9 +307,9 @@ Architektura, RAG, integracje, testowanie. LangChain i LlamaIndex.
 
 do 10 osób
 
-2 dni (16 h)
-
 ##### Automatyzacja procesów z AI
+
+2 dni (16 h)
 
 Operacje, IT
 
@@ -319,9 +319,9 @@ RPA + AI: identyfikacja procesów, integracja z ERP.
 
 do 10 osób
 
-5 dni (40 h)
-
 ##### AI Academy – certyfikat
+
+5 dni (40 h)
 
 Pełna ścieżka
 
@@ -3207,9 +3207,9 @@ Automatyzacja – porównanie pakietów
 
 Przy każdym programie podajemy czas trwania i maksymalną wielkość grupy. Szkolenia online są o 25% tańsze. Programy: [szkolenia AI dla firm](https://dialogai.pl/szkolenia-ai/).
 
-1 dzień (8 h)
-
 #### Wprowadzenie do AI w biznesie
+
+1 dzień (8 h)
 
 Kadra zarządzająca, menedżerowie
 
@@ -3219,9 +3219,9 @@ Przegląd możliwości AI, praktyki wdrażania, analiza przypadków użycia i RO
 
 do 15 osób
 
-1 dzień (8 h)
-
 #### Prompt Engineering
+
+1 dzień (8 h)
 
 Marketing, sprzedaż, biuro
 
@@ -3231,9 +3231,9 @@ Chain-of-thought, few-shot learning, praca z aktualnymi modelami GPT i Claude.
 
 do 12 osób
 
-1 dzień (8 h)
-
 #### Strategia AI dla firmy
+
+1 dzień (8 h)
 
 Zarząd, dyrektorzy
 
@@ -3243,9 +3243,9 @@ Plan wdrożenia, budżetowanie, zarządzanie zmianą.
 
 do 8 osób
 
-1 dzień (8 h)
-
 #### AI w marketingu i sprzedaży
+
+1 dzień (8 h)
 
 Marketing, e-commerce
 
@@ -3255,9 +3255,9 @@ Automatyzacja kampanii, personalizacja, generowanie leadów.
 
 do 12 osób
 
-1 dzień (8 h)
-
 #### AI w obsłudze klienta
+
+1 dzień (8 h)
 
 Obsługa klienta, contact center
 
@@ -3267,9 +3267,9 @@ Chatboty w praktyce, automatyzacja FAQ, analiza sentymentu.
 
 do 12 osób
 
-1 dzień (8 h)
-
 #### AI dla działów HR
+
+1 dzień (8 h)
 
 HR, rekrutacja, działy szkoleń (L&D)
 
@@ -3279,9 +3279,9 @@ Automatyzacja rekrutacji, onboarding, chatboty HR.
 
 do 12 osób
 
-2 dni (16 h)
-
 #### Budowanie chatbotów – warsztat
+
+2 dni (16 h)
 
 Zespoły IT, kierownicy projektów
 
@@ -3291,9 +3291,9 @@ Architektura, RAG, integracje, testowanie. LangChain i LlamaIndex.
 
 do 10 osób
 
-2 dni (16 h)
-
 #### Automatyzacja procesów z AI
+
+2 dni (16 h)
 
 Operacje, IT
 
@@ -3303,9 +3303,9 @@ RPA + AI: identyfikacja procesów, integracja z ERP.
 
 do 10 osób
 
-5 dni (40 h)
-
 #### AI Academy – certyfikat
+
+5 dni (40 h)
 
 Pełna ścieżka
 
