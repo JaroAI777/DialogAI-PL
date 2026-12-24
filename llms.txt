@@ -1,6 +1,6 @@
 # DialogAI
 
-> DialogAI (dialogai.pl) to marka spółki DIALOG Prosta Spółka Akcyjna z Nawojowej Góry pod Krakowem, która projektuje i wdraża chatboty AI, voiceboty i automatyzacje procesów oraz prowadzi szkolenia AI dla firm.
+> DialogAI (dialogai.pl) to marka spółki DIALOG Prosta Spółka Akcyjna z Nawojowej Góry pod Krakowem, która projektuje i wdraża chatboty AI, voiceboty i automatyzacje procesów oraz prowadzi szkolenia AI dla firm w Polsce.
 
 Najważniejsze fakty:
 

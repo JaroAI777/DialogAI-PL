@@ -13,11 +13,11 @@ Aktualizacja: 2026-12-24
 
 DialogAI spod Krakowa projektuje i wdraża chatboty AI, voiceboty i automatyzacje procesów oraz szkoli zespoły z AI. Jawny cennik, bezpłatna konsultacja.
 
-Chatboty · Voiceboty · Automatyzacja · Szkolenia AI
+Wdrożenia i szkolenia AI dla firm w Polsce
 
 ## Chatboty, voiceboty i automatyzacje AI dla firm
 
-DialogAI projektuje i wdraża chatboty AI, voiceboty i automatyzacje procesów oraz szkoli zespoły z wykorzystania AI. Usprawniamy obsługę klienta i codzienną pracę firm – z jawnym cennikiem i bezpłatną konsultacją na start.
+DialogAI projektuje i wdraża chatboty AI, voiceboty i automatyzacje procesów oraz szkoli zespoły z wykorzystania AI. Usprawniamy obsługę klienta i codzienną pracę firm w Polsce – z jawnym cennikiem i bezpłatną konsultacją na start.
 
 Odpowiada AI, nie człowiek. Technologia: ElevenLabs.
 
@@ -489,7 +489,7 @@ Wypełnij [formularz kontaktowy] albo napisz na adres [kontakt@dialogai.pl](mail
 URL: https://dialogai.pl/chatboty-ai/
 Aktualizacja: 2026-12-24
 
-Chatbot AI od DialogAI to asystent do obsługi klienta i wsparcia pracowników, który łączy duży model językowy (LLM) z wiedzą Twojej firmy – dla firm, które codziennie odpowiadają na powtarzalne pytania. Rozmawia przez całą dobę na stronie WWW, a zależnie od pakietu także w Messengerze, na WhatsAppie i na Instagramie; złożone sprawy przekazuje konsultantowi z pełnym kontekstem rozmowy. Pakiety kosztują od 1 500 PLN miesięcznie i od 15 000 PLN jednorazowo za wdrożenie, które trwa od 2 tygodni. Gotowe rozwiązania mają własne ceny i terminy (1–2 tygodnie).
+Chatbot AI od DialogAI to asystent do obsługi klienta i wsparcia pracowników, który łączy duży model językowy (LLM) z wiedzą Twojej firmy. Oferujemy go firmom w całej Polsce, które codziennie odpowiadają na powtarzalne pytania. Rozmawia przez całą dobę na stronie WWW, a zależnie od pakietu także w Messengerze, na WhatsAppie i na Instagramie; złożone sprawy przekazuje konsultantowi z pełnym kontekstem rozmowy. Pakiety kosztują od 1 500 PLN miesięcznie i od 15 000 PLN jednorazowo za wdrożenie, które trwa od 2 tygodni. Gotowe rozwiązania mają własne ceny i terminy (1–2 tygodnie).
 
 - pakiety od 1 500 PLN miesięcznie
 - wdrożenie pakietu od 15 000 PLN
@@ -813,7 +813,7 @@ Zgodność z RODO zależy od konkretnego wdrożenia, a nie od samej technologii.
 URL: https://dialogai.pl/voiceboty-ai/
 Aktualizacja: 2026-12-24
 
-Voicebot AI to system głosowy, który odbiera i wykonuje połączenia telefoniczne po polsku: prowadzi infolinię, umawia i potwierdza wizyty, przeprowadza ankiety i przypomina o płatnościach. DialogAI projektuje i wdraża voiceboty z myślą o firmach, do których klienci często dzwonią – m.in. klinikach, gabinetach, serwisach samochodowych i call center. Ceny zaczynają się od 3 000 PLN miesięcznie i 25 000 PLN jednorazowej opłaty wdrożeniowej (pakiet VoiceAssist Starter: umawianie wizyt, odpowiedzi na najczęstsze pytania i przekierowania), a wdrożenie trwa od 3 tygodni.
+Voicebot AI to system głosowy, który odbiera i wykonuje połączenia telefoniczne po polsku: prowadzi infolinię, umawia i potwierdza wizyty, przeprowadza ankiety i przypomina o płatnościach. DialogAI projektuje i wdraża voiceboty z myślą o firmach w całej Polsce, do których klienci często dzwonią – m.in. klinikach, gabinetach, serwisach samochodowych i call center. Ceny zaczynają się od 3 000 PLN miesięcznie i 25 000 PLN jednorazowej opłaty wdrożeniowej (pakiet VoiceAssist Starter: umawianie wizyt, odpowiedzi na najczęstsze pytania i przekierowania), a wdrożenie trwa od 3 tygodni.
 
 - abonament od 3 000 PLN miesięcznie
 - opłata wdrożeniowa od 25 000 PLN
@@ -1109,7 +1109,7 @@ Voicebota łączymy m.in. z centralami PBX (Asterisk, FreePBX, 3CX, Avaya) i ope
 URL: https://dialogai.pl/automatyzacja-procesow-ai/
 Aktualizacja: 2026-12-24
 
-Automatyzacja procesów biznesowych z AI łączy klasyczną automatyzację (RPA) ze sztuczną inteligencją: oprogramowanie odczytuje dokumenty, klasyfikuje je i przekazuje dane do systemu ERP albo prowadzi sprawę przez kolejne etapy zatwierdzania. DialogAI projektuje i wdraża takie rozwiązania dla firm, w których dużo czasu zajmuje ręczne wprowadzanie danych – m.in. dla biur rachunkowych i działów księgowości. Abonament kosztuje od 2 500 PLN miesięcznie, jednorazowa opłata wdrożeniowa – od 20 000 PLN, a wdrożenie trwa od 2 tygodni (gotowe rozwiązanie do dokumentów: 1–2 tygodnie).
+Automatyzacja procesów biznesowych z AI łączy klasyczną automatyzację (RPA) ze sztuczną inteligencją: oprogramowanie odczytuje dokumenty, klasyfikuje je i przekazuje dane do systemu ERP albo prowadzi sprawę przez kolejne etapy zatwierdzania. DialogAI projektuje i wdraża takie rozwiązania dla firm z całej Polski, w których dużo czasu zajmuje ręczne wprowadzanie danych – m.in. dla biur rachunkowych i działów księgowości. Abonament kosztuje od 2 500 PLN miesięcznie, jednorazowa opłata wdrożeniowa – od 20 000 PLN, a wdrożenie trwa od 2 tygodni (gotowe rozwiązanie do dokumentów: 1–2 tygodnie).
 
 - abonament od 2 500 PLN miesięcznie
 - opłata wdrożeniowa od 20 000 PLN
@@ -1428,7 +1428,7 @@ Zacznij od jednego procesu, który często się powtarza i ma jasne zasady – n
 URL: https://dialogai.pl/szkolenia-ai/
 Aktualizacja: 2026-12-24
 
-DialogAI prowadzi szkolenia AI dla firm: dziewięć programów dla zarządów, menedżerów oraz zespołów marketingu, sprzedaży, obsługi klienta, HR i IT – od jednodniowego wprowadzenia do AI w biznesie po pięciodniowy program „AI Academy – certyfikat”. Szkolenie trwa od 1 do 5 dni i kosztuje od 5 000 PLN do 25 000 PLN, zależnie od programu. Zajęcia prowadzimy u klienta, online na żywo lub hybrydowo.
+DialogAI prowadzi szkolenia AI dla firm w całej Polsce: dziewięć programów dla zarządów, menedżerów oraz zespołów marketingu, sprzedaży, obsługi klienta, HR i IT – od jednodniowego wprowadzenia do AI w biznesie po pięciodniowy program „AI Academy – certyfikat”. Szkolenie trwa od 1 do 5 dni i kosztuje od 5 000 PLN do 25 000 PLN, zależnie od programu. Zajęcia prowadzimy u klienta, online na żywo lub hybrydowo.
 
 - 9 programów szkoleń
 - od 1 do 5 dni
