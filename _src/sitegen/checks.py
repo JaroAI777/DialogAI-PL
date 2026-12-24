@@ -11,7 +11,11 @@ from .util import ROOT, strip_tags
 TITLE_MAX = 65
 DESC_MIN, DESC_MAX = 70, 165
 AMOUNT_RE = re.compile(r"(?:(\d{1,3}(?:[ \u00a0.,]\d{3})+|\d{3,})[ \u00a0]?(?:PLN|zł)\b)|(?:PLN[ \u00a0](\d{1,3}(?:[ \u00a0.,]\d{3})+|\d{3,}))")
+VAT_RE = re.compile(r"\bVAT[ (]{0,2}23\s*%|\b23\s*%\s*VAT\b")
 DRAFT_MARKERS = MODEL_DRAFT_MARKERS + ("TODO", "Lorem ipsum")
+TEMPLATES = {"home", "page", "service", "pricing", "article", "hub", "faq", "about", "contact", "legal", "notfound", "redirect"}
+# Pola nagłówka strony ze zwykłym tekstem, których nie widać w treści strony (kwoty w nich też muszą się zgadzać z cennikiem).
+META_TEXT = ("title", "description", "og_title", "card_text")
 # Adresy, które nie mogą zniknąć z wyszukiwarek: zapomniany znacznik roboczy, „noindex” albo zmiana adresu to błąd, nie ostrzeżenie.
 MUST_INDEX = ("/", "/chatboty-ai/", "/voiceboty-ai/", "/automatyzacja-procesow-ai/", "/szkolenia-ai/", "/cennik/", "/kontakt/", "/o-nas/",
               "/en/", "/en/pricing/", "/en/contact/", "/en/about/")
@@ -27,6 +31,7 @@ class _Scan(HTMLParser):
         self.links = []
         self.headings = []
         self.images = []
+        self.files = []
         self.jsonld = []
         self.blank_targets = []
         self._in_ld = False
@@ -49,6 +54,11 @@ class _Scan(HTMLParser):
             self._heading = [int(tag[1]), []]
         if tag == "img":
             self.images.append(a)
+            self.files += [part.split()[0] for part in (a.get("srcset") or "").split(",") if part.strip()]
+        if tag in ("img", "script", "source") and a.get("src"):
+            self.files.append(a["src"])
+        if tag == "link" and a.get("rel") in ("icon", "apple-touch-icon", "manifest", "preload", "stylesheet"):
+            self.files.append(a.get("href") or "")
         if tag == "script":
             if a.get("type") == "application/ld+json":
                 self._in_ld = True
@@ -168,20 +178,19 @@ def run(site, outputs, stale=()):
 
         visible = "".join(scan.text)
         allow = set(page.get("allow_amounts") or [])
-        for match in AMOUNT_RE.finditer(visible):
-            raw = match.group(1) or match.group(2)
-            value = int(re.sub(r"[^\d]", "", raw))
-            if value < 100:
-                continue
-            if value not in amounts_ok and value not in allow:
-                ctx = visible[max(0, match.start() - 40):match.end() + 20].replace("\n", " ")
-                errors.append(f"{where}: kwota {raw} PLN nie występuje w danych cennika (_src/data) — kontekst: „…{ctx}…”")
+        for source, text in [("treść", visible)] + [(f"pole {field}", str(page.get(field) or "")) for field in META_TEXT]:
+            for match in AMOUNT_RE.finditer(text):
+                raw = match.group(1) or match.group(2)
+                value = int(re.sub(r"[^\d]", "", raw))
+                if value >= 100 and value not in amounts_ok and value not in allow:
+                    ctx = text[max(0, match.start() - 40):match.end() + 20].replace("\n", " ")
+                    errors.append(f"{where}: kwota {raw} PLN nie występuje w danych cennika (_src/data) — {source}: „…{ctx}…”")
 
         plain = visible.replace("\u00a0", " ")
         for marker in DRAFT_MARKERS:
             if marker in plain:
                 warnings.append(f"{where}: treść robocza – znacznik „{marker}” (strona nie jest gotowa do publikacji)")
-        if re.search(r"\bVAT\s*23\s*%", strip_tags(visible)) and page.template != "legal":
+        if VAT_RE.search(strip_tags(visible)) and page.template != "legal":
             errors.append(f"{where}: treść zawiera stawkę VAT — właściciel usunął tę informację ze strony")
 
     # --- key pages must stay in search engines --------------------------------
@@ -194,6 +203,15 @@ def run(site, outputs, stale=()):
     # --- links and anchors ---------------------------------------------------
     generated = {("/" + rel).replace("/index.html", "/"): rel for rel in outputs}
     generated.update({"/" + rel: rel for rel in outputs})
+    for page in site.pages:
+        if page.template not in TEMPLATES:
+            errors.append(f"{page.rel}: nieznany szablon „{page.template}” (dozwolone: {', '.join(sorted(TEMPLATES))})")
+    for url, scan in scans.items():
+        page = next(p for p in site.pages if p.url == url)
+        for ref in sorted(set(scan.files)):
+            path = ref.split("?")[0]
+            if path.startswith("/") and path not in generated and not os.path.isfile(os.path.join(ROOT, path.lstrip("/"))):
+                errors.append(f"{page.rel}: plik nie istnieje: {ref}")
     inbound = {url: 0 for url in scans}
     foreign = {}
     unfinished = {}

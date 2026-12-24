@@ -147,7 +147,7 @@ def _actions(site, page):
         if C.has_contact(page):
             actions.append({"label": site.t("cta_consult", lang), "href": "#kontakt", "style": "primary"})
         pricing = site.page("pricing", lang)
-        if pricing is not None and page.key != "pricing" and page.template in ("service", "product"):
+        if pricing is not None and page.key != "pricing" and page.template == "service":
             actions.append({"label": site.t("cta_pricing", lang), "href": pricing.url, "style": "secondary"})
     out = []
     for act in actions:
@@ -322,7 +322,11 @@ class Assets:
         return f"/assets/og/default-{page.lang}.jpg"
 
 
-HEAD_JS = ("document.documentElement.className='js';"
+# The class "js" hides blocks until they are revealed on scroll. If site.js is blocked, throws an error or does not arrive
+# within 4 s, the class is taken off again and the visitor gets the page exactly as it looks without JavaScript.
+HEAD_JS = ("(function(d){d.className='js';function f(){if(!window.dialogaiReady)d.className=''}"
+           "addEventListener('error',function(e){if((e.filename||e.target.src||'').indexOf('/js/site.js')>0)f()},true);"
+           "setTimeout(f,4000)})(document.documentElement);"
            "if(location.protocol==='http:'&&/(^|\\.)dialogai\\.pl$/.test(location.hostname))"
            "location.replace('https://'+location.host+location.pathname+location.search+location.hash);")
 
@@ -429,7 +433,8 @@ def mark_table_columns(markup):
         first_row = re.search(r"<tr\b[^>]*>(.*?)</tr>", inner, re.S)
         if not first_row:
             return match.group(0)
-        cls = f"cols-{min(len(re.findall(r'<t[hd]\b', first_row.group(1))), 6)}"
+        cols = len(re.findall(r"<t[hd]\b", first_row.group(1)))
+        cls = f"cols-{min(cols, 6)}"
         if 'class="' in attrs:
             attrs = attrs.replace('class="', f'class="{cls} ', 1)
         else:

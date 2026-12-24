@@ -20,12 +20,16 @@ def attr(text):
 
 
 def read(path):
-    with open(path, encoding="utf-8") as fh:
+    with open(path, encoding="utf-8-sig") as fh:   # utf-8-sig: a file saved with a byte-order mark (Notepad) loads too
         return fh.read()
 
 
 def read_json(path):
-    return json.loads(read(path))
+    try:
+        return json.loads(read(path))
+    except json.JSONDecodeError as exc:
+        raise SystemExit(f"BŁĄD: {os.path.relpath(path, SRC)}: błąd składni JSON – wiersz {exc.lineno}, kolumna {exc.colno} ({exc.msg}). "
+                         "Najczęściej brakuje przecinka albo cudzysłowu w tym wierszu lub w wierszu powyżej.") from None
 
 
 def nbsp(text):

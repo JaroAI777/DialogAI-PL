@@ -5,7 +5,8 @@
 .pricing-tab{padding:.75rem 1.5rem;border-radius:50px;border:2px solid var(--gray-200);background:var(--white);font-family:var(--font-body);font-weight:600;font-size:.9375rem;color:var(--gray-700);cursor:pointer;transition:border-color var(--transition-base),background-color var(--transition-base),color var(--transition-base),box-shadow var(--transition-base)}
 .pricing-tab:hover{border-color:var(--primary-600);color:var(--white);background:var(--primary-600);box-shadow:var(--shadow-blue)}
 .pricing-tab[aria-selected="true"]{background:var(--gradient-primary);color:var(--white);border-color:transparent;box-shadow:var(--shadow-blue)}
-/* Bez JavaScriptu wszystkie panele są widoczne jeden pod drugim */
+/* Bez JavaScriptu wszystkie panele są widoczne jeden pod drugim, a zakładki są ukryte */
+html:not(.js) .pricing-tabs{display:none}
 .js .pricing-content.is-hidden{display:none}
 .pricing-content+.pricing-content{margin-top:3rem}
 .js .pricing-content+.pricing-content{margin-top:0}

@@ -8,6 +8,8 @@ from .util import attr, esc, fmt_amount, fmt_price, slugify
 LOGO = ('<img src="/assets/img/logo-dialogai.png" srcset="/assets/img/logo-dialogai-144.png 1x, '
         '/assets/img/logo-dialogai-288.png 2x, /assets/img/logo-dialogai.png 3x" '
         'width="432" height="120" alt="DialogAI"{extra}>')
+LOGO_EAGER = LOGO.format(extra=' fetchpriority="high"')
+LOGO_LAZY = LOGO.format(extra=' loading="lazy" decoding="async"')
 
 
 # --------------------------------------------------------------------------- navigation
@@ -57,7 +59,7 @@ def nav(site, page):
     home = site.url("home", lang)
     return (
         f'<header class="nav" id="nav"><div class="nav-container">'
-        f'<a href="{attr(home)}" class="nav-logo" aria-label="{attr(t("home_aria"))}">{LOGO.format(extra=" fetchpriority=\"high\"")}</a>'
+        f'<a href="{attr(home)}" class="nav-logo" aria-label="{attr(t("home_aria"))}">{LOGO_EAGER}</a>'
         f'<button type="button" class="nav-toggle" id="navToggle" aria-label="{attr(t("menu"))}" aria-expanded="false" aria-controls="navMenu"><span></span><span></span><span></span></button>'
         f'<nav class="nav-menu-wrap" id="navMenu" aria-label="{attr(t("nav_aria"))}"><ul class="nav-menu">{"".join(items)}</ul></nav>'
         f'</div></header>')
@@ -107,7 +109,7 @@ def footer(site, page):
     year = max(p.get("updated") or p.get("published") or "" for p in site.pages)[:4]   # rok ostatniej aktualizacji treści, nie dzień budowania
     return (
         f'<footer class="footer"><div class="footer-container"><div class="footer-grid">'
-        f'<div class="footer-brand"><a href="{attr(site.url("home", lang))}" class="footer-logo" aria-label="{attr(t("home_aria"))}">{LOGO.format(extra=" loading=\"lazy\" decoding=\"async\"")}</a>'
+        f'<div class="footer-brand"><a href="{attr(site.url("home", lang))}" class="footer-logo" aria-label="{attr(t("home_aria"))}">{LOGO_LAZY}</a>'
         f'<p class="footer-tagline">{esc(t("footer_tagline"))}</p><p class="footer-contact">{contact}</p></div>'
         f'{"".join(cols)}</div>'
         f'<div class="footer-bottom"><div><p class="footer-copyright">&copy; {year} {esc(c["brand"])}. {esc(t("footer_rights"))}</p>'

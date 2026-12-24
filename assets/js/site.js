@@ -153,6 +153,12 @@ var agentId = cfg.voiceAgent;
 var widgetSrc = cfg.voiceSrc;
 var dock = doc.getElementById('voiceDock');
 var dockMsg = dock ? dock.querySelector('.voice-dock-msg') : null;
+if (dock && 'IntersectionObserver' in window) {
+var dockWatch = new IntersectionObserver(function (entries) {
+dock.classList.toggle('is-away', entries[entries.length - 1].isIntersecting);
+});
+$$('#contactForm').forEach(function (el) { dockWatch.observe(el); });
+}
 var widgetState = 0;
 var pending = null;
 var widgetEl = null;
@@ -248,4 +254,5 @@ if (!el) return;
 e.preventDefault();
 window.openVoiceAgent(el.getAttribute('data-voice'));
 });
+window.dialogaiReady = true;
 })();

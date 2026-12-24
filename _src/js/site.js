@@ -170,6 +170,14 @@
   var widgetSrc = cfg.voiceSrc;
   var dock = doc.getElementById('voiceDock');
   var dockMsg = dock ? dock.querySelector('.voice-dock-msg') : null;
+  /* Pasek asystenta nie może zasłaniać formularza: znika, gdy formularz jest na ekranie. Reguła CSS oparta na fokusie
+     nie wystarcza – przy naciśnięciu „Wyślij” fokus opuszcza pole i pasek wracałby prosto pod palec. */
+  if (dock && 'IntersectionObserver' in window) {
+    var dockWatch = new IntersectionObserver(function (entries) {
+      dock.classList.toggle('is-away', entries[entries.length - 1].isIntersecting);
+    });
+    $$('#contactForm').forEach(function (el) { dockWatch.observe(el); });
+  }
   var widgetState = 0; /* 0 = nie wczytany, 1 = wczytywanie, 2 = gotowy, 3 = błąd */
   var pending = null;  /* 'call' albo 'text' — co kliknąć, gdy widżet będzie gotowy */
   var widgetEl = null;
@@ -267,4 +275,6 @@
     e.preventDefault();
     window.openVoiceAgent(el.getAttribute('data-voice'));
   });
+  /* Musi być ostatnią instrukcją: skrypt w <head> poznaje po niej, że cały plik wykonał się bez błędu */
+  window.dialogaiReady = true;
 })();
