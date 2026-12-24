@@ -30,7 +30,7 @@ Każda strona to jeden plik w `_src/pages/<język>/…html`: nagłówek `<!--met
   "contact_service": "chatbot",         // wstępny wybór w formularzu: chatbot | voicebot | automation | training | other
   "related": ["pricing", "faq"],        // karty „Zobacz też” na dole (klucze stron)
   "faq": [ {"q": "Pytanie?", "a": "<p>Odpowiedź w HTML.</p>"} ],   // opcjonalnie "group": "Nazwa grupy" (strona FAQ)
-  "schema": {"type": "Service", "service_type": "Wdrożenie chatbota AI", "offers_category": "chatbots"}
+  "schema": {"type": "Service", "service_type": "Wdrożenie chatbota AI"}   // oferty i ceny generator dobiera sam
 }
 -->
 <section class="section"> … </section>

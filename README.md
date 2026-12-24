@@ -38,7 +38,8 @@ Ceny wpisuje się tylko w `_src/data/pricing.json` – wszystkie strony, tabele,
 
 - wspólne menu, stopka, formularz kontaktowy, okruszki nawigacyjne;
 - znaczniki dla wyszukiwarek: tytuł, opis, adres kanoniczny, wersje językowe (hreflang), Open Graph;
-- dane strukturalne JSON-LD (organizacja, usługi, oferty, FAQ, okruszki);
+- dane strukturalne JSON-LD (organizacja, usługi, oferty, szkolenia, FAQ, okruszki) – tylko z tym, co widać na danej
+  stronie; cena albo pytanie, którego na stronie nie ma, zatrzymuje budowanie;
 - `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, `site.webmanifest`, `.well-known/security.txt`,
   plik klucza IndexNow;
 - style i skrypt: każda strona dostaje wbudowane tylko te reguły CSS, których faktycznie używa (reszta jest
@@ -87,7 +88,8 @@ końcu. Gdy zmieniają się przepisy albo ceny na rynku, popraw treść i ustaw 
 Obrazek, który pokazuje się po wklejeniu linku np. na LinkedInie lub w komunikatorze (1200 × 630 px), powstaje
 z tytułu strony: `node _src/tools/make-og.js` (wymaga Node.js i Playwright). Pliki trafiają do `assets/og/`.
 Po dodaniu strony albo zmianie jej tytułu uruchom to polecenie i zbuduj stronę ponownie. Strona bez własnego
-obrazka dostaje obrazek domyślny.
+obrazka dostaje obrazek domyślny. Polecenie zapisuje też hasła z plansz w `_src/data/og_cards.json`: generator robi
+z nich opis obrazka i ostrzega, gdy plansza pokazuje stary nagłówek.
 
 ## Asystent głosowy
 
@@ -113,7 +115,7 @@ Przy testach nie wysyłaj formularza bez potrzeby – każda wysyłka to prawdzi
 ## Pliki spoza generatora
 
 `CNAME` (domena), `_config.yml` (ustawienia publikacji), ikony (`favicon*`, `apple-touch-icon.png`,
-`android-chrome-*.png`), `assets/fonts/`, `assets/img/`, `assets/og/` oraz `email/` (podpis do poczty) są
+`android-chrome-*.png`, `icon-maskable-512.png`), `assets/fonts/`, `assets/img/`, `assets/og/` oraz `email/` (podpis do poczty) są
 zwykłymi plikami – generator ich nie zmienia.
 
 `toto.png` w katalogu głównym to oryginał logo (826 × 230 px). Powstały z niego pliki `assets/img/logo-dialogai*.png`;

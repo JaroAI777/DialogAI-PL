@@ -307,5 +307,9 @@
  "faq_nav": {
   "pl": "Tematy pytań",
   "en": "Question topics"
+ },
+ "og_image_alt": {
+  "pl": "Grafika DialogAI z logo i hasłem: {title}",
+  "en": "DialogAI card with the logo and the headline: {title}"
  }
 }

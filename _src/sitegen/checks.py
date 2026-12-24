@@ -6,7 +6,7 @@ import re
 from html.parser import HTMLParser
 
 from .model import DRAFT_MARKERS as MODEL_DRAFT_MARKERS
-from .util import ROOT, strip_tags
+from .util import ROOT, image_size, shows_amount, strip_tags, visible_text
 
 TITLE_MAX = 65
 DESC_MIN, DESC_MAX = 70, 165
@@ -109,11 +109,54 @@ def allowed_amounts(site):
     return amounts
 
 
+def _nodes(value):
+    """Every dict inside a JSON-LD value."""
+    if isinstance(value, dict):
+        yield value
+        for child in value.values():
+            yield from _nodes(child)
+    elif isinstance(value, list):
+        for child in value:
+            yield from _nodes(child)
+
+
+def _check_structured_data(site, outputs, graphs, errors):
+    """The markup must describe what the page shows, and the @id links between the nodes must work."""
+    defined, referenced, variants = set(), {}, {}
+    for page, docs in graphs:
+        text = visible_text(outputs[page.out_path][1])
+        for node in _nodes(docs):
+            types = node.get("@type") or []
+            types = types if isinstance(types, list) else [types]
+            ident = node.get("@id")
+            if ident and types:
+                defined.add(ident)
+            elif ident:
+                referenced.setdefault(ident, page.rel)
+            for key in ("price", "minPrice", "lowPrice"):
+                if key in node and not shows_amount(text, node[key]):
+                    errors.append(f"{page.rel}: cena {node[key]} z danych strukturalnych ({'/'.join(types)}) nie jest widoczna na stronie")
+            if "Question" in types and " ".join(node["name"].split()) not in text:
+                errors.append(f"{page.rel}: pytanie z danych strukturalnych nie występuje na stronie: {node['name']}")
+            if "Service" in types and "availableLanguage" in node:
+                errors.append(f"{page.rel}: schema.org nie zna właściwości availableLanguage dla typu Service (użyj availableChannel)")
+            if ident and ("Offer" in types or "Course" in types):      # nested nodes count as references to their @id
+                slim = {k: v["@id"] if isinstance(v, dict) and "@id" in v else v for k, v in node.items()}
+                variants.setdefault((ident, page.lang), {}).setdefault(json.dumps(slim, sort_keys=True), page.rel)
+    for ident, rel in sorted(referenced.items()):
+        if ident not in defined:
+            errors.append(f"{rel}: dane strukturalne wskazują @id, którego nie opisuje żadna strona: {ident}")
+    for (ident, _), found in sorted(variants.items()):
+        if len(found) > 1:
+            errors.append(f"dane strukturalne: {ident} ma różną treść na stronach {', '.join(sorted(found.values()))}")
+
+
 def run(site, outputs, stale=()):
     """outputs: {relative_path: (page_or_None, text)} of generated files; stale: files of removed pages that the
     build is about to delete. Returns (errors, warnings)."""
     errors, warnings = [], []
     scans = {}
+    graphs = []
     titles, descs = {}, {}
     amounts_ok = allowed_amounts(site)
 
@@ -161,7 +204,7 @@ def run(site, outputs, stale=()):
 
         for raw in scan.jsonld:
             try:
-                json.loads(raw)
+                graphs.append((page, json.loads(raw)))
             except json.JSONDecodeError as exc:
                 errors.append(f"{where}: niepoprawny JSON-LD: {exc}")
 
@@ -256,34 +299,32 @@ def run(site, outputs, stale=()):
                         errors.append(f"{page.rel}: link bez końcowego ukośnika (GitHub Pages odpowie przekierowaniem 301): {href}")
                     continue
                 errors.append(f"{page.rel}: martwy link wewnętrzny: {href}")
-    # --- JSON-LD: every "url" that points into this site must exist, anchor included ----------
-    def ld_urls(node):
-        if isinstance(node, dict):
-            for key, value in node.items():
-                if key == "url" and isinstance(value, str):
-                    yield value
-                else:
-                    yield from ld_urls(value)
-        elif isinstance(node, list):
-            for item in node:
-                yield from ld_urls(item)
-
-    for url, scan in scans.items():
-        page = next(p for p in site.pages if p.url == url)
-        for raw in scan.jsonld:
-            try:
-                doc = json.loads(raw)
-            except json.JSONDecodeError:
+    # --- JSON-LD: every address that points into this site must exist, anchor included ----------
+    for page, doc in graphs:
+        targets = {node[key] for node in _nodes(doc) for key in ("url", "serviceUrl", "item") if isinstance(node.get(key), str)}
+        for target in sorted(targets):
+            if not target.startswith(site.base + "/"):
                 continue
-            for target in sorted(set(ld_urls(doc))):
-                if not target.startswith(site.base + "/"):
-                    continue
-                path, _, frag = target[len(site.base):].partition("#")
-                if path in scans:
-                    if frag and frag not in scans[path].ids:
-                        errors.append(f"{page.rel}: dane strukturalne wskazują kotwicę #{frag}, której nie ma na stronie {path}")
-                elif path not in generated and not os.path.exists(os.path.join(ROOT, path.lstrip("/"))):
-                    errors.append(f"{page.rel}: dane strukturalne wskazują nieistniejący adres {target}")
+            path, _, frag = target[len(site.base):].partition("#")
+            if path in scans:
+                if frag and frag not in scans[path].ids:
+                    errors.append(f"{page.rel}: dane strukturalne wskazują kotwicę #{frag}, której nie ma na stronie {path}")
+            elif path not in generated and not os.path.exists(os.path.join(ROOT, path.lstrip("/"))):
+                errors.append(f"{page.rel}: dane strukturalne wskazują nieistniejący adres {target}")
+    _check_structured_data(site, outputs, graphs, errors)
+
+    # --- share cards (og:image) ------------------------------------------------
+    for page in site.pages:
+        if not page.indexable:
+            continue
+        image = page.meta["og_image"]
+        name = image.rsplit("/", 1)[-1]
+        headline = page.get("og_title") or page.get("h1") or page.meta["title"]      # the same rule as in make-og.js
+        if image_size(os.path.join(ROOT, image.lstrip("/"))) != (1200, 630):
+            warnings.append(f"{page.rel}: obrazek udostępniania {image} powinien mieć 1200 × 630 px")
+        elif name == f"{page.key}-{page.lang}.jpg" and site.og_cards.get(name) != headline:
+            warnings.append(f"{page.rel}: plansza {name} pokazuje „{site.og_cards.get(name)}”, a nagłówek strony to „{headline}” "
+                            f"(uruchom: node _src/tools/make-og.js {page.key})")
 
     for url, count in inbound.items():
         page = next(p for p in site.pages if p.url == url)

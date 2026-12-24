@@ -8,7 +8,7 @@ from . import components as C
 from . import schema
 from .icons import icon
 from .model import BuildError
-from .util import (typography, ROOT, SRC, attr, css_class_names, esc, fmt_date, fmt_price, json_ld, minify_css, minify_js, png_size,
+from .util import (typography, ROOT, SRC, attr, css_class_names, esc, fmt_date, fmt_price, image_size, json_ld, minify_css, minify_js,
                    purge_css, read, slugify,
                    strip_tags)
 
@@ -294,8 +294,6 @@ class Assets:
         every = set().union(*(css_class_names(css) for css in self.css.values()))
         self.dynamic_classes = {c for c in every if c in tokens or any(c.startswith(p) for p in prefixes)} | {"js"}
         self.js_hash = hashlib.sha1(js.encode("utf-8")).hexdigest()[:10]
-        logo = os.path.join(ROOT, "assets", "img", "logo-dialogai.png")
-        self.logo_size = png_size(logo) if os.path.exists(logo) else (432, 120)
 
     def css_for(self, body_html, page):
         """Inline CSS of one page: the modules it needs, minus every rule that cannot match on this page."""
@@ -314,12 +312,13 @@ class Assets:
         return purge_css(css, classes, ids)
 
     def og_image(self, page):
-        if page.get("og_image"):
-            return page.get("og_image")
-        for candidate in (f"/assets/og/{page.key}-{page.lang}.jpg", f"/assets/og/default-{page.lang}.jpg"):
+        """Share image: the one named in the page header, else the card of the page, else the default card."""
+        named = page.get("og_image")
+        candidates = [named] if named else [f"/assets/og/{page.key}-{page.lang}.jpg", f"/assets/og/default-{page.lang}.jpg"]
+        for candidate in candidates:
             if os.path.exists(os.path.join(ROOT, candidate.lstrip("/"))):
                 return candidate
-        return f"/assets/og/default-{page.lang}.jpg"
+        raise BuildError(f"{page.rel}: brak obrazka udostępniania {candidates[-1]} (uruchom: node _src/tools/make-og.js)")
 
 
 # The class "js" hides blocks until they are revealed on scroll. If site.js is blocked, throws an error or does not arrive
@@ -385,14 +384,18 @@ def head(site, page, assets, body_html):
         if code != lang:
             lines.append(f'<meta property="og:locale:alternate" content="{attr(cfg["locale"][code])}">')
     og_title = page.get("og_title") or title
+    og_width, og_height = image_size(os.path.join(ROOT, og_image.lstrip("/")))
+    # The alternative text says what the card really shows: the headline recorded when the card was made.
+    headline = site.og_cards.get(og_image.rsplit("/", 1)[-1])
+    og_alt = page.get("og_image_alt") or (site.t("og_image_alt", lang).format(title=headline) if headline else og_title)
     lines += [
         f'<meta property="og:title" content="{attr(og_title)}">',
         f'<meta property="og:description" content="{attr(desc)}">',
         f'<meta property="og:url" content="{attr(url)}">',
         f'<meta property="og:image" content="{attr(site.abs(og_image))}">',
-        '<meta property="og:image:width" content="1200">',
-        '<meta property="og:image:height" content="630">',
-        f'<meta property="og:image:alt" content="{attr(og_title)}">',
+        f'<meta property="og:image:width" content="{og_width}">',
+        f'<meta property="og:image:height" content="{og_height}">',
+        f'<meta property="og:image:alt" content="{attr(og_alt)}">',
         '<meta name="twitter:card" content="summary_large_image">',
     ]
     if page.template == "article":
@@ -403,7 +406,7 @@ def head(site, page, assets, body_html):
     lines.append(f"<script>{HEAD_JS}</script>")
     lines.append(f"<style>{assets.css_for(body_html, page)}</style>")
     if page.indexable:
-        lines.append(f'<script type="application/ld+json">{json_ld(schema.build(site, page))}</script>')
+        lines.append(f'<script type="application/ld+json">{json_ld(schema.build(site, page, body_html))}</script>')
     voice = cfg.get("voice_agent_id") or {}
     agent = voice.get(lang, "") if isinstance(voice, dict) else voice
     data = ""

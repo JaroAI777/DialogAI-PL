@@ -78,6 +78,7 @@ class Site:
         self.offer = read_json(os.path.join(d, "offer.json"))
         self.i18n = read_json(os.path.join(d, "i18n.json"))
         self.nav = read_json(os.path.join(d, "nav.json"))
+        self.og_cards = read_json(os.path.join(d, "og_cards.json"))   # {file name: headline on the share card}
         self.base = self.cfg["base_url"].rstrip("/")
         self.pages = []
         self.by_key = {}

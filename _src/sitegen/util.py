@@ -193,6 +193,19 @@ def strip_tags(markup):
     return re.sub(r"\s+", " ", text).strip()
 
 
+def visible_text(markup):
+    """Text of an HTML fragment, one line per text node (so that neighbouring table cells do not run together)."""
+    text = re.sub(r"<(script|style)\b.*?</\1>", "", markup, flags=re.S | re.I)
+    lines = (" ".join(html.unescape(line).split()) for line in re.split(r"<[^>]+>", text))
+    return "\n".join(line for line in lines if line)
+
+
+def shows_amount(text, value):
+    """True when text (from visible_text) contains the amount as "15 000", "15,000" or "15000"; "2 000" does not match "12 000"."""
+    groups = f"{int(value):,}".split(",")
+    return bool(re.search(r"(?<!\d)(?<!\d[ ,])" + "[ ,]?".join(groups) + r"(?![ ,]?\d)", text))
+
+
 def json_ld(data):
     """Serialise JSON-LD safely for embedding inside <script>."""
     raw = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
@@ -222,13 +235,19 @@ def fmt_date(iso, lang):
     return f"{day} {MONTHS[lang][month - 1]} {year}"
 
 
-def png_size(path):
-    """(width, height) of a PNG file, read from its IHDR chunk."""
+def image_size(path):
+    """(width, height) of a PNG or JPEG file, read from its header."""
     with open(path, "rb") as fh:
-        head = fh.read(24)
-    if head[:8] != b"\x89PNG\r\n\x1a\n":
-        raise ValueError(f"Not a PNG file: {path}")
-    return struct.unpack(">II", head[16:24])
+        data = fh.read()
+    if data[:8] == b"\x89PNG\r\n\x1a\n":
+        return struct.unpack(">II", data[16:24])
+    pos = 2
+    while data[:2] == b"\xff\xd8" and pos + 9 < len(data):      # JPEG: walk the segments up to the frame header
+        if data[pos + 1] in (0xC0, 0xC1, 0xC2):
+            height, width = struct.unpack(">HH", data[pos + 5:pos + 9])
+            return width, height
+        pos += 2 + struct.unpack(">H", data[pos + 2:pos + 4])[0]
+    raise ValueError(f"Not a PNG or JPEG file: {path}")
 
 
 def write_if_changed(path, data):

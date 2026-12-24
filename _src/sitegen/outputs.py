@@ -70,6 +70,7 @@ def security_txt(site):
 def manifest(site):
     cfg = site.cfg
     data = {
+        "id": "/",
         "name": f'{cfg["brand"]} – {cfg["tagline"][cfg["default_language"]]}',
         "short_name": cfg["brand"],
         "description": site.cfg["tagline"][site.cfg["default_language"]] + ".",
@@ -82,6 +83,7 @@ def manifest(site):
         "icons": [
             {"src": "/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png"},
             {"src": "/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png"},
+            {"src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
         ],
     }
     return json.dumps(data, ensure_ascii=False, indent=2) + "\n"

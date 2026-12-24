@@ -106,6 +106,12 @@ h1{font-family:Sora,sans-serif;font-weight:800;line-height:1.12;letter-spacing:-
     console.log('assets/og/' + card.file);
   }
   await browser.close();
+  // Hasła na planszach dla generatora strony: opis obrazka (og:image:alt) i kontrola, czy plansza jest aktualna.
+  const record = path.join(SRC, 'data', 'og_cards.json');
+  const known = JSON.parse(fs.readFileSync(record, 'utf8'));
+  for (const card of todo) known[card.file] = card.title;
+  const names = Object.keys(known).sort();
+  fs.writeFileSync(record, JSON.stringify(Object.fromEntries(names.map((name) => [name, known[name]])), null, 2) + '\n');
 })().catch((error) => {
   console.error(error);
   process.exit(1);
