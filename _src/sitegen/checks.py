@@ -5,12 +5,13 @@ import os
 import re
 from html.parser import HTMLParser
 
+from .model import DRAFT_MARKERS as MODEL_DRAFT_MARKERS
 from .util import ROOT, strip_tags
 
 TITLE_MAX = 65
 DESC_MIN, DESC_MAX = 70, 165
 AMOUNT_RE = re.compile(r"(?:(\d{1,3}(?:[ \u00a0.,]\d{3})+|\d{3,})[ \u00a0]?(?:PLN|zł)\b)|(?:PLN[ \u00a0](\d{1,3}(?:[ \u00a0.,]\d{3})+|\d{3,}))")
-DRAFT_MARKERS = ("[W PRZYGOTOWANIU]", "[DO POTWIERDZENIA]", "TODO", "Lorem ipsum")
+DRAFT_MARKERS = MODEL_DRAFT_MARKERS + ("TODO", "Lorem ipsum")
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 
 
@@ -241,6 +242,18 @@ def run(site, outputs):
         page = next(p for p in site.pages if p.url == url)
         if count == 0 and page.indexable and page.key != "home":
             warnings.append(f"{page.rel}: żadna inna strona nie linkuje do {url}")
+
+    # --- llms-full.txt: plain text for AI assistants must be clean -------------------------
+    full = (outputs.get("llms-full.txt") or (None, ""))[1]
+    for marker in MODEL_DRAFT_MARKERS:
+        if marker in full:
+            errors.append(f"llms-full.txt: zawiera treść roboczą („{marker}”)")
+    glued = re.findall(r"^- \d[\d/–.,]*[a-ząćęłńóśźż]\w*", full, flags=re.M)
+    if glued:
+        warnings.append(f"llms-full.txt: liczba sklejona z opisem (np. „{glued[0]}”) – popraw znaczniki w źródle strony")
+    buttons = re.findall(r"^\[[^\]\n]{2,60}\]$", full, flags=re.M)
+    if buttons:
+        warnings.append(f"llms-full.txt: tekst przycisku zamiast treści (np. „{buttons[0]}”)")
 
     # --- security.txt expiry -------------------------------------------------------
     expires = (site.cfg.get("security_txt") or {}).get("expires", "")

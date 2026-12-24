@@ -183,6 +183,8 @@ def build(site, page):
     page_types = {"about": "AboutPage", "contact": "ContactPage", "hub": "CollectionPage"}
     wtype = sch.get("page_type") or page_types.get(page.template, "WebPage")
     faq = page.get("faq") or []
+    if wtype == "FAQPage" and not faq:
+        wtype = "WebPage"                 # never announce a FAQ page that has no questions
     webpage = {
         "@type": [wtype, "FAQPage"] if faq and wtype != "FAQPage" else wtype,
         "@id": url + "#webpage",

@@ -20,7 +20,7 @@ def nav(site, page):
         if "children" in entry:
             subs = []
             for key in entry["children"]:
-                target = site.page(key, lang)
+                target = site.listed(key, lang)
                 if target is None:
                     continue
                 cur = ' aria-current="page"' if target.url == page.url else ""
@@ -33,7 +33,7 @@ def nav(site, page):
                 f'aria-controls="{sid}">{esc(entry["label"][lang])}{icon("chevron-down", "chev")}</button>'
                 f'<div class="nav-sub" id="{sid}"><ul class="nav-sub-inner">{"".join(subs)}</ul></div></li>')
         else:
-            target = site.page(entry["key"], lang)
+            target = site.listed(entry["key"], lang)
             if target is None:
                 continue
             cur = ' aria-current="page"' if target.url == page.url else ""
@@ -92,7 +92,7 @@ def footer(site, page):
     for col in site.nav["footer"]:
         links = []
         for key in col["items"]:
-            target = site.page(key, lang)
+            target = site.listed(key, lang)
             if target is None:
                 continue
             cur = ' aria-current="page"' if target.url == page.url else ""
@@ -296,7 +296,7 @@ def _offer_href(site, lang, item):
     if not ref:
         return None
     key, _, frag = ref.partition("#")
-    target = site.page(key, lang)
+    target = site.listed(key, lang)
     if target is None:
         return None
     return target.url + (("#" + frag) if frag else "")
@@ -436,7 +436,7 @@ def faq_section(site, page, faq):
 def link_cards(site, lang, keys, level=3, kicker=None):
     cards = []
     for key in keys:
-        target = site.page(key, lang)
+        target = site.listed(key, lang)
         if target is None:
             continue
         kick = target.get("card_kicker") or kicker

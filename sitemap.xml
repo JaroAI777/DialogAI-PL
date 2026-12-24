@@ -23,10 +23,6 @@
     <lastmod>2026-12-24</lastmod>
   </url>
   <url>
-    <loc>https://dialogai.pl/faq/</loc>
-    <lastmod>2026-12-24</lastmod>
-  </url>
-  <url>
     <loc>https://dialogai.pl/kontakt/</loc>
     <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://dialogai.pl/kontakt/"/>
@@ -41,43 +37,11 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dialogai.pl/o-nas/"/>
   </url>
   <url>
-    <loc>https://dialogai.pl/polityka-cookies/</loc>
-    <lastmod>2026-02-22</lastmod>
-    <xhtml:link rel="alternate" hreflang="pl" href="https://dialogai.pl/polityka-cookies/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://dialogai.pl/en/cookie-policy/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://dialogai.pl/polityka-cookies/"/>
-  </url>
-  <url>
-    <loc>https://dialogai.pl/polityka-prywatnosci/</loc>
-    <lastmod>2026-02-22</lastmod>
-    <xhtml:link rel="alternate" hreflang="pl" href="https://dialogai.pl/polityka-prywatnosci/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://dialogai.pl/en/privacy-policy/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://dialogai.pl/polityka-prywatnosci/"/>
-  </url>
-  <url>
-    <loc>https://dialogai.pl/regulamin/</loc>
-    <lastmod>2026-02-22</lastmod>
-    <xhtml:link rel="alternate" hreflang="pl" href="https://dialogai.pl/regulamin/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://dialogai.pl/en/terms/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://dialogai.pl/regulamin/"/>
-  </url>
-  <url>
-    <loc>https://dialogai.pl/rodo/</loc>
-    <lastmod>2026-02-22</lastmod>
-    <xhtml:link rel="alternate" hreflang="pl" href="https://dialogai.pl/rodo/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://dialogai.pl/en/gdpr/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://dialogai.pl/rodo/"/>
-  </url>
-  <url>
     <loc>https://dialogai.pl/szkolenia-ai/</loc>
     <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://dialogai.pl/voiceboty-ai/</loc>
-    <lastmod>2026-12-24</lastmod>
-  </url>
-  <url>
-    <loc>https://dialogai.pl/wiedza/</loc>
     <lastmod>2026-12-24</lastmod>
   </url>
   <url>
@@ -122,38 +86,10 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dialogai.pl/kontakt/"/>
   </url>
   <url>
-    <loc>https://dialogai.pl/en/cookie-policy/</loc>
-    <lastmod>2026-02-22</lastmod>
-    <xhtml:link rel="alternate" hreflang="pl" href="https://dialogai.pl/polityka-cookies/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://dialogai.pl/en/cookie-policy/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://dialogai.pl/polityka-cookies/"/>
-  </url>
-  <url>
-    <loc>https://dialogai.pl/en/gdpr/</loc>
-    <lastmod>2026-02-22</lastmod>
-    <xhtml:link rel="alternate" hreflang="pl" href="https://dialogai.pl/rodo/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://dialogai.pl/en/gdpr/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://dialogai.pl/rodo/"/>
-  </url>
-  <url>
     <loc>https://dialogai.pl/en/pricing/</loc>
     <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://dialogai.pl/cennik/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dialogai.pl/en/pricing/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dialogai.pl/cennik/"/>
-  </url>
-  <url>
-    <loc>https://dialogai.pl/en/privacy-policy/</loc>
-    <lastmod>2026-02-22</lastmod>
-    <xhtml:link rel="alternate" hreflang="pl" href="https://dialogai.pl/polityka-prywatnosci/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://dialogai.pl/en/privacy-policy/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://dialogai.pl/polityka-prywatnosci/"/>
-  </url>
-  <url>
-    <loc>https://dialogai.pl/en/terms/</loc>
-    <lastmod>2026-02-22</lastmod>
-    <xhtml:link rel="alternate" hreflang="pl" href="https://dialogai.pl/regulamin/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://dialogai.pl/en/terms/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://dialogai.pl/regulamin/"/>
   </url>
 </urlset>

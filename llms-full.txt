@@ -19,12 +19,10 @@ Chatboty · Voiceboty · Automatyzacja · Szkolenia AI
 
 DialogAI projektuje i wdraża chatboty AI, voiceboty i automatyzacje procesów oraz szkoli zespoły z wykorzystania AI. Usprawniamy obsługę klienta i codzienną pracę firm – z jawnym cennikiem i bezpłatną konsultacją na start.
 
-[Umów bezpłatną konsultację] [Zobacz cennik]
-
-- 4obszary: chatboty, voiceboty, automatyzacja i szkolenia
-- 24/7boty odpowiadają klientom całą dobę
-- 2–4 tyg.typowy czas wdrożenia
-- 9programów szkoleń AI
+- 4 – obszary: chatboty, voiceboty, automatyzacja i szkolenia
+- 24/7 – boty odpowiadają klientom całą dobę
+- 2–4 tyg. – typowy czas wdrożenia
+- 9 – programów szkoleń AI
 
 Nasze usługi
 
@@ -86,8 +84,6 @@ W skrócie
 - **Czas wdrożenia:**  Chatbot AI od 2 tygodni, voicebot AI od 3 tygodni.
 - **Kontakt:**  [Formularz kontaktowy] lub [kontakt@dialogai.pl](mailto:kontakt@dialogai.pl). Pierwsza konsultacja jest bezpłatna.
 
-[Więcej o firmie i dane spółki](https://dialogai.pl/o-nas/)
-
 Cennik
 
 ### Przejrzyste ceny, bez ukrytych kosztów
@@ -109,8 +105,6 @@ Wdrożenie: 15 000 PLN
 - SLA 99,0% · e-mail 24 h
 - 2 h szkolenia
 
-[Umów konsultację]
-
 ##### DialogBot Professional
 
 Obsługa wielokanałowa, ponad 100 zapytań dziennie.
@@ -127,8 +121,6 @@ Wdrożenie: 35 000 PLN
 - SLA 99,5% · telefon i e-mail 4 h
 - 8 h szkolenia + dokumentacja
 
-[Umów konsultację]
-
 ##### DialogBot Enterprise
 
 Dedykowana infrastruktura dla dużych organizacji.
@@ -143,8 +135,6 @@ Wdrożenie: od 80 000 PLN
 - Dedykowana instancja / on-premise
 - SLA 99,9% · opiekun 24/7
 - 16 h szkolenia + warsztat
-
-[Umów konsultację]
 
 #### Voiceboty AI
 
@@ -162,8 +152,6 @@ Wdrożenie: 25 000 PLN
 - Nagrania + transkrypcje
 - SLA 99,0% · e-mail 24 h
 
-[Umów konsultację]
-
 ##### VoiceAssist Professional
 
 Infolinia + CRM + kampanie wychodzące.
@@ -178,8 +166,6 @@ Wdrożenie: 55 000 PLN
 - Testy A/B skuteczności
 - SLA 99,5% · telefon 4 h
 
-[Umów konsultację]
-
 ##### VoiceAssist Enterprise
 
 Klonowanie głosu marki, on-premise.
@@ -193,8 +179,6 @@ Wdrożenie: od 120 000 PLN
 - Dedykowana instancja
 - Szyfrowanie, audyt, PCI DSS
 - SLA 99,9% · opiekun 24/7
-
-[Umów konsultację]
 
 #### Automatyzacja
 
@@ -211,8 +195,6 @@ Wdrożenie: od 20 000 PLN
 - Comarch ERP, SAP, Symfonia, enova365
 - 500–50 000 dokumentów miesięcznie
 
-[Umów konsultację]
-
 ##### WorkflowAI
 
 Automatyzacja procesów z RPA i AI.
@@ -226,8 +208,6 @@ Wdrożenie: od 30 000 PLN
 - Panel z KPI i alertami
 - Kwartalna analiza efektywności
 
-[Umów konsultację]
-
 ##### Rozwiązanie dedykowane
 
 Indywidualna automatyzacja.
@@ -240,8 +220,6 @@ Bezpłatna analiza i wycena
 - Dowolne integracje
 - Dedykowany zespół
 - SLA do uzgodnienia
-
-[Umów konsultację]
 
 #### Szkolenia
 
@@ -257,8 +235,6 @@ Przegląd możliwości AI, praktyki wdrażania, analiza przypadków użycia i RO
 
 do 15 osób
 
-[Umów konsultację]
-
 1 dzień (8 h)
 
 ##### Prompt Engineering
@@ -270,8 +246,6 @@ Chain-of-thought, few-shot learning, praca z aktualnymi modelami GPT i Claude.
 6 000 PLN netto
 
 do 12 osób
-
-[Umów konsultację]
 
 1 dzień (8 h)
 
@@ -285,8 +259,6 @@ Plan wdrożenia, budżetowanie, zarządzanie zmianą.
 
 do 8 osób
 
-[Umów konsultację]
-
 1 dzień (8 h)
 
 ##### AI w marketingu i sprzedaży
@@ -298,8 +270,6 @@ Automatyzacja kampanii, personalizacja, generowanie leadów.
 6 000 PLN netto
 
 do 12 osób
-
-[Umów konsultację]
 
 1 dzień (8 h)
 
@@ -313,8 +283,6 @@ Chatboty w praktyce, automatyzacja FAQ, analiza sentymentu.
 
 do 12 osób
 
-[Umów konsultację]
-
 1 dzień (8 h)
 
 ##### AI dla działów HR
@@ -326,8 +294,6 @@ Automatyzacja rekrutacji, onboarding, chatboty HR.
 6 000 PLN netto
 
 do 12 osób
-
-[Umów konsultację]
 
 2 dni (16 h)
 
@@ -341,8 +307,6 @@ Architektura, RAG, integracje, testowanie. LangChain i LlamaIndex.
 
 do 10 osób
 
-[Umów konsultację]
-
 2 dni (16 h)
 
 ##### Automatyzacja procesów z AI
@@ -355,8 +319,6 @@ RPA + AI: identyfikacja procesów, integracja z ERP.
 
 do 10 osób
 
-[Umów konsultację]
-
 5 dni (40 h)
 
 ##### AI Academy – certyfikat
@@ -368,10 +330,6 @@ Od podstaw po zaawansowane AI. Teoria + praktyka + projekt + certyfikat.
 25 000 PLN netto
 
 do 12 osób
-
-[Umów konsultację]
-
-[Pełny cennik i porównanie pakietów](https://dialogai.pl/cennik/)
 
 Gotowe rozwiązania
 
@@ -660,8 +618,6 @@ Wdrożenie: 15 000 PLN
 - SLA 99,0% · e-mail 24 h
 - 2 h szkolenia
 
-[Umów konsultację]
-
 #### DialogBot Professional
 
 Obsługa wielokanałowa, ponad 100 zapytań dziennie.
@@ -678,8 +634,6 @@ Wdrożenie: 35 000 PLN
 - SLA 99,5% · telefon i e-mail 4 h
 - 8 h szkolenia + dokumentacja
 
-[Umów konsultację]
-
 #### DialogBot Enterprise
 
 Dedykowana infrastruktura dla dużych organizacji.
@@ -694,8 +648,6 @@ Wdrożenie: od 80 000 PLN
 - Dedykowana instancja / on-premise
 - SLA 99,9% · opiekun 24/7
 - 16 h szkolenia + warsztat
-
-[Umów konsultację]
 
 Pakiety różnią się limitem interakcji, liczbą kanałów, języków i integracji, poziomem SLA oraz liczbą godzin szkolenia. Porównanie w jednej tabeli znajdziesz w [cenniku chatbotów AI](https://dialogai.pl/cennik/#chatboty).
 
@@ -788,8 +740,6 @@ Chatbot AI nie rozwiąże każdego problemu z obsługą klienta. Lepiej odłoży
 Jeśli Twoi klienci wolą dzwonić, niż pisać, sprawdź [voicebota AI](https://dialogai.pl/voiceboty-ai/). Jeśli problemem są nie rozmowy, lecz ręczne przepisywanie danych z dokumentów, zobacz [automatyzację procesów z AI](https://dialogai.pl/automatyzacja-procesow-ai/).
 
 Nie masz pewności, czy chatbot AI pasuje do Twojej firmy? Pierwsza konsultacja jest bezpłatna – obejmuje analizę potrzeb i możliwości.
-
-[Umów bezpłatną konsultację]
 
 ## Najczęstsze pytania o chatboty AI
 
@@ -977,8 +927,6 @@ Wdrożenie: 25 000 PLN
 - Nagrania + transkrypcje
 - SLA 99,0% · e-mail 24 h
 
-[Umów konsultację]
-
 #### VoiceAssist Professional
 
 Infolinia + CRM + kampanie wychodzące.
@@ -993,8 +941,6 @@ Wdrożenie: 55 000 PLN
 - Testy A/B skuteczności
 - SLA 99,5% · telefon 4 h
 
-[Umów konsultację]
-
 #### VoiceAssist Enterprise
 
 Klonowanie głosu marki, on-premise.
@@ -1008,8 +954,6 @@ Wdrożenie: od 120 000 PLN
 - Dedykowana instancja
 - Szyfrowanie, audyt, PCI DSS
 - SLA 99,9% · opiekun 24/7
-
-[Umów konsultację]
 
 Pakiety różnią się liczbą scenariuszy i jednoczesnych rozmów, zakresem funkcji i poziomem SLA. Pełne porównanie znajdziesz w [cenniku voicebotów AI](https://dialogai.pl/cennik/#voiceboty).
 
@@ -1088,8 +1032,6 @@ Voicebot AI sprawdza się w powtarzalnych rozmowach, które da się opisać scen
 - **chcesz dzwonić z ofertą bez zgody odbiorców** – takiej kampanii nie należy uruchamiać niezależnie od technologii.
 
 Jeśli Twoi klienci wolą pisać niż dzwonić, lepszym początkiem może być [chatbot AI](https://dialogai.pl/chatboty-ai/). Nie masz pewności, czy voicebot pasuje do Twojej firmy? Podczas bezpłatnej konsultacji przeanalizujemy Twoje potrzeby i możliwości.
-
-[Umów bezpłatną konsultację]
 
 ## Najczęstsze pytania o voiceboty AI
 
@@ -1287,8 +1229,6 @@ Wdrożenie: od 20 000 PLN
 - Comarch ERP, SAP, Symfonia, enova365
 - 500–50 000 dokumentów miesięcznie
 
-[Umów konsultację]
-
 #### WorkflowAI
 
 Automatyzacja procesów z RPA i AI.
@@ -1301,8 +1241,6 @@ Wdrożenie: od 30 000 PLN
 - Dowolne API (REST, SOAP)
 - Panel z KPI i alertami
 - Kwartalna analiza efektywności
-
-[Umów konsultację]
 
 #### Rozwiązanie dedykowane
 
@@ -1317,11 +1255,7 @@ Bezpłatna analiza i wycena
 - Dedykowany zespół
 - SLA do uzgodnienia
 
-[Umów konsultację]
-
 Słowo „od” przy opłacie wdrożeniowej oznacza cenę minimalną – ostateczna kwota zależy od zakresu projektu. Rozwiązanie dedykowane wyceniamy indywidualnie; analiza i wycena są bezpłatne.
-
-[Pełny cennik automatyzacji procesów](https://dialogai.pl/cennik/#automatyzacja)
 
 Wdrożenie
 
@@ -1402,8 +1336,6 @@ Policz, ile godzin miesięcznie zajmuje proces i ile kosztuje godzina pracy – 
 #### Nie masz pewności, czy Twój proces się nadaje?
 
 Opisz go w kilku zdaniach. Pierwsza konsultacja jest bezpłatna – analizujemy na niej potrzeby i możliwości.
-
-[Umów bezpłatną konsultację]
 
 ## Najczęstsze pytania o automatyzację procesów z AI
 
@@ -1500,8 +1432,6 @@ Szkolenie jednodniowe
 
 **1 dzień (8 h) · do 15 osób · 5 000 PLN**
 
-[Zapytaj o termin]
-
 Szkolenie jednodniowe
 
 #### Prompt Engineering
@@ -1521,8 +1451,6 @@ Szkolenie jednodniowe
 **Efekt:** każdy uczestnik tworzy bibliotekę promptów gotową do użycia we własnej pracy. Warsztaty praktyczne zajmują 70% czasu szkolenia – pracujemy na żywo z aktualnymi modelami GPT i Claude.
 
 **1 dzień (8 h) · do 12 osób · 6 000 PLN**
-
-[Zapytaj o termin]
 
 Szkolenie jednodniowe
 
@@ -1545,8 +1473,6 @@ Szkolenie jednodniowe
 
 **1 dzień (8 h) · do 8 osób · 8 000 PLN**
 
-[Zapytaj o termin]
-
 Szkolenie jednodniowe
 
 #### AI w marketingu i sprzedaży
@@ -1566,8 +1492,6 @@ Szkolenie jednodniowe
 **Efekt:** każdy uczestnik tworzy własną kampanię marketingową z użyciem narzędzi AI.
 
 **1 dzień (8 h) · do 12 osób · 6 000 PLN**
-
-[Zapytaj o termin]
 
 Szkolenie jednodniowe
 
@@ -1589,8 +1513,6 @@ Szkolenie jednodniowe
 
 **1 dzień (8 h) · do 12 osób · 6 000 PLN**
 
-[Zapytaj o termin]
-
 Szkolenie jednodniowe
 
 #### AI dla działów HR
@@ -1610,8 +1532,6 @@ Szkolenie jednodniowe
 **Efekt:** uczestnicy wskazują 3–5 procesów HR, które można zautomatyzować w pierwszej kolejności, i przygotowują plan wdrożenia AI w swoim dziale.
 
 **1 dzień (8 h) · do 12 osób · 6 000 PLN**
-
-[Zapytaj o termin]
 
 Warsztat dwudniowy
 
@@ -1636,8 +1556,6 @@ Warsztat dwudniowy
 
 **2 dni (16 h) · do 10 osób · 12 000 PLN**
 
-[Zapytaj o termin]
-
 Warsztat dwudniowy
 
 #### Automatyzacja procesów z AI
@@ -1658,8 +1576,6 @@ Warsztat dwudniowy
 **Efekt:** uczestnicy pracują na realnym procesie ze swojej firmy – automatyzują go podczas szkolenia, liczą ROI i przygotowują plan wdrożenia.
 
 **2 dni (16 h) · do 10 osób · 12 000 PLN**
-
-[Zapytaj o termin]
 
 Program pięciodniowy
 
@@ -1682,8 +1598,6 @@ Najdłuższy i najbardziej intensywny program szkoleniowy DialogAI: pięć dni z
 **Absolwenci otrzymują:** certyfikat ukończenia, 3 miesiące wsparcia mentorskiego, nagrania wszystkich sesji i materiały cyfrowe oraz indywidualną informację zwrotną od trenera.
 
 **5 dni (40 h) · do 12 osób · 25 000 PLN**
-
-[Zapytaj o termin]
 
 ### W jakiej formie odbywają się szkolenia AI?
 
@@ -1724,8 +1638,6 @@ Platforma obejmuje:
 Platforma AI Academy a program „AI Academy – certyfikat”
 
 To dwie różne pozycje w ofercie. Platforma to e-learning dla pracowników, a [AI Academy – certyfikat] to pięciodniowe szkolenie z trenerem: 40 godzin zajęć dla grupy do 12 osób w cenie 25 000 PLN.
-
-[Zapytaj o platformę AI Academy]
 
 ### Kiedy szkolenie AI nie jest dobrym rozwiązaniem?
 
@@ -1939,8 +1851,6 @@ W praktyce termin zależy też od tego, jak szybko sklep zapewni:
 - dostęp do platformy sklepowej i innych integrowanych systemów,
 - aktualne treści: regulamin, zasady dostawy, zwrotów i reklamacji, najczęstsze pytania klientów,
 - osobę, która zna obsługę klienta i zdecyduje, które sprawy chatbot przekazuje konsultantom.
-
-[Umów bezpłatną konsultację]
 
 ### Kiedy chatbot w sklepie internetowym nie jest dobrym rozwiązaniem?
 
@@ -2162,8 +2072,6 @@ Potrzebujesz czegoś więcej niż kwalifikacji leadów?
 
 Jeśli chatbot ma też obsługiwać klientów, na przykład w Messengerze lub WhatsAppie, zobacz pakiety DialogBot w [cenniku chatbotów AI](https://dialogai.pl/cennik/#chatboty).
 
-[Zapytaj o wycenę LeadBota]
-
 ### Kiedy chatbot do leadów nie jest dobrym rozwiązaniem?
 
 Chatbot kwalifikujący leady nie rozwiąże każdego problemu ze sprzedażą. Zwykle nie warto od niego zaczynać, gdy:
@@ -2339,8 +2247,6 @@ HelpDesk AI: od 18 000 PLN · wdrożenie 1–2 tyg.
 - **Co przygotować:**  Aktualne regulaminy i procedury, listę najczęstszych pytań oraz dostęp do systemów, z którymi asystent ma być połączony.
 - **Umowa:**  Zakres prac i szczegółowe warunki płatności określa indywidualna umowa.
 - **Pakiety DialogBot:**  Chatboty z miesięcznym abonamentem i jednorazową opłatą za wdrożenie porównasz w [cenniku chatbotów AI](https://dialogai.pl/cennik/#chatboty).
-
-[Umów bezpłatną konsultację]
 
 ### Co z danymi pracowników i informacją, że odpowiada AI?
 
@@ -2552,8 +2458,6 @@ Voicebota do umawiania wizyt DialogAI wycenia według pakietów VoiceAssist – 
 - **Potwierdzanie wizyt:**  Wymaga połączeń wychodzących. Kampanie wychodzące cennik wymienia w pakiecie VoiceAssist Professional: 6 000 PLN miesięcznie i 55 000 PLN za wdrożenie. Dlatego przed wyceną ustalamy, który pakiet obejmie potrzebny Ci zakres.
 - **Termin:**  Od 3 tygodni. Zależy od zakresu projektu i liczby integracji – ustalamy go po bezpłatnej konsultacji i analizie potrzeb.
 - **Limity pakietów:**  Liczbę scenariuszy i jednoczesnych rozmów w każdym pakiecie podaje [cennik voicebotów AI](https://dialogai.pl/cennik/#voiceboty).
-
-[Umów bezpłatną konsultację]
 
 ### Co z RODO, nagrywaniem rozmów i informowaniem o AI?
 
@@ -2770,8 +2674,6 @@ Potrzebujesz czegoś więcej niż odczytu dokumentów?
 
 Automatyzację przepływów pracy (WorkflowAI) i rozwiązania dedykowane pokazuje [cennik automatyzacji procesów](https://dialogai.pl/cennik/#automatyzacja).
 
-[Zapytaj o wycenę DocuAI]
-
 ### Kiedy automatyczne przetwarzanie dokumentów nie jest dobrym rozwiązaniem?
 
 Automatyczny odczyt dokumentów ma stałe koszty i ograniczenia. Lepiej go odłożyć albo wybrać inne rozwiązanie w pięciu sytuacjach:
@@ -2978,8 +2880,6 @@ Wdrożenie: 15 000 PLN
 - SLA 99,0% · e-mail 24 h
 - 2 h szkolenia
 
-[Umów konsultację]
-
 #### DialogBot Professional
 
 Obsługa wielokanałowa, ponad 100 zapytań dziennie.
@@ -2996,8 +2896,6 @@ Wdrożenie: 35 000 PLN
 - SLA 99,5% · telefon i e-mail 4 h
 - 8 h szkolenia + dokumentacja
 
-[Umów konsultację]
-
 #### DialogBot Enterprise
 
 Dedykowana infrastruktura dla dużych organizacji.
@@ -3012,8 +2910,6 @@ Wdrożenie: od 80 000 PLN
 - Dedykowana instancja / on-premise
 - SLA 99,9% · opiekun 24/7
 - 16 h szkolenia + warsztat
-
-[Umów konsultację]
 
 | Pakiet | Opłata miesięczna | Wdrożenie (jednorazowo) | Dla kogo | W pakiecie |
 |---|---|---|---|---|
@@ -3041,8 +2937,6 @@ Wdrożenie: 25 000 PLN
 - Nagrania + transkrypcje
 - SLA 99,0% · e-mail 24 h
 
-[Umów konsultację]
-
 #### VoiceAssist Professional
 
 Infolinia + CRM + kampanie wychodzące.
@@ -3057,8 +2951,6 @@ Wdrożenie: 55 000 PLN
 - Testy A/B skuteczności
 - SLA 99,5% · telefon 4 h
 
-[Umów konsultację]
-
 #### VoiceAssist Enterprise
 
 Klonowanie głosu marki, on-premise.
@@ -3072,8 +2964,6 @@ Wdrożenie: od 120 000 PLN
 - Dedykowana instancja
 - Szyfrowanie, audyt, PCI DSS
 - SLA 99,9% · opiekun 24/7
-
-[Umów konsultację]
 
 | Pakiet | Opłata miesięczna | Wdrożenie (jednorazowo) | Dla kogo | W pakiecie |
 |---|---|---|---|---|
@@ -3100,8 +2990,6 @@ Wdrożenie: od 20 000 PLN
 - Comarch ERP, SAP, Symfonia, enova365
 - 500–50 000 dokumentów miesięcznie
 
-[Umów konsultację]
-
 #### WorkflowAI
 
 Automatyzacja procesów z RPA i AI.
@@ -3115,8 +3003,6 @@ Wdrożenie: od 30 000 PLN
 - Panel z KPI i alertami
 - Kwartalna analiza efektywności
 
-[Umów konsultację]
-
 #### Rozwiązanie dedykowane
 
 Indywidualna automatyzacja.
@@ -3129,8 +3015,6 @@ Bezpłatna analiza i wycena
 - Dowolne integracje
 - Dedykowany zespół
 - SLA do uzgodnienia
-
-[Umów konsultację]
 
 | Pakiet | Opłata miesięczna | Wdrożenie (jednorazowo) | Dla kogo | W pakiecie |
 |---|---|---|---|---|
@@ -3156,8 +3040,6 @@ Przegląd możliwości AI, praktyki wdrażania, analiza przypadków użycia i RO
 
 do 15 osób
 
-[Umów konsultację]
-
 1 dzień (8 h)
 
 #### Prompt Engineering
@@ -3169,8 +3051,6 @@ Chain-of-thought, few-shot learning, praca z aktualnymi modelami GPT i Claude.
 6 000 PLN netto
 
 do 12 osób
-
-[Umów konsultację]
 
 1 dzień (8 h)
 
@@ -3184,8 +3064,6 @@ Plan wdrożenia, budżetowanie, zarządzanie zmianą.
 
 do 8 osób
 
-[Umów konsultację]
-
 1 dzień (8 h)
 
 #### AI w marketingu i sprzedaży
@@ -3197,8 +3075,6 @@ Automatyzacja kampanii, personalizacja, generowanie leadów.
 6 000 PLN netto
 
 do 12 osób
-
-[Umów konsultację]
 
 1 dzień (8 h)
 
@@ -3212,8 +3088,6 @@ Chatboty w praktyce, automatyzacja FAQ, analiza sentymentu.
 
 do 12 osób
 
-[Umów konsultację]
-
 1 dzień (8 h)
 
 #### AI dla działów HR
@@ -3225,8 +3099,6 @@ Automatyzacja rekrutacji, onboarding, chatboty HR.
 6 000 PLN netto
 
 do 12 osób
-
-[Umów konsultację]
 
 2 dni (16 h)
 
@@ -3240,8 +3112,6 @@ Architektura, RAG, integracje, testowanie. LangChain i LlamaIndex.
 
 do 10 osób
 
-[Umów konsultację]
-
 2 dni (16 h)
 
 #### Automatyzacja procesów z AI
@@ -3254,8 +3124,6 @@ RPA + AI: identyfikacja procesów, integracja z ERP.
 
 do 10 osób
 
-[Umów konsultację]
-
 5 dni (40 h)
 
 #### AI Academy – certyfikat
@@ -3267,8 +3135,6 @@ Od podstaw po zaawansowane AI. Teoria + praktyka + projekt + certyfikat.
 25 000 PLN netto
 
 do 12 osób
-
-[Umów konsultację]
 
 | Szkolenie | Czas trwania | Dla kogo | Grupa | Cena |
 |---|---|---|---|---|
@@ -3299,69 +3165,6 @@ Nie. Pierwsza konsultacja jest bezpłatna – analizujemy na niej potrzeby i mo�
 ### Ile kosztują szkolenia AI dla firm?
 
 Szkolenia AI kosztują od 5 000 PLN za jednodniowe wprowadzenie do AI w biznesie do 25 000 PLN za pięciodniowy program AI Academy. Przy każdym programie podajemy czas trwania i maksymalną wielkość grupy. Szkolenia online są o 25% tańsze. Wszystkie programy opisuje strona [szkolenia AI dla firm](https://dialogai.pl/szkolenia-ai/).
-
----
-
-# Baza wiedzy o chatbotach AI, voicebotach i automatyzacji
-
-URL: https://dialogai.pl/wiedza/
-Aktualizacja: 2026-12-24
-
-Poradniki DialogAI dla firm, które rozważają chatbota AI, voicebota lub automatyzację procesów: ile to kosztuje, jak wybrać rozwiązanie i wykonawcę oraz jakie obowiązki wynikają z przepisów.
-
-Poradniki
-
-### Poradniki dla firm
-
-Każdy poradnik zaczyna się od krótkiej odpowiedzi, a dalej pokazuje szczegóły, przykłady i źródła.
-
-### Jak powstają nasze poradniki?
-
-- Każdy poradnik ma datę publikacji, a po zmianach – także datę aktualizacji.
-- Ceny DialogAI pochodzą z naszego [cennika](https://dialogai.pl/cennik/). Ceny innych dostawców i dane o rynku podajemy ze źródłem i datą sprawdzenia.
-- Przepisy cytujemy z oficjalnych tekstów i podajemy stan prawny. Poradniki o przepisach mają charakter informacyjny i nie są poradą prawną.
-- Wdrażamy chatboty, voiceboty i automatyzacje, więc mamy w tym interes. Dlatego opisujemy także sytuacje, w których takie rozwiązanie się nie opłaca.
-
-Masz pytanie, na które nie ma tu odpowiedzi? Zajrzyj do [najczęstszych pytań](https://dialogai.pl/faq/) albo [napisz do nas](https://dialogai.pl/kontakt/).
-
-Usługi
-
-### Czym zajmuje się DialogAI?
-
--
-
-#### [Chatboty AI](https://dialogai.pl/chatboty-ai/)
-
-Chatbot AI oparty na LLM i wiedzy Twojej firmy (RAG): strona WWW, Messenger, WhatsApp. Integracje z CRM i e-commerce. Pakiety od 1 500 PLN miesięcznie.
-
--
-
-#### [Voiceboty AI](https://dialogai.pl/voiceboty-ai/)
-
-Voicebot AI odbiera i wykonuje połączenia po polsku: infolinia, umawianie i potwierdzanie wizyt, ankiety. Integracje z PBX i CRM. Od 3 000 PLN miesięcznie.
-
--
-
-#### [Automatyzacja](https://dialogai.pl/automatyzacja-procesow-ai/)
-
-Automatyzacja procesów z AI: faktury i dokumenty, obieg zatwierdzeń, integracje z ERP i RPA. Abonament od 2 500 PLN, wdrożenie od 20 000 PLN.
-
--
-
-#### [Szkolenia AI](https://dialogai.pl/szkolenia-ai/)
-
-Szkolenia AI dla firm: prompt engineering, AI w marketingu, obsłudze klienta i HR, strategia AI, warsztaty techniczne. Stacjonarnie, online lub hybrydowo.
-
----
-
-# Najczęstsze pytania o chatboty AI, voiceboty i automatyzację
-
-URL: https://dialogai.pl/faq/
-Aktualizacja: 2026-12-24
-
-Odpowiedzi na najczęstsze pytania: ile kosztuje chatbot AI i voicebot, ile trwa wdrożenie, jakie integracje, gdzie są dane, jak wyglądają szkolenia AI.
-
-[W PRZYGOTOWANIU]
 
 ---
 
@@ -3447,240 +3250,3 @@ Dane rejestrowe
 - **E-mail:** [kontakt@dialogai.pl](mailto:kontakt@dialogai.pl)
 
 Możesz też napisać bezpośrednio na adres [kontakt@dialogai.pl](mailto:kontakt@dialogai.pl). Zasady przetwarzania danych z formularza opisuje [polityka prywatności](https://dialogai.pl/polityka-prywatnosci/).
-
----
-
-# Polityka prywatności
-
-URL: https://dialogai.pl/polityka-prywatnosci/
-Aktualizacja: 2026-02-22
-
-Polityka prywatności serwisu dialogai.pl: administrator danych, zakres i cele przetwarzania, okres przechowywania danych oraz prawa osób, których dane dotyczą.
-
-### 1. Administrator danych
-
-Administratorem Twoich danych osobowych jest DialogAI z siedzibą w Polsce (dalej: „Administrator”). W sprawach związanych z ochroną danych osobowych możesz kontaktować się pod adresem: [kontakt@dialogai.pl](mailto:kontakt@dialogai.pl).
-
-### 2. Jakie dane zbieramy
-
-W ramach korzystania z naszych usług i strony internetowej możemy zbierać następujące kategorie danych:
-
-- Dane identyfikacyjne: imię, nazwisko, nazwa firmy
-- Dane kontaktowe: adres e-mail, numer telefonu
-- Dane techniczne: adres IP, typ przeglądarki, system operacyjny, dane z plików cookies
-- Dane dotyczące korzystania z usług: historia interakcji z chatbotem, logi rozmów
-
-### 3. Cele przetwarzania
-
-Twoje dane osobowe przetwarzamy w następujących celach:
-
-- Realizacja umowy i świadczenie usług (art. 6 ust. 1 lit. b RODO)
-- Odpowiedź na zapytania przesłane przez formularz kontaktowy (art. 6 ust. 1 lit. f RODO)
-- Marketing bezpośredni własnych usług (art. 6 ust. 1 lit. f RODO)
-- Wypełnianie obowiązków prawnych, w tym podatkowych i rachunkowych (art. 6 ust. 1 lit. c RODO)
-- Analiza statystyczna i poprawa jakości usług (art. 6 ust. 1 lit. f RODO)
-
-### 4. Okres przechowywania danych
-
-Dane osobowe przechowujemy przez okres niezbędny do realizacji celów, dla których zostały zebrane, a po tym czasie przez okres wymagany przepisami prawa (np. 5 lat dla dokumentacji podatkowej) lub do czasu wycofania zgody.
-
-### 5. Odbiorcy danych
-
-Twoje dane mogą być przekazywane:
-
-- Dostawcom usług IT i hostingowych (serwery w UE/EOG)
-- Dostawcom usług AI (OpenAI, Anthropic, Microsoft Azure — na podstawie umów powierzenia danych, DPA)
-- Biuru rachunkowemu i doradcom prawnym
-- Organom państwowym, jeśli wymagają tego przepisy prawa
-
-Nie przekazujemy danych do państw trzecich spoza EOG bez odpowiednich zabezpieczeń.
-
-### 6. Twoje prawa
-
-Na podstawie RODO przysługuje Ci prawo do:
-
-- Dostępu do swoich danych osobowych
-- Sprostowania (poprawienia) danych
-- Usunięcia danych („prawo do bycia zapomnianym”)
-- Ograniczenia przetwarzania
-- Przenoszenia danych
-- Wniesienia sprzeciwu wobec przetwarzania
-- Cofnięcia zgody w dowolnym momencie
-- Wniesienia skargi do Prezesa UODO (ul. Stawki 2, 00-193 Warszawa)
-
-### 7. Bezpieczeństwo danych
-
-Stosujemy odpowiednie środki techniczne i organizacyjne w celu ochrony danych osobowych, w tym szyfrowanie SSL/TLS, kontrolę dostępu oraz regularne audyty bezpieczeństwa.
-
-### 8. Kontakt
-
-W sprawach dotyczących ochrony danych osobowych prosimy o kontakt: [kontakt@dialogai.pl](mailto:kontakt@dialogai.pl).
-
----
-
-# Regulamin
-
-URL: https://dialogai.pl/regulamin/
-Aktualizacja: 2026-02-22
-
-Regulamin serwisu dialogai.pl i usług DialogAI: zakres usług, zawarcie umowy, ceny i płatności, poziomy SLA, odpowiedzialność i reklamacje.
-
-### 1. Postanowienia ogólne
-
-Niniejszy Regulamin określa zasady korzystania ze strony internetowej www.dialogai.pl oraz usług świadczonych przez DialogAI (dalej: „Usługodawca”).
-
-Korzystanie ze strony internetowej i usług DialogAI oznacza akceptację niniejszego Regulaminu.
-
-### 2. Definicje
-
-- **Usługodawca** — DialogAI, prowadzący działalność w Polsce
-- **Klient** — osoba fizyczna, prawna lub jednostka organizacyjna korzystająca z usług
-- **Usługi** — chatboty AI, voiceboty AI, szkolenia AI, automatyzacja procesów oraz inne usługi opisane na stronie
-- **Umowa** — umowa o świadczenie usług zawarta między Usługodawcą a Klientem
-
-### 3. Zakres usług
-
-DialogAI świadczy usługi w zakresie:
-
-- Projektowania, wdrażania i utrzymania chatbotów AI
-- Projektowania, wdrażania i utrzymania voicebotów AI
-- Szkoleń i warsztatów z zakresu sztucznej inteligencji
-- Automatyzacji procesów biznesowych (DocuAI, WorkflowAI)
-- Doradztwa strategicznego w zakresie AI
-
-### 4. Zawarcie umowy
-
-Umowa o świadczenie usług zostaje zawarta po przeprowadzeniu konsultacji, uzgodnieniu zakresu prac i podpisaniu odrębnej umowy lub zamówienia. Formularz kontaktowy na stronie służy wyłącznie do nawiązania kontaktu i nie stanowi zawarcia umowy.
-
-### 5. Ceny i płatności
-
-Wszystkie ceny podane na stronie są cenami netto i nie zawierają podatku VAT (23%). Szczegółowe warunki płatności określa indywidualna umowa z Klientem. Standardowe warunki płatności: 14 dni od daty wystawienia faktury.
-
-### 6. Gwarancja i SLA
-
-DialogAI zapewnia gwarancję dostępności usług zgodnie z wybranym pakietem SLA (99,0% — 99,9%). Szczegółowe parametry SLA, w tym czasy reakcji i kary umowne, określa umowa z Klientem.
-
-### 7. Odpowiedzialność
-
-DialogAI dokłada wszelkich starań, aby świadczone usługi działały poprawnie i bez przerw. Odpowiedzialność DialogAI ograniczona jest do wartości umowy z Klientem. DialogAI nie ponosi odpowiedzialności za szkody wynikające z działania siły wyższej, awarii dostawców zewnętrznych lub niewłaściwego użytkowania usług przez Klienta.
-
-### 8. Własność intelektualna
-
-Wszelkie materiały, oprogramowanie i treści udostępnione na stronie www.dialogai.pl stanowią własność DialogAI i są chronione prawem autorskim. Klient otrzymuje licencję na korzystanie z wdrożonych rozwiązań na warunkach określonych w umowie.
-
-### 9. Reklamacje
-
-Reklamacje należy zgłaszać drogą elektroniczną na adres [kontakt@dialogai.pl](mailto:kontakt@dialogai.pl). DialogAI rozpatrzy reklamację w terminie 14 dni roboczych od jej otrzymania.
-
-### 10. Postanowienia końcowe
-
-Usługodawca zastrzega sobie prawo do zmiany niniejszego Regulaminu. O zmianach Klienci zostaną poinformowani drogą elektroniczną. W sprawach nieuregulowanych niniejszym Regulaminem zastosowanie mają przepisy prawa polskiego.
-
----
-
-# Informacja RODO
-
-URL: https://dialogai.pl/rodo/
-Aktualizacja: 2026-02-22
-
-Informacja o przetwarzaniu danych osobowych zgodnie z RODO: administrator, podstawy prawne, odbiorcy danych, okres przechowywania i prawa osób.
-
-### 1. Klauzula informacyjna RODO
-
-Zgodnie z art. 13 ust. 1 i 2 Rozporządzenia Parlamentu Europejskiego i Rady (UE) 2016/679 z dnia 27 kwietnia 2016 r. (RODO) informujemy, że:
-
-### 2. Administrator danych
-
-Administratorem Pani/Pana danych osobowych jest DialogAI z siedzibą w Polsce. Kontakt z Administratorem: [kontakt@dialogai.pl](mailto:kontakt@dialogai.pl).
-
-### 3. Podstawy prawne przetwarzania
-
-- **Art. 6 ust. 1 lit. a RODO** — zgoda osoby, której dane dotyczą
-- **Art. 6 ust. 1 lit. b RODO** — wykonanie umowy lub podjęcie działań przed jej zawarciem
-- **Art. 6 ust. 1 lit. c RODO** — wypełnienie obowiązku prawnego ciążącego na Administratorze
-- **Art. 6 ust. 1 lit. f RODO** — prawnie uzasadniony interes Administratora
-
-### 4. Przetwarzanie danych w usługach AI
-
-W ramach świadczenia usług chatbotów i voicebotów, DialogAI przetwarza dane w imieniu Klienta jako Podmiot przetwarzający (Procesor) na podstawie Umowy powierzenia przetwarzania danych (DPA). W szczególności:
-
-- Treści rozmów z chatbotem/voicebotem przetwarzane są wyłącznie w celu realizacji usługi
-- Dane przechowywane są na serwerach w UE/EOG (Microsoft Azure, region EU)
-- Stosujemy szyfrowanie end-to-end oraz pseudonimizację danych
-- Dane nie są wykorzystywane do trenowania modeli AI bez wyraźnej zgody Klienta
-
-### 5. Zautomatyzowane podejmowanie decyzji
-
-Zgodnie z art. 22 RODO informujemy, że nasze systemy AI mogą podejmować decyzje w sposób zautomatyzowany. W każdym przypadku zapewniamy:
-
-- Prawo do uzyskania interwencji ludzkiej ze strony Administratora
-- Prawo do wyrażenia własnego stanowiska
-- Prawo do zakwestionowania decyzji podjętej automatycznie
-- Transparentność logiki działania systemu AI
-
-### 6. Przekazywanie danych do państw trzecich
-
-Co do zasady dane osobowe przetwarzane są na terenie EOG. W przypadku korzystania z usług dostawców spoza EOG, transfer danych odbywa się na podstawie standardowych klauzul umownych (SCC) zatwierdzonych przez Komisję Europejską lub decyzji o adekwatności.
-
-### 7. Ocena skutków (DPIA)
-
-Dla każdego wdrożenia chatbota lub voicebota DialogAI przeprowadza Ocenę Skutków dla Ochrony Danych (DPIA) zgodnie z art. 35 RODO.
-
-### 8. Prawa osób, których dane dotyczą
-
-Przysługuje Pani/Panu prawo do: dostępu do danych, sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia danych, wniesienia sprzeciwu oraz cofnięcia zgody. Wnioski prosimy kierować na: [kontakt@dialogai.pl](mailto:kontakt@dialogai.pl). Odpowiemy w terminie 30 dni.
-
-### 9. Organ nadzorczy
-
-Przysługuje Pani/Panu prawo wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych (PUODO), ul. Stawki 2, 00-193 Warszawa, [uodo.gov.pl](https://uodo.gov.pl).
-
----
-
-# Polityka cookies
-
-URL: https://dialogai.pl/polityka-cookies/
-Aktualizacja: 2026-02-22
-
-Polityka cookies serwisu dialogai.pl: czym są pliki cookies, jakie rodzaje plików opisuje polityka i jak zmienić ustawienia przeglądarki.
-
-### 1. Czym są pliki cookies?
-
-Pliki cookies (ciasteczka) to małe pliki tekstowe zapisywane na Twoim urządzeniu podczas odwiedzania strony internetowej. Służą do zapewnienia prawidłowego działania strony, analizy ruchu oraz personalizacji treści.
-
-### 2. Jakich cookies używamy
-
-**Cookies niezbędne (wymagane)**
-
-- Cookies sesyjne — niezbędne do działania strony, wygasają po zamknięciu przeglądarki
-- Cookies preferencji językowych — zapamiętanie wybranego języka (PL/EN)
-- Cookies formularza kontaktowego — ochrona przed spamem
-
-**Cookies analityczne**
-
-- Google Analytics — analiza ruchu na stronie, anonimizacja IP, okres przechowywania: 26 miesięcy
-
-**Cookies marketingowe**
-
-- Obecnie nie stosujemy cookies marketingowych ani śledzących
-
-### 3. Okres przechowywania
-
-- Cookies sesyjne — usuwane po zamknięciu przeglądarki
-- Cookies preferencji — do 12 miesięcy
-- Cookies analityczne — do 26 miesięcy
-
-### 4. Zarządzanie cookies
-
-Możesz samodzielnie zarządzać plikami cookies poprzez ustawienia swojej przeglądarki. Wyłączenie cookies niezbędnych może spowodować nieprawidłowe działanie niektórych funkcji strony.
-
-### 5. Podstawa prawna
-
-Przetwarzanie danych za pomocą cookies odbywa się na podstawie:
-
-- Art. 173 ustawy Prawo telekomunikacyjne
-- Art. 6 ust. 1 lit. a RODO (zgoda) — dla cookies analitycznych
-- Art. 6 ust. 1 lit. f RODO (prawnie uzasadniony interes) — dla cookies niezbędnych
-
-### 6. Kontakt
-
-Pytania dotyczące polityki cookies prosimy kierować na: [kontakt@dialogai.pl](mailto:kontakt@dialogai.pl).

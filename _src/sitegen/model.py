@@ -10,6 +10,10 @@ META_RE = re.compile(r"\A\s*<!--meta\s*(\{.*?\})\s*-->\s*", re.S)
 
 REQUIRED = ("key", "lang", "url", "title", "description")
 
+# A page whose source still contains one of these markers is unfinished: it is built (so it can be previewed)
+# but gets "noindex" and is left out of the menu, footer, cards, sitemap and llms files.
+DRAFT_MARKERS = ("[W PRZYGOTOWANIU]", "[DO POTWIERDZENIA]")
+
 
 class BuildError(Exception):
     pass
@@ -37,6 +41,9 @@ class Page:
         self.template = self.meta.get("template", "page")
         if not self.url.startswith("/"):
             raise BuildError(f"{self.rel}: url musi zaczynać się od '/'")
+        plain = self.body_src.replace("&nbsp;", " ").replace("\u00a0", " ")
+        self.is_draft = any(marker in plain for marker in DRAFT_MARKERS)
+        self.empty_hub = False          # set by Site: a hub page with no finished child page
 
     def get(self, name, default=None):
         return self.meta.get(name, default)
@@ -49,8 +56,14 @@ class Page:
         return self.url.lstrip("/")
 
     @property
+    def unpublished(self):
+        """Unfinished page: reachable by its address, but not indexable and not listed anywhere."""
+        return self.is_draft or self.empty_hub
+
+    @property
     def indexable(self):
-        return not self.meta.get("noindex", False) and self.template not in ("notfound", "redirect")
+        return (not self.meta.get("noindex", False) and self.template not in ("notfound", "redirect")
+                and not self.unpublished)
 
     @property
     def nav_label(self):
@@ -80,6 +93,9 @@ class Site:
             if page.url in urls:
                 raise BuildError(f"{page.rel}: zduplikowany url {page.url} (także w {urls[page.url].rel})")
             urls[page.url] = page
+        for page in self.pages:
+            if page.template == "hub" and not self.children(page.key, page.lang):
+                page.empty_hub = True
 
     # --- lookups -----------------------------------------------------------
     def t(self, key, lang):
@@ -87,6 +103,11 @@ class Site:
             return self.i18n[key][lang]
         except KeyError as exc:
             raise BuildError(f"Brak tekstu i18n: {key}/{lang}") from exc
+
+    def listed(self, key, lang):
+        """Page to show in a menu, footer or card list: None when it is missing or unfinished."""
+        page = self.by_key.get((key, lang))
+        return None if page is None or page.unpublished else page
 
     def page(self, key, lang, required=False):
         page = self.by_key.get((key, lang))
@@ -116,5 +137,5 @@ class Site:
         return out
 
     def children(self, parent_key, lang):
-        pages = [p for p in self.pages if p.lang == lang and p.get("parent") == parent_key]
+        pages = [p for p in self.pages if p.lang == lang and p.get("parent") == parent_key and not p.is_draft]
         return sorted(pages, key=lambda p: (p.get("order", 100), p.get("published", ""), p.url))

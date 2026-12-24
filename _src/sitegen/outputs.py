@@ -124,7 +124,8 @@ class _Markdown(HTMLParser):
         a = dict(attrs)
         classes = (a.get("class") or "").split()
         skip_me = tag in self.SKIP or "sr-only" in classes or "card-more" in classes or "pricing-ribbon" in classes \
-            or "product-link" in classes or a.get("aria-hidden") == "true"
+            or "product-link" in classes or a.get("aria-hidden") == "true" \
+            or (tag == "a" and ("btn" in classes or "pb" in classes or "data-msg" in a))   # buttons are not content
         self.stack.append((tag, skip_me))
         if skip_me:
             self.skip += 1
@@ -152,6 +153,10 @@ class _Markdown(HTMLParser):
                 self._text(f"{indent}- ")
         elif tag == "br":
             self._text(" ")
+        elif tag == "span" and self.cell is None and self.out and self.out[-1][-1:].isalnum() or \
+                tag == "span" and self.cell is None and self.out and self.out[-1][-1:] in ".%":
+            # two inline elements with no space between them (figure + label): keep them apart
+            self._text(" – " if any(c.endswith("-label") for c in classes) else " ")
         elif tag in ("strong", "b"):
             self._text("**")
         elif tag == "a":
@@ -340,6 +345,7 @@ def llms_full(site):
     pages = ([home] if home else []) + [p for p in order if p is not home]
     pages += [p for p in site.children("knowledge", lang) if p not in pages]
     pages += [p for p in site.pages if p.lang == lang and p.indexable and p not in pages]
+    pages = [p for p in pages if p.indexable and p.template != "legal"]      # legal texts: read them on the site
     head = [
         f"# {cfg['brand']} — pełna treść strony {cfg['hosts'][0]}",
         "",

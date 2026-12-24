@@ -33,27 +33,14 @@ Najważniejsze fakty:
 
 - [O nas](https://dialogai.pl/o-nas/): DialogAI to marka spółki DIALOG Prosta Spółka Akcyjna z Nawojowej Góry pod Krakowem (KRS 0001262480). Kim jesteśmy, jak pracujemy i jak nas sprawdzić.
 - [Cennik](https://dialogai.pl/cennik/): Ile kosztuje chatbot AI, voicebot i automatyzacja? Cennik DialogAI: wdrożenie od 15 000 PLN, abonament od 1 500 PLN miesięcznie, szkolenia AI od 5 000 PLN.
-- [Wiedza](https://dialogai.pl/wiedza/): Poradniki DialogAI o chatbotach AI, voicebotach i automatyzacji procesów: koszty, wybór rozwiązania i wykonawcy oraz obowiązki wynikające z przepisów.
-- [FAQ](https://dialogai.pl/faq/): Odpowiedzi na najczęstsze pytania: ile kosztuje chatbot AI i voicebot, ile trwa wdrożenie, jakie integracje, gdzie są dane, jak wyglądają szkolenia AI.
 - [Kontakt](https://dialogai.pl/kontakt/): Skontaktuj się z DialogAI: formularz i e-mail kontakt@dialogai.pl. DIALOG P.S.A., ul. Nawoja 17, 32-065 Nawojowa Góra pod Krakowem. Bezpłatna konsultacja.
-
-## Informacje prawne
-
-- [Polityka prywatności](https://dialogai.pl/polityka-prywatnosci/): Polityka prywatności serwisu dialogai.pl: administrator danych, zakres i cele przetwarzania, okres przechowywania danych oraz prawa osób, których dane dotyczą.
-- [Regulamin](https://dialogai.pl/regulamin/): Regulamin serwisu dialogai.pl i usług DialogAI: zakres usług, zawarcie umowy, ceny i płatności, poziomy SLA, odpowiedzialność i reklamacje.
-- [Informacja RODO](https://dialogai.pl/rodo/): Informacja o przetwarzaniu danych osobowych zgodnie z RODO: administrator, podstawy prawne, odbiorcy danych, okres przechowywania i prawa osób.
-- [Polityka cookies](https://dialogai.pl/polityka-cookies/): Polityka cookies serwisu dialogai.pl: czym są pliki cookies, jakie rodzaje plików opisuje polityka i jak zmienić ustawienia przeglądarki.
 
 ## English
 
 - [Home](https://dialogai.pl/en/): DialogAI, based near Kraków, Poland, designs and deploys AI chatbots, voicebots and process automation and trains teams in AI. Public pricing, free consultation.
 - [About](https://dialogai.pl/en/about/): DialogAI is the brand of DIALOG Prosta Spółka Akcyjna, based in Nawojowa Góra near Kraków, Poland (KRS 0001262480). Who we are, how we work and how to verify us.
 - [Contact](https://dialogai.pl/en/contact/): Contact DialogAI: contact form and e-mail kontakt@dialogai.pl. DIALOG P.S.A., ul. Nawoja 17, 32-065 Nawojowa Góra near Kraków, Poland. Free consultation.
-- [Cookie Policy](https://dialogai.pl/en/cookie-policy/): Cookie policy of dialogai.pl: what cookies are, which kinds of cookies the policy describes and how to change your browser settings.
-- [GDPR Information](https://dialogai.pl/en/gdpr/): Information on the processing of personal data under the GDPR: data controller, legal bases, recipients, retention periods and your rights.
 - [Pricing](https://dialogai.pl/en/pricing/): How much does an AI chatbot, voicebot or automation cost? DialogAI pricing: setup from PLN 15,000, subscription from PLN 1,500 a month, training from PLN 5,000.
-- [Privacy Policy](https://dialogai.pl/en/privacy-policy/): Privacy policy of dialogai.pl: data controller, scope and purposes of processing, retention periods and the rights of data subjects.
-- [Terms of Service](https://dialogai.pl/en/terms/): Terms of the dialogai.pl website and DialogAI services: scope of services, contract, prices and payment, SLA levels, liability and complaints.
 
 ## Optional
 
