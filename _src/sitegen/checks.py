@@ -9,6 +9,7 @@ from .util import ROOT, strip_tags
 TITLE_MAX = 65
 DESC_MIN, DESC_MAX = 70, 165
 AMOUNT_RE = re.compile(r"(?:(\d{1,3}(?:[ \u00a0.,]\d{3})+|\d{3,})[ \u00a0]?(?:PLN|zł)\b)|(?:PLN[ \u00a0](\d{1,3}(?:[ \u00a0.,]\d{3})+|\d{3,}))")
+DRAFT_MARKERS = ("[W PRZYGOTOWANIU]", "[DO POTWIERDZENIA]", "TODO", "Lorem ipsum")
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 
 
@@ -168,6 +169,9 @@ def run(site, outputs):
                 ctx = visible[max(0, match.start() - 40):match.end() + 20].replace("\n", " ")
                 errors.append(f"{where}: kwota {raw} PLN nie występuje w danych cennika (_src/data) — kontekst: „…{ctx}…”")
 
+        for marker in DRAFT_MARKERS:
+            if marker in visible:
+                warnings.append(f"{where}: treść robocza – znacznik „{marker}” (strona nie jest gotowa do publikacji)")
         if re.search(r"\bVAT\s*23\s*%", strip_tags(visible)) and page.template != "legal":
             errors.append(f"{where}: treść zawiera stawkę VAT — właściciel usunął tę informację ze strony")
 

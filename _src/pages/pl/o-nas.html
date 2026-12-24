@@ -1,0 +1,71 @@
+<!--meta
+{
+  "key": "about",
+  "lang": "pl",
+  "url": "/o-nas/",
+  "template": "about",
+  "title": "O DialogAI – czym się zajmujemy i dane spółki | DialogAI",
+  "description": "DialogAI to marka spółki DIALOG Prosta Spółka Akcyjna z Nawojowej Góry pod Krakowem (KRS 0001262480). Zobacz, czym się zajmujemy, jak pracujemy i dane rejestrowe.",
+  "h1": "O DialogAI",
+  "nav_label": "O nas",
+  "lead": "DialogAI to marka, pod którą działa spółka DIALOG Prosta Spółka Akcyjna. Projektujemy i wdrażamy chatboty AI, voiceboty i automatyzację procesów oraz szkolimy zespoły z wykorzystania sztucznej inteligencji.",
+  "updated": "2026-12-24",
+  "related": ["pricing", "faq", "knowledge"]
+}
+-->
+<section class="section" id="kim-jestesmy" aria-labelledby="kim-jestesmy-h">
+  <div class="container container--narrow">
+    <div class="prose">
+      <h2 id="kim-jestesmy-h">Kim jesteśmy?</h2>
+      <p>DialogAI to marka, pod którą działa spółka {{site:legal_name}} z siedzibą w Nawojowej Górze w powiecie krakowskim (województwo małopolskie). Spółka została wpisana do Krajowego Rejestru Sądowego 25 sierpnia 2026 r. pod numerem KRS {{site:krs}}.</p>
+      <p>Pracujemy dla firm w Polsce. Zajmujemy się czterema obszarami: <a href="{{url:service-chatbots}}">chatbotami AI</a>, <a href="{{url:service-voicebots}}">voicebotami AI</a>, <a href="{{url:service-automation}}">automatyzacją procesów biznesowych</a> i <a href="{{url:service-training}}">szkoleniami AI</a>. Strona jest dostępna po polsku i po angielsku.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" id="czym-sie-zajmujemy" aria-labelledby="czym-sie-zajmujemy-h">
+  <div class="container">
+    <header class="section-header">
+      <p class="section-eyebrow">Oferta</p>
+      <h2 class="section-title" id="czym-sie-zajmujemy-h">Czym się zajmujemy?</h2>
+      <p class="section-subtitle">Każda usługa ma własną stronę z opisem, integracjami i cenami pakietów.</p>
+    </header>
+    {{links:service-chatbots,service-voicebots,service-automation,service-training}}
+  </div>
+</section>
+
+<section class="section process" id="jak-pracujemy" aria-labelledby="jak-pracujemy-h">
+  <div class="section-container">
+    <header class="section-header">
+      <p class="section-eyebrow">Współpraca</p>
+      <h2 class="section-title" id="jak-pracujemy-h">Jak pracujemy?</h2>
+      <p class="section-subtitle">Każdy projekt prowadzimy w sześciu etapach – od bezpłatnej konsultacji po stałe wsparcie.</p>
+    </header>
+    {{process_steps}}
+  </div>
+</section>
+
+<section class="section section--alt" id="zasady" aria-labelledby="zasady-h">
+  <div class="container">
+    <header class="section-header">
+      <p class="section-eyebrow">Zasady</p>
+      <h2 class="section-title" id="zasady-h">Na czym opieramy współpracę?</h2>
+    </header>
+    <ul class="feature-grid feature-grid--2">
+      <li class="feature-card"><div class="feature-icon">{{icon:currency}}</div><h3>Jawny cennik</h3><p>Ceny pakietów chatbotów, voicebotów, automatyzacji i szkoleń publikujemy w <a href="{{url:pricing}}">cenniku</a> – znasz rząd wielkości kosztów, zanim do nas napiszesz.</p></li>
+      <li class="feature-card"><div class="feature-icon">{{icon:chats}}</div><h3>Bezpłatna konsultacja</h3><p>Zaczynamy od rozmowy o potrzebach i możliwościach. Wysłanie formularza kontaktowego służy nawiązaniu kontaktu i nie oznacza zawarcia umowy.</p></li>
+      <li class="feature-card"><div class="feature-icon">{{icon:clipboard}}</div><h3>Zakres i SLA w umowie</h3><p>Zakres prac, terminy i parametry SLA określa indywidualna umowa. Pakiety przewidują dostępność usługi od 99,0% do 99,9% – szczegóły w <a href="{{url:terms}}">regulaminie</a> i cenniku.</p></li>
+      <li class="feature-card"><div class="feature-icon">{{icon:shield}}</div><h3>Jasne zasady dotyczące danych</h3><p>Zasady przetwarzania danych osobowych opisują <a href="{{url:privacy}}">polityka prywatności</a> i <a href="{{url:gdpr}}">informacja RODO</a>.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="dane-spolki" aria-labelledby="dane-spolki-h">
+  <div class="container container--narrow">
+    <header class="section-header section-header--left">
+      <p class="section-eyebrow">Dane rejestrowe</p>
+      <h2 class="section-title" id="dane-spolki-h">Dane spółki</h2>
+    </header>
+    {{company_data}}
+  </div>
+</section>

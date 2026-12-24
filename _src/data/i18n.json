@@ -153,8 +153,8 @@
   "en": "Ready for AI<br>in your business?"
  },
  "contact_desc": {
-  "pl": "Bezpłatna konsultacja — sprawdź, jak AI może zwiększyć efektywność i przychody Twojej firmy.",
-  "en": "Free consultation — discover how AI can boost your business efficiency and revenue."
+  "pl": "Bezpłatna konsultacja – sprawdź, jak AI może usprawnić obsługę klienta i codzienną pracę Twojej firmy.",
+  "en": "Free consultation – find out how AI can improve customer service and everyday work in your company."
  },
  "f_name": {
   "pl": "Imię i nazwisko",
@@ -256,10 +256,6 @@
   "pl": "Wróć na stronę główną",
   "en": "Back to the home page"
  },
- "currency": {
-  "pl": "zł",
-  "en": "PLN"
- },
  "voice_loading": {
   "pl": "Łączenie z asystentem…",
   "en": "Connecting to the assistant…"
@@ -283,5 +279,13 @@
  "voice_error": {
   "pl": "Asystent głosowy jest chwilowo niedostępny. Napisz do nas: {email}",
   "en": "The voice assistant is temporarily unavailable. Email us: {email}"
+ },
+ "faq_other": {
+  "pl": "Pozostałe pytania",
+  "en": "Other questions"
+ },
+ "faq_nav": {
+  "pl": "Tematy pytań",
+  "en": "Question topics"
  }
 }

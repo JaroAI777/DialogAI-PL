@@ -244,7 +244,7 @@ def to_markdown(site, markup):
 
 def page_markdown(site, page):
     """Markdown rendition of a page: heading, URL, summary, body and FAQ."""
-    body = render.expand(site, page, page.body_src, {"faq_html": ""})
+    body = render.expand(site, page, page.body_src, {"faq_html": "", "no_contact": True})
     parts = [f"# {page.get('h1') or page.meta['title']}", "", f"URL: {site.abs(page.url)}"]
     if page.get("updated"):
         parts.append(f"Aktualizacja: {page.get('updated')}" if page.lang == "pl" else f"Updated: {page.get('updated')}")

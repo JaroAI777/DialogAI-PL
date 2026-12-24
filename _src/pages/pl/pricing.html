@@ -9,15 +9,38 @@
   "h1": "Cennik chatbotów AI, voicebotów i automatyzacji",
   "nav_label": "Cennik",
   "kicker": "Cennik",
-  "lead": "Przejrzyste ceny, bez ukrytych kosztów. Poniżej znajdziesz wszystkie pakiety z opłatą miesięczną i kosztem wdrożenia.",
+  "lead": "Przejrzyste ceny, bez ukrytych kosztów. Każdy pakiet ma dwie pozycje: jednorazową opłatę za wdrożenie i miesięczny abonament. Poniżej znajdziesz wszystkie pakiety DialogAI wraz z zakresem.",
+  "facts": ["chatboty AI od 1 500 PLN miesięcznie", "voiceboty AI od 3 000 PLN miesięcznie", "szkolenia AI od 5 000 PLN"],
   "updated": "2026-12-24",
+  "faq_title": "Najczęstsze pytania o ceny",
+  "faq": [
+    {
+      "q": "Z czego składa się cena chatbota lub voicebota AI?",
+      "a": "<p>Cena każdego pakietu składa się z dwóch pozycji: jednorazowej opłaty za wdrożenie i miesięcznego abonamentu. Przykład: pakiet DialogBot Starter to {{price:plan.dialogbot-starter.setup}} za wdrożenie i {{price:plan.dialogbot-starter.monthly}} miesięcznie, a pakiet VoiceAssist Starter – {{price:plan.voiceassist-starter.setup}} za wdrożenie i {{price:plan.voiceassist-starter.monthly}} miesięcznie.</p>"
+    },
+    {
+      "q": "Co oznacza „od” przy pakietach Enterprise?",
+      "a": "<p>Pakiety Enterprise wyceniamy indywidualnie, a kwota w cenniku to cena minimalna. Dla DialogBot Enterprise jest to {{price:plan.dialogbot-enterprise.monthly}} miesięcznie i {{price:plan.dialogbot-enterprise.setup}} za wdrożenie, dla VoiceAssist Enterprise – {{price:plan.voiceassist-enterprise.monthly}} miesięcznie i {{price:plan.voiceassist-enterprise.setup}} za wdrożenie. Ostateczna cena zależy od zakresu projektu.</p>"
+    },
+    {
+      "q": "Czy konsultacja i wycena są płatne?",
+      "a": "<p>Nie. Pierwsza konsultacja jest bezpłatna – analizujemy na niej potrzeby i możliwości. W przypadku rozwiązań dedykowanych analiza i wycena również są bezpłatne. Termin konsultacji możesz zaproponować przez <a href=\"#kontakt\">formularz kontaktowy</a>.</p>"
+    },
+    {
+      "q": "Ile kosztują szkolenia AI dla firm?",
+      "a": "<p>Szkolenia AI kosztują od {{price:training.wprowadzenie-do-ai-w-biznesie}} za jednodniowe wprowadzenie do AI w biznesie do {{price:training.ai-academy-certyfikat}} za pięciodniowy program AI Academy. Przy każdym programie podajemy czas trwania i maksymalną wielkość grupy. Szkolenia online są o 25% tańsze. Wszystkie programy opisuje strona <a href=\"{{url:service-training}}\">szkolenia AI dla firm</a>.</p>"
+    }
+  ],
+  "related": ["service-chatbots", "service-voicebots", "service-automation"],
   "schema": {"offer_catalog": true, "courses": true}
 }
 -->
 <section class="section" id="chatboty" aria-labelledby="chatboty-h">
   <div class="container">
     <header class="section-header">
-      <h2 class="section-title" id="chatboty-h">Chatboty AI — pakiety DialogBot</h2>
+      <p class="section-eyebrow">Pakiety DialogBot</p>
+      <h2 class="section-title" id="chatboty-h">Ile kosztuje chatbot AI?</h2>
+      <p class="section-subtitle">Trzy pakiety: od widżetu czatu na stronie WWW po obsługę wielu kanałów i dedykowaną infrastrukturę. Opis usługi: <a href="{{url:service-chatbots}}">chatboty AI dla firm</a>.</p>
     </header>
     {{pricing_cards:chatbots}}
     {{pricing_table:chatbots}}
@@ -26,7 +49,9 @@
 <section class="section section--alt" id="voiceboty" aria-labelledby="voiceboty-h">
   <div class="container">
     <header class="section-header">
-      <h2 class="section-title" id="voiceboty-h">Voiceboty AI — pakiety VoiceAssist</h2>
+      <p class="section-eyebrow">Pakiety VoiceAssist</p>
+      <h2 class="section-title" id="voiceboty-h">Ile kosztuje voicebot AI?</h2>
+      <p class="section-subtitle">Trzy pakiety różniące się liczbą scenariuszy i jednoczesnych rozmów. Opis usługi: <a href="{{url:service-voicebots}}">voiceboty AI dla firm</a>.</p>
     </header>
     {{pricing_cards:voicebots}}
     {{pricing_table:voicebots}}
@@ -35,7 +60,9 @@
 <section class="section" id="automatyzacja" aria-labelledby="automatyzacja-h">
   <div class="container">
     <header class="section-header">
-      <h2 class="section-title" id="automatyzacja-h">Automatyzacja procesów</h2>
+      <p class="section-eyebrow">DocuAI · WorkflowAI · projekty dedykowane</p>
+      <h2 class="section-title" id="automatyzacja-h">Ile kosztuje automatyzacja procesów z AI?</h2>
+      <p class="section-subtitle">Przetwarzanie dokumentów, automatyzacja przepływów pracy i rozwiązania wyceniane indywidualnie. Opis usługi: <a href="{{url:service-automation}}">automatyzacja procesów AI</a>.</p>
     </header>
     {{pricing_cards:automation}}
     {{pricing_table:automation}}
@@ -44,7 +71,9 @@
 <section class="section section--alt" id="szkolenia" aria-labelledby="szkolenia-h">
   <div class="container">
     <header class="section-header">
-      <h2 class="section-title" id="szkolenia-h">Szkolenia AI dla firm</h2>
+      <p class="section-eyebrow">9 programów</p>
+      <h2 class="section-title" id="szkolenia-h">Ile kosztują szkolenia AI dla firm?</h2>
+      <p class="section-subtitle">Przy każdym programie podajemy czas trwania i maksymalną wielkość grupy. Szkolenia online są o 25% tańsze. Programy: <a href="{{url:service-training}}">szkolenia AI dla firm</a>.</p>
     </header>
     {{training_cards}}
     {{training_table}}

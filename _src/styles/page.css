@@ -106,7 +106,7 @@
 .faq-item[open]{border-color:var(--primary-300);box-shadow:var(--shadow-md)}
 .faq-item summary{list-style:none;cursor:pointer;display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding:1.25rem 1.5rem;font-family:var(--font-display);font-weight:700;font-size:1.0625rem;line-height:1.45;color:var(--gray-900)}
 .faq-item summary::-webkit-details-marker{display:none}
-.faq-item summary h3{font:inherit;color:inherit;margin:0}
+.faq-item summary h3,.faq-item summary h4{font:inherit;color:inherit;margin:0}
 .faq-item summary::after{content:'';flex-shrink:0;width:22px;height:22px;margin-top:.15em;background-color:var(--primary-600);-webkit-mask:var(--chev) center/contain no-repeat;mask:var(--chev) center/contain no-repeat;transition:transform var(--transition-fast)}
 .faq-item[open] summary::after{transform:rotate(180deg)}
 .faq-item summary:focus-visible{outline-offset:-3px;border-radius:16px}
@@ -141,6 +141,29 @@
 /* 404 */
 .notfound{text-align:center;padding:2rem 0}
 .notfound-code{font-family:var(--font-display);font-size:clamp(4rem,14vw,8rem);font-weight:800;line-height:1;color:var(--primary-600)}
+
+
+/* --- FAQ w grupach --- */
+.faq-group{max-width:880px;margin:0 auto 3rem;scroll-margin-top:104px}
+.faq-group:last-child{margin-bottom:0}
+.faq-group-title{font-family:var(--font-display);font-size:clamp(1.375rem,2.2vw,1.75rem);font-weight:800;color:var(--gray-900);line-height:1.25;margin-bottom:1.25rem}
+.faq-nav{max-width:880px;margin:0 auto 2.5rem}
+.faq-nav .chips{gap:.625rem}
+.faq-nav .chips li{padding:0;border:0;background:none}
+.faq-nav a{display:inline-block;background:var(--white);border:1px solid var(--gray-300);border-radius:50px;padding:.5rem 1rem;font-size:.9375rem;font-weight:600;color:var(--gray-800);text-decoration:none}
+.faq-nav a:hover{border-color:var(--primary-500);color:var(--primary-700)}
+
+/* --- Przykładowa rozmowa (scenariusz poglądowy) --- */
+.chat-demo{max-width:640px;margin:1.75rem auto;background:var(--white);border:1px solid var(--gray-200);border-radius:20px;padding:1.25rem 1.25rem 1.5rem;display:flex;flex-direction:column;gap:.625rem}
+.chat-demo figcaption{font-size:.8125rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gray-600);padding-bottom:.75rem;margin-bottom:.375rem;border-bottom:1px solid var(--gray-200)}
+.chat-demo .msg{max-width:85%;padding:.75rem 1rem;border-radius:16px;font-size:.9375rem;line-height:1.6;margin:0}
+.chat-demo .msg--user{align-self:flex-end;background:var(--primary-700);color:var(--white);border-bottom-right-radius:4px}
+.chat-demo .msg--bot{align-self:flex-start;background:var(--gray-100);color:var(--gray-800);border-bottom-left-radius:4px}
+.chat-demo .msg a{color:inherit}
+
+/* --- Ramka faktów --- */
+.fact-box{background:var(--white);border:1px solid var(--gray-200);border-radius:20px;padding:.5rem 1.75rem}
+.fact-box dd a{color:var(--primary-700)}
 
 @media (max-width:1100px){
   .layout-aside{grid-template-columns:1fr;gap:2.5rem}

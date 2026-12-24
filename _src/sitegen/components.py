@@ -2,7 +2,7 @@
 import datetime
 
 from .icons import icon
-from .util import attr, esc, fmt_amount, fmt_price
+from .util import attr, esc, fmt_amount, fmt_price, slugify
 
 LOGO = '<img src="/assets/img/logo-dialogai.png" width="431" height="120" alt="DialogAI"{extra}>'
 
@@ -375,19 +375,58 @@ def breadcrumbs(site, page):
     return f'<nav aria-label="{attr(site.t("breadcrumb_aria", page.lang))}"><ol class="breadcrumb">{"".join(items)}</ol></nav>'
 
 
-def faq_section(site, page, faq):
-    lang = page.lang
-    items = []
+def faq_groups(faq):
+    """[(group_name_or_None, [qa, ...])] in order of first appearance."""
+    order, by = [], {}
     for qa in faq:
-        items.append(
-            f'<details class="faq-item"><summary><h3>{esc(qa["q"])}</h3></summary>'
-            f'<div class="faq-answer">{qa["a"] if qa["a"].lstrip().startswith("<") else "<p>" + qa["a"] + "</p>"}</div></details>')
+        name = qa.get("group") or None
+        if name not in by:
+            by[name] = []
+            order.append(name)
+        by[name].append(qa)
+    return [(name, by[name]) for name in order]
+
+
+def faq_section(site, page, faq):
+    """FAQ block. Questions may carry "group": the block is then split into titled groups.
+
+    On the dedicated FAQ page (template "faq") the page title already says what this is, so the groups become
+    the <h2> headings and the block has no header of its own."""
+    lang = page.lang
+    dedicated = page.template == "faq"
+    groups = faq_groups(faq)
+    grouped = any(name for name, _ in groups)
+    group_level = 2 if dedicated else 3
+    q_level = group_level + 1 if grouped else 3
+
+    def item(qa):
+        answer = qa["a"] if qa["a"].lstrip().startswith("<") else "<p>" + qa["a"] + "</p>"
+        return (f'<details class="faq-item"><summary><h{q_level}>{esc(qa["q"])}</h{q_level}></summary>'
+                f'<div class="faq-answer">{answer}</div></details>')
+
+    if grouped:
+        blocks, nav = [], []
+        for name, items in groups:
+            label = name or site.t("faq_other", lang)
+            gid = "faq-" + (slugify(label) or "inne")
+            nav.append(f'<li><a href="#{attr(gid)}">{esc(label)}</a></li>')
+            blocks.append(
+                f'<div class="faq-group" id="{attr(gid)}"><h{group_level} class="faq-group-title">{esc(label)}</h{group_level}>'
+                f'<div class="faq">{"".join(item(qa) for qa in items)}</div></div>')
+        inner = "".join(blocks)
+        if dedicated:
+            inner = (f'<nav class="faq-nav" aria-label="{attr(site.t("faq_nav", lang))}"><ul class="chips">{"".join(nav)}</ul></nav>'
+                     + inner)
+    else:
+        inner = f'<div class="faq">{"".join(item(qa) for qa in faq)}</div>'
+    if dedicated:
+        return f'<section class="section" id="faq"><div class="container container--narrow">{inner}</div></section>'
     title = page.get("faq_title") or site.t("faq_title", lang)
     return (
         f'<section class="section section--alt" id="faq" aria-labelledby="faq-h"><div class="container">'
         f'<header class="section-header"><p class="section-eyebrow">{esc(site.t("faq_eyebrow", lang))}</p>'
         f'<h2 class="section-title" id="faq-h">{esc(title)}</h2></header>'
-        f'<div class="faq">{"".join(items)}</div></div></section>')
+        f'{inner}</div></section>')
 
 
 def link_cards(site, lang, keys, level=3, kicker=None):

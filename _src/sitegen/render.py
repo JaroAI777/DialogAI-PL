@@ -108,6 +108,7 @@ SHORTCODES = {
     "voice_cta": lambda s, p, a, c: _voice_cta(s, p, a),
     "updated": lambda s, p, a, c: esc(fmt_date(p.get("updated"), p.lang)) if p.get("updated") else "",
     "faq": None,  # handled in expand()
+    "contact_form": None,  # handled in expand()
 }
 
 
@@ -117,6 +118,9 @@ def expand(site, page, text, ctx):
         if name == "faq":
             ctx["faq_placed"] = True
             return ctx.get("faq_html", "")
+        if name == "contact_form":
+            ctx["contact_placed"] = True
+            return "" if ctx.get("no_contact") else C.contact_section(site, page)
         fn = SHORTCODES.get(name)
         if fn is None:
             raise BuildError(f"{page.rel}: nieznany znacznik {{{{{name}}}}}")
@@ -262,7 +266,7 @@ def build_main(site, page):
     related = page.get("related") or []
     if related:
         parts.append(C.related_section(site, page, related))
-    if C.has_contact(page):
+    if C.has_contact(page) and not ctx.get("contact_placed"):
         parts.append(C.contact_section(site, page))
     return "".join(parts)
 

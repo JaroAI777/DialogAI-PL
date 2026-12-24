@@ -29,7 +29,7 @@ Każda strona to jeden plik w `_src/pages/<język>/…html`: nagłówek `<!--met
   "published": "2026-12-24",            // tylko artykuły
   "contact_service": "chatbot",         // wstępny wybór w formularzu: chatbot | voicebot | automation | training | other
   "related": ["pricing", "faq"],        // karty „Zobacz też” na dole (klucze stron)
-  "faq": [ {"q": "Pytanie?", "a": "<p>Odpowiedź w HTML.</p>"} ],
+  "faq": [ {"q": "Pytanie?", "a": "<p>Odpowiedź w HTML.</p>"} ],   // opcjonalnie "group": "Nazwa grupy" (strona FAQ)
   "schema": {"type": "Service", "service_type": "Wdrożenie chatbota AI", "offers_category": "chatbots"}
 }
 -->
@@ -60,6 +60,7 @@ tekst (bez HTML i bez znaczników `{{…}}`). Odpowiedzi FAQ (`a`) to HTML i mog
 | `{{voice_cta}}` | przycisk „Porozmawiaj z asystentem AI” (uruchamia asystenta głosowego) |
 | `{{icon:nazwa}}` | ikona (lista nazw w `_src/sitegen/icons.py`) |
 | `{{faq}}` | miejsce na sekcję FAQ z nagłówka (domyślnie trafia na koniec treści) |
+| `{{contact_form}}` | miejsce na formularz kontaktowy (domyślnie trafia na koniec strony) |
 
 **Cen nigdy nie wpisuj ręcznie w treści** — używaj znaczników. W polach zwykłego tekstu (`description`, `lead`,
 `facts`, pytania FAQ) kwotę wolno wpisać tylko wtedy, gdy dokładnie zgadza się z danymi; generator to sprawdza
@@ -104,6 +105,7 @@ Pozostałe klocki (wszystkie mają gotowe style):
   `<div class="chip-groups"><div><p class="chip-group-title">CRM</p><ul class="chips"><li>HubSpot</li></ul></div></div>`;
 - kroki: `<ol class="steps"><li><h3>Krok</h3><p>Opis.</p></li></ol>`;
 - tabela: `<div class="table-wrap" tabindex="0" role="region" aria-label="Opis tabeli"><table><caption>…</caption><thead><tr><th scope="col">…</th></tr></thead><tbody><tr><th scope="row">…</th><td>…</td><td class="num">…</td></tr></tbody></table></div>`;
+- ramka faktów (lista „termin – opis”): `<dl class="data-list fact-box"><dt>Cena</dt><dd>…</dd></dl>`;
 - przykładowa rozmowa (zawsze z podpisem, że to scenariusz poglądowy):
   `<figure class="chat-demo"><figcaption>Przykładowa rozmowa (scenariusz poglądowy)</figcaption><p class="msg msg--user"><span class="sr-only">Klient: </span>…</p><p class="msg msg--bot"><span class="sr-only">Chatbot: </span>…</p></figure>`;
 - pas z wezwaniem do działania: `<div class="cta-band"><div><h2>…</h2><p>…</p></div><a class="btn btn-secondary" href="#kontakt">Umów bezpłatną konsultację</a></div>`;
