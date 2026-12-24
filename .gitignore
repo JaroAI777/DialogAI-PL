@@ -1,0 +1,7 @@
+# Pliki robocze – nie trafiają do repozytorium ani na stronę
+.sass-cache/
+_site/
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/

@@ -1,0 +1,4 @@
+Contact: mailto:kontakt@dialogai.pl
+Expires: 2027-12-01T00:00:00Z
+Preferred-Languages: pl, en
+Canonical: https://dialogai.pl/.well-known/security.txt

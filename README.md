@@ -1,0 +1,91 @@
+# dialogai.pl
+
+Kod strony [dialogai.pl](https://dialogai.pl) – DialogAI: chatboty AI, voiceboty AI, automatyzacja procesów
+i szkolenia AI dla firm. Stronę publikuje GitHub Pages z gałęzi `main` tego repozytorium.
+
+## Najważniejsza zasada
+
+Pliki HTML w katalogu głównym (`index.html`, `cennik/index.html` itd.) są **generowane** ze źródeł w katalogu
+`_src/`. Nie edytuj ich ręcznie i nie wgrywaj całych plików `index.html` przez stronę GitHuba – przy następnym
+budowaniu takie zmiany zostaną nadpisane. Zmieniaj źródła, a potem zbuduj stronę:
+
+```
+python3 _src/build.py
+```
+
+Wystarczy Python 3.8 lub nowszy, bez żadnych dodatkowych bibliotek. Do repozytorium trafiają razem: zmienione
+źródła i wygenerowane pliki.
+
+## Co gdzie zmienić
+
+| Co chcesz zmienić | Plik |
+|---|---|
+| ceny, pakiety, szkolenia | `_src/data/pricing.json` |
+| opisy usług i gotowych rozwiązań, etapy współpracy | `_src/data/offer.json` |
+| dane firmy, e-mail, ustawienia (np. widoczność telefonu) | `_src/data/site.json` |
+| menu i stopka | `_src/data/nav.json` |
+| napisy na przyciskach i w formularzu | `_src/data/i18n.json` |
+| treść stron | `_src/pages/pl/…` i `_src/pages/en/…` |
+| wygląd | `_src/styles/` |
+| skrypty (menu, formularz, asystent głosowy) | `_src/js/site.js` |
+
+Jak pisać strony (format pliku, znaczniki, gotowe klocki, zasady treści): [`_src/AUTHORING.md`](_src/AUTHORING.md).
+
+Ceny wpisuje się tylko w `_src/data/pricing.json` – wszystkie strony, tabele, dane strukturalne i pliki
+`llms.txt` biorą je stamtąd, więc cena zmieniona w jednym miejscu zmienia się wszędzie.
+
+## Co generator robi sam
+
+- wspólne menu, stopka, formularz kontaktowy, okruszki nawigacyjne;
+- znaczniki dla wyszukiwarek: tytuł, opis, adres kanoniczny, wersje językowe (hreflang), Open Graph;
+- dane strukturalne JSON-LD (organizacja, usługi, oferty, FAQ, okruszki);
+- `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, `site.webmanifest`, `.well-known/security.txt`,
+  plik klucza IndexNow;
+- kontrola jakości – budowanie zostaje przerwane, gdy np. strona ma dwa nagłówki H1, link prowadzi donikąd,
+  dwie strony mają ten sam tytuł albo w treści pojawia się kwota, której nie ma w cenniku.
+
+Przed publikacją warto uruchomić wersję ścisłą, która zatrzymuje się także na ostrzeżeniach:
+
+```
+python3 _src/build.py --strict
+```
+
+Polecenie `python3 _src/build.py --check` niczego nie zapisuje – sprawdza tylko, czy opublikowane pliki
+zgadzają się ze źródłami.
+
+## Publikacja
+
+1. Zmień źródła w `_src/`, uruchom `python3 _src/build.py`.
+2. Obejrzyj stronę lokalnie: `python3 -m http.server 8000` w katalogu głównym i adres `http://localhost:8000/`.
+3. Zatwierdź zmiany (źródła i wygenerowane pliki razem) i wyślij je na gałąź `main` – najlepiej przez pull request.
+4. GitHub Pages opublikuje stronę w ciągu kilku minut.
+
+Hosting to GitHub Pages z domyślnym Jekyllem. Ustawienia są w `_config.yml`. **Nie dodawaj pliku `.nojekyll`** –
+opublikowałby katalog `_src/` ze źródłami.
+
+## Asystent głosowy
+
+Przycisk „Rozpocznij rozmowę” wczytuje widżet ElevenLabs dopiero po kliknięciu. Wersja widżetu jest przypięta,
+a jego plik sprawdzany sumą kontrolną (SRI) – ustawienia w `_src/data/site.json`: `voice_widget_version`,
+`voice_widget_src`, `voice_widget_sri`, `voice_agent_id`.
+
+Aktualizacja widżetu do nowej wersji:
+
+1. sprawdź numer najnowszej wersji pakietu `@elevenlabs/convai-widget-embed`;
+2. pobierz plik `https://unpkg.com/@elevenlabs/convai-widget-embed@WERSJA/dist/index.js` i policz sumę:
+   `openssl dgst -sha384 -binary index.js | openssl base64 -A`;
+3. wpisz wersję, adres i `sha384-…` do `_src/data/site.json`, zbuduj stronę i kliknij przycisk na stronie,
+   żeby sprawdzić, czy asystent się otwiera.
+
+Co jakiś czas warto sprawdzić, czy asystent nadal działa – przypięta wersja nie aktualizuje się sama.
+
+## Formularz kontaktowy
+
+Formularz wysyła wiadomości przez Formspree (adres w `_src/data/site.json`, pole `form_endpoint`).
+Przy testach nie wysyłaj formularza bez potrzeby – każda wysyłka to prawdziwy e-mail.
+
+## Pliki spoza generatora
+
+`CNAME` (domena), `_config.yml` (ustawienia publikacji), ikony (`favicon*`, `apple-touch-icon.png`,
+`android-chrome-*.png`), `assets/fonts/`, `assets/img/`, `assets/og/` oraz `email/` (podpis do poczty) są
+zwykłymi plikami – generator ich nie zmienia.

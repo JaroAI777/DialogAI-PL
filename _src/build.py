@@ -37,6 +37,7 @@ def build(check_only=False, strict=False):
     files["llms.txt"] = (None, outputs.llms(site))
     files["llms-full.txt"] = (None, outputs.llms_full(site))
     files["site.webmanifest"] = (None, outputs.manifest(site))
+    files[".well-known/security.txt"] = (None, outputs.security_txt(site))
     files["assets/js/site.js"] = (None, assets.js)
     key = site.cfg.get("indexnow_key")
     if key:

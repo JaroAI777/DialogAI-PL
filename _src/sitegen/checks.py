@@ -1,4 +1,5 @@
 """Build-time quality gates. Errors stop the build; warnings are printed."""
+import datetime
 import json
 import os
 import re
@@ -169,8 +170,9 @@ def run(site, outputs):
                 ctx = visible[max(0, match.start() - 40):match.end() + 20].replace("\n", " ")
                 errors.append(f"{where}: kwota {raw} PLN nie występuje w danych cennika (_src/data) — kontekst: „…{ctx}…”")
 
+        plain = visible.replace("\u00a0", " ")
         for marker in DRAFT_MARKERS:
-            if marker in visible:
+            if marker in plain:
                 warnings.append(f"{where}: treść robocza – znacznik „{marker}” (strona nie jest gotowa do publikacji)")
         if re.search(r"\bVAT\s*23\s*%", strip_tags(visible)) and page.template != "legal":
             errors.append(f"{where}: treść zawiera stawkę VAT — właściciel usunął tę informację ze strony")
@@ -210,6 +212,15 @@ def run(site, outputs):
         page = next(p for p in site.pages if p.url == url)
         if count == 0 and page.indexable and page.key != "home":
             warnings.append(f"{page.rel}: żadna inna strona nie linkuje do {url}")
+
+    # --- security.txt expiry -------------------------------------------------------
+    expires = (site.cfg.get("security_txt") or {}).get("expires", "")
+    try:
+        left = (datetime.date.fromisoformat(expires[:10]) - datetime.date.today()).days
+        if left < 60:
+            warnings.append(f"data/site.json: security_txt.expires ({expires[:10]}) mija za {left} dni – przesuń datę o rok")
+    except ValueError:
+        errors.append("data/site.json: security_txt.expires musi mieć postać RRRR-MM-DDTHH:MM:SSZ")
 
     # --- language pairs -------------------------------------------------------
     for page in site.pages:

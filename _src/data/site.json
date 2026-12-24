@@ -7,6 +7,12 @@
   ],
   "brand": "DialogAI",
   "legal_name": "DIALOG PROSTA SPÓŁKA AKCYJNA",
+  "security_txt": {
+    "_comment": "Plik /.well-known/security.txt. Datę expires trzeba przesuwać co najmniej raz w roku (generator ostrzega 60 dni wcześniej).",
+    "expires": "2027-12-01T00:00:00Z",
+    "languages": "pl, en"
+  },
+  "legal_name_prose": "DIALOG Prosta Spółka Akcyjna",
   "legal_name_short": "DIALOG P.S.A.",
   "address": {
     "street": "ul. Nawoja 17",
@@ -53,7 +59,7 @@
     "bing": "",
     "yandex": ""
   },
-  "indexnow_key": "",
+  "indexnow_key": "68f21cc23d88fec0f94e506a4c48a971",
   "same_as": [],
   "theme_color": "#1e40af",
   "languages": [

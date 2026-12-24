@@ -1,0 +1,44 @@
+# dialogai.pl – notes for Claude sessions
+
+Static site for DialogAI (brand of DIALOG Prosta Spółka Akcyjna, Poland), served by GitHub Pages from `main`
+(Jekyll default; `_config.yml` at the root; never add `.nojekyll`, it would publish `_src/`).
+
+## How the site is built
+
+- Everything visible is generated from `_src/` by `python3 _src/build.py` (Python standard library only).
+  Generated files live at the repository root and are committed together with their sources.
+  Never edit generated HTML by hand. `python3 _src/build.py --strict` must pass before publishing.
+- `_src/pages/<lang>/…html` – page sources (JSON front matter in `<!--meta … -->` + HTML body with `{{…}}`
+  shortcodes). File layout mirrors the URLs. The same `key` in `pl` and `en` makes the pages language
+  alternates (hreflang).
+- `_src/data/` – prices (`pricing.json`), offer (`offer.json`), company data and flags (`site.json`),
+  navigation (`nav.json`), interface texts (`i18n.json`).
+- `_src/sitegen/` – generator: `render.py` (pages, head), `components.py` (nav, footer, form, cards, FAQ),
+  `schema.py` (JSON-LD graph), `outputs.py` (sitemap, robots, llms.txt, security.txt), `checks.py`
+  (build-time quality gates).
+- `_src/AUTHORING.md` – format, shortcodes, building blocks and the content rules. Read it before writing pages.
+
+## Rules that must hold
+
+- Nothing invented: no clients, numbers, results, awards, guarantees, team members or capabilities that the
+  owner has not supplied. Facts about the offer come from `_src/data/` and existing page text.
+- Prices only through shortcodes (`{{price:…}}`); the build fails on an amount that is not in the price data.
+- Polish is the primary language; English pages mirror Polish ones.
+- Legal pages (privacy policy, terms, GDPR, cookies) are changed only when the owner asks for it.
+
+## Owner decisions (do not change without the owner's explicit request)
+
+- The sentence about net prices and 23% VAT under the price list was removed at the owner's request
+  (December 2026). Do not add it back and do not add new VAT / "netto" / "brutto" statements. Existing ones
+  (training cards, terms) stay as they are.
+- The phone number is not published on the site (`flags.show_phone` in `site.json`).
+- Registry court and share capital are not shown in the footer (`flags.show_court_capital`); the owner has
+  been told that company law expects them and has not decided yet.
+- `flags.hide_widget_branding` keeps the previous behaviour of the voice widget; changing it is the owner's call.
+
+## Testing without side effects
+
+- Do not submit the contact form in tests: it sends a real e-mail through Formspree.
+- Do not start a conversation with the voice assistant: it spends the owner's ElevenLabs credits. Clicking the
+  launcher only loads the widget and shows the provider's consent prompt; never accept it.
+- The voice widget is pinned to a version with an SRI hash (`site.json`); see README for the update steps.

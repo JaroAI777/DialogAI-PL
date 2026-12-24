@@ -1,0 +1,19 @@
+# Ustawienia publikacji w GitHub Pages (Jekyll).
+#
+# Strona to gotowe, statyczne pliki HTML generowane poleceniem: python3 _src/build.py
+# Jekyll niczego tu nie przetwarza – tylko kopiuje pliki. Katalog _src (źródła strony) nie jest
+# publikowany, bo jego nazwa zaczyna się od podkreślenia. Nie dodawaj pliku .nojekyll:
+# opublikowałby on katalog _src.
+
+# Katalogi z kropką są domyślnie pomijane – ten musi być publiczny (security.txt).
+include:
+  - .well-known
+
+# Pliki pomocnicze repozytorium, których nie publikujemy.
+exclude:
+  - README.md
+  - CLAUDE.md
+  - LICENSE
+  - Gemfile
+  - Gemfile.lock
+  - vendor

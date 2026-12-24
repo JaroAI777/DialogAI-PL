@@ -1,4 +1,7 @@
 [
+ ".well-known/security.txt",
+ "404.html",
+ "68f21cc23d88fec0f94e506a4c48a971.txt",
  "assets/js/site.js",
  "automatyzacja-procesow-ai/index.html",
  "automatyzacja-procesow-ai/przetwarzanie-dokumentow/index.html",

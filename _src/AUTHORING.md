@@ -56,7 +56,7 @@ tekst (bez HTML i bez znaczników `{{…}}`). Odpowiedzi FAQ (`a`) to HTML i mog
 | `{{links:klucz1,klucz2,klucz3}}` | karty z linkami do stron |
 | `{{children}}` | karty stron podrzędnych (np. artykuły w bazie wiedzy) |
 | `{{company_data}}` | dane rejestrowe spółki |
-| `{{site:email}}`, `{{site:legal_name}}`, `{{site:krs}}`, `{{site:nip}}` | dane z `_src/data/site.json` |
+| `{{site:email}}`, `{{site:legal_name_prose}}`, `{{site:krs}}`, `{{site:nip}}` | dane z `_src/data/site.json` (`legal_name_prose` = nazwa spółki w tekście ciągłym: „DIALOG Prosta Spółka Akcyjna”) |
 | `{{voice_cta}}` | przycisk „Porozmawiaj z asystentem AI” (uruchamia asystenta głosowego) |
 | `{{icon:nazwa}}` | ikona (lista nazw w `_src/sitegen/icons.py`) |
 | `{{faq}}` | miejsce na sekcję FAQ z nagłówka (domyślnie trafia na koniec treści) |

@@ -57,6 +57,17 @@ def robots(site):
     return "\n".join(lines)
 
 
+def security_txt(site):
+    """RFC 9116 contact file for security researchers."""
+    sec = site.cfg["security_txt"]
+    return "\n".join([
+        f'Contact: mailto:{site.cfg["email"]}',
+        f'Expires: {sec["expires"]}',
+        f'Preferred-Languages: {sec["languages"]}',
+        f'Canonical: {site.base}/.well-known/security.txt',
+    ]) + "\n"
+
+
 def manifest(site):
     cfg = site.cfg
     data = {

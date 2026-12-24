@@ -8,7 +8,7 @@ from . import components as C
 from . import schema
 from .icons import icon
 from .model import BuildError
-from .util import (ROOT, SRC, attr, esc, fmt_date, fmt_price, json_ld, minify_css, png_size, read, slugify,
+from .util import (typography, ROOT, SRC, attr, esc, fmt_date, fmt_price, json_ld, minify_css, png_size, read, slugify,
                    strip_tags)
 
 SHORT_RE = re.compile(r"\{\{\s*([a-z_]+)\s*(?::\s*([^{}]*?))?\s*\}\}")
@@ -415,7 +415,7 @@ def render(site, page, assets):
             f'<meta name="viewport" content="width=device-width, initial-scale=1">\n'
             f"<script>location.replace({target!r}+location.search+location.hash)</script>\n</head>\n"
             f'<body>\n<p><a href="{attr(target)}">{label}</a></p>\n</body>\n</html>\n')
-    main_html = tidy(build_main(site, page))
+    main_html = typography(tidy(build_main(site, page)), lang)
     head_html = head(site, page, assets, main_html)
     return (
         f'<!DOCTYPE html>\n{banner}\n<html lang="{LANG_TAG[lang]}">\n<head>\n{head_html}\n</head>\n<body>\n'

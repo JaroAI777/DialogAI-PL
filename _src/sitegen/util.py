@@ -33,6 +33,30 @@ def nbsp(text):
     return str(text).replace(" ", "\u00a0")
 
 
+_TYPO_SPLIT = re.compile(
+    r"(<script\b.*?</script>|<style\b.*?</style>|<svg\b.*?</svg>|<textarea\b.*?</textarea>|<[^>]+>)", re.S | re.I)
+_TYPO_THOUSANDS = re.compile(r"(?<=\d) (?=\d{3}(?!\d))")
+_TYPO_UNIT = re.compile(r"(?<=\d) (?=(?:PLN|zł|h|tyg\.|godz\.|r\.)(?!\w))")
+_TYPO_ORPHAN = re.compile(r"(?<![\w\u00a0-])([aiouwzAIOUWZ])[ \n](?=\S)")
+
+
+def typography(markup, lang):
+    """Non-breaking spaces in visible text only (never inside tags, scripts, styles or form fields):
+    thousands groups and units stay together ("15 000 PLN", "24 h") and, in Polish, one-letter words
+    ("i", "w", "z", "o", "a", "u") do not end a line."""
+    parts = _TYPO_SPLIT.split(markup)
+    for i in range(0, len(parts), 2):
+        seg = parts[i]
+        if not seg.strip():
+            continue
+        seg = _TYPO_THOUSANDS.sub("\u00a0", seg)
+        seg = _TYPO_UNIT.sub("\u00a0", seg)
+        if lang == "pl":
+            seg = _TYPO_ORPHAN.sub("\\1\u00a0", seg)
+        parts[i] = seg
+    return "".join(parts)
+
+
 def fmt_amount(value, lang):
     """15000 -> '15 000' (pl, non-breaking spaces) or '15,000' (en)."""
     s = f"{int(value):,}"
