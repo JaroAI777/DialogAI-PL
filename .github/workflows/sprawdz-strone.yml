@@ -3,9 +3,7 @@ name: Sprawdzenie strony
 # i czy strona przechodzi kontrole jakości (linki, tytuły, ceny, dane strukturalne).
 # Czerwony znak przy zmianie oznacza: ktoś poprawił gotowy plik ręcznie zamiast źródła albo w źródle jest błąd lub ostrzeżenie.
 on:
-  pull_request:
-  push:
-    branches: [main]
+  push:                 # każda gałąź, więc wynik widać przed publikacją na main
   workflow_dispatch:
 permissions:
   contents: read
