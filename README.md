@@ -63,6 +63,27 @@ zgadzają się ze źródłami.
 Hosting to GitHub Pages z domyślnym Jekyllem. Ustawienia są w `_config.yml`. **Nie dodawaj pliku `.nojekyll`** –
 opublikowałby katalog `_src/` ze źródłami.
 
+Po każdej zmianie GitHub sam uruchamia dwa automaty (zakładka **Actions** w repozytorium):
+
+- **Sprawdzenie strony** – porównuje opublikowane pliki ze źródłami i uruchamia kontrole jakości. Czerwony znak
+  przy zmianie oznacza, że ktoś poprawił gotowy plik ręcznie zamiast źródła albo źródło ma błąd.
+- **IndexNow** – po publikacji zgłasza zmienione adresy do wyszukiwarek, które obsługują IndexNow (m.in. Bing).
+  Google z tego nie korzysta – dla Google służy `sitemap.xml` i Search Console.
+
+## Poradniki (baza wiedzy)
+
+Poradniki leżą w `_src/pages/pl/wiedza/`. Nowy poradnik to nowy plik z `"template": "article"`
+i `"parent": "knowledge"` – sam pojawi się na stronie `/wiedza/`, w mapie strony i w `llms.txt`. Każdy poradnik
+ma datę publikacji i aktualizacji (`published`, `updated`), ramkę „W skrócie” na początku i listę źródeł na
+końcu. Gdy zmieniają się przepisy albo ceny na rynku, popraw treść i ustaw nową datę `updated`.
+
+## Obrazki do udostępniania linków
+
+Obrazek, który pokazuje się po wklejeniu linku np. na LinkedInie lub w komunikatorze (1200 × 630 px), powstaje
+z tytułu strony: `node _src/tools/make-og.js` (wymaga Node.js i Playwright). Pliki trafiają do `assets/og/`.
+Po dodaniu strony albo zmianie jej tytułu uruchom to polecenie i zbuduj stronę ponownie. Strona bez własnego
+obrazka dostaje obrazek domyślny.
+
 ## Asystent głosowy
 
 Przycisk „Rozpocznij rozmowę” wczytuje widżet ElevenLabs dopiero po kliknięciu. Wersja widżetu jest przypięta,

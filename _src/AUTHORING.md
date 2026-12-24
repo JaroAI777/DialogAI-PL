@@ -116,6 +116,30 @@ Zasady HTML: jeden H1 (robi go generator), w treści zaczynaj od `<h2>`, potem `
 (krótkie, polskie, bez ogonków — to adres kotwicy); bez stylów w atrybucie `style`, bez `onclick`, bez `<script>`;
 obrazki tylko z `alt`, `width`, `height`; linki zewnętrzne: `target="_blank" rel="noopener"`.
 
+### Poradniki (szablon `article`)
+
+Poradnik to plik w `_src/pages/pl/wiedza/` z `"template": "article"`, `"parent": "knowledge"`, datami
+`"published"` i `"updated"`, `"kicker": "Poradnik"` oraz `"card_kicker"` (kategoria na karcie: „Koszty”,
+„Wybór rozwiązania”, „Prawo i zgodność”). Generator sam dodaje H1, lead, autora („Zespół DialogAI”), daty, czas
+czytania, spis treści z nagłówków `<h2>`, sekcję FAQ, karty „Zobacz także” i formularz. Treść poradnika to
+zwykły tekst ciągły **bez** znaczników `<section>`:
+
+```html
+<div class="callout"><p class="callout-title">W skrócie</p><ul><li>Najważniejsza odpowiedź.</li></ul></div>
+<h2 id="krotki-identyfikator">Nagłówek w formie pytania?</h2>
+<p>Akapit.</p>
+<blockquote><p>„Dosłowny cytat przepisu.”</p><footer>Art. 50 ust. 1 rozporządzenia (UE) 2024/1689 (AI Act)</footer></blockquote>
+<h2 id="zrodla">Źródła</h2>
+<ol class="sources"><li>Wydawca, <a href="https://…" target="_blank" rel="noopener">tytuł</a> (dostęp: 24.12.2026).</li></ol>
+<p class="note">Ten poradnik ma charakter informacyjny i nie jest poradą prawną. Stan prawny na …</p>
+```
+
+Zasady poradników: pierwsza jest ramka „W skrócie”, która sama odpowiada na pytanie z tytułu; każdy fakt
+zewnętrzny (cena innego dostawcy, przepis, data, statystyka) ma źródło na liście „Źródła”, otwarte i sprawdzone
+w dniu pisania; przepisy cytujemy dosłownie z oficjalnego tekstu, z numerem artykułu; ceny innych firm podajemy
+tak, jak podaje je źródło, z datą sprawdzenia; kwoty spoza cennika DialogAI trzeba wpisać w polu
+`"allow_amounts"` w nagłówku pliku; jedno zdanie ujawnia, że sami wdrażamy takie rozwiązania.
+
 ## 4. Zasady treści (obowiązkowe)
 
 1. **Tylko fakty, które już są w źródłach**: dotychczasowa treść strony, dane w `_src/data/` (ceny, oferta, dane
