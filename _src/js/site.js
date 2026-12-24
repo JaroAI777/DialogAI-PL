@@ -209,16 +209,20 @@
   var widgetSrc = cfg.voiceSrc;
   var dock = doc.getElementById('voiceDock');
   var dockMsg = dock ? dock.querySelector('.voice-dock-msg') : null;
-  /* Pasek asystenta ustępuje miejsca: znika, gdy na ekranie jest formularz albo – na małym ekranie – przyciski z nagłówka
-     strony lub dane kontaktowe. Dla formularza reguła CSS oparta na fokusie nie wystarcza: przy naciśnięciu „Wyślij” fokus opuszcza pole
-     i pasek wracałby prosto pod palec. */
+  /* Pasek asystenta ustępuje miejsca: znika, gdy na ekranie jest formularz albo koniec stopki z danymi firmy, a na małym
+     ekranie także przy przyciskach z nagłówka strony i danych kontaktowych. Przyciski strony głównej są na środku, więc pasek
+     zasłaniałby je też na laptopie (obok nich i tak jest link do asystenta). Dla formularza reguła CSS oparta na fokusie nie
+     wystarcza: przy naciśnięciu „Wyślij” fokus opuszcza pole i pasek wracałby prosto pod palec. */
   var placeDock = function () {};
   if (dock && 'IntersectionObserver' in window) {
     var small = window.matchMedia('(max-width: 768px), (max-height: 520px)');
+    var laptop = window.matchMedia('(max-width: 1400px)');
     var onScreen = [];
     placeDock = function () {
       var talking = dock.classList.contains('is-loading') || dock.classList.contains('is-error');
-      dock.classList.toggle('is-away', onScreen.some(function (el) { return el.id === 'contactForm' || (small.matches && !talking); }));
+      dock.classList.toggle('is-away', onScreen.some(function (el) {
+        return el.matches('#contactForm, .footer-bottom') || (!talking && (small.matches || (laptop.matches && el.matches('.hero-actions'))));
+      }));
     };
     var dockWatch = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -227,7 +231,7 @@
       });
       placeDock();
     });
-    $$('#contactForm, .contact-details, .hero-actions, .page-actions').forEach(function (el) { dockWatch.observe(el); });
+    $$('#contactForm, .footer-bottom, .contact-details, .hero-actions, .page-actions').forEach(function (el) { dockWatch.observe(el); });
   }
   var widgetState = 0; /* 0 = nie wczytany, 1 = wczytywanie, 2 = gotowy, 3 = błąd */
   var pending = null;  /* 'call' albo 'text' — co kliknąć, gdy widżet będzie gotowy */
@@ -272,6 +276,14 @@
     if (widgetEl) widgetEl.remove();
     widgetEl = null;
     dockState('error');
+    /* Komunikat o błędzie znika, gdy ktoś czyta dalej: na telefonie zasłaniałby treść na każdym ekranie */
+    var from = window.scrollY;
+    var readOn = function () {
+      if (widgetState === 3 && Math.abs(window.scrollY - from) < window.innerHeight / 2) return;
+      window.removeEventListener('scroll', readOn);
+      if (widgetState === 3) dockState('');
+    };
+    window.addEventListener('scroll', readOn, { passive: true });
   };
   var loadWidget = function () {
     if (widgetState === 1 || widgetState === 2 || !agentId || !widgetSrc) return;

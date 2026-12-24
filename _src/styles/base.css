@@ -226,6 +226,8 @@ a.contact-detail:hover{color:var(--white);transform:translateX(4px)}
 /* --- Animacje wejścia (tylko gdy działa JavaScript i użytkownik nie ogranicza ruchu) --- */
 .js .animate-on-scroll{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
 .js .animate-on-scroll.visible{opacity:1;transform:translateY(0)}
+/* Link prosto do karty: przesunięcie z animacji nie może wsunąć jej pod nagłówek */
+.js .animate-on-scroll:not(.visible){scroll-margin-top:30px}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important}
@@ -283,6 +285,7 @@ a.contact-detail:hover{color:var(--white);transform:translateX(4px)}
 
 /* --- Bez JavaScriptu (także gdy skrypt się nie wczytał): menu rozwinięte, bez martwych przycisków --- */
 html:not(.js) .voice-dock,html:not(.js) .hero-voice,html:not(.js) .nav-toggle{display:none}
+html:not(.js) .nav{position:absolute}
 @media (max-width:1199px){
   html:not(.js) .nav{position:static;background:var(--white);box-shadow:var(--shadow-md)}
   html:not(.js) .nav-container{flex-wrap:wrap}
@@ -292,6 +295,7 @@ html:not(.js) .voice-dock,html:not(.js) .hero-voice,html:not(.js) .nav-toggle{di
   html:not(.js) .nav-cta{margin:0;color:var(--white)}
   html:not(.js) .lang-switch{margin:0;padding:0;border-top:0}
   html:not(.js) .lang-btn{color:var(--gray-600)}
+  html:not(.js) .nav:not(.scrolled):not(.menu-open) :focus-visible{outline-color:var(--primary-700)}
 }
 
 /* ---------- Asystent głosowy: lekki przycisk; widżet dostawcy wczytuje się dopiero po kliknięciu ---------- */
@@ -302,6 +306,8 @@ html:not(.js) .voice-dock,html:not(.js) .hero-voice,html:not(.js) .nav-toggle{di
 .voice-dock.is-away{opacity:0}
 .voice-dock.is-away *{pointer-events:none}
 .voice-dock.is-away:has(:focus-visible){opacity:1}
+/* Po wczytaniu widżetu dostawcy nasz pasek znika, a widżet zostaje w rogu na stałe: koniec stopki dostaje miejsce pod nim */
+body:has(.voice-dock[hidden]) .footer{padding-bottom:7.5rem}
 .voice-dock-bar{display:flex;align-items:center;gap:8px;padding:10px;background:var(--white);border-radius:999px;box-shadow:0 8px 28px rgba(15,23,42,.18),0 0 0 1px rgba(15,23,42,.06)}
 .voice-orb{width:40px;height:40px;border-radius:50%;flex:none;background:conic-gradient(from 20deg,#2792dc,#9ce6e6,#1d6fd8,#c5f0f5,#2a8ad6,#8fdcea,#2792dc)}
 .voice-dock-call{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px 0 12px;border:0;border-radius:999px;background:#0b0f19;color:#fff;font-family:var(--font-body);font-size:.875rem;font-weight:600;line-height:1;cursor:pointer;white-space:nowrap}
@@ -318,8 +324,8 @@ html:not(.js) .voice-dock,html:not(.js) .hero-voice,html:not(.js) .nav-toggle{di
 .vl-short{display:none}
 /* Element z fokusem nie chowa się pod paskiem */
 html{scroll-padding-bottom:128px}
-/* Telefon i niskie okno: mały pasek w rogu z krótkim napisem, żeby nie zasłaniał treści */
-@media (max-width:768px),(max-height:520px){
+/* Telefon, tablet i niskie okno: mały pasek w rogu z krótkim napisem, żeby nie zasłaniał treści */
+@media (max-width:1023px),(max-height:520px){
   html{scroll-padding-bottom:76px}
   .voice-dock{right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
   .voice-dock-bar{padding:4px;gap:4px}
@@ -328,7 +334,6 @@ html{scroll-padding-bottom:128px}
   .voice-dock-text{width:44px;height:44px}
   .vl-long{display:none}
   .vl-short{display:inline}
-  .footer{padding-bottom:5.5rem}
 }
 /* Druk i zapis do PDF: ciemny tekst na białym tle, bez nawigacji, formularza i przycisków; karty nie dzielą się między strony */
 @media print{
@@ -339,6 +344,7 @@ html{scroll-padding-bottom:128px}
   .hero,.page-hero,.process,.contact-bg,.footer{background:none!important;min-height:0!important;padding:.75rem 0!important}
   .hero-container,.contact-wrapper{display:block!important;padding:0!important}
   .hero *,.page-hero *,.process *,.contact *,.footer *{color:#111!important;animation:none!important}
+  .hero-title-highlight{background:none!important;-webkit-text-fill-color:currentColor!important}
   .hero-stat,.page-facts li{border-color:#999!important}
   .section,.services,.products,.pricing{padding:.75rem 0!important;background:none!important}
   .container{max-width:none!important;padding-inline:0!important}

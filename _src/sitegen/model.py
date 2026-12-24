@@ -93,6 +93,9 @@ class Site:
         self.i18n = read_json(os.path.join(d, "i18n.json"))
         self.nav = read_json(os.path.join(d, "nav.json"))
         self.og_cards = read_json(os.path.join(d, "og_cards.json"))   # {file name: headline on the share card}
+        expires = self.cfg["security_txt"]["expires"]
+        if not re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", expires) or not _is_date(expires[:10]):
+            raise BuildError(f"data/site.json: security_txt.expires ma wartość „{expires}”, a musi mieć postać 2027-12-01T00:00:00Z")
         self._derive_prices()
         self.base = self.cfg["base_url"].rstrip("/")
         self.pages = []

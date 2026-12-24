@@ -20,6 +20,7 @@
 .voice-link{display:inline-flex;align-items:center;gap:.5rem;background:none;border:0;cursor:pointer;font-family:var(--font-body);font-size:.9375rem;font-weight:600;color:var(--primary-100);text-decoration:underline;text-underline-offset:4px;padding:.5rem .75rem;border-radius:8px}
 .voice-link:hover{color:var(--white)}
 .voice-link svg{width:18px;height:18px;flex:none}
+@media (max-width:389px){.voice-link{font-size:.875rem;padding-inline:0}}
 .voice-note{display:block;font-size:.875rem;color:rgba(255,255,255,.75);text-wrap:balance}
 .voice-note a{color:inherit}
 .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5rem;max-width:920px;margin:3.5rem auto 0;padding-top:3rem;border-top:1px solid rgba(255,255,255,.12);width:100%;list-style:none;animation:fadeInUp .7s ease .3s both}

@@ -191,10 +191,13 @@ var dockMsg = dock ? dock.querySelector('.voice-dock-msg') : null;
 var placeDock = function () {};
 if (dock && 'IntersectionObserver' in window) {
 var small = window.matchMedia('(max-width: 768px), (max-height: 520px)');
+var laptop = window.matchMedia('(max-width: 1400px)');
 var onScreen = [];
 placeDock = function () {
 var talking = dock.classList.contains('is-loading') || dock.classList.contains('is-error');
-dock.classList.toggle('is-away', onScreen.some(function (el) { return el.id === 'contactForm' || (small.matches && !talking); }));
+dock.classList.toggle('is-away', onScreen.some(function (el) {
+return el.matches('#contactForm, .footer-bottom') || (!talking && (small.matches || (laptop.matches && el.matches('.hero-actions'))));
+}));
 };
 var dockWatch = new IntersectionObserver(function (entries) {
 entries.forEach(function (entry) {
@@ -203,7 +206,7 @@ if (entry.isIntersecting) onScreen.push(entry.target);
 });
 placeDock();
 });
-$$('#contactForm, .contact-details, .hero-actions, .page-actions').forEach(function (el) { dockWatch.observe(el); });
+$$('#contactForm, .footer-bottom, .contact-details, .hero-actions, .page-actions').forEach(function (el) { dockWatch.observe(el); });
 }
 var widgetState = 0;
 var pending = null;
@@ -247,6 +250,13 @@ pending = null;
 if (widgetEl) widgetEl.remove();
 widgetEl = null;
 dockState('error');
+var from = window.scrollY;
+var readOn = function () {
+if (widgetState === 3 && Math.abs(window.scrollY - from) < window.innerHeight / 2) return;
+window.removeEventListener('scroll', readOn);
+if (widgetState === 3) dockState('');
+};
+window.addEventListener('scroll', readOn, { passive: true });
 };
 var loadWidget = function () {
 if (widgetState === 1 || widgetState === 2 || !agentId || !widgetSrc) return;
