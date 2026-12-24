@@ -217,7 +217,15 @@ a.contact-detail:hover{color:var(--white);transform:translateX(4px)}
 
 /* --- Responsywność (wspólna) --- */
 @media (max-width:1200px){.services-grid{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:1100px){
+@media (min-width:1200px) and (max-width:1339px){
+  .nav-container{gap:1rem}
+  .nav-menu{gap:0}
+  .nav-link{font-size:.9rem;padding:.5rem .625rem}
+  .nav-cta,.nav.scrolled .nav-cta{padding:.625rem 1.125rem;margin-left:.375rem}
+  .lang-switch{margin-left:.5rem;padding-left:.5rem}
+  .lang-btn{min-width:40px;padding:.5rem}
+}
+@media (max-width:1199px){
   .nav-toggle{display:flex}
   .nav-menu-wrap{display:none;position:absolute;top:100%;left:0;right:0;background:var(--white);box-shadow:var(--shadow-xl);border-top:1px solid var(--gray-100);max-height:calc(100vh - 76px);max-height:calc(100dvh - 76px);overflow-y:auto;overscroll-behavior:contain}
   .nav.menu-open .nav-menu-wrap{display:block}

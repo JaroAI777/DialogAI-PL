@@ -3,6 +3,9 @@
   <url>
     <loc>https://dialogai.pl/</loc>
     <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://dialogai.pl/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dialogai.pl/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dialogai.pl/"/>
   </url>
   <url>
     <loc>https://dialogai.pl/automatyzacja-procesow-ai/</loc>
@@ -11,6 +14,9 @@
   <url>
     <loc>https://dialogai.pl/cennik/</loc>
     <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://dialogai.pl/cennik/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dialogai.pl/en/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dialogai.pl/cennik/"/>
   </url>
   <url>
     <loc>https://dialogai.pl/chatboty-ai/</loc>
@@ -23,10 +29,16 @@
   <url>
     <loc>https://dialogai.pl/kontakt/</loc>
     <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://dialogai.pl/kontakt/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dialogai.pl/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dialogai.pl/kontakt/"/>
   </url>
   <url>
     <loc>https://dialogai.pl/o-nas/</loc>
     <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://dialogai.pl/o-nas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dialogai.pl/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dialogai.pl/o-nas/"/>
   </url>
   <url>
     <loc>https://dialogai.pl/polityka-cookies/</loc>
@@ -89,6 +101,27 @@
     <lastmod>2026-12-24</lastmod>
   </url>
   <url>
+    <loc>https://dialogai.pl/en/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://dialogai.pl/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dialogai.pl/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dialogai.pl/"/>
+  </url>
+  <url>
+    <loc>https://dialogai.pl/en/about/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://dialogai.pl/o-nas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dialogai.pl/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dialogai.pl/o-nas/"/>
+  </url>
+  <url>
+    <loc>https://dialogai.pl/en/contact/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://dialogai.pl/kontakt/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dialogai.pl/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dialogai.pl/kontakt/"/>
+  </url>
+  <url>
     <loc>https://dialogai.pl/en/cookie-policy/</loc>
     <lastmod>2026-02-22</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://dialogai.pl/polityka-cookies/"/>
@@ -101,6 +134,13 @@
     <xhtml:link rel="alternate" hreflang="pl" href="https://dialogai.pl/rodo/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dialogai.pl/en/gdpr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dialogai.pl/rodo/"/>
+  </url>
+  <url>
+    <loc>https://dialogai.pl/en/pricing/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://dialogai.pl/cennik/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dialogai.pl/en/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dialogai.pl/cennik/"/>
   </url>
   <url>
     <loc>https://dialogai.pl/en/privacy-policy/</loc>

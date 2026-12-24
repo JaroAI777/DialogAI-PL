@@ -34,7 +34,7 @@
       var b = item.querySelector('button.nav-link');
       if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
     };
-    var desktop = window.matchMedia('(min-width: 1101px) and (hover: hover)');
+    var desktop = window.matchMedia('(min-width: 1200px) and (hover: hover)');
     subs.forEach(function (item) {
       var btn = item.querySelector('button.nav-link');
       var timer;

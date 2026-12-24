@@ -280,6 +280,10 @@
   "pl": "Asystent głosowy jest chwilowo niedostępny. Napisz do nas: {email}",
   "en": "The voice assistant is temporarily unavailable. Email us: {email}"
  },
+ "form_hp": {
+  "pl": "Nie wypełniaj tego pola",
+  "en": "Leave this field empty"
+ },
  "faq_other": {
   "pl": "Pozostałe pytania",
   "en": "Other questions"

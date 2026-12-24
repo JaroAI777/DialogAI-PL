@@ -1,0 +1,81 @@
+<!--meta
+{
+  "key": "pricing",
+  "lang": "en",
+  "url": "/en/pricing/",
+  "template": "pricing",
+  "title": "Pricing: AI chatbot, voicebot, automation | DialogAI",
+  "description": "How much does an AI chatbot, voicebot or automation cost? DialogAI pricing: setup from PLN 15,000, subscription from PLN 1,500 a month, training from PLN 5,000.",
+  "h1": "Pricing: AI chatbots, voicebots, automation and training",
+  "nav_label": "Pricing",
+  "kicker": "Pricing",
+  "lead": "Transparent prices, no hidden costs. Every package has two items: a one-off setup fee and a monthly subscription. Below you will find all DialogAI packages and what they include.",
+  "facts": ["AI chatbots from PLN 1,500 per month", "AI voicebots from PLN 3,000 per month", "AI training from PLN 5,000"],
+  "updated": "2026-12-24",
+  "faq_title": "Frequently asked questions about pricing",
+  "faq": [
+    {
+      "q": "What does the price of an AI chatbot or voicebot consist of?",
+      "a": "<p>The price of every package has two items: a one-off setup fee and a monthly subscription. For example, the DialogBot Starter package is {{price:plan.dialogbot-starter.setup}} for setup and {{price:plan.dialogbot-starter.monthly}} per month, and the VoiceAssist Starter package is {{price:plan.voiceassist-starter.setup}} for setup and {{price:plan.voiceassist-starter.monthly}} per month.</p>"
+    },
+    {
+      "q": "What does “from” mean for the Enterprise packages?",
+      "a": "<p>Enterprise packages are priced individually, and the amount in the price list is the minimum price. For DialogBot Enterprise it is {{price:plan.dialogbot-enterprise.monthly}} per month and {{price:plan.dialogbot-enterprise.setup}} for setup; for VoiceAssist Enterprise it is {{price:plan.voiceassist-enterprise.monthly}} per month and {{price:plan.voiceassist-enterprise.setup}} for setup. The final price depends on the scope of the project.</p>"
+    },
+    {
+      "q": "Do I pay for the consultation and the quote?",
+      "a": "<p>No. The first consultation is free – we use it to analyse your needs and the options. For custom solutions the analysis and the quote are free as well. You can propose a date through the <a href=\"#kontakt\">contact form</a>.</p>"
+    },
+    {
+      "q": "How much does AI training for companies cost?",
+      "a": "<p>AI training costs from {{price:training.wprowadzenie-do-ai-w-biznesie}} for a one-day introduction to AI in business to {{price:training.ai-academy-certyfikat}} for the five-day AI Academy programme. For every programme we state the duration and the maximum group size. Online training is 25% cheaper. All programmes are described on the <a href=\"{{url:service-training}}\">AI training for companies</a> page.</p>"
+    }
+  ],
+  "related": ["service-chatbots", "service-voicebots", "service-automation"],
+  "schema": {"offer_catalog": true, "courses": true}
+}
+-->
+<section class="section" id="chatboty" aria-labelledby="chatboty-h">
+  <div class="container">
+    <header class="section-header">
+      <p class="section-eyebrow">DialogBot packages</p>
+      <h2 class="section-title" id="chatboty-h">How much does an AI chatbot cost?</h2>
+      <p class="section-subtitle">Three packages: from a chat widget on your website to multi-channel service and dedicated infrastructure. Service description: <a href="{{url:service-chatbots}}">AI chatbots for business</a>.</p>
+    </header>
+    {{pricing_cards:chatbots}}
+    {{pricing_table:chatbots}}
+  </div>
+</section>
+<section class="section section--alt" id="voiceboty" aria-labelledby="voiceboty-h">
+  <div class="container">
+    <header class="section-header">
+      <p class="section-eyebrow">VoiceAssist packages</p>
+      <h2 class="section-title" id="voiceboty-h">How much does an AI voicebot cost?</h2>
+      <p class="section-subtitle">Three packages that differ in the number of scenarios and concurrent calls. Service description: <a href="{{url:service-voicebots}}">AI voicebots for business</a>.</p>
+    </header>
+    {{pricing_cards:voicebots}}
+    {{pricing_table:voicebots}}
+  </div>
+</section>
+<section class="section" id="automatyzacja" aria-labelledby="automatyzacja-h">
+  <div class="container">
+    <header class="section-header">
+      <p class="section-eyebrow">DocuAI · WorkflowAI · custom projects</p>
+      <h2 class="section-title" id="automatyzacja-h">How much does AI process automation cost?</h2>
+      <p class="section-subtitle">Document processing, workflow automation and individually priced solutions. Service description: <a href="{{url:service-automation}}">AI process automation</a>.</p>
+    </header>
+    {{pricing_cards:automation}}
+    {{pricing_table:automation}}
+  </div>
+</section>
+<section class="section section--alt" id="szkolenia" aria-labelledby="szkolenia-h">
+  <div class="container">
+    <header class="section-header">
+      <p class="section-eyebrow">9 programmes</p>
+      <h2 class="section-title" id="szkolenia-h">How much does AI training for companies cost?</h2>
+      <p class="section-subtitle">For every programme we state the duration and the maximum group size. Online training is 25% cheaper. Programmes: <a href="{{url:service-training}}">AI training for companies</a>.</p>
+    </header>
+    {{training_cards}}
+    {{training_table}}
+  </div>
+</section>

@@ -154,7 +154,7 @@ def contact_section(site, page):
         f'data-sending="{attr(t("f_sending"))}" data-ok="{attr(t("f_ok"))}" data-err="{attr(t("f_err"))}">'
         f'<input type="hidden" name="_subject" value="{attr(t("f_subject"))}">'
         f'<input type="hidden" name="page" value="{attr(site.abs(page.url))}">'
-        f'<div class="cf-hp" aria-hidden="true"><label>Nie wypełniaj tego pola <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>'
+        f'<div class="cf-hp" aria-hidden="true"><label>{esc(t("form_hp"))} <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>'
         f'<div class="cfr">'
         f'<div class="cfg"><label class="cfl" for="name">{esc(t("f_name"))} {req}</label><input type="text" class="cfi" id="name" name="name" autocomplete="name" required></div>'
         f'<div class="cfg"><label class="cfl" for="company">{esc(t("f_company"))}</label><input type="text" class="cfi" id="company" name="company" autocomplete="organization"></div>'

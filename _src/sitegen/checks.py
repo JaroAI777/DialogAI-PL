@@ -224,6 +224,8 @@ def run(site, outputs):
 
     # --- language pairs -------------------------------------------------------
     for page in site.pages:
+        if page.template == "redirect":
+            continue
         if page.lang != site.cfg["default_language"] and site.page(page.key, site.cfg["default_language"]) is None:
             warnings.append(f"{page.rel}: brak polskiego odpowiednika strony o kluczu '{page.key}'")
     return errors, warnings
