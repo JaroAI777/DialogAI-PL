@@ -1,0 +1,78 @@
+{
+  "_comment": "Struktura nawigacji i stopki. Pozycje to klucze stron (pole key w nagłówku pliku strony). Pozycja bez strony w danym języku jest pomijana.",
+  "main": [
+    {
+      "key": "service-chatbots"
+    },
+    {
+      "key": "service-voicebots"
+    },
+    {
+      "key": "service-automation"
+    },
+    {
+      "key": "service-training"
+    },
+    {
+      "key": "pricing"
+    },
+    {
+      "key": "knowledge"
+    },
+    {
+      "key": "about"
+    }
+  ],
+  "footer": [
+    {
+      "heading": {
+        "pl": "Usługi",
+        "en": "Services"
+      },
+      "items": [
+        "service-chatbots",
+        "service-voicebots",
+        "service-automation",
+        "service-training"
+      ]
+    },
+    {
+      "heading": {
+        "pl": "Rozwiązania",
+        "en": "Solutions"
+      },
+      "items": [
+        "usecase-ecommerce",
+        "usecase-leads",
+        "usecase-helpdesk",
+        "usecase-appointments",
+        "usecase-documents"
+      ]
+    },
+    {
+      "heading": {
+        "pl": "Firma",
+        "en": "Company"
+      },
+      "items": [
+        "about",
+        "pricing",
+        "knowledge",
+        "faq",
+        "contact"
+      ]
+    },
+    {
+      "heading": {
+        "pl": "Informacje prawne",
+        "en": "Legal"
+      },
+      "items": [
+        "privacy",
+        "terms",
+        "gdpr",
+        "cookies"
+      ]
+    }
+  ]
+}

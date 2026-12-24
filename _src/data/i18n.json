@@ -1,0 +1,287 @@
+{
+ "_comment": "Teksty interfejsu wspólne dla wszystkich stron (nawigacja, stopka, formularz, etykiety). Klucz -> {pl, en}.",
+ "skip": {
+  "pl": "Przejdź do treści",
+  "en": "Skip to content"
+ },
+ "home_aria": {
+  "pl": "DialogAI – strona główna",
+  "en": "DialogAI – home page"
+ },
+ "nav_aria": {
+  "pl": "Nawigacja główna",
+  "en": "Main navigation"
+ },
+ "menu": {
+  "pl": "Menu",
+  "en": "Menu"
+ },
+ "lang_aria": {
+  "pl": "Wersja językowa",
+  "en": "Language"
+ },
+ "breadcrumb_aria": {
+  "pl": "Ścieżka nawigacji",
+  "en": "Breadcrumb"
+ },
+ "home": {
+  "pl": "Strona główna",
+  "en": "Home"
+ },
+ "contact_nav": {
+  "pl": "Kontakt",
+  "en": "Contact"
+ },
+ "cta_consult": {
+  "pl": "Umów bezpłatną konsultację",
+  "en": "Book a free consultation"
+ },
+ "cta_consult_short": {
+  "pl": "Umów konsultację",
+  "en": "Book a consultation"
+ },
+ "cta_pricing": {
+  "pl": "Zobacz cennik",
+  "en": "See pricing"
+ },
+ "cta_voice": {
+  "pl": "Porozmawiaj z naszym asystentem głosowym AI",
+  "en": "Talk to our AI voice assistant"
+ },
+ "more": {
+  "pl": "Dowiedz się więcej",
+  "en": "Learn more"
+ },
+ "more_about": {
+  "pl": "Dowiedz się więcej:",
+  "en": "Learn more:"
+ },
+ "from": {
+  "pl": "od",
+  "en": "from"
+ },
+ "per_month": {
+  "pl": "/ miesiąc",
+  "en": "/ month"
+ },
+ "setup": {
+  "pl": "Wdrożenie",
+  "en": "Setup"
+ },
+ "popular": {
+  "pl": "Popularny",
+  "en": "Popular"
+ },
+ "net": {
+  "pl": "netto",
+  "en": "net"
+ },
+ "plan": {
+  "pl": "Pakiet",
+  "en": "Plan"
+ },
+ "monthly_fee": {
+  "pl": "Opłata miesięczna",
+  "en": "Monthly fee"
+ },
+ "setup_fee": {
+  "pl": "Wdrożenie (jednorazowo)",
+  "en": "Setup (one-off)"
+ },
+ "includes": {
+  "pl": "W pakiecie",
+  "en": "Included"
+ },
+ "for_whom": {
+  "pl": "Dla kogo",
+  "en": "Best for"
+ },
+ "training": {
+  "pl": "Szkolenie",
+  "en": "Training"
+ },
+ "duration": {
+  "pl": "Czas trwania",
+  "en": "Duration"
+ },
+ "audience": {
+  "pl": "Dla kogo",
+  "en": "Audience"
+ },
+ "group": {
+  "pl": "Grupa",
+  "en": "Group size"
+ },
+ "price": {
+  "pl": "Cena",
+  "en": "Price"
+ },
+ "faq_title": {
+  "pl": "Najczęściej zadawane pytania",
+  "en": "Frequently asked questions"
+ },
+ "faq_eyebrow": {
+  "pl": "FAQ",
+  "en": "FAQ"
+ },
+ "related_title": {
+  "pl": "Zobacz także",
+  "en": "See also"
+ },
+ "toc": {
+  "pl": "Na tej stronie",
+  "en": "On this page"
+ },
+ "updated": {
+  "pl": "Aktualizacja",
+  "en": "Updated"
+ },
+ "published": {
+  "pl": "Publikacja",
+  "en": "Published"
+ },
+ "author_team": {
+  "pl": "Zespół DialogAI",
+  "en": "DialogAI team"
+ },
+ "reading_time": {
+  "pl": "min czytania",
+  "en": "min read"
+ },
+ "contact_heading": {
+  "pl": "Gotowy na AI<br>w Twojej firmie?",
+  "en": "Ready for AI<br>in your business?"
+ },
+ "contact_desc": {
+  "pl": "Bezpłatna konsultacja — sprawdź, jak AI może zwiększyć efektywność i przychody Twojej firmy.",
+  "en": "Free consultation — discover how AI can boost your business efficiency and revenue."
+ },
+ "f_name": {
+  "pl": "Imię i nazwisko",
+  "en": "Full name"
+ },
+ "f_company": {
+  "pl": "Firma",
+  "en": "Company"
+ },
+ "f_email": {
+  "pl": "E-mail",
+  "en": "Email"
+ },
+ "f_phone": {
+  "pl": "Telefon",
+  "en": "Phone"
+ },
+ "f_service": {
+  "pl": "Czego potrzebujesz?",
+  "en": "What do you need?"
+ },
+ "f_service_ph": {
+  "pl": "Wybierz temat",
+  "en": "Choose a topic"
+ },
+ "f_message": {
+  "pl": "Wiadomość",
+  "en": "Message"
+ },
+ "f_message_ph": {
+  "pl": "Opisz swój projekt lub zadaj pytanie…",
+  "en": "Describe your project or ask a question…"
+ },
+ "f_required": {
+  "pl": "pole wymagane",
+  "en": "required"
+ },
+ "f_opt_chatbot": {
+  "pl": "Chatbot AI",
+  "en": "AI Chatbot"
+ },
+ "f_opt_voicebot": {
+  "pl": "Voicebot AI",
+  "en": "AI Voicebot"
+ },
+ "f_opt_automation": {
+  "pl": "Automatyzacja",
+  "en": "Automation"
+ },
+ "f_opt_training": {
+  "pl": "Szkolenia AI",
+  "en": "AI Training"
+ },
+ "f_opt_other": {
+  "pl": "Inne",
+  "en": "Other"
+ },
+ "f_sending": {
+  "pl": "Wysyłanie...",
+  "en": "Sending..."
+ },
+ "f_ok": {
+  "pl": "Dziękujemy! Skontaktujemy się wkrótce.",
+  "en": "Thank you! We will get back to you shortly."
+ },
+ "f_err": {
+  "pl": "Nie udało się wysłać wiadomości. Spróbuj ponownie lub napisz na kontakt@dialogai.pl.",
+  "en": "The message could not be sent. Please try again or email kontakt@dialogai.pl."
+ },
+ "f_subject": {
+  "pl": "Zapytanie ze strony dialogai.pl",
+  "en": "Enquiry from dialogai.pl"
+ },
+ "f_note": {
+  "pl": "Administratorem danych jest {legal_name} (DialogAI). Dane z formularza wykorzystamy, aby odpowiedzieć na Twoje zapytanie. Szczegóły: <a href=\"{privacy_url}\">Polityka prywatności</a>.",
+  "en": "The data controller is {legal_name} (DialogAI). We will use the data from this form to respond to your enquiry. Details: <a href=\"{privacy_url}\">Privacy Policy</a>."
+ },
+ "footer_tagline": {
+  "pl": "Tworzymy rozwiązania oparte na sztucznej inteligencji, które pomagają polskim firmom automatyzować procesy i budować lepsze relacje z klientami.",
+  "en": "We create AI-powered solutions that help businesses automate processes and build better customer relationships."
+ },
+ "footer_rights": {
+  "pl": "Wszelkie prawa zastrzeżone.",
+  "en": "All rights reserved."
+ },
+ "footer_nav_aria": {
+  "pl": "Stopka",
+  "en": "Footer"
+ },
+ "share_capital_label": {
+  "pl": "Kapitał akcyjny",
+  "en": "Share capital"
+ },
+ "phone_label": {
+  "pl": "tel.",
+  "en": "tel."
+ },
+ "notfound_back": {
+  "pl": "Wróć na stronę główną",
+  "en": "Back to the home page"
+ },
+ "currency": {
+  "pl": "zł",
+  "en": "PLN"
+ },
+ "voice_loading": {
+  "pl": "Łączenie z asystentem…",
+  "en": "Connecting to the assistant…"
+ },
+ "more_solution": {
+  "pl": "Zobacz rozwiązanie",
+  "en": "See the solution"
+ },
+ "voice_call": {
+  "pl": "Rozpocznij rozmowę",
+  "en": "Start a call"
+ },
+ "voice_text": {
+  "pl": "Napisz wiadomość do asystenta AI",
+  "en": "Send a message to the AI assistant"
+ },
+ "voice_hint": {
+  "pl": "Rozmowa głosowa z asystentem AI. Po kliknięciu wczytamy widżet dostawcy (ElevenLabs).",
+  "en": "Voice conversation with the AI assistant. Clicking loads the provider's widget (ElevenLabs)."
+ },
+ "voice_error": {
+  "pl": "Asystent głosowy jest chwilowo niedostępny. Napisz do nas: {email}",
+  "en": "The voice assistant is temporarily unavailable. Email us: {email}"
+ }
+}

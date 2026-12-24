@@ -1,0 +1,71 @@
+{
+  "_comment": "Dane firmy i ustawienia strony. Jedno źródło prawdy: stopka, dane strukturalne (JSON-LD), llms.txt, strona kontaktowa. Po zmianie uruchom: python3 _src/build.py",
+  "base_url": "https://dialogai.pl",
+  "hosts": [
+    "dialogai.pl",
+    "www.dialogai.pl"
+  ],
+  "brand": "DialogAI",
+  "legal_name": "DIALOG PROSTA SPÓŁKA AKCYJNA",
+  "legal_name_short": "DIALOG P.S.A.",
+  "address": {
+    "street": "ul. Nawoja 17",
+    "postal_code": "32-065",
+    "city": "Nawojowa Góra",
+    "municipality": "Krzeszowice",
+    "county": "krakowski",
+    "region": "małopolskie",
+    "country_code": "PL",
+    "country": {
+      "pl": "Polska",
+      "en": "Poland"
+    }
+  },
+  "nip": "5130313958",
+  "regon": "545542408",
+  "krs": "0001262480",
+  "court": {
+    "pl": "Sąd Rejonowy dla Krakowa-Śródmieścia w Krakowie, XII Wydział Gospodarczy Krajowego Rejestru Sądowego",
+    "en": "District Court for Kraków-Śródmieście in Kraków, 12th Commercial Division of the National Court Register"
+  },
+  "share_capital": {
+    "pl": "1 000,00 zł",
+    "en": "PLN 1,000.00"
+  },
+  "registered_on": "2026-08-25",
+  "email": "kontakt@dialogai.pl",
+  "phone": "+48 735 147 095",
+  "flags": {
+    "_comment": "Przełączniki decyzji właściciela. show_phone: numer telefonu na stronie WWW i w danych strukturalnych. show_court_capital: sąd rejestrowy i kapitał akcyjny w stopce (art. 300(61) KSH). hide_widget_branding: ukrywanie napisu dostawcy w widżecie głosowym (przeniesione z poprzedniej wersji strony; sprawdź warunki planu ElevenLabs).",
+    "show_phone": false,
+    "show_court_capital": false,
+    "hide_widget_branding": true
+  },
+  "form_endpoint": "https://formspree.io/f/xykgbdwo",
+  "voice_agent_id": {
+    "pl": "agent_8401kj3344bvex0be639s4txs5pb",
+    "en": "agent_3401kj5jvedzf1cryyshktnjkn84"
+  },
+  "voice_widget_src": "https://unpkg.com/@elevenlabs/convai-widget-embed@0.35.0/dist/index.js",
+  "verification": {
+    "_comment": "Kody weryfikacyjne wyszukiwarek (wklej samą wartość atrybutu content). Puste = brak znacznika.",
+    "google": "",
+    "bing": "",
+    "yandex": ""
+  },
+  "indexnow_key": "",
+  "same_as": [],
+  "theme_color": "#1e40af",
+  "languages": [
+    "pl",
+    "en"
+  ],
+  "default_language": "pl",
+  "locale": {
+    "pl": "pl_PL",
+    "en": "en_GB"
+  },
+  "voice_widget_version": "0.35.0",
+  "voice_widget_sri": "sha384-DQJX0vl/05nV3wHxwUL07gVha8qWJE5EQCZt3gXW1iAV7+wktICds2Ir+EwAX6Mi",
+  "csp": ""
+}

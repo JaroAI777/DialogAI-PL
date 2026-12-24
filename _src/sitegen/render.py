@@ -1,0 +1,421 @@
+"""Page rendering: shortcodes, page hero, templates, <head>, HTML shell."""
+import base64
+import hashlib
+import os
+import re
+
+from . import components as C
+from . import schema
+from .icons import icon
+from .model import BuildError
+from .util import (ROOT, SRC, attr, esc, fmt_date, fmt_price, json_ld, minify_css, png_size, read, slugify,
+                   strip_tags)
+
+SHORT_RE = re.compile(r"\{\{\s*([a-z_]+)\s*(?::\s*([^{}]*?))?\s*\}\}")
+LANG_TAG = {"pl": "pl", "en": "en"}
+
+
+# --------------------------------------------------------------------------- shortcodes
+def _list(arg):
+    return [a.strip() for a in arg.split(",") if a.strip()]
+
+
+def _price(site, page, arg):
+    """{{price:service.chatboty}} {{price:product.leadbot}} {{price:training.prompt-engineering}}
+    {{price:plan.dialogbot-starter.monthly}} {{price:plan.dialogbot-starter.setup}}"""
+    parts = arg.split(".")
+    kind = parts[0]
+    lang = page.lang
+    try:
+        if kind == "service":
+            item = next(s for s in site.offer["services"] if s["id"] == parts[1])
+            return fmt_price(item["from_price"], lang, True)
+        if kind == "product":
+            item = next(p for p in site.offer["products"] if p["id"] == parts[1])
+            return fmt_price(item["from_price"], lang, True)
+        if kind == "training":
+            item = next(t for t in site.pricing["trainings"]["items"] if t["id"] == parts[1])
+            return fmt_price(item["price"], lang)
+        if kind == "plan":
+            plan = next(p for cat in site.pricing["categories"].values() for p in cat["plans"] if p["id"] == parts[1])
+            field = parts[2]
+            if not plan.get(field):
+                raise BuildError(f"{page.rel}: pakiet {parts[1]} nie ma ceny '{field}'")
+            return fmt_price(plan[field], lang, plan.get(field + "_from"))
+    except (StopIteration, IndexError):
+        pass
+    raise BuildError(f"{page.rel}: nieznana cena {{{{price:{arg}}}}}")
+
+
+def _site_value(site, page, arg):
+    node = site.cfg
+    for part in arg.split("."):
+        if not isinstance(node, dict) or part not in node:
+            raise BuildError(f"{page.rel}: nieznane pole {{{{site:{arg}}}}}")
+        node = node[part]
+    if isinstance(node, dict):
+        node = node.get(page.lang)
+    if not isinstance(node, str):
+        raise BuildError(f"{page.rel}: pole {{{{site:{arg}}}}} nie jest tekstem")
+    return esc(node)
+
+
+def _url(site, page, arg):
+    key, _, frag = arg.partition("#")
+    return site.url(key.strip(), page.lang) + (("#" + frag.strip()) if frag else "")
+
+
+def _children(site, page, arg):
+    kids = site.children(arg or page.key, page.lang)
+    cards = []
+    for kid in kids:
+        meta = ""
+        if kid.get("published"):
+            meta = (f'<p class="card-meta"><time datetime="{attr(kid.get("published"))}">'
+                    f'{esc(fmt_date(kid.get("published"), page.lang))}</time></p>')
+        kick = kid.get("card_kicker") or kid.get("kicker") or ""
+        kick_html = f'<p class="card-kicker">{esc(kick)}</p>' if kick else ""
+        cards.append(
+            f'<li class="link-card">{kick_html}<h2 class="card-title"><a class="stretched" href="{attr(kid.url)}">'
+            f'{esc(kid.get("card_title") or kid.get("h1") or kid.nav_label)}</a></h2>'
+            f'<p class="card-text">{esc(kid.get("card_text") or kid.meta["description"])}</p>{meta}</li>')
+    return f'<ul class="link-grid link-grid--2">{"".join(cards)}</ul>' if cards else ""
+
+
+def _voice_cta(site, page, arg):
+    label = arg or site.t("cta_voice", page.lang)
+    return f'<button type="button" class="voice-link" data-voice>{icon("mic", "")}{esc(label)}</button>'
+
+
+SHORTCODES = {
+    "icon": lambda s, p, a, c: icon(a),
+    "url": lambda s, p, a, c: attr(_url(s, p, a)),
+    "abs": lambda s, p, a, c: attr(s.abs(_url(s, p, a))),
+    "site": lambda s, p, a, c: _site_value(s, p, a),
+    "price": lambda s, p, a, c: esc(_price(s, p, a)),
+    "t": lambda s, p, a, c: esc(s.t(a, p.lang)),
+    "pricing_cards": lambda s, p, a, c: C.pricing_cards(s, p.lang, a),
+    "pricing_table": lambda s, p, a, c: C.pricing_table(s, p.lang, a),
+    "pricing_tabs": lambda s, p, a, c: C.pricing_tabs(s, p.lang),
+    "training_cards": lambda s, p, a, c: C.training_cards(s, p.lang, only=_list(a) or None),
+    "training_table": lambda s, p, a, c: C.training_table(s, p.lang),
+    "services_grid": lambda s, p, a, c: C.services_grid(s, p.lang),
+    "products_grid": lambda s, p, a, c: C.products_grid(s, p.lang, only=_list(a) or None),
+    "process_steps": lambda s, p, a, c: C.process_steps(s, p.lang),
+    "company_data": lambda s, p, a, c: C.company_data(s, p.lang),
+    "links": lambda s, p, a, c: C.link_cards(s, p.lang, _list(a)),
+    "children": lambda s, p, a, c: _children(s, p, a),
+    "voice_cta": lambda s, p, a, c: _voice_cta(s, p, a),
+    "updated": lambda s, p, a, c: esc(fmt_date(p.get("updated"), p.lang)) if p.get("updated") else "",
+    "faq": None,  # handled in expand()
+}
+
+
+def expand(site, page, text, ctx):
+    def repl(match):
+        name, arg = match.group(1), (match.group(2) or "").strip()
+        if name == "faq":
+            ctx["faq_placed"] = True
+            return ctx.get("faq_html", "")
+        fn = SHORTCODES.get(name)
+        if fn is None:
+            raise BuildError(f"{page.rel}: nieznany znacznik {{{{{name}}}}}")
+        try:
+            return fn(site, page, arg, ctx)
+        except KeyError as exc:
+            raise BuildError(f"{page.rel}: błąd w znaczniku {{{{{match.group(0)}}}}}: {exc}") from exc
+    out = SHORT_RE.sub(repl, text)
+    if "{{" in out:
+        bad = out[out.index("{{"):][:60]
+        raise BuildError(f"{page.rel}: nierozpoznany znacznik w pobliżu: {bad!r}")
+    return out
+
+
+# --------------------------------------------------------------------------- page hero
+def _actions(site, page):
+    lang = page.lang
+    actions = page.get("actions")
+    if actions is False:
+        return ""
+    if actions is None:
+        actions = []
+        if C.has_contact(page):
+            actions.append({"label": site.t("cta_consult", lang), "href": "#kontakt", "style": "primary"})
+        pricing = site.page("pricing", lang)
+        if pricing is not None and page.key != "pricing" and page.template in ("service", "product"):
+            actions.append({"label": site.t("cta_pricing", lang), "href": pricing.url, "style": "secondary"})
+    out = []
+    for act in actions:
+        if act.get("voice"):
+            out.append(f'<button type="button" class="btn btn-secondary" data-voice>{icon("mic", "btn-icon")}{esc(act["label"])}</button>')
+            continue
+        href = act["href"]
+        if href.startswith("key:"):
+            href = _url(site, page, href[4:])
+        arrow = icon("arrow-right", "btn-icon") if act.get("style", "primary") == "primary" else ""
+        out.append(f'<a class="btn btn-{attr(act.get("style", "primary"))}" href="{attr(href)}">{esc(act["label"])}{arrow}</a>')
+    return f'<div class="page-actions">{"".join(out)}</div>' if out else ""
+
+
+def reading_minutes(html_text):
+    words = len(strip_tags(html_text).split())
+    return max(1, round(words / 200))
+
+
+def page_hero(site, page, body_html=""):
+    lang = page.lang
+    compact = page.template in ("article", "legal", "notfound", "faq", "contact") or page.get("hero") == "compact"
+    parts = [C.breadcrumbs(site, page)]
+    if page.get("kicker"):
+        parts.append(f'<p class="page-kicker">{esc(page.get("kicker"))}</p>')
+    parts.append(f'<h1 class="page-title">{esc(page.get("h1") or page.meta["title"])}</h1>')
+    if page.get("lead"):
+        parts.append(f'<p class="page-lead">{esc(page.get("lead"))}</p>')
+    facts = page.get("facts") or []
+    if facts:
+        parts.append('<ul class="page-facts">' + "".join(f"<li>{esc(f)}</li>" for f in facts) + "</ul>")
+    if page.template == "article":
+        meta = [f'<span>{esc(site.t("author_team", lang))}</span>']
+        if page.get("published"):
+            meta.append(f'<span>{esc(site.t("published", lang))}: <time datetime="{attr(page.get("published"))}">{esc(fmt_date(page.get("published"), lang))}</time></span>')
+        if page.get("updated") and page.get("updated") != page.get("published"):
+            meta.append(f'<span>{esc(site.t("updated", lang))}: <time datetime="{attr(page.get("updated"))}">{esc(fmt_date(page.get("updated"), lang))}</time></span>')
+        meta.append(f'<span>{reading_minutes(body_html)} {esc(site.t("reading_time", lang))}</span>')
+        parts.append(f'<p class="page-meta">{"".join(meta)}</p>')
+    elif page.template == "legal" and page.get("updated"):
+        parts.append(f'<p class="page-meta"><span>{esc(site.t("updated", lang))}: <time datetime="{attr(page.get("updated"))}">{esc(fmt_date(page.get("updated"), lang))}</time></span></p>')
+    if page.template not in ("article", "legal"):
+        parts.append(_actions(site, page))
+    cls = "page-hero page-hero--compact" if compact else "page-hero"
+    return f'<section class="{cls}"><div class="container">{"".join(parts)}</div></section>'
+
+
+H2_RE = re.compile(r"<h2\b([^>]*)>(.*?)</h2>", re.S | re.I)
+
+
+def add_heading_ids(body):
+    """Give every <h2> an id (for the table of contents and deep links). Returns (html, [(id, text)])."""
+    toc, used = [], set()
+
+    def repl(match):
+        attrs, inner = match.group(1), match.group(2)
+        id_match = re.search(r'\bid="([^"]+)"', attrs)
+        if id_match:
+            hid = id_match.group(1)
+        else:
+            base = slugify(inner) or "sekcja"
+            hid, n = base, 2
+            while hid in used:
+                hid = f"{base}-{n}"
+                n += 1
+            attrs = f' id="{hid}"' + attrs
+        used.add(hid)
+        toc.append((hid, strip_tags(inner)))
+        return f"<h2{attrs}>{inner}</h2>"
+
+    return H2_RE.sub(repl, body), toc
+
+
+def prepare(site):
+    """Expand shortcodes inside FAQ answers once, before any page or JSON-LD is rendered."""
+    for page in site.pages:
+        for qa in page.get("faq") or []:
+            qa["a"] = expand(site, page, qa["a"], {})
+
+
+def build_main(site, page):
+    """Return the inner HTML of <main>."""
+    lang = page.lang
+    ctx = {"faq_placed": False}
+    faq = page.get("faq") or []
+    if faq:
+        ctx["faq_html"] = C.faq_section(site, page, faq)
+    body = expand(site, page, page.body_src, ctx)
+    parts = []
+    tpl = page.template
+    if tpl == "home":
+        parts.append(body)
+    elif tpl == "article":
+        body, toc = add_heading_ids(body)
+        parts.append(page_hero(site, page, body))
+        toc_html = ""
+        if len(toc) >= 3:
+            items = "".join(f'<li><a href="#{attr(i)}">{esc(t)}</a></li>' for i, t in toc)
+            toc_html = (f'<nav aria-label="{attr(site.t("toc", lang))}"><p class="aside-title">{esc(site.t("toc", lang))}</p>'
+                        f'<ol class="toc">{items}</ol></nav>')
+        cta = (f'<div class="aside-cta"><p>{esc(site.t("contact_desc", lang))}</p>'
+               f'<a class="btn btn-solid" href="#kontakt">{esc(site.t("cta_consult_short", lang))}</a></div>')
+        parts.append(
+            f'<div class="section"><div class="container layout-aside"><article class="prose">{body}</article>'
+            f'<aside class="aside-box">{toc_html}{cta}</aside></div></div>')
+    elif tpl in ("legal", "notfound"):
+        parts.append(page_hero(site, page, body))
+        cls = "prose prose--legal" if tpl == "legal" else "prose"
+        parts.append(f'<div class="section"><div class="container container--narrow"><div class="{cls}">{body}</div></div></div>')
+    elif tpl == "redirect":
+        return ""
+    else:
+        parts.append(page_hero(site, page, body))
+        parts.append(body)
+    if faq and not ctx["faq_placed"]:
+        parts.append(ctx["faq_html"])
+    related = page.get("related") or []
+    if related:
+        parts.append(C.related_section(site, page, related))
+    if C.has_contact(page):
+        parts.append(C.contact_section(site, page))
+    return "".join(parts)
+
+
+# --------------------------------------------------------------------------- assets + head
+class Assets:
+    """CSS modules (minified once), JS hash, image sizes."""
+
+    def __init__(self, site):
+        self.site = site
+        self.css = {}
+        for name in ("base", "page", "home", "pricing"):
+            self.css[name] = minify_css(read(os.path.join(SRC, "styles", name + ".css")))
+        js = read(os.path.join(SRC, "js", "site.js"))
+        self.js = js
+        self.js_hash = hashlib.sha1(js.encode("utf-8")).hexdigest()[:10]
+        logo = os.path.join(ROOT, "assets", "img", "logo-dialogai.png")
+        self.logo_size = png_size(logo) if os.path.exists(logo) else (431, 120)
+
+    def css_for(self, html_main, page):
+        mods = ["base", "page"]
+        if page.template == "home" or re.search(r'class="[^"]*\b(hero|process-steps|process)\b', html_main):
+            mods.append("home")
+        if re.search(r'class="[^"]*\b(pricing-grid|training-grid|pricing-tabs)\b', html_main):
+            mods.append("pricing")
+        return "".join(self.css[m] for m in mods)
+
+    def og_image(self, page):
+        if page.get("og_image"):
+            return page.get("og_image")
+        for candidate in (f"/assets/og/{page.key}-{page.lang}.jpg", f"/assets/og/default-{page.lang}.jpg"):
+            if os.path.exists(os.path.join(ROOT, candidate.lstrip("/"))):
+                return candidate
+        return f"/assets/og/default-{page.lang}.jpg"
+
+
+HEAD_JS = ("document.documentElement.className='js';"
+           "if(location.protocol==='http:'&&/(^|\\.)dialogai\\.pl$/.test(location.hostname))"
+           "location.replace('https://'+location.host+location.pathname+location.search+location.hash);")
+
+HEAD_JS_HASH = "sha256-" + base64.b64encode(hashlib.sha256(HEAD_JS.encode("utf-8")).digest()).decode("ascii")
+
+ROBOTS_INDEX = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+
+
+def head(site, page, assets, main_html):
+    cfg = site.cfg
+    lang = page.lang
+    url = site.abs(page.url)
+    title = page.meta["title"]
+    desc = page.meta["description"]
+    og_image = assets.og_image(page)
+    page.meta["og_image"] = og_image
+    lines = [
+        '<meta charset="utf-8">',
+        '<meta name="viewport" content="width=device-width, initial-scale=1">',
+        f"<title>{esc(title)}</title>",
+        f'<meta name="description" content="{attr(desc)}">',
+    ]
+    if cfg.get("csp"):
+        csp = cfg["csp"].replace("{head_js_hash}", HEAD_JS_HASH)
+        lines.insert(1, f'<meta http-equiv="Content-Security-Policy" content="{attr(csp)}">')
+    if page.indexable:
+        lines.append(f'<link rel="canonical" href="{attr(url)}">')
+        alts = site.alternates(page)
+        if len(alts) > 1:
+            for code, alt in alts:
+                lines.append(f'<link rel="alternate" hreflang="{code}" href="{attr(site.abs(alt.url))}">')
+            default = next(a for c, a in alts if c == cfg["default_language"])
+            lines.append(f'<link rel="alternate" hreflang="x-default" href="{attr(site.abs(default.url))}">')
+        lines.append(f'<meta name="robots" content="{ROBOTS_INDEX}">')
+    else:
+        lines.append('<meta name="robots" content="noindex, follow">')
+    for engine, name in (("google", "google-site-verification"), ("bing", "msvalidate.01"), ("yandex", "yandex-verification")):
+        code = cfg["verification"].get(engine)
+        if code and page.key == "home":
+            lines.append(f'<meta name="{name}" content="{attr(code)}">')
+    lines += [
+        f'<meta name="theme-color" content="{attr(cfg["theme_color"])}">',
+        '<meta name="format-detection" content="telephone=no">',
+        '<link rel="icon" href="/favicon.ico" sizes="any">',
+        '<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">',
+        '<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">',
+        '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
+        '<link rel="manifest" href="/site.webmanifest">',
+        '<link rel="preload" href="/assets/fonts/sora-var.woff2" as="font" type="font/woff2" crossorigin>',
+        '<link rel="preload" href="/assets/fonts/plus-jakarta-sans-var.woff2" as="font" type="font/woff2" crossorigin>',
+        f'<meta property="og:type" content="{"article" if page.template == "article" else "website"}">',
+        f'<meta property="og:site_name" content="{attr(cfg["brand"])}">',
+        f'<meta property="og:locale" content="{attr(cfg["locale"][lang])}">',
+    ]
+    for code, alt in site.alternates(page):
+        if code != lang:
+            lines.append(f'<meta property="og:locale:alternate" content="{attr(cfg["locale"][code])}">')
+    og_title = page.get("og_title") or title
+    lines += [
+        f'<meta property="og:title" content="{attr(og_title)}">',
+        f'<meta property="og:description" content="{attr(desc)}">',
+        f'<meta property="og:url" content="{attr(url)}">',
+        f'<meta property="og:image" content="{attr(site.abs(og_image))}">',
+        '<meta property="og:image:width" content="1200">',
+        '<meta property="og:image:height" content="630">',
+        f'<meta property="og:image:alt" content="{attr(og_title)}">',
+        '<meta name="twitter:card" content="summary_large_image">',
+    ]
+    if page.template == "article":
+        if page.get("published"):
+            lines.append(f'<meta property="article:published_time" content="{attr(page.get("published"))}">')
+        if page.get("updated"):
+            lines.append(f'<meta property="article:modified_time" content="{attr(page.get("updated"))}">')
+    lines.append(f"<script>{HEAD_JS}</script>")
+    lines.append(f"<style>{assets.css_for(main_html, page)}</style>")
+    if page.indexable:
+        lines.append(f'<script type="application/ld+json">{json_ld(schema.build(site, page))}</script>')
+    voice = cfg.get("voice_agent_id") or {}
+    agent = voice.get(lang, "") if isinstance(voice, dict) else voice
+    data = ""
+    if agent and cfg.get("voice_widget_src"):
+        data = f' data-voice-agent="{attr(agent)}" data-voice-src="{attr(cfg["voice_widget_src"])}"'
+        if cfg.get("voice_widget_sri"):
+            data += f' data-voice-sri="{attr(cfg["voice_widget_sri"])}"'
+        if cfg["flags"].get("hide_widget_branding"):
+            data += ' data-voice-brand="hide"'
+    lines.append(f'<script src="/assets/js/site.js?v={assets.js_hash}" defer{data}></script>')
+    return "\n".join(lines)
+
+
+def tidy(markup):
+    """Drop indentation and blank lines (keeps a newline between lines, so inline spacing is unchanged)."""
+    return "\n".join(line.strip() for line in markup.splitlines() if line.strip())
+
+
+def render(site, page, assets):
+    lang = page.lang
+    banner = (f"<!-- Plik wygenerowany automatycznie ze źródła _src/{page.rel.replace(os.sep, '/')} — nie edytuj go ręcznie. "
+              f"Zmień źródło i uruchom: python3 _src/build.py -->")
+    if page.template == "redirect":
+        target = site.url(page.get("redirect_to"), lang) if not str(page.get("redirect_to", "")).startswith("/") else page.get("redirect_to")
+        absolute = site.abs(target)
+        label = esc(page.get("h1") or page.meta["title"])
+        return (
+            f'<!DOCTYPE html>\n{banner}\n<html lang="{LANG_TAG[lang]}">\n<head>\n<meta charset="utf-8">\n'
+            f"<title>{esc(page.meta['title'])}</title>\n"
+            f'<link rel="canonical" href="{attr(absolute)}">\n'
+            f'<meta http-equiv="refresh" content="0; url={attr(target)}">\n'
+            f'<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+            f"<script>location.replace({target!r}+location.search+location.hash)</script>\n</head>\n"
+            f'<body>\n<p><a href="{attr(target)}">{label}</a></p>\n</body>\n</html>\n')
+    main_html = tidy(build_main(site, page))
+    head_html = head(site, page, assets, main_html)
+    return (
+        f'<!DOCTYPE html>\n{banner}\n<html lang="{LANG_TAG[lang]}">\n<head>\n{head_html}\n</head>\n<body>\n'
+        f'<a class="skip-link" href="#main">{esc(site.t("skip", lang))}</a>\n'
+        f"{C.nav(site, page)}\n"
+        f'<main id="main">\n{main_html}\n</main>\n'
+        f"{C.footer(site, page)}\n{C.voice_dock(site, page)}</body>\n</html>\n")

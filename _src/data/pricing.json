@@ -1,0 +1,685 @@
+{
+  "_comment": "Jedno źródło prawdy dla cen. Kwoty w PLN (netto – tak jak na stronie). Zmieniaj ceny tylko tutaj, potem uruchom: python3 _src/build.py",
+  "currency": "PLN",
+  "categories": {
+    "chatbots": {
+      "label": {
+        "pl": "Chatboty AI",
+        "en": "AI Chatbots"
+      },
+      "plans": [
+        {
+          "id": "dialogbot-starter",
+          "name": {
+            "pl": "DialogBot Starter",
+            "en": "DialogBot Starter"
+          },
+          "desc": {
+            "pl": "Dla małych i średnich firm.",
+            "en": "For small and medium businesses."
+          },
+          "monthly": 1500,
+          "monthly_from": false,
+          "price_label": null,
+          "setup": 15000,
+          "setup_from": false,
+          "setup_label": null,
+          "features": {
+            "pl": [
+              "Do 50 interakcji",
+              "Widżet czatu na stronie WWW",
+              "Polski + 1 język",
+              "1 integracja (CRM/e-mail)",
+              "SLA 99,0% · e-mail 24 h",
+              "2 h szkolenia"
+            ],
+            "en": [
+              "Up to 50 interactions / day",
+              "Website chat widget",
+              "Polish + 1 language",
+              "1 integration (CRM/email)",
+              "SLA 99.0% · Email 24h",
+              "2h training"
+            ]
+          },
+          "featured": false,
+          "contact_service": "chatbot",
+          "contact_msg": {
+            "pl": "Jestem zainteresowany/a pakietem DialogBot Starter. Proszę o kontakt.",
+            "en": "I'm interested in DialogBot Starter. Please contact me."
+          }
+        },
+        {
+          "id": "dialogbot-professional",
+          "name": {
+            "pl": "DialogBot Professional",
+            "en": "DialogBot Professional"
+          },
+          "desc": {
+            "pl": "Obsługa wielokanałowa, ponad 100 zapytań dziennie.",
+            "en": "Multi-channel customer service."
+          },
+          "monthly": 3500,
+          "monthly_from": false,
+          "price_label": null,
+          "setup": 35000,
+          "setup_from": false,
+          "setup_label": null,
+          "features": {
+            "pl": [
+              "Do 200 interakcji",
+              "WWW, Messenger, WhatsApp, Instagram",
+              "Polski + 3 języki",
+              "Do 5 integracji (CRM, ERP, płatności)",
+              "Śledzenie zamówień, reklamacje",
+              "SLA 99,5% · telefon i e-mail 4 h",
+              "8 h szkolenia + dokumentacja"
+            ],
+            "en": [
+              "Up to 200 interactions / day",
+              "Website, Messenger, WhatsApp, Instagram",
+              "Polish + 3 languages",
+              "Up to 5 integrations (CRM, ERP, payments)",
+              "Order tracking, complaints",
+              "SLA 99.5% · Phone+email 4h",
+              "8h training + documentation"
+            ]
+          },
+          "featured": true,
+          "contact_service": "chatbot",
+          "contact_msg": {
+            "pl": "Jestem zainteresowany/a pakietem DialogBot Professional. Proszę o kontakt.",
+            "en": "I'm interested in DialogBot Professional. Please contact me."
+          }
+        },
+        {
+          "id": "dialogbot-enterprise",
+          "name": {
+            "pl": "DialogBot Enterprise",
+            "en": "DialogBot Enterprise"
+          },
+          "desc": {
+            "pl": "Dedykowana infrastruktura dla dużych organizacji.",
+            "en": "Dedicated enterprise infrastructure."
+          },
+          "monthly": 8000,
+          "monthly_from": true,
+          "price_label": null,
+          "setup": 80000,
+          "setup_from": true,
+          "setup_label": null,
+          "features": {
+            "pl": [
+              "Nieograniczone interakcje i kanały",
+              "RAG na danych firmy + dedykowane API",
+              "Analiza sentymentu, testy A/B",
+              "Dedykowana instancja / on-premise",
+              "SLA 99,9% · opiekun 24/7",
+              "16 h szkolenia + warsztat"
+            ],
+            "en": [
+              "Unlimited interactions & channels",
+              "RAG on your data + custom API",
+              "Sentiment analysis, A/B testing",
+              "Dedicated instance / on-premise",
+              "SLA 99.9% · Dedicated support 24/7",
+              "16h training + workshop"
+            ]
+          },
+          "featured": false,
+          "contact_service": "chatbot",
+          "contact_msg": {
+            "pl": "Jestem zainteresowany/a pakietem DialogBot Enterprise. Proszę o kontakt.",
+            "en": "I'm interested in DialogBot Enterprise. Please contact me."
+          }
+        }
+      ]
+    },
+    "voicebots": {
+      "label": {
+        "pl": "Voiceboty AI",
+        "en": "AI Voicebots"
+      },
+      "plans": [
+        {
+          "id": "voiceassist-starter",
+          "name": {
+            "pl": "VoiceAssist Starter",
+            "en": "VoiceAssist Starter"
+          },
+          "desc": {
+            "pl": "Umawianie wizyt, FAQ, przekierowania.",
+            "en": "Appointments, FAQ, call routing."
+          },
+          "monthly": 3000,
+          "monthly_from": false,
+          "price_label": null,
+          "setup": 25000,
+          "setup_from": false,
+          "setup_label": null,
+          "features": {
+            "pl": [
+              "Do 20 scenariuszy",
+              "Do 10 jednoczesnych rozmów",
+              "Naturalny głos AI",
+              "Nagrania + transkrypcje",
+              "SLA 99,0% · e-mail 24 h"
+            ],
+            "en": [
+              "Up to 20 scenarios",
+              "Up to 10 concurrent calls",
+              "Natural AI voice",
+              "Recordings + transcriptions",
+              "SLA 99.0% · Email 24h"
+            ]
+          },
+          "featured": false,
+          "contact_service": "voicebot",
+          "contact_msg": {
+            "pl": "Jestem zainteresowany/a pakietem VoiceAssist Starter. Proszę o kontakt.",
+            "en": "I'm interested in VoiceAssist Starter. Please contact me."
+          }
+        },
+        {
+          "id": "voiceassist-professional",
+          "name": {
+            "pl": "VoiceAssist Professional",
+            "en": "VoiceAssist Professional"
+          },
+          "desc": {
+            "pl": "Infolinia + CRM + kampanie wychodzące.",
+            "en": "Customer service line + CRM + outbound campaigns."
+          },
+          "monthly": 6000,
+          "monthly_from": false,
+          "price_label": null,
+          "setup": 55000,
+          "setup_from": false,
+          "setup_label": null,
+          "features": {
+            "pl": [
+              "Do 100 scenariuszy",
+              "Do 50 jednoczesnych rozmów",
+              "Kampanie wychodzące + DTMF",
+              "Testy A/B skuteczności",
+              "SLA 99,5% · telefon 4 h"
+            ],
+            "en": [
+              "Up to 100 scenarios",
+              "Up to 50 concurrent calls",
+              "Outbound campaigns + DTMF",
+              "A/B performance testing",
+              "SLA 99.5% · Phone 4h"
+            ]
+          },
+          "featured": true,
+          "contact_service": "voicebot",
+          "contact_msg": {
+            "pl": "Jestem zainteresowany/a pakietem VoiceAssist Professional. Proszę o kontakt.",
+            "en": "I'm interested in VoiceAssist Professional. Please contact me."
+          }
+        },
+        {
+          "id": "voiceassist-enterprise",
+          "name": {
+            "pl": "VoiceAssist Enterprise",
+            "en": "VoiceAssist Enterprise"
+          },
+          "desc": {
+            "pl": "Klonowanie głosu marki, on-premise.",
+            "en": "Brand voice cloning, on-premise."
+          },
+          "monthly": 12000,
+          "monthly_from": true,
+          "price_label": null,
+          "setup": 120000,
+          "setup_from": true,
+          "setup_label": null,
+          "features": {
+            "pl": [
+              "Nieograniczone scenariusze",
+              "Dedykowany głos (TTS) / klonowanie głosu",
+              "Dedykowana instancja",
+              "Szyfrowanie, audyt, PCI DSS",
+              "SLA 99,9% · opiekun 24/7"
+            ],
+            "en": [
+              "Unlimited scenarios",
+              "Custom TTS / voice cloning",
+              "Dedicated instance",
+              "Encryption, audit, PCI DSS",
+              "SLA 99.9% · Dedicated support 24/7"
+            ]
+          },
+          "featured": false,
+          "contact_service": "voicebot",
+          "contact_msg": {
+            "pl": "Jestem zainteresowany/a pakietem VoiceAssist Enterprise. Proszę o kontakt.",
+            "en": "I'm interested in VoiceAssist Enterprise. Please contact me."
+          }
+        }
+      ]
+    },
+    "automation": {
+      "label": {
+        "pl": "Automatyzacja",
+        "en": "Automation"
+      },
+      "plans": [
+        {
+          "id": "docuai",
+          "name": {
+            "pl": "DocuAI",
+            "en": "DocuAI"
+          },
+          "desc": {
+            "pl": "Przetwarzanie dokumentów z OCR.",
+            "en": "Document processing with OCR."
+          },
+          "monthly": 2500,
+          "monthly_from": false,
+          "price_label": null,
+          "setup": 20000,
+          "setup_from": true,
+          "setup_label": null,
+          "features": {
+            "pl": [
+              "Faktury, umowy, zamówienia",
+              "Dokładność OCR powyżej 98%",
+              "Comarch ERP, SAP, Symfonia, enova365",
+              "500–50 000 dokumentów miesięcznie"
+            ],
+            "en": [
+              "Invoices, contracts, orders",
+              "OCR accuracy above 98%",
+              "Comarch ERP, SAP, Symfonia, enova365",
+              "500–50,000 docs/month"
+            ]
+          },
+          "featured": false,
+          "contact_service": "automation",
+          "contact_msg": {
+            "pl": "Jestem zainteresowany/a rozwiązaniem DocuAI (automatyzacja dokumentów). Proszę o kontakt.",
+            "en": "I'm interested in DocuAI (document automation). Please contact me."
+          }
+        },
+        {
+          "id": "workflowai",
+          "name": {
+            "pl": "WorkflowAI",
+            "en": "WorkflowAI"
+          },
+          "desc": {
+            "pl": "Automatyzacja procesów z RPA i AI.",
+            "en": "Process automation with RPA and AI."
+          },
+          "monthly": 4000,
+          "monthly_from": false,
+          "price_label": null,
+          "setup": 30000,
+          "setup_from": true,
+          "setup_label": null,
+          "features": {
+            "pl": [
+              "RPA (UiPath / Power Automate)",
+              "Dowolne API (REST, SOAP)",
+              "Panel z KPI i alertami",
+              "Kwartalna analiza efektywności"
+            ],
+            "en": [
+              "RPA (UiPath / Power Automate)",
+              "Any API (REST, SOAP)",
+              "Dashboard with KPIs & alerts",
+              "Quarterly performance review"
+            ]
+          },
+          "featured": true,
+          "contact_service": "automation",
+          "contact_msg": {
+            "pl": "Jestem zainteresowany/a rozwiązaniem WorkflowAI (automatyzacja procesów). Proszę o kontakt.",
+            "en": "I'm interested in WorkflowAI (process automation). Please contact me."
+          }
+        },
+        {
+          "id": "custom",
+          "name": {
+            "pl": "Rozwiązanie dedykowane",
+            "en": "Custom Solution"
+          },
+          "desc": {
+            "pl": "Indywidualna automatyzacja.",
+            "en": "Custom automation."
+          },
+          "monthly": null,
+          "monthly_from": false,
+          "price_label": {
+            "pl": "Wycena indywidualna",
+            "en": "Custom pricing"
+          },
+          "setup": null,
+          "setup_from": false,
+          "setup_label": {
+            "pl": "Bezpłatna analiza i wycena",
+            "en": "Free analysis & quote"
+          },
+          "features": {
+            "pl": [
+              "Pełna analiza procesów",
+              "Dowolne integracje",
+              "Dedykowany zespół",
+              "SLA do uzgodnienia"
+            ],
+            "en": [
+              "Full process analysis",
+              "Any integrations",
+              "Dedicated team",
+              "SLA to be agreed"
+            ]
+          },
+          "featured": false,
+          "contact_service": "automation",
+          "contact_msg": {
+            "pl": "Jestem zainteresowany/a dedykowanym rozwiązaniem automatyzacji. Proszę o kontakt.",
+            "en": "I'm interested in a custom automation solution. Please contact me."
+          }
+        }
+      ]
+    }
+  },
+  "trainings": {
+    "label": {
+      "pl": "Szkolenia",
+      "en": "Training"
+    },
+    "items": [
+      {
+        "id": "wprowadzenie-do-ai-w-biznesie",
+        "title": {
+          "pl": "Wprowadzenie do AI w biznesie",
+          "en": "Introduction to AI in Business"
+        },
+        "days": 1,
+        "hours": 8,
+        "duration": {
+          "pl": "1 dzień (8 h)",
+          "en": "1 day (8h)"
+        },
+        "target": {
+          "pl": "Kadra zarządzająca, menedżerowie",
+          "en": "Management, executives"
+        },
+        "desc": {
+          "pl": "Przegląd możliwości AI, praktyki wdrażania, analiza przypadków użycia i ROI.",
+          "en": "AI capabilities overview, implementation practices, use case and ROI analysis."
+        },
+        "price": 5000,
+        "group_max": 15,
+        "group": {
+          "pl": "do 15 osób",
+          "en": "up to 15 people"
+        },
+        "contact_service": "training",
+        "contact_msg": {
+          "pl": "Jestem zainteresowany/a szkoleniem: Wprowadzenie do AI w biznesie. Proszę o kontakt.",
+          "en": "I'm interested in: Introduction to AI in Business. Please contact me."
+        }
+      },
+      {
+        "id": "prompt-engineering",
+        "title": {
+          "pl": "Prompt Engineering",
+          "en": "Prompt Engineering"
+        },
+        "days": 1,
+        "hours": 8,
+        "duration": {
+          "pl": "1 dzień (8 h)",
+          "en": "1 day (8h)"
+        },
+        "target": {
+          "pl": "Marketing, sprzedaż, biuro",
+          "en": "Marketing, sales, office"
+        },
+        "desc": {
+          "pl": "Chain-of-thought, few-shot learning, praca z aktualnymi modelami GPT i Claude.",
+          "en": "Chain-of-thought, few-shot learning, working with current GPT and Claude models."
+        },
+        "price": 6000,
+        "group_max": 12,
+        "group": {
+          "pl": "do 12 osób",
+          "en": "up to 12 people"
+        },
+        "contact_service": "training",
+        "contact_msg": {
+          "pl": "Jestem zainteresowany/a szkoleniem: Prompt Engineering. Proszę o kontakt.",
+          "en": "I'm interested in: Prompt Engineering. Please contact me."
+        }
+      },
+      {
+        "id": "strategia-ai-dla-firmy",
+        "title": {
+          "pl": "Strategia AI dla firmy",
+          "en": "AI Strategy for Business"
+        },
+        "days": 1,
+        "hours": 8,
+        "duration": {
+          "pl": "1 dzień (8 h)",
+          "en": "1 day (8h)"
+        },
+        "target": {
+          "pl": "Zarząd, dyrektorzy",
+          "en": "C-level, directors"
+        },
+        "desc": {
+          "pl": "Plan wdrożenia, budżetowanie, zarządzanie zmianą.",
+          "en": "Implementation roadmap, budgeting, change management."
+        },
+        "price": 8000,
+        "group_max": 8,
+        "group": {
+          "pl": "do 8 osób",
+          "en": "up to 8 people"
+        },
+        "contact_service": "training",
+        "contact_msg": {
+          "pl": "Jestem zainteresowany/a szkoleniem: Strategia AI dla firmy. Proszę o kontakt.",
+          "en": "I'm interested in: AI Strategy for Business. Please contact me."
+        }
+      },
+      {
+        "id": "ai-w-marketingu-i-sprzedazy",
+        "title": {
+          "pl": "AI w marketingu i sprzedaży",
+          "en": "AI in Marketing & Sales"
+        },
+        "days": 1,
+        "hours": 8,
+        "duration": {
+          "pl": "1 dzień (8 h)",
+          "en": "1 day (8h)"
+        },
+        "target": {
+          "pl": "Marketing, e-commerce",
+          "en": "Marketing, e-commerce"
+        },
+        "desc": {
+          "pl": "Automatyzacja kampanii, personalizacja, generowanie leadów.",
+          "en": "Campaign automation, personalization, lead generation."
+        },
+        "price": 6000,
+        "group_max": 12,
+        "group": {
+          "pl": "do 12 osób",
+          "en": "up to 12 people"
+        },
+        "contact_service": "training",
+        "contact_msg": {
+          "pl": "Jestem zainteresowany/a szkoleniem: AI w marketingu i sprzedaży. Proszę o kontakt.",
+          "en": "I'm interested in: AI in Marketing & Sales. Please contact me."
+        }
+      },
+      {
+        "id": "ai-w-obsludze-klienta",
+        "title": {
+          "pl": "AI w obsłudze klienta",
+          "en": "AI in Customer Service"
+        },
+        "days": 1,
+        "hours": 8,
+        "duration": {
+          "pl": "1 dzień (8 h)",
+          "en": "1 day (8h)"
+        },
+        "target": {
+          "pl": "Obsługa klienta, contact center",
+          "en": "Customer service, contact centre"
+        },
+        "desc": {
+          "pl": "Chatboty w praktyce, automatyzacja FAQ, analiza sentymentu.",
+          "en": "Chatbots in practice, FAQ automation, sentiment analysis."
+        },
+        "price": 6000,
+        "group_max": 12,
+        "group": {
+          "pl": "do 12 osób",
+          "en": "up to 12 people"
+        },
+        "contact_service": "training",
+        "contact_msg": {
+          "pl": "Jestem zainteresowany/a szkoleniem: AI w obsłudze klienta. Proszę o kontakt.",
+          "en": "I'm interested in: AI in Customer Service. Please contact me."
+        }
+      },
+      {
+        "id": "ai-dla-dzialow-hr",
+        "title": {
+          "pl": "AI dla działów HR",
+          "en": "AI for HR Departments"
+        },
+        "days": 1,
+        "hours": 8,
+        "duration": {
+          "pl": "1 dzień (8 h)",
+          "en": "1 day (8h)"
+        },
+        "target": {
+          "pl": "HR, rekrutacja, L&D",
+          "en": "HR, recruitment, L&D"
+        },
+        "desc": {
+          "pl": "Automatyzacja rekrutacji, onboarding, chatboty HR.",
+          "en": "Recruitment automation, onboarding, HR chatbots."
+        },
+        "price": 6000,
+        "group_max": 12,
+        "group": {
+          "pl": "do 12 osób",
+          "en": "up to 12 people"
+        },
+        "contact_service": "training",
+        "contact_msg": {
+          "pl": "Jestem zainteresowany/a szkoleniem: AI dla działów HR. Proszę o kontakt.",
+          "en": "I'm interested in: AI for HR. Please contact me."
+        }
+      },
+      {
+        "id": "budowanie-chatbotow-warsztat",
+        "title": {
+          "pl": "Budowanie chatbotów – warsztat",
+          "en": "Building Chatbots – Workshop"
+        },
+        "days": 2,
+        "hours": 16,
+        "duration": {
+          "pl": "2 dni (16 h)",
+          "en": "2 days (16h)"
+        },
+        "target": {
+          "pl": "Zespoły IT, kierownicy projektów",
+          "en": "IT teams, project managers"
+        },
+        "desc": {
+          "pl": "Architektura, RAG, integracje, testowanie. LangChain i LlamaIndex.",
+          "en": "Architecture, RAG, integrations, testing. LangChain and LlamaIndex."
+        },
+        "price": 12000,
+        "group_max": 10,
+        "group": {
+          "pl": "do 10 osób",
+          "en": "up to 10 people"
+        },
+        "contact_service": "training",
+        "contact_msg": {
+          "pl": "Jestem zainteresowany/a szkoleniem: Budowanie chatbotów – warsztat. Proszę o kontakt.",
+          "en": "I'm interested in: Building Chatbots Workshop. Please contact me."
+        }
+      },
+      {
+        "id": "automatyzacja-procesow-z-ai",
+        "title": {
+          "pl": "Automatyzacja procesów z AI",
+          "en": "Process Automation with AI"
+        },
+        "days": 2,
+        "hours": 16,
+        "duration": {
+          "pl": "2 dni (16 h)",
+          "en": "2 days (16h)"
+        },
+        "target": {
+          "pl": "Operacje, IT",
+          "en": "Operations, IT"
+        },
+        "desc": {
+          "pl": "RPA + AI: identyfikacja procesów, integracja z ERP.",
+          "en": "RPA + AI: process identification, ERP integration."
+        },
+        "price": 12000,
+        "group_max": 10,
+        "group": {
+          "pl": "do 10 osób",
+          "en": "up to 10 people"
+        },
+        "contact_service": "training",
+        "contact_msg": {
+          "pl": "Jestem zainteresowany/a szkoleniem: Automatyzacja procesów z AI. Proszę o kontakt.",
+          "en": "I'm interested in: Process Automation with AI. Please contact me."
+        }
+      },
+      {
+        "id": "ai-academy-certyfikat",
+        "title": {
+          "pl": "AI Academy – certyfikat",
+          "en": "AI Academy – Certificate"
+        },
+        "days": 5,
+        "hours": 40,
+        "duration": {
+          "pl": "5 dni (40 h)",
+          "en": "5 days (40h)"
+        },
+        "target": {
+          "pl": "Pełna ścieżka",
+          "en": "Full program"
+        },
+        "desc": {
+          "pl": "Od podstaw po zaawansowane AI. Teoria + praktyka + projekt + certyfikat.",
+          "en": "From basics to advanced AI. Theory + practice + project + certificate."
+        },
+        "price": 25000,
+        "group_max": 12,
+        "group": {
+          "pl": "do 12 osób",
+          "en": "up to 12 people"
+        },
+        "contact_service": "training",
+        "contact_msg": {
+          "pl": "Jestem zainteresowany/a programem AI Academy – certyfikat. Proszę o kontakt.",
+          "en": "I'm interested in: AI Academy Certificate. Please contact me."
+        }
+      }
+    ]
+  }
+}

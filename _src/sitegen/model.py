@@ -1,0 +1,120 @@
+"""Site model: data files + page sources."""
+import glob
+import json
+import os
+import re
+
+from .util import SRC, read, read_json
+
+META_RE = re.compile(r"\A\s*<!--meta\s*(\{.*?\})\s*-->\s*", re.S)
+
+REQUIRED = ("key", "lang", "url", "title", "description")
+
+
+class BuildError(Exception):
+    pass
+
+
+class Page:
+    def __init__(self, path):
+        self.path = path
+        self.rel = os.path.relpath(path, SRC)
+        raw = read(path)
+        m = META_RE.match(raw)
+        if not m:
+            raise BuildError(f"{self.rel}: brak nagłówka <!--meta {{...}} -->")
+        try:
+            self.meta = json.loads(m.group(1))
+        except json.JSONDecodeError as exc:
+            raise BuildError(f"{self.rel}: błąd JSON w nagłówku meta: {exc}") from exc
+        for field in REQUIRED:
+            if not self.meta.get(field):
+                raise BuildError(f"{self.rel}: brak pola '{field}' w nagłówku meta")
+        self.body_src = raw[m.end():]
+        self.key = self.meta["key"]
+        self.lang = self.meta["lang"]
+        self.url = self.meta["url"]
+        self.template = self.meta.get("template", "page")
+        if not self.url.startswith("/"):
+            raise BuildError(f"{self.rel}: url musi zaczynać się od '/'")
+
+    def get(self, name, default=None):
+        return self.meta.get(name, default)
+
+    @property
+    def out_path(self):
+        """Path of the generated file relative to the site root."""
+        if self.url.endswith("/"):
+            return (self.url.lstrip("/") + "index.html")
+        return self.url.lstrip("/")
+
+    @property
+    def indexable(self):
+        return not self.meta.get("noindex", False) and self.template not in ("notfound", "redirect")
+
+    @property
+    def nav_label(self):
+        return self.meta.get("nav_label") or self.meta.get("h1") or self.meta["title"]
+
+
+class Site:
+    def __init__(self):
+        d = os.path.join(SRC, "data")
+        self.cfg = read_json(os.path.join(d, "site.json"))
+        self.pricing = read_json(os.path.join(d, "pricing.json"))
+        self.offer = read_json(os.path.join(d, "offer.json"))
+        self.i18n = read_json(os.path.join(d, "i18n.json"))
+        self.nav = read_json(os.path.join(d, "nav.json"))
+        self.base = self.cfg["base_url"].rstrip("/")
+        self.pages = []
+        self.by_key = {}
+        for path in sorted(glob.glob(os.path.join(SRC, "pages", "**", "*.html"), recursive=True)):
+            page = Page(path)
+            ident = (page.key, page.lang)
+            if ident in self.by_key:
+                raise BuildError(f"{page.rel}: zduplikowany klucz {ident} (także w {self.by_key[ident].rel})")
+            self.by_key[ident] = page
+            self.pages.append(page)
+        urls = {}
+        for page in self.pages:
+            if page.url in urls:
+                raise BuildError(f"{page.rel}: zduplikowany url {page.url} (także w {urls[page.url].rel})")
+            urls[page.url] = page
+
+    # --- lookups -----------------------------------------------------------
+    def t(self, key, lang):
+        try:
+            return self.i18n[key][lang]
+        except KeyError as exc:
+            raise BuildError(f"Brak tekstu i18n: {key}/{lang}") from exc
+
+    def page(self, key, lang, required=False):
+        page = self.by_key.get((key, lang))
+        if page is None and required:
+            raise BuildError(f"Brak strony o kluczu '{key}' w języku '{lang}'")
+        return page
+
+    def url(self, key, lang, fallback=True):
+        """Root-relative URL of a page; falls back to the default language when missing."""
+        page = self.page(key, lang)
+        if page is None and fallback:
+            page = self.page(key, self.cfg["default_language"])
+        if page is None:
+            raise BuildError(f"Brak strony o kluczu '{key}' (język '{lang}')")
+        return page.url
+
+    def abs(self, url):
+        return url if url.startswith("http") else self.base + url
+
+    def alternates(self, page):
+        """[(lang, page)] of all language versions of a page (including itself), default language first."""
+        out = []
+        for lang in self.cfg["languages"]:
+            alt = self.page(page.key, lang)
+            if alt is not None and alt.indexable:
+                out.append((lang, alt))
+        return out
+
+    def children(self, parent_key, lang):
+        pages = [p for p in self.pages if p.lang == lang and p.get("parent") == parent_key]
+        return sorted(pages, key=lambda p: (p.get("order", 100), p.get("published", ""), p.url))
