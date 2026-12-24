@@ -12,11 +12,11 @@
   "breadcrumb": "Sklep internetowy",
   "parent": "service-chatbots",
   "contact_service": "chatbot",
-  "related": [
-    "usecase-leads",
-    "usecase-helpdesk",
-    "pricing"
+  "actions": [
+    {"label": "Umów bezpłatną konsultację", "href": "#kontakt", "style": "primary"},
+    {"label": "Zobacz cenę i termin", "href": "#cena", "style": "secondary"}
   ],
+  "related": ["usecase-leads", "kb-chatbot-cost", "pricing"],
   "schema": {
     "type": "Service",
     "service_type": "Chatbot AI dla e-commerce"
@@ -171,8 +171,10 @@
         <dd>Bezpłatna konsultacja: analiza potrzeb i możliwości. Specyfikację i harmonogram przygotowujemy na etapie analizy.</dd>
         <dt>Wycena</dt>
         <dd>Podana kwota to cena minimalna („od”). Ostateczna cena zależy od zakresu prac.</dd>
-        <dt>Pakiety DialogBot</dt>
-        <dd>Starter, Professional i Enterprise mają osobne ceny i zakres – pokazuje je <a href="{{url:pricing#chatboty}}">cennik chatbotów AI</a>. Cena na tej stronie dotyczy rozwiązania DialogBot&nbsp;Pro.</dd>
+        <dt>Opłaty miesięczne</dt>
+        <dd>Podana kwota nie określa opłat po uruchomieniu. Informację o ewentualnym abonamencie podajemy w wycenie po bezpłatnej konsultacji.</dd>
+        <dt>Pro czy Professional?</dt>
+        <dd>DialogBot&nbsp;Pro to gotowe rozwiązanie dla sklepów: oprócz statusów zamówień i reklamacji obejmuje rekomendacje produktów, płatność w oknie czatu i obsługę zwrotów. DialogBot Professional to pakiet do ogólnej, wielokanałowej obsługi klienta, z określonym limitem interakcji, języków i integracji – jego cenę i zakres pokazuje <a href="{{url:pricing#chatboty}}">cennik chatbotów AI</a>. Który wariant pasuje do Twojego sklepu, ustalamy podczas bezpłatnej konsultacji.</dd>
       </dl>
       <h3>Co przygotować przed wdrożeniem chatbota w sklepie?</h3>
       <p>W praktyce termin zależy też od tego, jak szybko zapewnisz:</p>

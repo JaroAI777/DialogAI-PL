@@ -9,7 +9,7 @@
   "h1": "Pricing: AI chatbots, voicebots, automation and training",
   "nav_label": "Pricing",
   "kicker": "Pricing",
-  "lead": "Transparent prices, no hidden costs. Every package has two items: a one-off setup fee and a monthly subscription. Below you will find all DialogAI packages and what they include.",
+  "lead": "DialogAI public price list: chatbot, voicebot and automation packages, ready-made solutions and AI training. Every package has two items: a one-off setup fee and a monthly subscription. The tables below the cards compare what each package includes.",
   "facts": ["AI chatbots from PLN 1,500 per month", "AI voicebots from PLN 3,000 per month", "AI training from PLN 5,000"],
   "updated": "2026-12-24",
   "faq_title": "Frequently asked questions about pricing",
@@ -28,7 +28,7 @@
     },
     {
       "q": "How much does AI training for companies cost?",
-      "a": "<p>AI training costs from {{price:training.wprowadzenie-do-ai-w-biznesie}} for a one-day introduction to AI in business to {{price:training.ai-academy-certyfikat}} for the five-day AI Academy programme. For every programme we state the duration and the maximum group size. Online training is 25% cheaper. All programmes are described on the <a href=\"{{url:service-training}}\">AI training for companies</a> page.</p>"
+      "a": "<p>AI training costs from {{price:training.wprowadzenie-do-ai-w-biznesie}} for a one-day introduction to AI in business to {{price:training.ai-academy-certyfikat}} for the five-day “AI Academy – Certificate” programme. For every programme we state the duration and the maximum group size. Online training is 25% cheaper. All programmes are described on the <a href=\"{{url:service-training}}\">AI training for companies</a> page.</p>"
     }
   ],
   "related": ["service-chatbots", "service-voicebots", "service-automation"],
@@ -55,6 +55,7 @@
     </header>
     {{pricing_cards:voicebots}}
     {{pricing_table:voicebots}}
+    <p class="pricing-note">Ask about included minutes and telephony costs during the free consultation – the price list does not specify them.</p>
   </div>
 </section>
 <section class="section" id="automatyzacja" aria-labelledby="automatyzacja-h">
@@ -68,7 +69,17 @@
     {{pricing_table:automation}}
   </div>
 </section>
-<section class="section section--alt" id="szkolenia" aria-labelledby="szkolenia-h">
+<section class="section section--alt" id="gotowe-rozwiazania" aria-labelledby="gotowe-rozwiazania-h">
+  <div class="container">
+    <header class="section-header">
+      <p class="section-eyebrow">Ready-made solutions</p>
+      <h2 class="section-title" id="gotowe-rozwiazania-h">How much do ready-made AI solutions cost?</h2>
+      <p class="section-subtitle">Ready-made solutions have their own starting prices and deployment times. The amount shown does not specify fees after launch – any subscription is stated in the quote after a free consultation.</p>
+    </header>
+    {{products_grid:dialogbot-pro,leadbot,helpdesk-ai,ai-academy}}
+  </div>
+</section>
+<section class="section" id="szkolenia" aria-labelledby="szkolenia-h">
   <div class="container">
     <header class="section-header">
       <p class="section-eyebrow">9 programmes</p>

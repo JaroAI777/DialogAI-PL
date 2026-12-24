@@ -10,6 +10,10 @@
   "kicker": "Usługa",
   "nav_label": "Chatboty AI",
   "contact_service": "chatbot",
+  "actions": [
+    {"label": "Umów bezpłatną konsultację", "href": "#kontakt", "style": "primary"},
+    {"label": "Zobacz cennik", "href": "key:pricing#chatboty", "style": "secondary"}
+  ],
   "related": [
     "service-voicebots",
     "pricing",
@@ -20,29 +24,25 @@
     "service_type": "Wdrożenie chatbota AI",
     "offers_category": "chatbots"
   },
-  "lead": "Chatbot AI od DialogAI to asystent do obsługi klienta i wsparcia pracowników, oparty na dużych modelach językowych (LLM) i bazie wiedzy Twojej firmy (RAG) – dla firm, które codziennie odpowiadają na powtarzalne pytania. Rozmawia przez całą dobę na stronie WWW, a zależnie od pakietu także w Messengerze i WhatsAppie; złożone sprawy przekazuje konsultantowi z pełnym kontekstem rozmowy. Abonament zaczyna się od 1 500 PLN miesięcznie, jednorazowa opłata wdrożeniowa – od 15 000 PLN, a wdrożenie trwa co najmniej 2 tygodnie.",
+  "lead": "Chatbot AI od DialogAI to asystent do obsługi klienta i wsparcia pracowników, który łączy duży model językowy (LLM) z wiedzą Twojej firmy – dla firm, które codziennie odpowiadają na powtarzalne pytania. Rozmawia przez całą dobę na stronie WWW, a zależnie od pakietu także w Messengerze, na WhatsAppie i na Instagramie; złożone sprawy przekazuje konsultantowi z pełnym kontekstem rozmowy. Abonament zaczyna się od 1 500 PLN miesięcznie, jednorazowa opłata wdrożeniowa – od 15 000 PLN, a wdrożenie trwa od 2 tygodni (gotowe rozwiązania: 1–2 tygodnie).",
   "facts": [
     "abonament od 1 500 PLN miesięcznie",
     "opłata wdrożeniowa od 15 000 PLN",
     "wdrożenie od 2 tygodni",
-    "WWW, Messenger, WhatsApp – zależnie od pakietu"
+    "WWW, Messenger, WhatsApp, Instagram – zależnie od pakietu"
   ],
   "faq_title": "Najczęstsze pytania o chatboty AI",
   "faq": [
     {
-      "q": "Ile kosztuje chatbot AI dla firmy?",
-      "a": "<p>W DialogAI za chatbota AI płacisz jednorazową opłatę wdrożeniową i miesięczny abonament: w najtańszym pakiecie, DialogBot Starter, to {{price:plan.dialogbot-starter.setup}} za wdrożenie i {{price:plan.dialogbot-starter.monthly}} miesięcznie. DialogBot Professional to {{price:plan.dialogbot-professional.setup}} za wdrożenie i {{price:plan.dialogbot-professional.monthly}} miesięcznie, a DialogBot Enterprise – {{price:plan.dialogbot-enterprise.setup}} za wdrożenie i {{price:plan.dialogbot-enterprise.monthly}} miesięcznie. Co zawiera każdy pakiet, porównuje <a href=\"{{url:pricing#chatboty}}\">cennik chatbotów AI</a>.</p>"
-    },
-    {
       "q": "Ile trwa wdrożenie chatbota AI?",
-      "a": "<p>W DialogAI wdrożenie chatbota AI trwa co najmniej 2 tygodnie. Wyjątkiem są gotowe rozwiązania, które mają własne terminy: chatbot do kwalifikacji leadów (LeadBot) – 1 tydzień, a chatbot dla sklepu internetowego (DialogBot Pro) i asystent AI dla działów IT i HR (HelpDesk AI) – 1–2 tygodnie. Termin zależy od zakresu projektu i liczby integracji – ustalamy go po bezpłatnej konsultacji i analizie potrzeb.</p>"
+      "a": "<p>W DialogAI wdrożenie chatbota AI trwa od 2 tygodni. Wyjątkiem są gotowe rozwiązania, które mają własne terminy: chatbot do kwalifikacji leadów (LeadBot) – 1 tydzień, a chatbot dla sklepu internetowego (DialogBot Pro) i asystent AI dla działów IT i HR (HelpDesk AI) – 1–2 tygodnie. Termin zależy od zakresu projektu i liczby integracji – ustalamy go po bezpłatnej konsultacji i analizie potrzeb.</p>"
     },
     {
       "q": "Czym chatbot AI różni się od zwykłego chatbota?",
       "a": "<p>Chatbot AI rozumie pytania zadane własnymi słowami, a zwykły, regułowy chatbot prowadzi użytkownika po ustalonym z góry drzewku decyzyjnym. Chatbot AI opiera się na dużym modelu językowym (LLM) i bazie wiedzy firmy (RAG), dlatego odpowiada także na pytania, których nikt nie rozpisał w scenariuszu. Ceną tej swobody jest ryzyko błędnej odpowiedzi – ograniczają je testy i przekazywanie złożonych spraw konsultantowi.</p>"
     },
     {
-      "q": "Czy chatbot AI działa na Messengerze i WhatsAppie?",
+      "q": "Czy chatbot AI działa w Messengerze i na WhatsAppie?",
       "a": "<p>Tak – w DialogAI łączymy chatbota AI m.in. ze stroną WWW, Messengerem, WhatsAppem, Instagramem i Telegramem. Zakres kanałów zależy od pakietu: DialogBot Starter obejmuje widżet czatu na stronie WWW, DialogBot Professional – stronę WWW, Messenger, WhatsApp i Instagram, a DialogBot Enterprise – nieograniczoną liczbę kanałów.</p>"
     },
     {
@@ -99,7 +99,7 @@
       <li class="feature-card"><div class="feature-icon">{{icon:globe}}</div><h3>Obsługa wielu języków</h3><p>Chatbot rozmawia po polsku, angielsku, ukraińsku i w innych językach. Liczba języków zależy od pakietu.</p></li>
       <li class="feature-card"><div class="feature-icon">{{icon:user}}</div><h3>Personalizacja odpowiedzi</h3><p>Po połączeniu z systemem CRM lub sklepem internetowym chatbot dopasowuje odpowiedzi do profilu klienta, historii jego zakupów i segmentu, do którego należy.</p></li>
       <li class="feature-card"><div class="feature-icon">{{icon:lifebuoy}}</div><h3>Przekazanie rozmowy konsultantowi</h3><p>Złożone sprawy chatbot przekazuje człowiekowi razem z pełnym kontekstem rozmowy.</p></li>
-      <li class="feature-card"><div class="feature-icon">{{icon:book}}</div><h3>Baza wiedzy RAG</h3><p>Chatbot korzysta z Twoich dokumentów, regulaminów, FAQ i katalogów produktów.</p></li>
+      <li class="feature-card"><div class="feature-icon">{{icon:book}}</div><h3>Baza wiedzy RAG</h3><p>Chatbot korzysta z Twoich dokumentów, regulaminów, FAQ i katalogów produktów. Zakres bazy wiedzy zależy od pakietu.</p></li>
     </ul>
   </div>
 </section>
@@ -145,7 +145,7 @@
         <ul>
           <li><strong>DialogBot Starter</strong> – widżet czatu na stronie WWW i jedna integracja (CRM lub e-mail);</li>
           <li><strong>DialogBot Professional</strong> – strona WWW, Messenger, WhatsApp i Instagram oraz do 5 integracji (CRM, ERP, płatności);</li>
-          <li><strong>DialogBot Enterprise</strong> – nieograniczona liczba kanałów i dedykowane API.</li>
+          <li><strong>DialogBot Enterprise</strong> – nieograniczona liczba kanałów, RAG na danych firmy i dedykowane API.</li>
         </ul>
         <p>Korzystasz z systemu, którego tu nie wymieniamy? <a href="#kontakt">Napisz do nas</a> – możliwość połączenia sprawdzamy podczas bezpłatnej konsultacji.</p>
       </div>
@@ -171,7 +171,8 @@
       <p class="section-subtitle">W DialogAI każdy pakiet chatbota AI (DialogBot) to jednorazowa opłata wdrożeniowa i miesięczny abonament: od {{price:plan.dialogbot-starter.setup}} za wdrożenie i od {{price:plan.dialogbot-starter.monthly}} miesięcznie.</p>
     </header>
     {{pricing_cards:chatbots}}
-    <p class="pricing-note">Pakiety różnią się m.in. limitem interakcji, liczbą kanałów, języków i integracji, poziomem SLA (dostępność usługi i tryb wsparcia) oraz liczbą godzin szkolenia. Porównanie w jednej tabeli znajdziesz w <a href="{{url:pricing#chatboty}}">cenniku chatbotów AI</a>.</p>
+    <p class="pricing-note">Pakiety różnią się m.in. limitem interakcji, liczbą kanałów, języków i integracji, poziomem SLA (dostępność usługi i tryb wsparcia) oraz liczbą godzin szkolenia. RAG na danych firmy jest w cenniku elementem pakietu DialogBot Enterprise. Zakres bazy wiedzy w pakietach Starter i Professional oraz sposób liczenia interakcji omawiamy podczas bezpłatnej konsultacji.</p>
+    <p class="pricing-note">Porównanie w jednej tabeli znajdziesz w <a href="{{url:pricing#chatboty}}">cenniku chatbotów AI</a>, a ceny u innych dostawców zestawia poradnik <a href="{{url:kb-chatbot-cost}}">ile kosztuje chatbot AI dla firmy</a>.</p>
   </div>
   <div class="container container--narrow">
     <div class="callout">
@@ -181,7 +182,7 @@
         <li><a href="{{url:usecase-leads}}">Chatbot do kwalifikacji leadów</a> (LeadBot): {{price:product.leadbot}} · wdrożenie 1 tydzień.</li>
         <li><a href="{{url:usecase-helpdesk}}">Asystent AI dla działów IT i HR</a> (HelpDesk AI): {{price:product.helpdesk-ai}} · wdrożenie 1–2 tygodnie.</li>
       </ul>
-      <p>Gotowe rozwiązania mają własne ceny i terminy wdrożenia. Kwoty z dopiskiem „od” to ceny początkowe – zakres prac uzgadniamy po bezpłatnej konsultacji. Uwaga na podobne nazwy: DialogBot Pro to gotowe rozwiązanie dla sklepów internetowych, a DialogBot Professional to jeden z trzech pakietów z cennika. W ofercie są to osobne pozycje.</p>
+      <p>Gotowe rozwiązania mają własne ceny i terminy wdrożenia. Kwoty z dopiskiem „od” to ceny początkowe i nie określają opłat po uruchomieniu – zakres prac uzgadniamy po bezpłatnej konsultacji, a informację o ewentualnym abonamencie podajemy w wycenie. Uwaga na podobne nazwy: DialogBot Pro to gotowe rozwiązanie dla sklepów internetowych, a DialogBot Professional to jeden z trzech pakietów z cennika. Czym się różnią, wyjaśnia strona <a href="{{url:usecase-ecommerce#cena}}">chatbot AI dla sklepu internetowego</a>.</p>
     </div>
   </div>
 </section>
@@ -191,7 +192,7 @@
     <header class="section-header">
       <p class="section-eyebrow">Wdrożenie</p>
       <h2 class="section-title" id="wdrozenie-h">Jak przebiega wdrożenie chatbota AI i ile trwa?</h2>
-      <p class="section-subtitle">W DialogAI wdrożenie chatbota AI trwa co najmniej 2 tygodnie – termin zależy od zakresu projektu i liczby integracji. Każdy projekt prowadzimy w sześciu etapach: od bezpłatnej konsultacji po stałe wsparcie.</p>
+      <p class="section-subtitle">W DialogAI wdrożenie chatbota AI trwa od 2 tygodni – termin zależy od zakresu projektu i liczby integracji. Każdy projekt prowadzimy w sześciu etapach: od bezpłatnej konsultacji po stałe wsparcie.</p>
     </header>
     {{process_steps}}
   </div>
@@ -221,7 +222,7 @@
       <p>Pakiet DialogBot Enterprise przewiduje dedykowaną instancję lub wdrożenie on-premise, czyli w infrastrukturze Twojej firmy.</p>
       <div class="callout">
         <p class="callout-title">Klient powinien wiedzieć, że rozmawia z AI</p>
-        <p>Unijny akt w sprawie sztucznej inteligencji (AI Act) w art. 50 przewiduje obowiązek informowania osób, że mają do czynienia z systemem AI. Chatbot powinien więc przedstawiać się jako asystent AI już w pierwszej wiadomości. Warto też od razu podać, jak poprosić o rozmowę z człowiekiem.</p>
+        <p>Unijny akt w sprawie sztucznej inteligencji (AI Act) w art. 50 przewiduje obowiązek informowania osób, że mają do czynienia z systemem AI. Chatbot powinien więc przedstawiać się jako asystent AI już w pierwszej wiadomości. Warto też od razu podać, jak poprosić o rozmowę z człowiekiem. Kto odpowiada za taką informację i jak ją sformułować, wyjaśnia poradnik <a href="{{url:kb-ai-act}}">AI Act a chatbot i voicebot</a>.</p>
       </div>
       <p>Jeśli do osób, których dane kontaktowe zebrał chatbot, chcesz później wysyłać oferty e-mailem lub SMS-em, potrzebujesz ich uprzedniej zgody – wymaga jej Prawo komunikacji elektronicznej. Powyższe informacje mają charakter ogólny i nie zastępują porady prawnej.</p>
     </div>

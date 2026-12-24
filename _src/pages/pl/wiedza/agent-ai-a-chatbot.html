@@ -4,20 +4,270 @@
   "lang": "pl",
   "url": "/wiedza/agent-ai-a-chatbot/",
   "template": "article",
-  "title": "Agent AI a chatbot – różnice | DialogAI",
-  "description": "Poradnik w przygotowaniu.",
-  "h1": "Agent AI a chatbot – różnice",
   "parent": "knowledge",
-  "noindex": true,
-  "lead": "",
+  "title": "Agent AI a chatbot – różnice, koszty, przykłady | DialogAI",
+  "description": "Czym agent AI różni się od chatbota? Chatbot odpowiada, agent wykonuje zadania w systemach. Przykłady, koszty, ryzyka i kiedy agent się nie opłaca.",
+  "h1": "Agent AI a chatbot: czym się różnią i co wybrać?",
+  "nav_label": "Agent AI a chatbot",
+  "kicker": "Poradnik",
+  "card_kicker": "Wybór rozwiązania",
+  "lead": "Chatbot odpowiada na pytania – według scenariusza albo na podstawie bazy wiedzy firmy. Agent AI to system oparty na modelu językowym, który potrafi też wywoływać narzędzia i wykonywać wieloetapowe zadania w innych systemach, w granicach nadanych uprawnień. Do powtarzalnych pytań zwykle wystarcza chatbot, do stałej sekwencji kroków – zwykła automatyzacja, a agent ma sens, gdy kolejność działań zależy od treści sprawy.",
+  "published": "2026-12-24",
   "updated": "2026-12-24",
-  "published": "2026-12-24"
+  "contact_service": "chatbot",
+  "related": ["service-chatbots", "service-automation", "kb-chatbot-vs-voicebot"],
+  "allow_amounts": [249, 490, 500, 2490, 3000, 3990, 6000, 6490, 8000, 15000, 35000],
+  "faq": [
+    {
+      "q": "Czym agent AI różni się od asystenta AI?",
+      "a": "<p>Agent AI działa bardziej samodzielnie, a asystent AI pracuje na bieżąco z użytkownikiem. Google Cloud zalicza asystentów do agentów AI, ale zaznacza, że są mniej autonomiczni: odpowiadają na polecenia i mogą zalecać działania, a decyzje podejmuje użytkownik. Nazwy bywają używane różnie, dlatego sprawdzaj, co dane rozwiązanie faktycznie robi.</p>"
+    },
+    {
+      "q": "Czy chatbot z bazą wiedzy (RAG) to już agent AI?",
+      "a": "<p>Nie – sam chatbot z bazą wiedzy nie jest agentem AI. RAG oznacza, że chatbot przed udzieleniem odpowiedzi wyszukuje pasujące fragmenty dokumentów firmy, ale nadal kończy pracę na odpowiedzi. O agencie mówimy wtedy, gdy model językowy sam dobiera narzędzia i wykonuje działania w innych systemach.</p>"
+    },
+    {
+      "q": "Czy agent AI może działać bez nadzoru człowieka?",
+      "a": "<p>Technicznie może, ale przy działaniach o dużych skutkach nie jest to wskazane. Projekt OWASP zaleca, by takie działania zatwierdzał człowiek, zanim zostaną wykonane. Rozsądny początek to tryb, w którym agent przygotowuje wynik, a pracownik go zatwierdza.</p>"
+    },
+    {
+      "q": "Ile kosztują rozwiązania DialogAI połączone z innymi systemami?",
+      "a": "<p>Chatbot do kwalifikacji leadów (LeadBot) kosztuje {{price:product.leadbot}}, a asystent AI dla działów IT i HR (HelpDesk AI) – {{price:product.helpdesk-ai}}. Pakiet DialogBot Starter z 1 integracją (CRM lub e-mail) to {{price:plan.dialogbot-starter.setup}} za wdrożenie i {{price:plan.dialogbot-starter.monthly}} miesięcznie. Kwoty z dopiskiem „od” to ceny minimalne, a wszystkie pakiety porównasz w <a href=\"{{url:pricing}}\">cenniku DialogAI</a>.</p>"
+    },
+    {
+      "q": "Od czego zacząć, jeśli nie wiem, czy potrzebuję agenta AI?",
+      "a": "<p>Zacznij od opisania jednego procesu: kroków, systemów, wyjątków i liczby spraw w miesiącu. Jeśli chodzi głównie o odpowiadanie na pytania, wystarczy chatbot, a jeśli kroki są zawsze takie same – zwykła automatyzacja. Agenta AI rozważ dopiero wtedy, gdy kolejność kroków zależy od treści sprawy, a zadanie wymaga działania w innych systemach.</p>"
+    }
+  ],
+  "schema": {"type": "Article", "section": "Wybór rozwiązania"}
 }
 -->
-<section class="section">
-  <div class="container container--narrow">
-    <div class="prose">
-      <p>[W PRZYGOTOWANIU]</p>
-    </div>
-  </div>
-</section>
+<div class="callout">
+  <p class="callout-title">W skrócie</p>
+  <ul>
+    <li><strong>Chatbot</strong> odpowiada na pytania: regułowy – według scenariusza, a chatbot AI – na podstawie bazy wiedzy firmy.</li>
+    <li><strong>Agent AI</strong> to system oparty na modelu językowym, który potrafi też wywoływać narzędzia i wykonywać wieloetapowe zadania w innych systemach, w granicach nadanych uprawnień.</li>
+    <li><strong>Wybór:</strong> do powtarzalnych pytań zwykle wystarcza chatbot, do stałej sekwencji kroków – zwykła automatyzacja. Agent ma sens, gdy kolejność działań zależy od treści sprawy.</li>
+    <li><strong>Koszt:</strong> u trzech polskich dostawców, których publiczne ceny sprawdziliśmy 24 grudnia 2026 r., najniższa cena wdrożenia agenta do jednego celu lub procesu wynosi od 5 do 8 tys. zł netto, zależnie od dostawcy. Do tego dochodzą koszty miesięczne.</li>
+    <li><strong>Ryzyko:</strong> chatbot może źle odpowiedzieć, a agent – źle zadziałać. Dlatego ważne działania powinien zatwierdzać człowiek.</li>
+  </ul>
+</div>
+
+<h2 id="definicje">Co to jest agent AI, a co chatbot?</h2>
+<p><strong>Chatbot</strong> to program, który prowadzi rozmowę tekstową i odpowiada na pytania. Chatbot regułowy trzyma się ustalonego scenariusza, a chatbot AI korzysta z dużego modelu językowego (LLM) i bazy wiedzy firmy.</p>
+<p><strong>Agent AI</strong> to system oparty na modelu językowym, który potrafi też wywoływać narzędzia i wykonywać wieloetapowe zadania w innych systemach, w granicach nadanych uprawnień. Narzędzie to na przykład odczyt statusu zamówienia, zapis kontaktu w CRM albo wysłanie e-maila.</p>
+<p>Jednej definicji agenta nie ma – przyznaje to m.in. Anthropic, dostawca modeli językowych. W artykule z grudnia 2024 r. odróżnia przepływ pracy (workflow), w którym model i narzędzia działają według ścieżek zapisanych z góry w kodzie, od agenta, w którym model sam kieruje swoim działaniem i doborem narzędzi [1]. Według OpenAI proste chatboty nie są agentami [2].</p>
+
+<h2 id="roznice">Czym agent AI różni się od zwykłego chatbota?</h2>
+<p>Agent AI różni się od zwykłego chatbota tym, że nie tylko odpowiada, ale też działa: sam dobiera kolejne kroki i wykonuje je w innych systemach. Zwykły chatbot kończy pracę na odpowiedzi albo na przekazaniu rozmowy człowiekowi.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Porównanie chatbota regułowego, chatbota AI i agenta AI">
+  <table>
+    <caption>Chatbot regułowy, chatbot AI i agent AI – najważniejsze różnice</caption>
+    <thead>
+      <tr>
+        <th scope="col">Cecha</th>
+        <th scope="col">Chatbot regułowy</th>
+        <th scope="col">Chatbot AI z bazą wiedzy</th>
+        <th scope="col">Agent AI</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Co robi</th>
+        <td>prowadzi rozmowę po ustalonych ścieżkach</td>
+        <td>odpowiada na pytania zadane własnymi słowami</td>
+        <td>wykonuje zadania w innych systemach, często także rozmawia</td>
+      </tr>
+      <tr>
+        <th scope="row">Kto ustala kolejne kroki</th>
+        <td>autor scenariusza, z góry</td>
+        <td>model, ale tylko w rozmowie</td>
+        <td>model, także w działaniu – w granicach uprawnień</td>
+      </tr>
+      <tr>
+        <th scope="row">Wpływ na inne systemy</th>
+        <td>brak albo stała akcja, np. wysłanie formularza</td>
+        <td>zwykle sam odczyt, np. bazy wiedzy</td>
+        <td>odczyt i zapis: tworzy i zmienia rekordy, wysyła wiadomości</td>
+      </tr>
+      <tr>
+        <th scope="row">Typowy błąd</th>
+        <td>brak odpowiedzi na pytanie spoza scenariusza</td>
+        <td>błędna odpowiedź</td>
+        <td>błędne działanie, np. niepotrzebna zmiana danych</td>
+      </tr>
+      <tr>
+        <th scope="row">Dobry wybór, gdy</th>
+        <td>pytań jest niewiele i są zawsze takie same</td>
+        <td>pytań jest dużo, a odpowiedzi są w dokumentach firmy</td>
+        <td>sprawa wymaga działań w systemach, a ich kolejność zależy od jej treści</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p>Granica jest płynna: chatbot AI połączony z innymi systemami też może podać status zamówienia albo zapisać kontakt w CRM. Dlatego ważniejsze od nazwy są dwa pytania: co rozwiązanie zapisuje w systemach firmy i kto to zatwierdza.</p>
+<p><strong>Przykład poglądowy.</strong> Klient sklepu internetowego pisze: „Chcę wymienić buty na większy rozmiar”.</p>
+<ul>
+  <li><strong>Chatbot regułowy</strong> pokaże link do formularza wymiany.</li>
+  <li><strong>Chatbot AI</strong> wyjaśni zasady wymiany na podstawie regulaminu sklepu.</li>
+  <li><strong>Agent AI</strong> znajdzie zamówienie, sprawdzi termin wymiany i dostępność rozmiaru, założy zgłoszenie i wyśle etykietę zwrotną, a prośbę po terminie przekaże pracownikowi.</li>
+</ul>
+
+<h2 id="przyklady">Jakie zadania może wykonywać agent AI w firmie?</h2>
+<p>Agent AI może na przykład założyć zgłoszenie klienta, zapisać kontakt w CRM albo przygotować odpowiedź na zapytanie. Według Anthropic agenci wnoszą najwięcej w zadaniach, które łączą rozmowę z działaniem, mają jasne kryteria sukcesu, dają informację zwrotną i przewidują realny nadzór człowieka [1]. Tabela zawiera przykłady poglądowe, a nie opisy wdrożeń.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Przykładowe zadania agenta AI w firmie">
+  <table>
+    <caption>Przykładowe zadania agenta AI w firmie (przykłady poglądowe)</caption>
+    <thead>
+      <tr>
+        <th scope="col">Obszar</th>
+        <th scope="col">Co agent może wykonać sam</th>
+        <th scope="col">Co powinien zatwierdzić człowiek</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Obsługa klienta sklepu</th>
+        <td>sprawdzić status zamówienia, założyć zgłoszenie reklamacyjne</td>
+        <td>zwrot pieniędzy, anulowanie zamówienia</td>
+      </tr>
+      <tr>
+        <th scope="row">Sprzedaż</th>
+        <td>zadać pytania kwalifikujące, zapisać kontakt w CRM, zaproponować termin spotkania</td>
+        <td>ofertę cenową, rabat</td>
+      </tr>
+      <tr>
+        <th scope="row">Wsparcie pracowników (IT, HR)</th>
+        <td>odpowiedzieć na podstawie procedur, założyć zgłoszenie</td>
+        <td>nadanie uprawnień, zmiany w danych kadrowych</td>
+      </tr>
+      <tr>
+        <th scope="row">Poczta i dokumenty</th>
+        <td>odczytać zapytanie, sprawdzić klienta w CRM, przygotować szkic odpowiedzi</td>
+        <td>wysłanie odpowiedzi, zapis w systemie księgowym</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p>Podział jest naszą propozycją i opiera się na zaleceniu OpenAI: działania wrażliwe, nieodwracalne lub o wysokiej stawce – np. anulowanie zamówień, duże zwroty i płatności – powinny pozostać pod nadzorem człowieka, dopóki nie wzrośnie zaufanie do niezawodności agenta [2].</p>
+
+<h2 id="koszty">Skąd różnica w cenie między chatbotem a agentem AI?</h2>
+<p>Agent AI kosztuje zwykle więcej niż prosty chatbot, bo potrzebuje także:</p>
+<ul>
+  <li><strong>integracji</strong> – każdy system trzeba podłączyć i przetestować, a po większych zmianach w nim – poprawić połączenie;</li>
+  <li><strong>kontroli</strong> – uprawnień, zatwierdzania i dziennika działań;</li>
+  <li><strong>testów</strong> – Anthropic zaleca rozległe testy w odizolowanym środowisku [1];</li>
+  <li><strong>większego zużycia modelu</strong> – agent zwykle wywołuje model językowy wielokrotnie w jednej sprawie [4].</li>
+</ul>
+<p>Sprawdziliśmy publiczne ceny trzech polskich dostawców, którzy podają cenę i chatbota, i agenta AI. To nie przegląd całego rynku, a zakresy usług się różnią.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Ceny chatbota i agenta AI u trzech dostawców">
+  <table>
+    <caption>Publiczne ceny wdrożenia u trzech dostawców (stan na 24 grudnia 2026 r., kolejność alfabetyczna)</caption>
+    <thead>
+      <tr>
+        <th scope="col">Dostawca</th>
+        <th scope="col" class="num">Chatbot z bazą wiedzy</th>
+        <th scope="col" class="num">Agent AI</th>
+        <th scope="col">Zakres agenta i koszty miesięczne</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Fundacja AI&nbsp;[6][7]</th>
+        <td class="num">od 3 990 zł netto</td>
+        <td class="num">od 6 490 zł netto</td>
+        <td>1 proces, 1–2 narzędzia; obowiązkowa opieka przez min. 3 miesiące, od 490 zł netto miesięcznie (przy chatbocie od 249 zł netto), i koszty technologii</td>
+      </tr>
+      <tr>
+        <th scope="row">MKM Labs&nbsp;[8][9]</th>
+        <td class="num">5–15 tys. zł netto</td>
+        <td class="num">5–15 tys. zł netto</td>
+        <td>1 proces (kilka agentów połączonych z ERP albo CRM: 20–80 tys. zł netto); do tego zużycie modelu, serwer i opieka</td>
+      </tr>
+      <tr>
+        <th scope="row">Nexivio&nbsp;[10]</th>
+        <td class="num">od 6 000 PLN netto</td>
+        <td class="num">od 8 000 PLN netto</td>
+        <td>1 cel (agent zaawansowany: 15 000–35 000 PLN netto); utrzymanie od 500 PLN netto miesięcznie, zużycie modelu wyceniane indywidualnie</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p>U dwóch dostawców najtańszy agent kosztuje więcej niż najtańszy chatbot z bazą wiedzy. U trzeciego oba zaczynają się w tych samych widełkach, a cena agenta rośnie z liczbą integracji [8]. Najprostszy chatbot (FAQ lub scenariusze) kosztuje mniej: od 2 490 zł netto w Fundacji AI [7] i od 3 000 PLN netto w Nexivio [10]. Więcej cen podaje poradnik <a href="{{url:kb-chatbot-cost}}">Ile kosztuje chatbot AI dla firmy?</a></p>
+
+<h2 id="ryzyka">Jakie ryzyka niesie agent AI i jak je ograniczyć?</h2>
+<p>Główne ryzyko agenta AI to błędne działanie, a nie tylko błędna odpowiedź. Projekt OWASP Gen AI Security opisuje podatność, która do niego prowadzi – nadmierną sprawczość (Excessive Agency). System może wtedy wykonać szkodliwe działanie w reakcji na nieoczekiwany, niejednoznaczny lub zmanipulowany wynik modelu, a przyczyną jest zwykle nadmiar funkcji, uprawnień lub autonomii [4]. Przykładowy scenariusz OWASP: spreparowany e-mail skłania asystenta poczty do przesłania poufnych informacji atakującemu [4].</p>
+<p>Zapytaj dostawcę, jak realizuje te zalecenia:</p>
+<ul class="checklist">
+  <li><strong>minimum narzędzi i uprawnień</strong> – np. sam odczyt tam, gdzie zapis nie jest potrzebny [4];</li>
+  <li><strong>zatwierdzanie przez człowieka</strong> działań o dużych skutkach, np. zwrotów i płatności [2][4];</li>
+  <li><strong>kontrola poza modelem</strong> – o tym, co dozwolone, rozstrzygają reguły w oprogramowaniu, a nie model językowy [4];</li>
+  <li><strong>dziennik działań i limity</strong> – według OWASP same nie zapobiegną szkodliwemu działaniu, ale mogą ograniczyć jego skutki [4].</li>
+</ul>
+<h3 id="agent-washing">Co to jest „agent washing”?</h3>
+<p>„Agent washing” to nazywanie agentami AI produktów, które niewiele różnią się od chatbotów lub asystentów – tak opisuje tę praktykę serwis InformationWeek [5]. Poproś więc dostawcę o listę systemów i uprawnień, listę działań wykonywanych bez udziału człowieka i przykładowy dziennik działań. Więcej pytań zawiera poradnik <a href="{{url:kb-choose-vendor}}">Jak wybrać firmę wdrażającą AI?</a>, a informowanie rozmówcy, że ma do czynienia z AI, opisuje poradnik <a href="{{url:kb-ai-act}}">AI Act a chatbot i voicebot</a>.</p>
+
+<h2 id="kiedy-wystarczy-chatbot">Kiedy wystarczy zwykły chatbot albo prosta automatyzacja?</h2>
+<p>Chatbot wystarczy, gdy klient potrzebuje odpowiedzi, a prosta automatyzacja – gdy kroki są zawsze takie same. Anthropic radzi szukać najprostszego rozwiązania i zwiększać jego złożoność tylko wtedy, gdy jest to potrzebne [1]. Według OpenAI agent ma sens przy złożonych decyzjach, trudnych do utrzymania regułach lub pracy na danych nieustrukturyzowanych, np. treści dokumentów; w pozostałych przypadkach może wystarczyć rozwiązanie deterministyczne, czyli działające według stałych reguł [2].</p>
+<p>Agent AI nie jest potrzebny, nie opłaca się albo nie powinien działać samodzielnie, gdy:</p>
+<ul>
+  <li><strong>klienci pytają wciąż o to samo</strong> – odpowie chatbot, a przy kilkunastu pytaniach często wystarczy strona z odpowiedziami;</li>
+  <li><strong>kroki są zawsze takie same</strong>, np. dane z formularza trafiają do CRM i wychodzi e-mail – to zadanie dla zwykłej automatyzacji;</li>
+  <li><strong>spraw jest mało</strong> – przy kilku sprawach tygodniowo koszt integracji, testów i utrzymania raczej się nie zwróci;</li>
+  <li><strong>dane są w nieładzie albo systemy nie mają API (interfejsu do integracji)</strong> – najpierw uporządkuj dane i sprawdź, czy da się połączyć systemy;</li>
+  <li><strong>decyzja jest nieodwracalna albo dotyczy pieniędzy lub spraw pracowniczych</strong> – agent może ją przygotować, ale podjąć powinien ją człowiek;</li>
+  <li><strong>nikt nie będzie agenta nadzorował</strong> – ktoś musi przeglądać dziennik działań i przejmować przekazane sprawy.</li>
+</ul>
+
+<h2 id="oferta-dialogai">Które rozwiązania DialogAI wykonują działania, a nie tylko odpowiadają?</h2>
+<p>Wdrażamy chatboty AI i automatyzacje, więc mamy w tym interes – dlatego podajemy źródła i kryteria, które sprawdzisz samodzielnie. DialogAI nie ma w ofercie osobnego produktu o nazwie „agent AI”, ale część naszych rozwiązań nie tylko odpowiada, lecz także wykonuje czynności w innych systemach.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Rozwiązania DialogAI według potrzeby">
+  <table>
+    <caption>Rozwiązania DialogAI według potrzeby i ich ceny</caption>
+    <thead>
+      <tr>
+        <th scope="col">Potrzeba</th>
+        <th scope="col">Rozwiązanie i zakres działania</th>
+        <th scope="col">Cena</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Odpowiedzi na pytania klientów</th>
+        <td><a href="{{url:service-chatbots}}">chatbot AI</a> (DialogBot Starter): widżet czatu na stronie WWW i 1 integracja (CRM lub e-mail)</td>
+        <td>{{price:plan.dialogbot-starter.setup}} za wdrożenie i {{price:plan.dialogbot-starter.monthly}} miesięcznie</td>
+      </tr>
+      <tr>
+        <th scope="row">Pozyskiwanie klientów ze strony WWW</th>
+        <td><a href="{{url:usecase-leads}}">chatbot do kwalifikacji leadów</a> (LeadBot): zadaje pytania kwalifikujące, zapisuje kontakt w CRM i umawia spotkania</td>
+        <td>{{price:product.leadbot}}</td>
+      </tr>
+      <tr>
+        <th scope="row">Pytania i zgłoszenia pracowników</th>
+        <td><a href="{{url:usecase-helpdesk}}">asystent AI dla działów IT i HR</a> (HelpDesk AI): odpowiada na pytania, zakłada zgłoszenia, a gdy nie może pomóc, przekazuje sprawę odpowiedniej osobie</td>
+        <td>{{price:product.helpdesk-ai}}</td>
+      </tr>
+      <tr>
+        <th scope="row">Proces o ustalonych etapach</th>
+        <td><a href="{{url:service-automation}}">automatyzacja przepływów pracy</a> (WorkflowAI): kieruje dokumenty do właściwych osób, zbiera zatwierdzenia i wysyła powiadomienia</td>
+        <td>{{price:plan.workflowai.setup}} za wdrożenie i {{price:plan.workflowai.monthly}} miesięcznie</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p>Kwoty z dopiskiem „od” to ceny minimalne: dokładną wycenę ustalamy po bezpłatnej konsultacji, a zakres prac określa indywidualna umowa. Pakiety porównasz w <a href="{{url:pricing}}">cenniku DialogAI</a>. Przed podpisaniem umowy z dowolnym dostawcą – także z nami – ustal na piśmie, do jakich systemów rozwiązanie będzie miało dostęp, które działania zatwierdza człowiek i ile wyniosą koszty miesięczne.</p>
+
+<h2 id="zrodla">Źródła</h2>
+<ol class="sources">
+  <li>Anthropic, <a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener">Building effective agents</a>, 19.12.2024 (dostęp: 24.12.2026).</li>
+  <li>OpenAI, <a href="https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf" target="_blank" rel="noopener">A practical guide to building agents</a>, PDF (dostęp: 24.12.2026).</li>
+  <li>Google Cloud, <a href="https://cloud.google.com/discover/what-are-ai-agents" target="_blank" rel="noopener">What are AI agents? Definition, examples, and types</a> – źródło odpowiedzi o asystencie AI w sekcji FAQ (dostęp: 24.12.2026).</li>
+  <li>OWASP Gen AI Security Project, <a href="https://genai.owasp.org/llm2026/llm032026-excessive-agency/" target="_blank" rel="noopener">LLM03:2026 Excessive Agency</a> (dostęp: 24.12.2026).</li>
+  <li>InformationWeek, <a href="https://www.informationweek.com/machine-learning-ai/how-cios-can-tell-real-ai-agents-from-agent-washing-" target="_blank" rel="noopener">How CIOs can tell real AI agents from ‘agent washing’</a>, 21.07.2026 (dostęp: 24.12.2026).</li>
+  <li>Fundacja AI, <a href="https://fundacjaai.com/uslugi/agent-ai/" target="_blank" rel="noopener">Agent AI dla firm: wdrożenie od 6 490 zł</a> (dostęp: 24.12.2026).</li>
+  <li>Fundacja AI, <a href="https://fundacjaai.com/uslugi/chatboty-ai/" target="_blank" rel="noopener">Chatbot AI dla firm: wdrożenie od 2 490 zł</a> (dostęp: 24.12.2026).</li>
+  <li>MKM Labs, <a href="https://mkmlabs.pl/blog/ile-kosztuje-agent-ai/" target="_blank" rel="noopener">Ile kosztuje agent AI dla firmy? Wdrożenie i koszt miesięczny</a>, 22.12.2026 (dostęp: 24.12.2026).</li>
+  <li>MKM Labs, <a href="https://mkmlabs.pl/blog/ile-kosztuje-chatbot-ai/" target="_blank" rel="noopener">Ile kosztuje chatbot AI dla firmy w 2026?</a>, aktualizacja 5.11.2026 (dostęp: 24.12.2026).</li>
+  <li>Nexivio, <a href="https://nexivio.pl/uslugi/agenci-ai.html" target="_blank" rel="noopener">Agent AI dla firmy – wdrożenie od 8 000 PLN</a>, aktualizacja 20.10.2026 (dostęp: 24.12.2026).</li>
+</ol>
+<p class="note">Ceny innych dostawców sprawdzono 24 grudnia 2026 r. w źródłach podanych powyżej; mogły się zmienić.</p>

@@ -17,25 +17,36 @@ Najważniejsze fakty:
 ## Usługi
 
 - [Chatboty AI](https://dialogai.pl/chatboty-ai/): Chatbot AI dla firm na stronę internetową, a w wyższych pakietach też na Messengera i WhatsAppa. Wdrożenie od 15 000 PLN, abonament od 1 500 PLN miesięcznie.
-- [Voiceboty AI](https://dialogai.pl/voiceboty-ai/): Voicebot AI odbiera i wykonuje połączenia po polsku: infolinia, umawianie i potwierdzanie wizyt, ankiety. Integracje z PBX i CRM. Od 3 000 PLN miesięcznie.
-- [Automatyzacja](https://dialogai.pl/automatyzacja-procesow-ai/): Automatyzacja procesów z AI: faktury i dokumenty, obieg zatwierdzeń, integracje z ERP i RPA. Abonament od 2 500 PLN, wdrożenie od 20 000 PLN.
+- [Voiceboty AI](https://dialogai.pl/voiceboty-ai/): Voicebot AI odbiera telefony po polsku, umawia wizyty i odpowiada na najczęstsze pytania. Wdrożenie od 25 000 PLN, abonament od 3 000 PLN miesięcznie.
+- [Automatyzacja](https://dialogai.pl/automatyzacja-procesow-ai/): Automatyzacja procesów z AI: odczyt faktur i umów, obieg dokumentów, zapis danych w ERP. Abonament od 2 500 PLN miesięcznie, wdrożenie od 20 000 PLN.
 - [Szkolenia AI](https://dialogai.pl/szkolenia-ai/): Szkolenia AI dla firm: prompt engineering, AI w marketingu, obsłudze klienta i HR, strategia AI, warsztaty techniczne. Stacjonarnie, online lub hybrydowo.
 
 ## Rozwiązania
 
 - [Chatbot dla e-commerce](https://dialogai.pl/chatboty-ai/sklep-internetowy/): Chatbot AI dla e-commerce: statusy zamówień, reklamacje i zwroty, odpowiedzi na pytania o produkty. Integracje z platformami sklepowymi i systemami płatności.
-- [Chatbot do leadów](https://dialogai.pl/chatboty-ai/kwalifikacja-leadow/): LeadBot rozmawia z odwiedzającymi stronę, kwalifikuje i ocenia leady, umawia spotkania i zapisuje kontakty w CRM. Cena od 12 000 PLN.
-- [Asystent AI dla IT i HR](https://dialogai.pl/chatboty-ai/helpdesk-it-hr/): HelpDesk AI odpowiada na pytania pracowników, zakłada zgłoszenia IT i HR oraz wspiera onboarding nowych osób. Cena od 18 000 PLN.
-- [Voicebot do umawiania wizyt](https://dialogai.pl/voiceboty-ai/umawianie-wizyt/): Voicebot AI umawia, potwierdza i przekłada wizyty przez telefon. Dla przychodni, gabinetów stomatologicznych i serwisów samochodowych.
-- [Przetwarzanie dokumentów (DocuAI)](https://dialogai.pl/automatyzacja-procesow-ai/przetwarzanie-dokumentow/): DocuAI odczytuje i klasyfikuje faktury, umowy i zamówienia, sprawdza dane i przekazuje je do systemu ERP. Abonament 2 500 PLN miesięcznie.
+- [Chatbot do kwalifikacji leadów](https://dialogai.pl/chatboty-ai/kwalifikacja-leadow/): Chatbot AI do kwalifikacji leadów ze strony WWW: zadaje pytania, ocenia gotowość zakupową, umawia spotkanie i zapisuje kontakt w CRM. Dla firm B2B i usługowych.
+- [Asystent AI dla IT i HR](https://dialogai.pl/chatboty-ai/helpdesk-it-hr/): Wewnętrzny chatbot dla pracowników: odpowiada na pytania do działów IT i HR, zakłada zgłoszenia i wspiera onboarding. Integracje z systemami zgłoszeń i HR.
+- [Voicebot do umawiania wizyt](https://dialogai.pl/voiceboty-ai/umawianie-wizyt/): Wirtualna recepcjonistka AI odbiera telefony, umawia i przekłada wizyty. Voicebot dla przychodni, gabinetów stomatologicznych i serwisów samochodowych.
+- [Przetwarzanie dokumentów (DocuAI)](https://dialogai.pl/automatyzacja-procesow-ai/przetwarzanie-dokumentow/): OCR faktur, umów i zamówień wspierany przez AI: odczyt danych z PDF, skanów i zdjęć, sprawdzanie NIP i kwot, wykrywanie duplikatów, zapis w systemie ERP.
 
 ## Firma
 
 - [O nas](https://dialogai.pl/o-nas/): DialogAI to marka spółki DIALOG Prosta Spółka Akcyjna z Nawojowej Góry pod Krakowem (KRS 0001262480). Kim jesteśmy, jak pracujemy i jak nas sprawdzić.
 - [Kraków i Małopolska](https://dialogai.pl/wdrozenia-ai-krakow/): DialogAI – firma AI spod Krakowa (Nawojowa Góra): chatboty AI, voiceboty, automatyzacje i szkolenia AI dla firm z Krakowa i Małopolski. Jawny cennik.
 - [Cennik](https://dialogai.pl/cennik/): Ile kosztuje chatbot AI, voicebot i automatyzacja? Cennik DialogAI: wdrożenie od 15 000 PLN, abonament od 1 500 PLN miesięcznie, szkolenia AI od 5 000 PLN.
+- [Wiedza](https://dialogai.pl/wiedza/): Poradniki DialogAI o chatbotach AI, voicebotach i automatyzacji procesów: koszty, wybór rozwiązania i wykonawcy oraz obowiązki wynikające z przepisów.
 - [FAQ](https://dialogai.pl/faq/): Odpowiedzi na najczęstsze pytania: ile kosztuje chatbot AI i voicebot, ile trwa wdrożenie, jakie są integracje, kto odpowiada za dane, jak wyglądają szkolenia.
 - [Kontakt](https://dialogai.pl/kontakt/): Skontaktuj się z DialogAI: formularz i e-mail kontakt@dialogai.pl. DIALOG P.S.A., ul. Nawoja 17, 32-065 Nawojowa Góra pod Krakowem. Bezpłatna konsultacja.
+
+## Wiedza
+
+- [Agent AI a chatbot](https://dialogai.pl/wiedza/agent-ai-a-chatbot/): Czym agent AI różni się od chatbota? Chatbot odpowiada, agent wykonuje zadania w systemach. Przykłady, koszty, ryzyka i kiedy agent się nie opłaca.
+- [AI Act a chatbot i voicebot (art. 50)](https://dialogai.pl/wiedza/ai-act-chatbot-voicebot/): Art. 50 AI Act stosuje się od 2 sierpnia 2026 r.: rozmówca ma wiedzieć, że rozmawia z AI. Kogo dotyczy obowiązek, przykłady komunikatów, kary, lista kontrolna.
+- [AI literacy: art. 4 AI Act](https://dialogai.pl/wiedza/ai-literacy-art-4-ai-act/): Art. 4 AI Act po zmianach z 2026 r.: jakie środki wspierające kompetencje AI ma podjąć firma, czy potrzebny jest certyfikat i jak to udokumentować.
+- [Chatbot czy voicebot?](https://dialogai.pl/wiedza/chatbot-czy-voicebot/): Chatbot czy voicebot? Porównanie kanałów, kosztów, czasu wdrożenia i typowych zastosowań. Prosta reguła wyboru i przypadki, gdy potrzebujesz obu.
+- [Ile kosztuje chatbot AI?](https://dialogai.pl/wiedza/ile-kosztuje-chatbot-ai/): Ile kosztuje chatbot AI: gotowe narzędzie, bot z bazą wiedzy i bot z integracjami. Ceny z publicznych cenników, koszty miesięczne i koszt pierwszego roku.
+- [Ile kosztuje voicebot AI?](https://dialogai.pl/wiedza/ile-kosztuje-voicebot/): Cena voicebota: wdrożenie, abonament, stawka za minutę i telefonia. Kiedy wystarczy gotowa recepcja AI za kilkaset zł, a kiedy potrzebne jest wdrożenie.
+- [Jak wybrać firmę wdrażającą AI?](https://dialogai.pl/wiedza/jak-wybrac-firme-wdrazajaca-ai/): Jak wybrać firmę do wdrożenia chatbota, voicebota lub automatyzacji AI: 10 pytań do wykonawcy, czerwone flagi w ofertach i lista rzeczy do umowy.
 
 ## English
 
