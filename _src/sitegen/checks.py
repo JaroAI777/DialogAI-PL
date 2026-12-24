@@ -130,6 +130,8 @@ def allowed_amounts(site):
     for group in ("services", "products"):
         for item in site.offer[group]:
             amounts.add(int(item["from_price"]))
+    if site.cfg["flags"].get("show_court_capital"):      # "1 000,00 zł" in the footer is not a price
+        amounts.add(int(re.sub(r"[^\d]", "", site.cfg["share_capital"]["pl"].split(",")[0])))
     return amounts
 
 
