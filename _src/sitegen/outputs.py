@@ -70,7 +70,7 @@ def security_txt(site):
 def manifest(site):
     cfg = site.cfg
     data = {
-        "name": "DialogAI — chatboty, voiceboty i automatyzacja AI",
+        "name": f'{cfg["brand"]} – {cfg["tagline"][cfg["default_language"]]}',
         "short_name": cfg["brand"],
         "description": site.cfg["tagline"][site.cfg["default_language"]] + ".",
         "lang": cfg["default_language"],
