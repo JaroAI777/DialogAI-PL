@@ -45,7 +45,8 @@ Ceny wpisuje się tylko w `_src/data/pricing.json` – wszystkie strony, tabele,
   odcinana przy budowaniu), a skrypt jest zmniejszany. Uwaga dla programisty: klasa, którą skrypt dodaje do
   elementu, musi występować w `_src/js/site.js` jako zwykły napis – inaczej jej styl zostanie uznany za nieużywany;
 - kontrola jakości – budowanie zostaje przerwane, gdy np. strona ma dwa nagłówki H1, link prowadzi donikąd,
-  dwie strony mają ten sam tytuł albo w treści pojawia się kwota, której nie ma w cenniku.
+  dwie strony mają ten sam tytuł, w treści pojawia się kwota, której nie ma w cenniku, kluczowa strona (strona
+  główna, usługi, cennik, kontakt, o nas) zniknęłaby z wyszukiwarek albo w repozytorium leży plik HTML spoza generatora.
 
 Przed publikacją warto uruchomić wersję ścisłą, która zatrzymuje się także na ostrzeżeniach:
 
@@ -70,7 +71,8 @@ Po każdej zmianie GitHub sam uruchamia dwa automaty (zakładka **Actions** w re
 
 - **Sprawdzenie strony** – porównuje opublikowane pliki ze źródłami i uruchamia kontrole jakości. Czerwony znak
   przy zmianie oznacza, że ktoś poprawił gotowy plik ręcznie zamiast źródła albo źródło ma błąd.
-- **IndexNow** – po publikacji zgłasza zmienione adresy do wyszukiwarek, które obsługują IndexNow (m.in. Bing).
+- **IndexNow** – po publikacji zgłasza do wyszukiwarek, które obsługują IndexNow (m.in. Bing), strony nowe, usunięte
+  i te, w których zmieniła się treść (sama zmiana wyglądu lub skryptu się nie liczy).
   Google z tego nie korzysta – dla Google służy `sitemap.xml` i Search Console.
 
 ## Poradniki (baza wiedzy)

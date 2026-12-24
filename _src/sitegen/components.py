@@ -1,5 +1,4 @@
 """Reusable HTML components: navigation, footer, contact form, pricing, cards, FAQ."""
-import datetime
 
 from .icons import icon
 from .util import attr, esc, fmt_amount, fmt_price, slugify
@@ -47,7 +46,7 @@ def nav(site, page):
         if code == lang:
             langs.append(f'<a class="lang-btn active" href="{attr(page.url)}" lang="{code}" hreflang="{code}" aria-current="true" title="{names[code]}">{code.upper()}</a>')
             continue
-        alt = site.page(page.key, code) if page.indexable else None
+        alt = site.listed(page.key, code) if page.template != "notfound" else None   # także strony prawne z noindex
         alt = alt or site.page("home", code)
         if alt is None:
             continue
@@ -105,7 +104,7 @@ def footer(site, page):
     if c["flags"].get("show_phone"):
         tel = c["phone"].replace(" ", "")
         contact += f'<br><a href="tel:{attr(tel)}">{esc(c["phone"])}</a>'
-    year = datetime.date.today().year
+    year = max(p.get("updated") or p.get("published") or "" for p in site.pages)[:4]   # rok ostatniej aktualizacji treści, nie dzień budowania
     return (
         f'<footer class="footer"><div class="footer-container"><div class="footer-grid">'
         f'<div class="footer-brand"><a href="{attr(site.url("home", lang))}" class="footer-logo" aria-label="{attr(t("home_aria"))}">{LOGO.format(extra=" loading=\"lazy\" decoding=\"async\"")}</a>'

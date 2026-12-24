@@ -12,6 +12,11 @@ TITLE_MAX = 65
 DESC_MIN, DESC_MAX = 70, 165
 AMOUNT_RE = re.compile(r"(?:(\d{1,3}(?:[ \u00a0.,]\d{3})+|\d{3,})[ \u00a0]?(?:PLN|zł)\b)|(?:PLN[ \u00a0](\d{1,3}(?:[ \u00a0.,]\d{3})+|\d{3,}))")
 DRAFT_MARKERS = MODEL_DRAFT_MARKERS + ("TODO", "Lorem ipsum")
+# Adresy, które nie mogą zniknąć z wyszukiwarek: zapomniany znacznik roboczy, „noindex” albo zmiana adresu to błąd, nie ostrzeżenie.
+MUST_INDEX = ("/", "/chatboty-ai/", "/voiceboty-ai/", "/automatyzacja-procesow-ai/", "/szkolenia-ai/", "/cennik/", "/kontakt/", "/o-nas/",
+              "/en/", "/en/pricing/", "/en/contact/", "/en/about/")
+# Pliki HTML, które świadomie leżą w repozytorium poza generatorem (muszą mieć własne noindex).
+UNMANAGED_HTML_OK = {"email/podpis.html"}
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 
 
@@ -94,8 +99,9 @@ def allowed_amounts(site):
     return amounts
 
 
-def run(site, outputs):
-    """outputs: {relative_path: (page_or_None, text)} of generated files. Returns (errors, warnings)."""
+def run(site, outputs, stale=()):
+    """outputs: {relative_path: (page_or_None, text)} of generated files; stale: files of removed pages that the
+    build is about to delete. Returns (errors, warnings)."""
     errors, warnings = [], []
     scans = {}
     titles, descs = {}, {}
@@ -178,11 +184,19 @@ def run(site, outputs):
         if re.search(r"\bVAT\s*23\s*%", strip_tags(visible)) and page.template != "legal":
             errors.append(f"{where}: treść zawiera stawkę VAT — właściciel usunął tę informację ze strony")
 
+    # --- key pages must stay in search engines --------------------------------
+    indexed = {p.url for p in site.pages if p.indexable}
+    for url in MUST_INDEX:
+        if url not in indexed:
+            errors.append(f"{url}: ta strona musi istnieć i być widoczna dla wyszukiwarek, a ma noindex albo jej brakuje "
+                          "(sprawdź znaczniki robocze i pole noindex w źródle; przy zmianie adresu dodaj stronę przekierowującą i popraw MUST_INDEX)")
+
     # --- links and anchors ---------------------------------------------------
     generated = {("/" + rel).replace("/index.html", "/"): rel for rel in outputs}
     generated.update({"/" + rel: rel for rel in outputs})
     inbound = {url: 0 for url in scans}
     foreign = {}
+    unfinished = {}
     for url, scan in scans.items():
         page = next(p for p in site.pages if p.url == url)
         for href in scan.links:
@@ -210,9 +224,19 @@ def run(site, outputs):
                     foreign.setdefault(page.rel, set()).add(target_url)
                 if frag and frag not in scans[target_url].ids:
                     errors.append(f"{page.rel}: kotwica #{frag} nie istnieje na stronie {target_url}")
-            elif target_url in generated or os.path.exists(os.path.join(ROOT, target_url.lstrip("/"))):
-                continue
+                if other.unpublished and not page.unpublished:
+                    unfinished.setdefault(page.rel, set()).add(target_url)
+            elif target_url in generated:
+                if target_url.endswith("/index.html"):
+                    errors.append(f"{page.rel}: link do pliku index.html (duplikat adresu katalogu): {href}")
             else:
+                target_fs = os.path.join(ROOT, target_url.lstrip("/"))
+                if os.path.isfile(target_fs):
+                    continue
+                if os.path.isdir(target_fs) and os.path.isfile(os.path.join(target_fs, "index.html")):
+                    if not target_url.endswith("/"):
+                        errors.append(f"{page.rel}: link bez końcowego ukośnika (GitHub Pages odpowie przekierowaniem 301): {href}")
+                    continue
                 errors.append(f"{page.rel}: martwy link wewnętrzny: {href}")
     # --- JSON-LD: every "url" that points into this site must exist, anchor included ----------
     def ld_urls(node):
@@ -252,6 +276,10 @@ def run(site, outputs):
         warnings.append(f"{rel}: linki do stron w innym języku ({', '.join(sorted(targets))}) – dodaj wersję językową "
                         "albo dopisek przy linku, np. „(page in Polish)”")
 
+    for rel, targets in sorted(unfinished.items()):
+        warnings.append(f"{rel}: link do niegotowej strony ({', '.join(sorted(targets))}) – ta strona ma noindex i nie ma jej w menu; "
+                        "usuń link albo dokończ stronę")
+
     # --- llms-full.txt: plain text for AI assistants must be clean -------------------------
     full = (outputs.get("llms-full.txt") or (None, ""))[1]
     for marker in MODEL_DRAFT_MARKERS:
@@ -263,6 +291,20 @@ def run(site, outputs):
     buttons = re.findall(r"^\[[^\]\n]{2,60}\]$", full, flags=re.M)
     if buttons:
         warnings.append(f"llms-full.txt: tekst przycisku zamiast treści (np. „{buttons[0]}”)")
+
+    # --- files that would be published next to the generated pages ------------
+    if os.path.exists(os.path.join(ROOT, ".nojekyll")):
+        errors.append(".nojekyll: usuń ten plik – wyłącza Jekylla i publikuje katalog _src/ (źródła stron jako zduplikowane podstrony)")
+    for folder, dirs, names in os.walk(ROOT):
+        dirs[:] = [d for d in dirs if not d.startswith(("_", ".")) and d not in ("node_modules", "vendor")]
+        for name in names:
+            rel = os.path.relpath(os.path.join(folder, name), ROOT).replace(os.sep, "/")
+            if re.fullmatch(r"(google|yandex_)[0-9a-z]{8,}\.html", rel):   # plik weryfikacyjny Search Console / Yandex Webmaster
+                continue
+            if name.endswith((".html", ".htm")) and rel not in outputs and rel not in stale and rel not in UNMANAGED_HTML_OK:
+                errors.append(f"{rel}: plik HTML spoza generatora – zostanie opublikowany bez adresu kanonicznego i może trafić do indeksu (usuń go albo zastąp stroną w _src/pages)")
+            elif name.endswith((".md", ".markdown")) and rel not in ("README.md", "CLAUDE.md"):
+                warnings.append(f"{rel}: Jekyll zamieni ten plik Markdown na publiczną stronę HTML – przenieś go do _src/ albo dopisz do exclude w _config.yml")
 
     # --- security.txt expiry -------------------------------------------------------
     expires = (site.cfg.get("security_txt") or {}).get("expires", "")

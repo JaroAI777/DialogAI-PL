@@ -10,7 +10,7 @@ on:
       all:
         description: Zgłoś wszystkie adresy z sitemap.xml
         type: boolean
-        default: true
+        default: false          # IndexNow prosi o zgłaszanie tylko zmienionych stron
 permissions:
   contents: read
   deployments: read
@@ -41,6 +41,6 @@ jobs:
           echo "Brak udanej publikacji GitHub Pages dla $GITHUB_SHA w ciągu 10 minut."; exit 1
       - name: Zgłoś zmienione adresy
         env:
-          BEFORE: ${{ github.event.before }}
+          BEFORE: ${{ github.event.before || 'HEAD~1' }}   # ręczne uruchomienie: zmiany z ostatniej publikacji
           ALL: ${{ github.event_name == 'workflow_dispatch' && inputs.all }}
         run: python3 _src/tools/indexnow.py

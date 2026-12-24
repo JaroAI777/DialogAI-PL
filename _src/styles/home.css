@@ -1,7 +1,7 @@
 /* ==========================================================================
    Strona główna: sekcja hero, liczby, proces „Jak pracujemy”.
    ========================================================================== */
-.hero{min-height:100vh;min-height:100svh;background:var(--gradient-hero);position:relative;display:flex;align-items:center;overflow:hidden}
+.hero{min-height:min(100vh,1080px);min-height:min(100svh,1080px);background:var(--gradient-hero);position:relative;display:flex;align-items:center;overflow:hidden}
 .hero::before{content:'';position:absolute;inset:0;background:var(--pattern);opacity:.5;pointer-events:none}
 .hero-grid{position:absolute;inset:-80px 0 0 -80px;background-image:linear-gradient(rgba(59,130,246,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(59,130,246,.1) 1px,transparent 1px);background-size:80px 80px;animation:gridMove 20s linear infinite;pointer-events:none}
 @keyframes gridMove{0%{transform:translate(0,0)}100%{transform:translate(80px,80px)}}
