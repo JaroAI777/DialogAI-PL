@@ -81,6 +81,13 @@ def minify_css(css):
     return css.strip()
 
 
+def minify_js(js):
+    """Conservative JS minifier: strips /* */ comments, indentation and blank lines; line breaks are kept."""
+    js = re.sub(r"/\*.*?\*/", "", js, flags=re.S)
+    lines = [line.strip() for line in js.split("\n")]
+    return "/* dialogai.pl - plik generowany z _src/js/site.js */\n" + "\n".join(line for line in lines if line) + "\n"
+
+
 def strip_tags(markup):
     """Plain text of an HTML fragment (for meta descriptions, JSON-LD answers, llms.txt)."""
     text = re.sub(r"<(script|style)\b.*?</\1>", "", markup, flags=re.S | re.I)

@@ -8,7 +8,7 @@ from . import components as C
 from . import schema
 from .icons import icon
 from .model import BuildError
-from .util import (typography, ROOT, SRC, attr, esc, fmt_date, fmt_price, json_ld, minify_css, png_size, read, slugify,
+from .util import (typography, ROOT, SRC, attr, esc, fmt_date, fmt_price, json_ld, minify_css, minify_js, png_size, read, slugify,
                    strip_tags)
 
 SHORT_RE = re.compile(r"\{\{\s*([a-z_]+)\s*(?::\s*([^{}]*?))?\s*\}\}")
@@ -280,7 +280,7 @@ class Assets:
         self.css = {}
         for name in ("base", "page", "home", "pricing"):
             self.css[name] = minify_css(read(os.path.join(SRC, "styles", name + ".css")))
-        js = read(os.path.join(SRC, "js", "site.js"))
+        js = minify_js(read(os.path.join(SRC, "js", "site.js")))
         self.js = js
         self.js_hash = hashlib.sha1(js.encode("utf-8")).hexdigest()[:10]
         logo = os.path.join(ROOT, "assets", "img", "logo-dialogai.png")
