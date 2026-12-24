@@ -27,7 +27,6 @@ class Ids:
         self.org = b + "/#organization"
         self.website = b + "/#website"
         self.logo = b + "/#logo"
-        self.catalog = b + "/#offer-catalog"
 
 
 def organization(site, lang, full):
@@ -96,15 +95,26 @@ def _price_spec(site, plan, lang):
     return specs
 
 
+def home_of(site, lang, keys, fallback_url):
+    """Absolute URL of the page that 'owns' an entity (first existing key), so that the same offer or course
+    has one @id and one url on every page that mentions it."""
+    for key in keys:
+        target = site.page(key, lang)
+        if target is not None:
+            return site.abs(target.url)
+    return site.abs(fallback_url)
+
+
 def plan_offer(site, plan, lang, page_url, category_label):
     ids = Ids(site)
+    owner = home_of(site, lang, ("pricing",), page_url)
     offer = {
         "@type": "Offer",
-        "@id": f"{site.abs(page_url)}#{plan['id']}",
+        "@id": f"{owner}#{plan['id']}",
         "name": plan["name"][lang],
         "description": plan["desc"][lang] + " " + "; ".join(plan["features"][lang]) + ".",
         "category": category_label,
-        "url": f"{site.abs(page_url)}#{plan['id']}",
+        "url": f"{owner}#{plan['id']}",
         "seller": {"@id": ids.org},
         "areaServed": "PL",
     }
@@ -121,13 +131,14 @@ def category_offers(site, lang, category, page_url):
 
 def courses(site, lang, page_url, only=None):
     ids = Ids(site)
+    owner = home_of(site, lang, ("pricing",), page_url)     # the pricing page always carries the training anchors
     out = []
     for tr in site.pricing["trainings"]["items"]:
         if only and tr["id"] not in only:
             continue
         out.append({
             "@type": "Course",
-            "@id": f"{site.abs(page_url)}#{tr['id']}",
+            "@id": f"{owner}#{tr['id']}",
             "name": tr["title"][lang],
             "description": f'{tr["desc"][lang]} {site.t("audience", lang)}: {tr["target"][lang]}.',
             "provider": {"@id": ids.org},
@@ -136,7 +147,7 @@ def courses(site, lang, page_url, only=None):
             "hasCourseInstance": [{"@type": "CourseInstance", "courseMode": ["Onsite", "Online"],
                                    "courseWorkload": f"PT{tr['hours']}H"}],
             "offers": {"@type": "Offer", "category": "Paid", "price": tr["price"], "priceCurrency": "PLN",
-                       "url": f"{site.abs(page_url)}#{tr['id']}"},
+                       "url": f"{owner}#{tr['id']}"},
         })
     return out
 
@@ -148,7 +159,11 @@ def offer_catalog(site, lang, page_url):
         groups.append({"@type": "OfferCatalog", "name": cat["label"][lang],
                        "itemListElement": category_offers(site, lang, key, page_url)})
     name = "Oferta i cennik DialogAI" if lang == "pl" else "DialogAI services and pricing"
-    return {"@type": "OfferCatalog", "@id": ids.catalog, "name": name, "itemListElement": groups}
+    return {"@type": "OfferCatalog", "@id": catalog_id(site, lang, page_url), "name": name, "itemListElement": groups}
+
+
+def catalog_id(site, lang, page_url):
+    return home_of(site, lang, ("pricing",), page_url) + "#offer-catalog"
 
 
 def faq_entities(faq):
@@ -235,7 +250,7 @@ def build(site, page):
         graph.extend(courses(site, lang, page.url, only))
     if sch.get("offer_catalog"):
         graph.append(offer_catalog(site, lang, page.url))
-        graph[0]["hasOfferCatalog"] = {"@id": ids.catalog}
+        graph[0]["hasOfferCatalog"] = {"@id": catalog_id(site, lang, page.url)}
     if kind == "Article":
         article = {
             "@type": sch.get("article_type", "Article"),

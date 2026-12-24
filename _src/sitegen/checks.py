@@ -208,6 +208,35 @@ def run(site, outputs):
                 continue
             else:
                 errors.append(f"{page.rel}: martwy link wewnętrzny: {href}")
+    # --- JSON-LD: every "url" that points into this site must exist, anchor included ----------
+    def ld_urls(node):
+        if isinstance(node, dict):
+            for key, value in node.items():
+                if key == "url" and isinstance(value, str):
+                    yield value
+                else:
+                    yield from ld_urls(value)
+        elif isinstance(node, list):
+            for item in node:
+                yield from ld_urls(item)
+
+    for url, scan in scans.items():
+        page = next(p for p in site.pages if p.url == url)
+        for raw in scan.jsonld:
+            try:
+                doc = json.loads(raw)
+            except json.JSONDecodeError:
+                continue
+            for target in sorted(set(ld_urls(doc))):
+                if not target.startswith(site.base + "/"):
+                    continue
+                path, _, frag = target[len(site.base):].partition("#")
+                if path in scans:
+                    if frag and frag not in scans[path].ids:
+                        errors.append(f"{page.rel}: dane strukturalne wskazują kotwicę #{frag}, której nie ma na stronie {path}")
+                elif path not in generated and not os.path.exists(os.path.join(ROOT, path.lstrip("/"))):
+                    errors.append(f"{page.rel}: dane strukturalne wskazują nieistniejący adres {target}")
+
     for url, count in inbound.items():
         page = next(p for p in site.pages if p.url == url)
         if count == 0 and page.indexable and page.key != "home":

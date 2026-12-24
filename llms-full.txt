@@ -839,9 +839,312 @@ Voicebot AI odbiera i wykonuje połączenia po polsku: infolinia, umawianie i po
 URL: https://dialogai.pl/automatyzacja-procesow-ai/
 Aktualizacja: 2026-12-24
 
-Automatyzacja procesów z AI: faktury i dokumenty, obieg zatwierdzeń, integracje z ERP i RPA. Abonament od 2 500 PLN, wdrożenie od 20 000 PLN.
+Automatyzacja procesów biznesowych z AI łączy klasyczną automatyzację (RPA) ze sztuczną inteligencją: oprogramowanie odczytuje dokumenty, klasyfikuje je i przekazuje dane do systemu ERP albo prowadzi sprawę przez kolejne etapy zatwierdzania. DialogAI projektuje i wdraża takie rozwiązania dla firm, w których dużo czasu zajmuje ręczne wprowadzanie danych – m.in. dla biur rachunkowych i działów księgowości. Abonament kosztuje od 2 500 PLN miesięcznie, a wdrożenie – od 20 000 PLN i trwa od 2 tygodni.
 
-[W PRZYGOTOWANIU]
+- abonament od 2 500 PLN miesięcznie
+- opłata wdrożeniowa od 20 000 PLN
+- wdrożenie od 2 tygodni
+- bezpłatna konsultacja
+
+### Czym jest automatyzacja procesów z AI?
+
+Automatyzacja procesów z AI polega na tym, że powtarzalne czynności biurowe wykonuje oprogramowanie – również te, które wymagają przeczytania i zrozumienia faktury, umowy, formularza czy e-maila. Składają się na nią dwie techniki:
+
+- **RPA** (Robotic Process Automation, czyli zrobotyzowana automatyzacja procesów) – programowe roboty wykonują w systemach firmy te same kroki co pracownik: logują się, kopiują dane, wypełniają pola. Działają według stałych reguł, więc potrzebują uporządkowanych danych.
+- **Sztuczna inteligencja** – OCR (optyczne rozpoznawanie znaków) i modele AI odczytują tekst ze skanów i zdjęć, rozpoznają rodzaj dokumentu i wyodrębniają z niego dane. Radzą sobie z treścią, której nie da się ująć w sztywne reguły.
+
+W rozwiązaniach DialogAI obie techniki pracują razem: AI odczytuje i ocenia treść, a robot RPA lub integracja przez API zapisuje wynik w Twoich systemach. Dzięki temu da się zautomatyzować także etapy, które dotąd wymagały ludzkiej oceny – na przykład rozpoznanie, czym jest dokument i jakie dane zawiera.
+
+RPA a AI – czym się różnią?
+
+| Cecha | Klasyczna automatyzacja (RPA) | Automatyzacja z AI |
+|---|---|---|
+| Dane wejściowe | Uporządkowane: pola w systemie, arkusze, pliki o stałym układzie | Także nieuporządkowane: skany, zdjęcia, pliki PDF, treść e-maili |
+| Sposób działania | Stałe reguły typu „jeśli…, to…” | Modele, które rozpoznają tekst i jego znaczenie |
+| Nietypowy przypadek | Robot zatrzymuje się albo popełnia błąd | Model często sobie poradzi, ale może się pomylić – wątpliwy wynik powinien sprawdzić człowiek |
+| Typowe zadanie | Przeniesienie danych z jednego systemu do drugiego | Odczytanie numeru NIP, kwot i dat z zeskanowanej faktury |
+
+Zastosowania
+
+### Które procesy warto automatyzować?
+
+Do automatyzacji nadają się przede wszystkim procesy częste, powtarzalne i oparte na dokumentach lub danych, które dziś ktoś przepisuje ręcznie.
+
+#### Po czym poznać proces wart automatyzacji?
+
+- Powtarza się często – np. setki dokumentów miesięcznie.
+- Ma jasne zasady, a wyjątki da się opisać.
+- Korzysta z danych w formie cyfrowej: plików PDF, skanów, e-maili lub zapisów w systemach.
+- Wymaga ręcznego przepisywania danych, np. z faktury do systemu ERP.
+- Pomyłki i opóźnienia są w nim kosztowne.
+
+Rozwiązanie DialogAI do przetwarzania dokumentów (DocuAI) jest przeznaczone m.in. dla biur rachunkowych, działów księgowości, kancelarii prawnych i firm logistycznych – zwłaszcza gdy firma przetwarza ponad 200 faktur miesięcznie, ręczne wprowadzanie dokumentów zajmuje więcej niż jeden etat albo błędy generują koszty.
+
+#### Przykłady procesów do automatyzacji
+
+- Automatyzacja faktur zakupowych i sprzedażowych – odczyt danych i zapis w systemie ERP
+- Rejestracja umów i aneksów
+- Automatyzacja obiegu dokumentów i zatwierdzeń
+- Wprowadzanie nowych pracowników (onboarding): dokumenty, dostępy, szkolenia
+- Generowanie raportów i paneli z danymi
+- Obsługa korespondencji e-mail
+
+Rozwiązania
+
+### Jakie rozwiązania do automatyzacji oferuje DialogAI?
+
+Dwa gotowe rozwiązania, które dopasowujemy do systemów i procesów Twojej firmy, oraz projekty dedykowane.
+
+-
+
+#### Przetwarzanie dokumentów (DocuAI)
+
+DocuAI automatycznie odczytuje i klasyfikuje faktury, umowy, formularze i korespondencję, a potem wyodrębnia z nich dane – także ze skanów, zdjęć i dokumentów o nietypowym układzie. Sprawdza poprawność numerów NIP i kwot, wykrywa duplikaty i przekazuje dane do systemu ERP.
+
+**2 500 PLN miesięcznie · wdrożenie od 20 000 PLN** [Zobacz, jak działa automatyczne przetwarzanie dokumentów](https://dialogai.pl/automatyzacja-procesow-ai/przetwarzanie-dokumentow/)
+
+-
+
+#### Automatyzacja przepływów pracy (WorkflowAI)
+
+WorkflowAI prowadzi sprawę przez kolejne etapy: kieruje dokumenty do właściwych osób, zbiera zatwierdzenia i wysyła powiadomienia. Korzysta z robotów RPA (UiPath lub Power Automate) i z API systemów (REST, SOAP). W pakiecie są panel ze wskaźnikami KPI i alertami oraz kwartalna analiza efektywności.
+
+**4 000 PLN miesięcznie · wdrożenie od 30 000 PLN**
+
+-
+
+#### Rozwiązanie dedykowane
+
+Projekt dla procesów, które nie mieszczą się w gotowych rozwiązaniach. Zaczynamy od bezpłatnej analizy i wyceny. Zakres obejmuje pełną analizę procesów i integracje z Twoimi systemami. Warunki SLA (umowy o poziomie usług) są do uzgodnienia.
+
+**Wycena indywidualna**
+
+Integracje
+
+### Z jakimi systemami łączymy automatyzację?
+
+DialogAI łączy automatyzację m.in. z systemami ERP, programami księgowymi i kadrowymi, pocztą e-mail oraz narzędziami do raportowania.
+
+#### Trzy sposoby połączenia
+
+- **API** (REST lub SOAP) – systemy wymieniają dane bezpośrednio. To zwykle najbardziej stabilny sposób.
+- **Robot RPA** (UiPath lub Power Automate) – obsługuje program przez jego interfejs, tak jak pracownik. Przydaje się, gdy system nie ma API.
+- **Poczta i dyski w chmurze** – dokumenty mogą trafiać do przetwarzania z załączników e-maili (Outlook, Gmail) i z dysków w chmurze.
+
+Nie widzisz swojego systemu na liście? Napisz do nas – podczas bezpłatnej konsultacji sprawdzamy, czy da się go połączyć przez API albo za pomocą robota RPA.
+
+#### Systemy i narzędzia, z którymi można połączyć automatyzację
+
+Systemy ERP
+
+- SAP
+- Comarch ERP Optima
+- enova365
+- Symfonia
+
+Księgowość i fakturowanie
+
+- wFirma
+- inFakt
+- Fakturownia
+
+Poczta e-mail
+
+- Gmail
+- Outlook
+- Exchange
+
+Dyski w chmurze
+
+- Google Drive
+- OneDrive
+- SharePoint
+
+Systemy HR
+
+- TETA
+- Workday
+- BambooHR
+
+Raportowanie (BI)
+
+- Power BI
+- Tableau
+- Metabase
+
+RPA i API
+
+- UiPath
+- Power Automate
+- REST
+- SOAP
+
+Cennik
+
+### Ile kosztuje automatyzacja procesów z AI?
+
+Cena gotowego rozwiązania DialogAI ma dwie części: jednorazową opłatę za wdrożenie i miesięczny abonament. Abonament zaczyna się od 2 500 PLN miesięcznie, a opłata za wdrożenie – od 20 000 PLN.
+
+#### DocuAI
+
+Przetwarzanie dokumentów z OCR.
+
+2 500 PLN / miesiąc
+
+Wdrożenie: od 20 000 PLN
+
+- Faktury, umowy, zamówienia
+- Dokładność OCR powyżej 98%
+- Comarch ERP, SAP, Symfonia, enova365
+- 500–50 000 dokumentów miesięcznie
+
+[Umów konsultację]
+
+#### WorkflowAI
+
+Automatyzacja procesów z RPA i AI.
+
+4 000 PLN / miesiąc
+
+Wdrożenie: od 30 000 PLN
+
+- RPA (UiPath / Power Automate)
+- Dowolne API (REST, SOAP)
+- Panel z KPI i alertami
+- Kwartalna analiza efektywności
+
+[Umów konsultację]
+
+#### Rozwiązanie dedykowane
+
+Indywidualna automatyzacja.
+
+Wycena indywidualna
+
+Bezpłatna analiza i wycena
+
+- Pełna analiza procesów
+- Dowolne integracje
+- Dedykowany zespół
+- SLA do uzgodnienia
+
+[Umów konsultację]
+
+Słowo „od” przy opłacie wdrożeniowej oznacza cenę minimalną – ostateczna kwota zależy od zakresu projektu. Rozwiązanie dedykowane wyceniamy indywidualnie; analiza i wycena są bezpłatne.
+
+[Pełny cennik automatyzacji procesów](https://dialogai.pl/cennik/#automatyzacja)
+
+Wdrożenie
+
+### Jak przebiega wdrożenie automatyzacji i ile trwa?
+
+Wdrożenie automatyzacji procesów trwa od 2 tygodni. W DialogAI każdy projekt prowadzimy w sześciu etapach – od bezpłatnej konsultacji po stałe wsparcie.
+
+#### Od czego zależy termin?
+
+O terminie wdrożenia decydują głównie:
+
+- liczba systemów do połączenia i to, czy udostępniają API,
+- liczba wyjątków w procesie,
+- jakość i różnorodność dokumentów.
+
+Gotowe rozwiązanie do dokumentów (DocuAI) ma własny termin wdrożenia: 1–2 tygodnie. Harmonogram projektu powstaje na etapie analizy. Zanim rozwiązanie zacznie pracować na co dzień, budujemy prototyp (Proof of Concept) i testujemy go na danych.
+
+#### Co przygotować przed konsultacją?
+
+- Opis procesu krok po kroku: kto, co i w jakim systemie robi
+- Przykłady dokumentów, także nietypowych (z zakrytymi danymi osobowymi)
+- Liczby: ile dokumentów lub spraw miesięcznie i ile czasu zajmują
+- Lista systemów, z których korzysta proces
+- Najczęstsze wyjątki i błędy
+
+1.
+
+#### Konsultacja
+
+Bezpłatne spotkanie, analiza potrzeb i możliwości.
+
+2.
+
+#### Analiza
+
+Specyfikacja, projekt UX/UI, harmonogram.
+
+3.
+
+#### Prototyp
+
+Proof of Concept z testami na danych.
+
+4.
+
+#### Wdrożenie
+
+Iteracyjne wdrożenie z testami i szkoleniem.
+
+5.
+
+#### Testy
+
+Testy akceptacyjne i dokumentacja.
+
+6.
+
+#### Wsparcie
+
+Ciągłe wsparcie, monitoring i rozwój.
+
+### Kiedy automatyzacja procesów z AI się nie opłaca?
+
+Automatyzacja ma stałe koszty – jednorazową opłatę wdrożeniową i miesięczny abonament – więc nie każdy proces warto automatyzować. Lepiej ją odłożyć albo wybrać inne rozwiązanie w pięciu sytuacjach:
+
+- **Mała skala.** Przy kilkudziesięciu dokumentach miesięcznie zaoszczędzony czas zwykle nie pokryje kosztów. Rozwiązanie DialogAI do dokumentów (DocuAI) jest przeznaczone m.in. dla firm, które przetwarzają ponad 200 faktur miesięcznie.
+- **Nieustalony proces.** Jeśli każdy wykonuje go inaczej albo zasady często się zmieniają, najpierw trzeba go uporządkować i spisać.
+- **Dane na papierze lub zamknięte systemy.** Dokumenty papierowe trzeba najpierw skanować. Gdy system nie ma API, pozostaje zwykle robot RPA, a takie połączenie bywa wrażliwe na zmiany interfejsu programu.
+- **Decyzje wymagające odpowiedzialności człowieka.** W negocjacjach, sporach czy sprawach kadrowych AI może przygotować materiał, ale rozstrzygać powinien człowiek. RODO (art. 22) ogranicza decyzje oparte wyłącznie na zautomatyzowanym przetwarzaniu, jeśli wywołują wobec osoby skutki prawne lub w podobny sposób istotnie na nią wpływają.
+- **Oczekiwanie bezbłędności bez kontroli.** OCR i modele AI nie są nieomylne, więc proces musi przewidywać sprawdzanie wątpliwych przypadków przez człowieka.
+
+Jeśli najwięcej czasu zabierają powtarzalne pytania klientów lub pracowników, a nie dokumenty, lepiej sprawdzi się [chatbot AI](https://dialogai.pl/chatboty-ai/) albo [voicebot AI](https://dialogai.pl/voiceboty-ai/). A jeśli zespół ma dopiero nauczyć się wybierać procesy do automatyzacji, zacznij od [szkolenia AI dla firm](https://dialogai.pl/szkolenia-ai/) – w ofercie jest dwudniowy program „Automatyzacja procesów z AI”.
+
+Prosty test opłacalności
+
+Policz, ile godzin miesięcznie zajmuje proces i ile kosztuje godzina pracy – to górna granica oszczędności, bo wątpliwe przypadki nadal sprawdza człowiek. Porównaj tę kwotę z miesięcznym abonamentem i opłatą wdrożeniową rozłożoną na okres, w którym inwestycja ma się zwrócić. Uwzględnij też koszt błędów i opóźnień w obecnym procesie.
+
+#### Nie masz pewności, czy Twój proces się nadaje?
+
+Opisz go w kilku zdaniach. Pierwsza konsultacja jest bezpłatna – analizujemy na niej potrzeby i możliwości.
+
+[Umów bezpłatną konsultację]
+
+## Najczęstsze pytania o automatyzację procesów z AI
+
+### Ile kosztuje automatyzacja procesów z AI?
+
+Automatyzacja procesów z AI kosztuje od 2 500 PLN miesięcznie, a wdrożenie – od 20 000 PLN; to ceny gotowego rozwiązania do przetwarzania dokumentów (DocuAI). Automatyzacja przepływów pracy (WorkflowAI) to 4 000 PLN miesięcznie i od 30 000 PLN za wdrożenie. Rozwiązania dedykowane wyceniamy indywidualnie, a analiza i wycena są bezpłatne. Zakres pakietów pokazuje [cennik automatyzacji procesów](https://dialogai.pl/cennik/#automatyzacja).
+
+### Ile trwa wdrożenie automatyzacji procesów?
+
+Wdrożenie automatyzacji procesów trwa od 2 tygodni. Gotowe rozwiązanie do przetwarzania dokumentów (DocuAI) ma własny termin wdrożenia: 1–2 tygodnie. Termin zależy głównie od liczby systemów do połączenia i liczby wyjątków w procesie, a harmonogram powstaje na etapie analizy, po bezpłatnej konsultacji.
+
+### Czym różni się RPA od automatyzacji z AI?
+
+RPA wykonuje powtarzalne czynności według stałych reguł, a AI radzi sobie z treścią, której nie da się opisać regułami. Robot RPA przepisze dane z jednego systemu do drugiego, ale sam nie odczyta zeskanowanej faktury – do tego potrzebne są OCR i modele AI. W praktyce łączy się obie techniki: AI odczytuje dokument, a robot lub integracja przez API zapisuje dane w systemie.
+
+### Z jakimi systemami można połączyć automatyzację?
+
+Automatyzację łączymy m.in. z systemami ERP (SAP, Comarch ERP Optima, enova365, Symfonia), programami księgowymi (wFirma, inFakt, Fakturownia), pocztą (Gmail, Outlook, Exchange) i dyskami w chmurze (Google Drive, OneDrive, SharePoint). Z innymi systemami łączymy się przez API (REST, SOAP), jeśli je udostępniają, albo za pomocą robotów RPA (UiPath, Power Automate), które obsługują program przez jego interfejs. Zakres integracji ustalamy na etapie analizy.
+
+### Czy system odczyta każdy dokument bezbłędnie?
+
+Nie – żaden system OCR nie odczytuje wszystkich dokumentów bezbłędnie. Wynik zależy m.in. od jakości skanu lub zdjęcia i od układu dokumentu. Dlatego rozwiązanie do dokumentów (DocuAI) sprawdza poprawność numerów NIP, weryfikuje kwoty i wykrywa duplikaty, a przed wdrożeniem testujemy prototyp na danych. Wątpliwe dokumenty powinien obejrzeć człowiek.
+
+### Co z RODO przy automatycznym przetwarzaniu dokumentów?
+
+Jeśli dokumenty zawierają dane osobowe, a dostawca przetwarza je w Twoim imieniu, RODO wymaga umowy powierzenia przetwarzania danych (art. 28). Dotyczy to na przykład umów, dokumentów kadrowych i faktur z danymi osób fizycznych. Zasady przetwarzania danych osobowych przez DialogAI opisuje [informacja RODO](https://dialogai.pl/rodo/). To informacje ogólne, a nie porada prawna.
+
+### Od czego zacząć automatyzację procesów w firmie?
+
+Zacznij od jednego procesu, który jest częsty, powtarzalny i ma jasne zasady – na przykład od wprowadzania faktur zakupowych. Współpracę z DialogAI otwiera bezpłatna konsultacja, na której analizujemy potrzeby i możliwości. Napisz przez [formularz kontaktowy] albo na adres [kontakt@dialogai.pl](mailto:kontakt@dialogai.pl).
 
 ---
 
@@ -1077,9 +1380,222 @@ Tak – gdy sprawdza status zamówienia albo przyjmuje reklamację, przetwarza d
 URL: https://dialogai.pl/chatboty-ai/kwalifikacja-leadow/
 Aktualizacja: 2026-12-24
 
-LeadBot rozmawia z odwiedzającymi stronę, kwalifikuje i ocenia leady, umawia spotkania i zapisuje kontakty w CRM. Cena od 12 000 PLN.
+Chatbot AI do kwalifikacji leadów (LeadBot) to rozwiązanie DialogAI, które rozmawia z odwiedzającymi stronę WWW, zadaje pytania kwalifikujące, ocenia gotowość zakupową i zapisuje kontakt w systemie CRM razem z kontekstem rozmowy. Jest przeznaczone dla firm B2B, agencji, firm SaaS i usługowych, dla których strona internetowa to kluczowy kanał sprzedaży. Cena: od 12 000 PLN, wdrożenie: 1 tydzień.
 
-[W PRZYGOTOWANIU]
+- od 12 000 PLN
+- wdrożenie: 1 tydzień
+- integracja z CRM
+- scoring leadów
+
+### Co robi chatbot AI do kwalifikacji leadów?
+
+Chatbot do kwalifikacji leadów, czyli kontaktów do potencjalnych klientów, rozmawia z osobami odwiedzającymi stronę internetową firmy: pyta o potrzeby, zbiera dane kontaktowe i ocenia gotowość do zakupu. W ofercie DialogAI tę rolę pełni **LeadBot** – chatbot AI zaprojektowany wyłącznie do pozyskiwania i kwalifikacji leadów ze strony WWW.
+
+[Chatboty AI wdrażane przez DialogAI](https://dialogai.pl/chatboty-ai/) opierają się na dużych modelach językowych (LLM), a nie na prostych drzewkach decyzyjnych, dlatego rozumieją intencje rozmówcy także przy literówkach, skrótach i potocznym języku.
+
+Typowa rozmowa z LeadBotem przebiega w czterech krokach:
+
+1.
+
+#### Rozpoczęcie rozmowy
+
+Odwiedzający otwiera okno czatu albo LeadBot sam proponuje rozmowę.
+
+2.
+
+#### Pytania kwalifikujące
+
+LeadBot zadaje pytania dopasowane do branży i do podstrony, na której toczy się rozmowa.
+
+3.
+
+#### Ocena gotowości zakupowej
+
+Na podstawie odpowiedzi i zachowania odwiedzającego LeadBot ocenia lead jako gorący, ciepły lub zimny (hot/warm/cold).
+
+4.
+
+#### Przekazanie do sprzedaży
+
+Kontakt trafia automatycznie do CRM z pełnym kontekstem rozmowy, a zainteresowany może od razu umówić spotkanie.
+
+Funkcje
+
+### Jakie funkcje ma chatbot sprzedażowy LeadBot?
+
+LeadBot to gotowe rozwiązanie DialogAI, które dopasowujemy do Twojej strony, branży i systemu CRM.
+
+-
+
+#### Kwalifikacja i scoring leadów
+
+Pytania dopasowane do branży i automatyczna ocena gotowości zakupowej na podstawie odpowiedzi oraz zachowania na stronie.
+
+-
+
+#### Integracja z CRM
+
+Automatyczne tworzenie kontaktów w systemie CRM (m.in. Salesforce, HubSpot, Pipedrive) z pełnym kontekstem rozmowy.
+
+-
+
+#### Scenariusze dla różnych podstron
+
+Inny scenariusz rozmowy na stronie cennika, inny na stronie usług, a jeszcze inny na blogu.
+
+-
+
+#### Proaktywne rozpoczynanie rozmowy
+
+LeadBot sam inicjuje rozmowę po określonym czasie od wejścia na stronę albo wtedy, gdy odwiedzający zamierza z niej wyjść.
+
+-
+
+#### Umawianie spotkań
+
+Dzięki integracji z Calendly lub Google Calendar zainteresowany wybiera termin spotkania bez opuszczania czatu.
+
+-
+
+#### Raporty i analityka
+
+Konwersje, źródła leadów, najczęstsze pytania i mapa cieplna zachowań.
+
+Przykład
+
+### Jak wygląda rozmowa z chatbotem kwalifikującym leady?
+
+Scenariusz poglądowy: fikcyjna firma sprzedaje oprogramowanie magazynowe, odwiedzający przegląda jej cennik, a rozmowę zaczyna chatbot.
+
+Przykładowa rozmowa (scenariusz poglądowy)
+
+Dzień dobry! Jestem asystentem AI tej firmy. Pomóc w wyborze wariantu z cennika?
+
+Tak. Szukamy systemu magazynowego dla hurtowni, na razie pracujemy w arkuszach.
+
+Rozumiem. Ile osób będzie korzystać z systemu i kiedy chcielibyście go uruchomić?
+
+Około 20 osób, jeszcze w tym kwartale.
+
+Dziękuję. Przy takiej skali warto porozmawiać z doradcą. Podaj służbowy adres e-mail, a pokażę wolne terminy rozmowy.
+
+(podaje służbowy adres e-mail)
+
+Wolne terminy to wtorek o 10:00 i środa o 14:00. Który termin wybierasz?
+
+Wtorek o 10:00.
+
+Zarezerwowane. Doradca zobaczy w CRM kontekst tej rozmowy, więc nie trzeba będzie niczego powtarzać.
+
+W takim scenariuszu LeadBot wykonuje w tle trzy czynności:
+
+- ocenia lead jako gorący (konkretna potrzeba, znana skala, bliski termin);
+- tworzy w CRM kontakt z pełnym kontekstem rozmowy;
+- rezerwuje termin spotkania przez integrację z kalendarzem.
+
+### Z jakimi systemami łączymy chatbota do leadów?
+
+LeadBota łączymy m.in. z systemami CRM, kalendarzami oraz narzędziami marketingowymi i analitycznymi. W CRM powstają kontakty z kontekstem rozmowy, a kalendarz służy do umawiania spotkań bez opuszczania czatu.
+
+Listę integracji potrzebnych w Twojej firmie ustalamy na etapie analizy, przed wdrożeniem. Korzystasz z innego systemu? [Napisz do nas] – sprawdzimy możliwość połączenia.
+
+Systemy CRM
+
+- Salesforce
+- HubSpot
+- Pipedrive
+- Zoho
+
+Kalendarze
+
+- Calendly
+- Google Calendar
+- Outlook
+
+Marketing
+
+- Mailchimp
+- ActiveCampaign
+- GetResponse
+
+Analityka
+
+- Google Analytics
+- Hotjar
+
+### Dla jakich firm jest chatbot do generowania leadów?
+
+LeadBot jest przeznaczony dla firm, w których strona WWW to kluczowy kanał pozyskiwania klientów. To przede wszystkim chatbot dla firm B2B, agencji, firm SaaS i firm usługowych.
+
+Orientacyjne sygnały, że warto rozważyć chatbota do leadów:
+
+- konwersja strony, czyli odsetek odwiedzających, którzy zostawiają kontakt, jest niższa niż 2%;
+- formularz kontaktowy przynosi mniej niż 10 leadów tygodniowo;
+- handlowcy poświęcają czas na zapytania, które nie pasują do oferty;
+- sprzedaż wymaga rozmowy, bo oferta zależy od potrzeb klienta.
+
+Cena i termin
+
+### Ile kosztuje LeadBot i ile trwa wdrożenie?
+
+LeadBot: od 12 000 PLN · wdrożenie 1 tydz.
+
+- **Rozwiązanie:**  LeadBot – chatbot AI do kwalifikacji leadów na stronie WWW, wdrażany przez DialogAI.
+- **Cena:**  od 12 000 PLN – cena początkowa. Wycenę dla Twojej firmy przygotowujemy po bezpłatnej konsultacji.
+- **Czas wdrożenia:**  1 tydzień. Harmonogram dla Twojej strony i integracji ustalamy na etapie analizy.
+- **Jak pracujemy:**  Konsultacja, analiza, prototyp, wdrożenie, testy i wsparcie.
+- **Co przygotować:**  Kryteria dobrego klienta oraz dostęp do CRM i kalendarza.
+- **Jak zacząć:**  Od bezpłatnej konsultacji – wypełnij [formularz kontaktowy] lub napisz na adres [kontakt@dialogai.pl](mailto:kontakt@dialogai.pl).
+
+Potrzebujesz czegoś więcej niż kwalifikacji leadów?
+
+Jeśli chatbot ma też obsługiwać klientów, na przykład w Messengerze lub WhatsAppie, zobacz pakiety DialogBot w [cenniku chatbotów AI](https://dialogai.pl/cennik/#chatboty).
+
+[Zapytaj o wycenę LeadBota]
+
+### Kiedy chatbot do leadów nie jest dobrym rozwiązaniem?
+
+Chatbot kwalifikujący leady nie rozwiąże każdego problemu ze sprzedażą. Zwykle nie warto od niego zaczynać, gdy:
+
+- **strona ma mały ruch** – chatbot rozmawia tylko z osobami, które już na nią trafiły;
+- **sprzedajesz proste produkty kupowane od ręki** – rozmowa kwalifikująca tylko wydłuża drogę do zakupu; sklepom bardziej przyda się [chatbot dla sklepu internetowego](https://dialogai.pl/chatboty-ai/sklep-internetowy/);
+- **nikt nie zajmie się kontaktami** – bez szybkiej odpowiedzi handlowca nawet dobrze opisane leady pozostaną niewykorzystane;
+- **nie masz kryteriów dobrego klienta** – bez nich ocena „gorący, ciepły, zimny” będzie przypadkowa;
+- **klienci kontaktują się głównie telefonicznie** – wtedy lepszym punktem wyjścia jest [voicebot AI](https://dialogai.pl/voiceboty-ai/).
+
+Warto wiedzieć
+
+Chatbot sprzedażowy nie zastępuje handlowca: porządkuje kontakty i przygotowuje rozmowę, którą prowadzi już człowiek. Jak każdy system oparty na modelu językowym może też odpowiedzieć nieprecyzyjnie, dlatego proces wdrożenia w DialogAI obejmuje testy akceptacyjne, a po uruchomieniu – monitoring.
+
+## Najczęściej zadawane pytania
+
+### Ile kosztuje chatbot do kwalifikacji leadów?
+
+LeadBot, chatbot DialogAI do kwalifikacji leadów ze strony WWW, kosztuje od 12 000 PLN. Czas wdrożenia to 1 tydzień. Podana kwota jest ceną początkową – wycenę i harmonogram dla Twojej strony przygotowujemy po bezpłatnej konsultacji. Pakiety chatbotów do szerszej obsługi klienta opisuje [cennik chatbotów AI](https://dialogai.pl/cennik/#chatboty).
+
+### Na czym polega scoring leadów w chatbocie?
+
+Scoring leadów to ocena, na ile dany kontakt jest gotowy do zakupu. LeadBot wystawia ją automatycznie na podstawie odpowiedzi i zachowania odwiedzającego na stronie – jako lead gorący, ciepły lub zimny (hot/warm/cold). Taka ocena podpowiada handlowcom, którymi kontaktami zająć się w pierwszej kolejności.
+
+### Czy LeadBot zapisuje leady bezpośrednio w CRM?
+
+Tak. LeadBot automatycznie tworzy kontakt w systemie CRM (m.in. Salesforce, HubSpot, Pipedrive) i dołącza do niego pełny kontekst rozmowy. Spotkania można umawiać przez integrację z Calendly lub Google Calendar, bez opuszczania czatu.
+
+### Czym chatbot do leadów różni się od formularza kontaktowego?
+
+Formularz czeka, aż odwiedzający sam go wypełni, i każdemu zadaje te same pytania. Chatbot do leadów może sam zaproponować rozmowę, dopytać o potrzeby i od razu ocenić gotowość zakupową. Formularza nie trzeba przy tym usuwać – oba kanały mogą działać na stronie równolegle.
+
+### Czy LeadBot działa także w Messengerze i WhatsAppie?
+
+LeadBot jest zaprojektowany do pozyskiwania leadów na stronie WWW. Obsługę kilku kanałów – strony WWW, Messengera, WhatsAppa i Instagrama – obejmuje pakiet DialogBot Professional, opisany w [cenniku chatbotów AI](https://dialogai.pl/cennik/#chatboty).
+
+### Kto odpowiada za dane osobowe zebrane przez chatbota?
+
+Administratorem danych osób, które rozmawiają z chatbotem na Twojej stronie, jest co do zasady Twoja firma. Zgodnie z naszą [informacją RODO](https://dialogai.pl/rodo/) DialogAI przetwarza dane z rozmów w imieniu klienta – jako podmiot przetwarzający, na podstawie umowy powierzenia przetwarzania danych. Marketing bezpośredni kierowany do tych osób e-mailem lub telefonicznie wymaga ich zgody (Prawo komunikacji elektronicznej).
+
+### Czy chatbot musi informować, że jest sztuczną inteligencją?
+
+Co do zasady tak. Unijny akt w sprawie sztucznej inteligencji (AI Act, art. 50) wymaga, aby osoba rozmawiająca z chatbotem została poinformowana, że ma do czynienia z systemem AI. Dlatego chatbot powinien przedstawić się jako asystent AI już na początku rozmowy.
 
 ---
 
@@ -1088,9 +1604,183 @@ LeadBot rozmawia z odwiedzającymi stronę, kwalifikuje i ocenia leady, umawia s
 URL: https://dialogai.pl/chatboty-ai/helpdesk-it-hr/
 Aktualizacja: 2026-12-24
 
-HelpDesk AI odpowiada na pytania pracowników, zakłada zgłoszenia IT i HR oraz wspiera onboarding nowych osób. Cena od 18 000 PLN.
+HelpDesk AI od DialogAI to wewnętrzny asystent AI dla działów IT i HR: odpowiada pracownikom na powtarzalne pytania, zakłada zgłoszenia i prowadzi nowe osoby przez onboarding. Jest przeznaczony dla firm zatrudniających co najmniej 50 pracowników. Kosztuje od 18 000 PLN, a wdrożenie trwa 1–2 tygodnie.
 
-[W PRZYGOTOWANIU]
+- od 18 000 PLN
+- wdrożenie 1–2 tyg.
+- dla firm od 50 pracowników
+- pierwsza konsultacja bezpłatna
+
+### Co robi asystent AI dla działów IT i HR?
+
+HelpDesk AI to gotowe rozwiązanie DialogAI: wewnętrzny [chatbot AI](https://dialogai.pl/chatboty-ai/), który odpowiada na pytania pracowników i automatyzuje obsługę zgłoszeń IT i HR. Pracownik pisze pytanie własnymi słowami – także potocznie, ze skrótami i literówkami – i od razu dostaje odpowiedź. Jeśli sprawą musi zająć się człowiek, asystent zakłada zgłoszenie i przekazuje je odpowiedniej osobie w dziale IT lub HR.
+
+HelpDesk AI korzysta z wiedzy Twojej firmy (RAG, Retrieval-Augmented Generation): wyszukuje fragmenty wewnętrznych dokumentów, procedur i regulaminów pasujące do pytania, a model językowy formułuje na ich podstawie odpowiedź. Gdy procedura się zmieni, wystarczy zaktualizować dokument w bazie wiedzy – modelu nie trzeba trenować od nowa.
+
+Przykładowa rozmowa (scenariusz poglądowy)
+
+Nie działa mi VPN. Co mam zrobić?
+
+Według instrukcji działu IT najpierw zaktualizuj aplikację VPN i zaloguj się ponownie. Pomogło?
+
+Nie, nadal widzę błąd.
+
+Zakładam zgłoszenie dla zespołu IT i dołączam opis problemu. Status zgłoszenia sprawdzisz tutaj, na czacie.
+
+Dzięki. Chcę jeszcze zgłosić pracę zdalną na piątek.
+
+Przekażę zgłoszenie do systemu HR. Potwierdzasz: praca zdalna, najbliższy piątek?
+
+Funkcje
+
+### Co potrafi HelpDesk AI?
+
+Funkcje wewnętrznego asystenta AI dla działów IT i HR.
+
+-
+
+#### Odpowiedzi z wiedzy firmy
+
+Odpowiada na pytania o urlopy, benefity, regulaminy, procedury IT, hasła i dostępy – na podstawie wewnętrznych dokumentów firmy.
+
+-
+
+#### Obsługa zgłoszeń IT i HR
+
+Zakłada zgłoszenia na czacie, przypisuje je i pozwala śledzić ich status. Zgłoszeniom IT nadaje kategorię i priorytet oraz kieruje je do właściwego zespołu.
+
+-
+
+#### Onboarding nowych pracowników
+
+Prowadzi nową osobę krok po kroku przez dokumenty, szkolenia i dostępy oraz przedstawia zespół.
+
+-
+
+#### Samodzielny reset hasła
+
+Pracownik resetuje hasło samodzielnie, po weryfikacji tożsamości.
+
+-
+
+#### Zgłaszanie nieobecności
+
+Urlop, zwolnienie lekarskie lub pracę zdalną pracownik zgłasza na czacie, a zgłoszenie trafia bezpośrednio do systemu HR.
+
+-
+
+#### Przekazanie do człowieka
+
+Gdy asystent nie jest w stanie pomóc, automatycznie przekazuje sprawę odpowiedniej osobie.
+
+### Z jakimi systemami łączymy HelpDesk AI?
+
+HelpDesk AI łączymy m.in. z systemami zgłoszeń, systemami HR, komunikatorami oraz usługami logowania i katalogami użytkowników. Które integracje obejmie wdrożenie, ustalamy na etapie analizy.
+
+Reset hasła wymaga połączenia z katalogiem użytkowników lub usługą logowania, a zgłaszanie nieobecności – z systemem HR. Jeśli dany system nie udostępnia interfejsu (API), funkcja może nie być dostępna.
+
+Twojego systemu nie ma na liście? Możliwość połączenia sprawdzimy podczas bezpłatnej konsultacji.
+
+Systemy zgłoszeń
+
+- Jira Service Management
+- Freshdesk
+- Zendesk
+- ServiceNow
+
+Systemy HR
+
+- TETA
+- BambooHR
+- Workday
+- enova365
+
+Komunikatory
+
+- Slack
+- Microsoft Teams
+- Google Chat
+
+Logowanie (SSO) i katalogi użytkowników
+
+- Active Directory
+- Microsoft Entra ID (dawniej Azure AD)
+- Okta
+
+### Którym firmom przyda się asystent AI dla pracowników?
+
+HelpDesk AI jest przeznaczony dla firm zatrudniających co najmniej 50 pracowników, dla dużych organizacji i dla firm z rozproszonymi zespołami. Wdrożenie warto rozważyć zwłaszcza wtedy, gdy:
+
+- dział IT lub HR poświęca ponad 40% czasu na powtarzalne pytania,
+- onboarding nowego pracownika trwa dłużej niż 3 dni,
+- zespół pracuje w kilku lokalizacjach lub zdalnie.
+
+Jak to sprawdzić u siebie?
+
+Przez dwa tygodnie zapisuj pytania trafiające do działów IT i HR, a potem policz te, które się powtarzają. Ta lista przyda się też przy wdrożeniu – jako pierwszy zestaw tematów dla asystenta.
+
+### Ile kosztuje HelpDesk AI i ile trwa wdrożenie?
+
+HelpDesk AI: od 18 000 PLN · wdrożenie 1–2 tyg.
+
+- **Wycena:**  Podana kwota to cena minimalna. Dokładną cenę i termin ustalamy po bezpłatnej konsultacji i uzgodnieniu zakresu prac.
+- **Etapy projektu:**  Konsultacja, analiza (specyfikacja i harmonogram), prototyp, wdrożenie z testami i szkoleniem, testy akceptacyjne, wsparcie.
+- **Co przygotować:**  Aktualne regulaminy i procedury, listę najczęstszych pytań oraz dostęp do systemów, z którymi asystent ma być połączony.
+- **Umowa:**  Zakres prac i szczegółowe warunki płatności określa indywidualna umowa.
+- **Pakiety DialogBot:**  Chatboty z miesięcznym abonamentem i jednorazową opłatą za wdrożenie porównasz w [cenniku chatbotów AI](https://dialogai.pl/cennik/#chatboty).
+
+[Umów bezpłatną konsultację]
+
+### Co z danymi pracowników i informacją, że odpowiada AI?
+
+Wewnętrzny asystent IT i HR ma styczność z danymi osobowymi pracowników, dlatego zasady przetwarzania danych warto ustalić przed wdrożeniem.
+
+- **Umowa powierzenia.** Zgodnie z naszą [informacją RODO](https://dialogai.pl/rodo/) DialogAI przetwarza dane w usługach chatbotów w imieniu klienta – jako podmiot przetwarzający, na podstawie umowy powierzenia przetwarzania danych.
+- **Przechowywanie i trenowanie modeli.** Według tej samej informacji dane są przechowywane na serwerach w UE/EOG i nie są wykorzystywane do trenowania modeli AI bez wyraźnej zgody klienta.
+- **Zakres dostępu.** Asystent powinien mieć dostęp tylko do tego, czego potrzebuje do odpowiedzi – zwykle do regulaminów i procedur przeznaczonych dla wszystkich pracowników, a nie do akt osobowych.
+- **Informacja o AI.** Pracownik powinien wiedzieć, że rozmawia z systemem AI, a nie z człowiekiem. Taki obowiązek informacyjny przewiduje art. 50 unijnego aktu w sprawie sztucznej inteligencji (AI Act).
+
+### Kiedy wewnętrzny chatbot IT i HR nie jest dobrym rozwiązaniem?
+
+Wdrożenie wewnętrznego asystenta AI lepiej odłożyć albo zastąpić innym rozwiązaniem w pięciu sytuacjach:
+
+- **Mały zespół.** Gdy pytań do IT i HR jest kilka w tygodniu, wystarczy jeden aktualny dokument z odpowiedziami.
+- **Brak spisanych procedur.** Asystent odpowiada na podstawie dokumentów. Jeśli wiedza jest tylko w głowach pracowników albo regulaminy są nieaktualne, najpierw trzeba ją spisać i wyznaczyć osobę, która zadba o aktualność dokumentów.
+- **Sprawy wymagające człowieka.** Konflikty, skargi i sprawy dyscyplinarne wymagają rozmowy z człowiekiem – asystent może co najwyżej wskazać właściwą osobę.
+- **Oczekiwanie nieomylności.** Modele językowe potrafią się mylić. W sprawach płacowych i prawnych odpowiedź asystenta powinien potwierdzić specjalista.
+- **Czas pochłania ręczna praca, a nie pytania.** Jeśli zespół głównie przepisuje dane między systemami, lepsza będzie [automatyzacja procesów](https://dialogai.pl/automatyzacja-procesow-ai/).
+
+Jeśli zespół HR dopiero poznaje sztuczną inteligencję, dobrym początkiem może być [szkolenie „AI dla działów HR”](https://dialogai.pl/szkolenia-ai/).
+
+## Najczęstsze pytania o HelpDesk AI
+
+### Ile kosztuje HelpDesk AI?
+
+HelpDesk AI kosztuje od 18 000 PLN. To cena minimalna – dokładną kwotę ustalamy po bezpłatnej konsultacji i uzgodnieniu zakresu prac. Chatboty DialogBot z miesięcznym abonamentem znajdziesz w [cenniku chatbotów AI](https://dialogai.pl/cennik/#chatboty).
+
+### Ile trwa wdrożenie asystenta AI dla działów IT i HR?
+
+Wdrożenie HelpDesk AI trwa 1–2 tygodnie. Dokładny termin zależy od zakresu projektu i liczby integracji – ustalamy go w harmonogramie po bezpłatnej konsultacji. Warto wcześniej zebrać aktualne regulaminy i procedury, bo to z nich asystent czerpie odpowiedzi.
+
+### Skąd asystent AI zna odpowiedzi na pytania pracowników?
+
+Z dokumentów Twojej firmy: regulaminów, procedur i innych wewnętrznych materiałów. HelpDesk AI korzysta z metody RAG (Retrieval-Augmented Generation) – przed odpowiedzią wyszukuje fragmenty dokumentów pasujące do pytania, a model językowy formułuje na ich podstawie odpowiedź. Aby zmienić odpowiedź asystenta, wystarczy zaktualizować dokument w bazie wiedzy.
+
+### Czy chatbot HR zastąpi dział kadr albo helpdesk IT?
+
+Nie. HelpDesk AI odpowiada na powtarzalne pytania, zakłada zgłoszenia i przyjmuje informacje o nieobecnościach, a gdy nie jest w stanie pomóc, automatycznie przekazuje sprawę odpowiedniej osobie. Sprawy nietypowe i wymagające decyzji nadal prowadzą ludzie.
+
+### Co dzieje się z danymi pracowników?
+
+Zgodnie z naszą [informacją RODO](https://dialogai.pl/rodo/) DialogAI przetwarza dane w usługach chatbotów w imieniu klienta – jako podmiot przetwarzający, na podstawie umowy powierzenia przetwarzania danych. Według tej samej informacji dane są przechowywane na serwerach w UE/EOG i nie są wykorzystywane do trenowania modeli AI bez wyraźnej zgody klienta. Zakres dokumentów i systemów, do których asystent ma dostęp, ustalamy w specyfikacji przed wdrożeniem.
+
+### Z jakimi systemami można połączyć HelpDesk AI?
+
+HelpDesk AI łączymy m.in. z systemami zgłoszeń (Jira Service Management, Freshdesk, Zendesk, ServiceNow), systemami HR (TETA, BambooHR, Workday, enova365) i komunikatorami (Slack, Microsoft Teams, Google Chat). Lista obejmuje też usługi logowania i katalogi użytkowników: Active Directory, Microsoft Entra ID (dawniej Azure AD) i Okta. Możliwość połączenia z innym systemem sprawdzamy podczas bezpłatnej konsultacji.
+
+### W jakich językach odpowiada asystent AI dla pracowników?
+
+Chatboty DialogAI obsługują wiele języków: polski, angielski, ukraiński i inne. Języki, w których ma odpowiadać HelpDesk AI, ustalamy w specyfikacji wdrożenia.
 
 ---
 

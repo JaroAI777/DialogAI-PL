@@ -20,14 +20,242 @@
     "service_type": "Automatyzacja procesów biznesowych z AI",
     "offers_category": "automation"
   },
-  "lead": "",
+  "lead": "Automatyzacja procesów biznesowych z AI łączy klasyczną automatyzację (RPA) ze sztuczną inteligencją: oprogramowanie odczytuje dokumenty, klasyfikuje je i przekazuje dane do systemu ERP albo prowadzi sprawę przez kolejne etapy zatwierdzania. DialogAI projektuje i wdraża takie rozwiązania dla firm, w których dużo czasu zajmuje ręczne wprowadzanie danych – m.in. dla biur rachunkowych i działów księgowości. Abonament kosztuje od 2 500 PLN miesięcznie, a wdrożenie – od 20 000 PLN i trwa od 2 tygodni.",
+  "facts": [
+    "abonament od 2 500 PLN miesięcznie",
+    "opłata wdrożeniowa od 20 000 PLN",
+    "wdrożenie od 2 tygodni",
+    "bezpłatna konsultacja"
+  ],
+  "faq_title": "Najczęstsze pytania o automatyzację procesów z AI",
+  "faq": [
+    {
+      "q": "Ile kosztuje automatyzacja procesów z AI?",
+      "a": "<p>Automatyzacja procesów z AI kosztuje od {{price:plan.docuai.monthly}} miesięcznie, a wdrożenie – {{price:plan.docuai.setup}}; to ceny gotowego rozwiązania do przetwarzania dokumentów (DocuAI). Automatyzacja przepływów pracy (WorkflowAI) to {{price:plan.workflowai.monthly}} miesięcznie i {{price:plan.workflowai.setup}} za wdrożenie. Rozwiązania dedykowane wyceniamy indywidualnie, a analiza i wycena są bezpłatne. Zakres pakietów pokazuje <a href=\"{{url:pricing#automatyzacja}}\">cennik automatyzacji procesów</a>.</p>"
+    },
+    {
+      "q": "Ile trwa wdrożenie automatyzacji procesów?",
+      "a": "<p>Wdrożenie automatyzacji procesów trwa od 2 tygodni. Gotowe rozwiązanie do przetwarzania dokumentów (DocuAI) ma własny termin wdrożenia: 1–2 tygodnie. Termin zależy głównie od liczby systemów do połączenia i liczby wyjątków w procesie, a harmonogram powstaje na etapie analizy, po bezpłatnej konsultacji.</p>"
+    },
+    {
+      "q": "Czym różni się RPA od automatyzacji z AI?",
+      "a": "<p>RPA wykonuje powtarzalne czynności według stałych reguł, a AI radzi sobie z treścią, której nie da się opisać regułami. Robot RPA przepisze dane z jednego systemu do drugiego, ale sam nie odczyta zeskanowanej faktury – do tego potrzebne są OCR i modele AI. W praktyce łączy się obie techniki: AI odczytuje dokument, a robot lub integracja przez API zapisuje dane w systemie.</p>"
+    },
+    {
+      "q": "Z jakimi systemami można połączyć automatyzację?",
+      "a": "<p>Automatyzację łączymy m.in. z systemami ERP (SAP, Comarch ERP Optima, enova365, Symfonia), programami księgowymi (wFirma, inFakt, Fakturownia), pocztą (Gmail, Outlook, Exchange) i dyskami w chmurze (Google Drive, OneDrive, SharePoint). Z innymi systemami łączymy się przez API (REST, SOAP), jeśli je udostępniają, albo za pomocą robotów RPA (UiPath, Power Automate), które obsługują program przez jego interfejs. Zakres integracji ustalamy na etapie analizy.</p>"
+    },
+    {
+      "q": "Czy system odczyta każdy dokument bezbłędnie?",
+      "a": "<p>Nie – żaden system OCR nie odczytuje wszystkich dokumentów bezbłędnie. Wynik zależy m.in. od jakości skanu lub zdjęcia i od układu dokumentu. Dlatego rozwiązanie do dokumentów (DocuAI) sprawdza poprawność numerów NIP, weryfikuje kwoty i wykrywa duplikaty, a przed wdrożeniem testujemy prototyp na danych. Wątpliwe dokumenty powinien obejrzeć człowiek.</p>"
+    },
+    {
+      "q": "Co z RODO przy automatycznym przetwarzaniu dokumentów?",
+      "a": "<p>Jeśli dokumenty zawierają dane osobowe, a dostawca przetwarza je w Twoim imieniu, RODO wymaga umowy powierzenia przetwarzania danych (art. 28). Dotyczy to na przykład umów, dokumentów kadrowych i faktur z danymi osób fizycznych. Zasady przetwarzania danych osobowych przez DialogAI opisuje <a href=\"{{url:gdpr}}\">informacja RODO</a>. To informacje ogólne, a nie porada prawna.</p>"
+    },
+    {
+      "q": "Od czego zacząć automatyzację procesów w firmie?",
+      "a": "<p>Zacznij od jednego procesu, który jest częsty, powtarzalny i ma jasne zasady – na przykład od wprowadzania faktur zakupowych. Współpracę z DialogAI otwiera bezpłatna konsultacja, na której analizujemy potrzeby i możliwości. Napisz przez <a href=\"#kontakt\">formularz kontaktowy</a> albo na adres <a href=\"mailto:{{site:email}}\">{{site:email}}</a>.</p>"
+    }
+  ],
   "updated": "2026-12-24"
 }
 -->
-<section class="section">
+<section class="section" id="czym-jest" aria-labelledby="czym-jest-h">
   <div class="container container--narrow">
     <div class="prose">
-      <p>[W PRZYGOTOWANIU]</p>
+      <h2 id="czym-jest-h">Czym jest automatyzacja procesów z AI?</h2>
+      <p>Automatyzacja procesów z AI polega na tym, że powtarzalne czynności biurowe wykonuje oprogramowanie – również te, które wymagają przeczytania i zrozumienia faktury, umowy, formularza czy e-maila. Składają się na nią dwie techniki:</p>
+      <ul>
+        <li><strong>RPA</strong> (Robotic Process Automation, czyli zrobotyzowana automatyzacja procesów) – programowe roboty wykonują w systemach firmy te same kroki co pracownik: logują się, kopiują dane, wypełniają pola. Działają według stałych reguł, więc potrzebują uporządkowanych danych.</li>
+        <li><strong>Sztuczna inteligencja</strong> – OCR (optyczne rozpoznawanie znaków) i modele AI odczytują tekst ze skanów i zdjęć, rozpoznają rodzaj dokumentu i wyodrębniają z niego dane. Radzą sobie z treścią, której nie da się ująć w sztywne reguły.</li>
+      </ul>
+      <p>W rozwiązaniach DialogAI obie techniki pracują razem: AI odczytuje i ocenia treść, a robot RPA lub integracja przez API zapisuje wynik w Twoich systemach. Dzięki temu da się zautomatyzować także etapy, które dotąd wymagały ludzkiej oceny – na przykład rozpoznanie, czym jest dokument i jakie dane zawiera.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Porównanie klasycznej automatyzacji RPA i automatyzacji z AI">
+        <table>
+          <caption>RPA a AI – czym się różnią?</caption>
+          <thead><tr><th scope="col">Cecha</th><th scope="col">Klasyczna automatyzacja (RPA)</th><th scope="col">Automatyzacja z AI</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Dane wejściowe</th><td>Uporządkowane: pola w systemie, arkusze, pliki o stałym układzie</td><td>Także nieuporządkowane: skany, zdjęcia, pliki PDF, treść e-maili</td></tr>
+            <tr><th scope="row">Sposób działania</th><td>Stałe reguły typu „jeśli…, to…”</td><td>Modele, które rozpoznają tekst i jego znaczenie</td></tr>
+            <tr><th scope="row">Nietypowy przypadek</th><td>Robot zatrzymuje się albo popełnia błąd</td><td>Model często sobie poradzi, ale może się pomylić – wątpliwy wynik powinien sprawdzić człowiek</td></tr>
+            <tr><th scope="row">Typowe zadanie</th><td>Przeniesienie danych z jednego systemu do drugiego</td><td>Odczytanie numeru NIP, kwot i dat z zeskanowanej faktury</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" id="procesy" aria-labelledby="procesy-h">
+  <div class="container">
+    <header class="section-header">
+      <p class="section-eyebrow">Zastosowania</p>
+      <h2 class="section-title" id="procesy-h">Które procesy warto automatyzować?</h2>
+      <p class="section-subtitle">Do automatyzacji nadają się przede wszystkim procesy częste, powtarzalne i oparte na dokumentach lub danych, które dziś ktoś przepisuje ręcznie.</p>
+    </header>
+    <div class="split">
+      <div class="prose">
+        <h3>Po czym poznać proces wart automatyzacji?</h3>
+        <ul class="checklist">
+          <li>Powtarza się często – np. setki dokumentów miesięcznie.</li>
+          <li>Ma jasne zasady, a wyjątki da się opisać.</li>
+          <li>Korzysta z danych w formie cyfrowej: plików PDF, skanów, e-maili lub zapisów w systemach.</li>
+          <li>Wymaga ręcznego przepisywania danych, np. z faktury do systemu ERP.</li>
+          <li>Pomyłki i opóźnienia są w nim kosztowne.</li>
+        </ul>
+        <p>Rozwiązanie DialogAI do przetwarzania dokumentów (DocuAI) jest przeznaczone m.in. dla biur rachunkowych, działów księgowości, kancelarii prawnych i firm logistycznych – zwłaszcza gdy firma przetwarza ponad 200 faktur miesięcznie, ręczne wprowadzanie dokumentów zajmuje więcej niż jeden etat albo błędy generują koszty.</p>
+      </div>
+      <div class="panel">
+        <h3>Przykłady procesów do automatyzacji</h3>
+        <ul class="checklist">
+          <li>Automatyzacja faktur zakupowych i sprzedażowych – odczyt danych i zapis w systemie ERP</li>
+          <li>Rejestracja umów i aneksów</li>
+          <li>Automatyzacja obiegu dokumentów i zatwierdzeń</li>
+          <li>Wprowadzanie nowych pracowników (onboarding): dokumenty, dostępy, szkolenia</li>
+          <li>Generowanie raportów i paneli z danymi</li>
+          <li>Obsługa korespondencji e-mail</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="rozwiazania" aria-labelledby="rozwiazania-h">
+  <div class="container">
+    <header class="section-header">
+      <p class="section-eyebrow">Rozwiązania</p>
+      <h2 class="section-title" id="rozwiazania-h">Jakie rozwiązania do automatyzacji oferuje DialogAI?</h2>
+      <p class="section-subtitle">Dwa gotowe rozwiązania, które dopasowujemy do systemów i procesów Twojej firmy, oraz projekty dedykowane.</p>
+    </header>
+    <ul class="feature-grid">
+      <li class="feature-card">
+        <div class="feature-icon">{{icon:document}}</div>
+        <h3>Przetwarzanie dokumentów (DocuAI)</h3>
+        <p>DocuAI automatycznie odczytuje i klasyfikuje faktury, umowy, formularze i korespondencję, a potem wyodrębnia z nich dane – także ze skanów, zdjęć i dokumentów o nietypowym układzie. Sprawdza poprawność numerów NIP i kwot, wykrywa duplikaty i przekazuje dane do systemu ERP.</p>
+        <p class="card-meta"><strong>{{price:plan.docuai.monthly}} miesięcznie · wdrożenie {{price:plan.docuai.setup}}</strong><br><a href="{{url:usecase-documents}}">Zobacz, jak działa automatyczne przetwarzanie dokumentów</a></p>
+      </li>
+      <li class="feature-card">
+        <div class="feature-icon">{{icon:refresh}}</div>
+        <h3>Automatyzacja przepływów pracy (WorkflowAI)</h3>
+        <p>WorkflowAI prowadzi sprawę przez kolejne etapy: kieruje dokumenty do właściwych osób, zbiera zatwierdzenia i wysyła powiadomienia. Korzysta z robotów RPA (UiPath lub Power Automate) i z API systemów (REST, SOAP). W pakiecie są panel ze wskaźnikami KPI i alertami oraz kwartalna analiza efektywności.</p>
+        <p class="card-meta"><strong>{{price:plan.workflowai.monthly}} miesięcznie · wdrożenie {{price:plan.workflowai.setup}}</strong></p>
+      </li>
+      <li class="feature-card">
+        <div class="feature-icon">{{icon:puzzle}}</div>
+        <h3>Rozwiązanie dedykowane</h3>
+        <p>Projekt dla procesów, które nie mieszczą się w gotowych rozwiązaniach. Zaczynamy od bezpłatnej analizy i wyceny. Zakres obejmuje pełną analizę procesów i integracje z Twoimi systemami. Warunki SLA (umowy o poziomie usług) są do uzgodnienia.</p>
+        <p class="card-meta"><strong>Wycena indywidualna</strong></p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--alt" id="integracje" aria-labelledby="integracje-h">
+  <div class="container">
+    <header class="section-header">
+      <p class="section-eyebrow">Integracje</p>
+      <h2 class="section-title" id="integracje-h">Z jakimi systemami łączymy automatyzację?</h2>
+      <p class="section-subtitle">DialogAI łączy automatyzację m.in. z systemami ERP, programami księgowymi i kadrowymi, pocztą e-mail oraz narzędziami do raportowania.</p>
+    </header>
+    <div class="split">
+      <div class="prose">
+        <h3>Trzy sposoby połączenia</h3>
+        <ul>
+          <li><strong>API</strong> (REST lub SOAP) – systemy wymieniają dane bezpośrednio. To zwykle najbardziej stabilny sposób.</li>
+          <li><strong>Robot RPA</strong> (UiPath lub Power Automate) – obsługuje program przez jego interfejs, tak jak pracownik. Przydaje się, gdy system nie ma API.</li>
+          <li><strong>Poczta i dyski w chmurze</strong> – dokumenty mogą trafiać do przetwarzania z załączników e-maili (Outlook, Gmail) i z dysków w chmurze.</li>
+        </ul>
+        <p>Nie widzisz swojego systemu na liście? Napisz do nas – podczas bezpłatnej konsultacji sprawdzamy, czy da się go połączyć przez API albo za pomocą robota RPA.</p>
+      </div>
+      <div class="panel">
+        <h3>Systemy i narzędzia, z którymi można połączyć automatyzację</h3>
+        <div class="chip-groups">
+          <div><p class="chip-group-title">Systemy ERP</p><ul class="chips"><li>SAP</li><li>Comarch ERP Optima</li><li>enova365</li><li>Symfonia</li></ul></div>
+          <div><p class="chip-group-title">Księgowość i fakturowanie</p><ul class="chips"><li>wFirma</li><li>inFakt</li><li>Fakturownia</li></ul></div>
+          <div><p class="chip-group-title">Poczta e-mail</p><ul class="chips"><li>Gmail</li><li>Outlook</li><li>Exchange</li></ul></div>
+          <div><p class="chip-group-title">Dyski w chmurze</p><ul class="chips"><li>Google Drive</li><li>OneDrive</li><li>SharePoint</li></ul></div>
+          <div><p class="chip-group-title">Systemy HR</p><ul class="chips"><li>TETA</li><li>Workday</li><li>BambooHR</li></ul></div>
+          <div><p class="chip-group-title">Raportowanie (BI)</p><ul class="chips"><li>Power BI</li><li>Tableau</li><li>Metabase</li></ul></div>
+          <div><p class="chip-group-title">RPA i API</p><ul class="chips"><li>UiPath</li><li>Power Automate</li><li>REST</li><li>SOAP</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="cennik" aria-labelledby="cennik-h">
+  <div class="container">
+    <header class="section-header">
+      <p class="section-eyebrow">Cennik</p>
+      <h2 class="section-title" id="cennik-h">Ile kosztuje automatyzacja procesów z AI?</h2>
+      <p class="section-subtitle">Cena gotowego rozwiązania DialogAI ma dwie części: jednorazową opłatę za wdrożenie i miesięczny abonament. Abonament zaczyna się od {{price:plan.docuai.monthly}} miesięcznie, a opłata za wdrożenie – {{price:plan.docuai.setup}}.</p>
+    </header>
+    {{pricing_cards:automation}}
+  </div>
+  <div class="container container--narrow">
+    <p class="pricing-note">Słowo „od” przy opłacie wdrożeniowej oznacza cenę minimalną – ostateczna kwota zależy od zakresu projektu. Rozwiązanie dedykowane wyceniamy indywidualnie; analiza i wycena są bezpłatne.</p>
+    <p class="section-more"><a class="btn btn-outline" href="{{url:pricing#automatyzacja}}">Pełny cennik automatyzacji procesów{{icon:arrow-right}}</a></p>
+  </div>
+</section>
+
+<section class="section section--alt section--light" id="wdrozenie" aria-labelledby="wdrozenie-h">
+  <div class="container">
+    <header class="section-header">
+      <p class="section-eyebrow">Wdrożenie</p>
+      <h2 class="section-title" id="wdrozenie-h">Jak przebiega wdrożenie automatyzacji i ile trwa?</h2>
+      <p class="section-subtitle">Wdrożenie automatyzacji procesów trwa od 2 tygodni. W DialogAI każdy projekt prowadzimy w sześciu etapach – od bezpłatnej konsultacji po stałe wsparcie.</p>
+    </header>
+    <div class="split">
+      <div class="prose">
+        <h3>Od czego zależy termin?</h3>
+        <p>O terminie wdrożenia decydują głównie:</p>
+        <ul>
+          <li>liczba systemów do połączenia i to, czy udostępniają API,</li>
+          <li>liczba wyjątków w procesie,</li>
+          <li>jakość i różnorodność dokumentów.</li>
+        </ul>
+        <p>Gotowe rozwiązanie do dokumentów (DocuAI) ma własny termin wdrożenia: 1–2 tygodnie. Harmonogram projektu powstaje na etapie analizy. Zanim rozwiązanie zacznie pracować na co dzień, budujemy prototyp (Proof of Concept) i testujemy go na danych.</p>
+      </div>
+      <div class="panel">
+        <h3>Co przygotować przed konsultacją?</h3>
+        <ul class="checklist">
+          <li>Opis procesu krok po kroku: kto, co i w jakim systemie robi</li>
+          <li>Przykłady dokumentów, także nietypowych (z zakrytymi danymi osobowymi)</li>
+          <li>Liczby: ile dokumentów lub spraw miesięcznie i ile czasu zajmują</li>
+          <li>Lista systemów, z których korzysta proces</li>
+          <li>Najczęstsze wyjątki i błędy</li>
+        </ul>
+      </div>
+    </div>
+    {{process_steps}}
+  </div>
+</section>
+
+<section class="section" id="kiedy-nie" aria-labelledby="kiedy-nie-h">
+  <div class="container container--narrow">
+    <div class="prose">
+      <h2 id="kiedy-nie-h">Kiedy automatyzacja procesów z AI się nie opłaca?</h2>
+      <p>Automatyzacja ma stałe koszty – jednorazową opłatę wdrożeniową i miesięczny abonament – więc nie każdy proces warto automatyzować. Lepiej ją odłożyć albo wybrać inne rozwiązanie w pięciu sytuacjach:</p>
+      <ul>
+        <li><strong>Mała skala.</strong> Przy kilkudziesięciu dokumentach miesięcznie zaoszczędzony czas zwykle nie pokryje kosztów. Rozwiązanie DialogAI do dokumentów (DocuAI) jest przeznaczone m.in. dla firm, które przetwarzają ponad 200 faktur miesięcznie.</li>
+        <li><strong>Nieustalony proces.</strong> Jeśli każdy wykonuje go inaczej albo zasady często się zmieniają, najpierw trzeba go uporządkować i spisać.</li>
+        <li><strong>Dane na papierze lub zamknięte systemy.</strong> Dokumenty papierowe trzeba najpierw skanować. Gdy system nie ma API, pozostaje zwykle robot RPA, a takie połączenie bywa wrażliwe na zmiany interfejsu programu.</li>
+        <li><strong>Decyzje wymagające odpowiedzialności człowieka.</strong> W negocjacjach, sporach czy sprawach kadrowych AI może przygotować materiał, ale rozstrzygać powinien człowiek. RODO (art. 22) ogranicza decyzje oparte wyłącznie na zautomatyzowanym przetwarzaniu, jeśli wywołują wobec osoby skutki prawne lub w podobny sposób istotnie na nią wpływają.</li>
+        <li><strong>Oczekiwanie bezbłędności bez kontroli.</strong> OCR i modele AI nie są nieomylne, więc proces musi przewidywać sprawdzanie wątpliwych przypadków przez człowieka.</li>
+      </ul>
+      <p>Jeśli najwięcej czasu zabierają powtarzalne pytania klientów lub pracowników, a nie dokumenty, lepiej sprawdzi się <a href="{{url:service-chatbots}}">chatbot AI</a> albo <a href="{{url:service-voicebots}}">voicebot AI</a>. A jeśli zespół ma dopiero nauczyć się wybierać procesy do automatyzacji, zacznij od <a href="{{url:service-training}}">szkolenia AI dla firm</a> – w ofercie jest dwudniowy program „Automatyzacja procesów z AI”.</p>
+      <div class="callout">
+        <p class="callout-title">Prosty test opłacalności</p>
+        <p>Policz, ile godzin miesięcznie zajmuje proces i ile kosztuje godzina pracy – to górna granica oszczędności, bo wątpliwe przypadki nadal sprawdza człowiek. Porównaj tę kwotę z miesięcznym abonamentem i opłatą wdrożeniową rozłożoną na okres, w którym inwestycja ma się zwrócić. Uwzględnij też koszt błędów i opóźnień w obecnym procesie.</p>
+      </div>
+    </div>
+    <div class="cta-band">
+      <div>
+        <h3>Nie masz pewności, czy Twój proces się nadaje?</h3>
+        <p>Opisz go w kilku zdaniach. Pierwsza konsultacja jest bezpłatna – analizujemy na niej potrzeby i możliwości.</p>
+      </div>
+      <a class="btn btn-secondary" href="#kontakt" data-service="automation" data-msg="Chcę sprawdzić, czy mój proces nadaje się do automatyzacji. Proszę o kontakt.">Umów bezpłatną konsultację</a>
     </div>
   </div>
 </section>

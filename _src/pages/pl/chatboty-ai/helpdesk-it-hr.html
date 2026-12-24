@@ -21,14 +21,172 @@
     "type": "Service",
     "service_type": "Asystent AI dla pracowników (helpdesk IT i HR)"
   },
-  "lead": "",
+  "lead": "HelpDesk AI od DialogAI to wewnętrzny asystent AI dla działów IT i HR: odpowiada pracownikom na powtarzalne pytania, zakłada zgłoszenia i prowadzi nowe osoby przez onboarding. Jest przeznaczony dla firm zatrudniających co najmniej 50 pracowników. Kosztuje od 18 000 PLN, a wdrożenie trwa 1–2 tygodnie.",
+  "facts": [
+    "od 18 000 PLN",
+    "wdrożenie 1–2 tyg.",
+    "dla firm od 50 pracowników",
+    "pierwsza konsultacja bezpłatna"
+  ],
+  "faq_title": "Najczęstsze pytania o HelpDesk AI",
+  "faq": [
+    {
+      "q": "Ile kosztuje HelpDesk AI?",
+      "a": "<p>HelpDesk AI kosztuje {{price:product.helpdesk-ai}}. To cena minimalna – dokładną kwotę ustalamy po bezpłatnej konsultacji i uzgodnieniu zakresu prac. Chatboty DialogBot z miesięcznym abonamentem znajdziesz w <a href=\"{{url:pricing#chatboty}}\">cenniku chatbotów AI</a>.</p>"
+    },
+    {
+      "q": "Ile trwa wdrożenie asystenta AI dla działów IT i HR?",
+      "a": "<p>Wdrożenie HelpDesk AI trwa 1–2 tygodnie. Dokładny termin zależy od zakresu projektu i liczby integracji – ustalamy go w harmonogramie po bezpłatnej konsultacji. Warto wcześniej zebrać aktualne regulaminy i procedury, bo to z nich asystent czerpie odpowiedzi.</p>"
+    },
+    {
+      "q": "Skąd asystent AI zna odpowiedzi na pytania pracowników?",
+      "a": "<p>Z dokumentów Twojej firmy: regulaminów, procedur i innych wewnętrznych materiałów. HelpDesk AI korzysta z metody RAG (Retrieval-Augmented Generation) – przed odpowiedzią wyszukuje fragmenty dokumentów pasujące do pytania, a model językowy formułuje na ich podstawie odpowiedź. Aby zmienić odpowiedź asystenta, wystarczy zaktualizować dokument w bazie wiedzy.</p>"
+    },
+    {
+      "q": "Czy chatbot HR zastąpi dział kadr albo helpdesk IT?",
+      "a": "<p>Nie. HelpDesk AI odpowiada na powtarzalne pytania, zakłada zgłoszenia i przyjmuje informacje o nieobecnościach, a gdy nie jest w stanie pomóc, automatycznie przekazuje sprawę odpowiedniej osobie. Sprawy nietypowe i wymagające decyzji nadal prowadzą ludzie.</p>"
+    },
+    {
+      "q": "Co dzieje się z danymi pracowników?",
+      "a": "<p>Zgodnie z naszą <a href=\"{{url:gdpr}}\">informacją RODO</a> DialogAI przetwarza dane w usługach chatbotów w imieniu klienta – jako podmiot przetwarzający, na podstawie umowy powierzenia przetwarzania danych. Według tej samej informacji dane są przechowywane na serwerach w UE/EOG i nie są wykorzystywane do trenowania modeli AI bez wyraźnej zgody klienta. Zakres dokumentów i systemów, do których asystent ma dostęp, ustalamy w specyfikacji przed wdrożeniem.</p>"
+    },
+    {
+      "q": "Z jakimi systemami można połączyć HelpDesk AI?",
+      "a": "<p>HelpDesk AI łączymy m.in. z systemami zgłoszeń (Jira Service Management, Freshdesk, Zendesk, ServiceNow), systemami HR (TETA, BambooHR, Workday, enova365) i komunikatorami (Slack, Microsoft Teams, Google Chat). Lista obejmuje też usługi logowania i katalogi użytkowników: Active Directory, Microsoft Entra ID (dawniej Azure AD) i Okta. Możliwość połączenia z innym systemem sprawdzamy podczas bezpłatnej konsultacji.</p>"
+    },
+    {
+      "q": "W jakich językach odpowiada asystent AI dla pracowników?",
+      "a": "<p>Chatboty DialogAI obsługują wiele języków: polski, angielski, ukraiński i inne. Języki, w których ma odpowiadać HelpDesk AI, ustalamy w specyfikacji wdrożenia.</p>"
+    }
+  ],
   "updated": "2026-12-24"
 }
 -->
-<section class="section">
+<section class="section" id="co-robi" aria-labelledby="co-robi-h">
+  <div class="container">
+    <div class="split split--center">
+      <div class="prose">
+        <h2 id="co-robi-h">Co robi asystent AI dla działów IT i&nbsp;HR?</h2>
+        <p>HelpDesk AI to gotowe rozwiązanie DialogAI: wewnętrzny <a href="{{url:service-chatbots}}">chatbot AI</a>, który odpowiada na pytania pracowników i automatyzuje obsługę zgłoszeń IT i HR. Pracownik pisze pytanie własnymi słowami – także potocznie, ze skrótami i literówkami – i od razu dostaje odpowiedź. Jeśli sprawą musi zająć się człowiek, asystent zakłada zgłoszenie i przekazuje je odpowiedniej osobie w dziale IT lub HR.</p>
+        <p>HelpDesk AI korzysta z wiedzy Twojej firmy (RAG, Retrieval-Augmented Generation): wyszukuje fragmenty wewnętrznych dokumentów, procedur i regulaminów pasujące do pytania, a model językowy formułuje na ich podstawie odpowiedź. Gdy procedura się zmieni, wystarczy zaktualizować dokument w bazie wiedzy – modelu nie trzeba trenować od nowa.</p>
+      </div>
+      <figure class="chat-demo">
+        <figcaption>Przykładowa rozmowa (scenariusz poglądowy)</figcaption>
+        <p class="msg msg--user"><span class="sr-only">Pracownik: </span>Nie działa mi VPN. Co mam zrobić?</p>
+        <p class="msg msg--bot"><span class="sr-only">Asystent AI: </span>Według instrukcji działu IT najpierw zaktualizuj aplikację VPN i zaloguj się ponownie. Pomogło?</p>
+        <p class="msg msg--user"><span class="sr-only">Pracownik: </span>Nie, nadal widzę błąd.</p>
+        <p class="msg msg--bot"><span class="sr-only">Asystent AI: </span>Zakładam zgłoszenie dla zespołu IT i dołączam opis problemu. Status zgłoszenia sprawdzisz tutaj, na czacie.</p>
+        <p class="msg msg--user"><span class="sr-only">Pracownik: </span>Dzięki. Chcę jeszcze zgłosić pracę zdalną na piątek.</p>
+        <p class="msg msg--bot"><span class="sr-only">Asystent AI: </span>Przekażę zgłoszenie do systemu HR. Potwierdzasz: praca zdalna, najbliższy piątek?</p>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" id="funkcje" aria-labelledby="funkcje-h">
+  <div class="container">
+    <header class="section-header">
+      <p class="section-eyebrow">Funkcje</p>
+      <h2 class="section-title" id="funkcje-h">Co potrafi HelpDesk&nbsp;AI?</h2>
+      <p class="section-subtitle">Funkcje wewnętrznego asystenta AI dla działów IT i HR.</p>
+    </header>
+    <ul class="feature-grid">
+      <li class="feature-card"><div class="feature-icon">{{icon:book}}</div><h3>Odpowiedzi z wiedzy firmy</h3><p>Odpowiada na pytania o urlopy, benefity, regulaminy, procedury IT, hasła i dostępy – na podstawie wewnętrznych dokumentów firmy.</p></li>
+      <li class="feature-card"><div class="feature-icon">{{icon:clipboard}}</div><h3>Obsługa zgłoszeń IT i HR</h3><p>Zakłada zgłoszenia na czacie, przypisuje je i pozwala śledzić ich status. Zgłoszeniom IT nadaje kategorię i priorytet oraz kieruje je do właściwego zespołu.</p></li>
+      <li class="feature-card"><div class="feature-icon">{{icon:users}}</div><h3>Onboarding nowych pracowników</h3><p>Prowadzi nową osobę krok po kroku przez dokumenty, szkolenia i dostępy oraz przedstawia zespół.</p></li>
+      <li class="feature-card"><div class="feature-icon">{{icon:shield}}</div><h3>Samodzielny reset hasła</h3><p>Pracownik resetuje hasło samodzielnie, po weryfikacji tożsamości.</p></li>
+      <li class="feature-card"><div class="feature-icon">{{icon:clock}}</div><h3>Zgłaszanie nieobecności</h3><p>Urlop, zwolnienie lekarskie lub pracę zdalną pracownik zgłasza na czacie, a zgłoszenie trafia bezpośrednio do systemu HR.</p></li>
+      <li class="feature-card"><div class="feature-icon">{{icon:lifebuoy}}</div><h3>Przekazanie do człowieka</h3><p>Gdy asystent nie jest w stanie pomóc, automatycznie przekazuje sprawę odpowiedniej osobie.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="integracje" aria-labelledby="integracje-h">
+  <div class="container">
+    <div class="split">
+      <div class="prose">
+        <h2 id="integracje-h">Z&nbsp;jakimi systemami łączymy HelpDesk&nbsp;AI?</h2>
+        <p>HelpDesk AI łączymy m.in. z systemami zgłoszeń, systemami HR, komunikatorami oraz usługami logowania i katalogami użytkowników. Które integracje obejmie wdrożenie, ustalamy na etapie analizy.</p>
+        <p>Reset hasła wymaga połączenia z katalogiem użytkowników lub usługą logowania, a zgłaszanie nieobecności – z systemem HR. Jeśli dany system nie udostępnia interfejsu (API), funkcja może nie być dostępna.</p>
+        <p>Twojego systemu nie ma na liście? Możliwość połączenia sprawdzimy podczas bezpłatnej konsultacji.</p>
+      </div>
+      <div class="panel">
+        <div class="chip-groups">
+          <div><p class="chip-group-title">Systemy zgłoszeń</p><ul class="chips"><li>Jira Service Management</li><li>Freshdesk</li><li>Zendesk</li><li>ServiceNow</li></ul></div>
+          <div><p class="chip-group-title">Systemy HR</p><ul class="chips"><li>TETA</li><li>BambooHR</li><li>Workday</li><li>enova365</li></ul></div>
+          <div><p class="chip-group-title">Komunikatory</p><ul class="chips"><li>Slack</li><li>Microsoft Teams</li><li>Google Chat</li></ul></div>
+          <div><p class="chip-group-title">Logowanie (SSO) i katalogi użytkowników</p><ul class="chips"><li>Active Directory</li><li>Microsoft Entra ID (dawniej Azure AD)</li><li>Okta</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" id="dla-kogo" aria-labelledby="dla-kogo-h">
   <div class="container container--narrow">
     <div class="prose">
-      <p>[W PRZYGOTOWANIU]</p>
+      <h2 id="dla-kogo-h">Którym firmom przyda się asystent&nbsp;AI dla pracowników?</h2>
+      <p>HelpDesk AI jest przeznaczony dla firm zatrudniających co najmniej 50&nbsp;pracowników, dla dużych organizacji i dla firm z rozproszonymi zespołami. Wdrożenie warto rozważyć zwłaszcza wtedy, gdy:</p>
+      <ul class="checklist">
+        <li>dział IT lub HR poświęca ponad 40% czasu na powtarzalne pytania,</li>
+        <li>onboarding nowego pracownika trwa dłużej niż 3&nbsp;dni,</li>
+        <li>zespół pracuje w kilku lokalizacjach lub zdalnie.</li>
+      </ul>
+      <div class="callout"><p class="callout-title">Jak to sprawdzić u siebie?</p><p>Przez dwa tygodnie zapisuj pytania trafiające do działów IT i HR, a potem policz te, które się powtarzają. Ta lista przyda się też przy wdrożeniu – jako pierwszy zestaw tematów dla asystenta.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="cena" aria-labelledby="cena-h">
+  <div class="container container--narrow">
+    <div class="prose">
+      <h2 id="cena-h">Ile kosztuje HelpDesk&nbsp;AI i&nbsp;ile trwa wdrożenie?</h2>
+      <div class="callout callout--promo"><p>HelpDesk AI: {{price:product.helpdesk-ai}} · wdrożenie 1–2&nbsp;tyg.</p></div>
+    </div>
+    <dl class="data-list fact-box">
+      <dt>Wycena</dt>
+      <dd>Podana kwota to cena minimalna. Dokładną cenę i termin ustalamy po bezpłatnej konsultacji i uzgodnieniu zakresu prac.</dd>
+      <dt>Etapy projektu</dt>
+      <dd>Konsultacja, analiza (specyfikacja i harmonogram), prototyp, wdrożenie z testami i szkoleniem, testy akceptacyjne, wsparcie.</dd>
+      <dt>Co przygotować</dt>
+      <dd>Aktualne regulaminy i procedury, listę najczęstszych pytań oraz dostęp do systemów, z którymi asystent ma być połączony.</dd>
+      <dt>Umowa</dt>
+      <dd>Zakres prac i szczegółowe warunki płatności określa indywidualna umowa.</dd>
+      <dt>Pakiety DialogBot</dt>
+      <dd>Chatboty z miesięcznym abonamentem i jednorazową opłatą za wdrożenie porównasz w&nbsp;<a href="{{url:pricing#chatboty}}">cenniku chatbotów AI</a>.</dd>
+    </dl>
+    <p class="section-more"><a class="btn btn-solid" href="#kontakt" data-service="chatbot" data-msg="Jestem zainteresowany/a rozwiązaniem HelpDesk AI (asystent AI dla działów IT i HR). Proszę o kontakt.">Umów bezpłatną konsultację</a></p>
+  </div>
+</section>
+
+<section class="section section--alt" id="dane" aria-labelledby="dane-h">
+  <div class="container container--narrow">
+    <div class="prose">
+      <h2 id="dane-h">Co z&nbsp;danymi pracowników i&nbsp;informacją, że odpowiada&nbsp;AI?</h2>
+      <p>Wewnętrzny asystent IT i HR ma styczność z danymi osobowymi pracowników, dlatego zasady przetwarzania danych warto ustalić przed wdrożeniem.</p>
+      <ul>
+        <li><strong>Umowa powierzenia.</strong> Zgodnie z naszą <a href="{{url:gdpr}}">informacją RODO</a> DialogAI przetwarza dane w usługach chatbotów w imieniu klienta – jako podmiot przetwarzający, na podstawie umowy powierzenia przetwarzania danych.</li>
+        <li><strong>Przechowywanie i trenowanie modeli.</strong> Według tej samej informacji dane są przechowywane na serwerach w UE/EOG i nie są wykorzystywane do trenowania modeli AI bez wyraźnej zgody klienta.</li>
+        <li><strong>Zakres dostępu.</strong> Asystent powinien mieć dostęp tylko do tego, czego potrzebuje do odpowiedzi – zwykle do regulaminów i procedur przeznaczonych dla wszystkich pracowników, a nie do akt osobowych.</li>
+        <li><strong>Informacja o AI.</strong> Pracownik powinien wiedzieć, że rozmawia z systemem AI, a nie z człowiekiem. Taki obowiązek informacyjny przewiduje art.&nbsp;50 unijnego aktu w sprawie sztucznej inteligencji (AI Act).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="kiedy-nie" aria-labelledby="kiedy-nie-h">
+  <div class="container container--narrow">
+    <div class="prose">
+      <h2 id="kiedy-nie-h">Kiedy wewnętrzny chatbot IT i&nbsp;HR nie jest dobrym rozwiązaniem?</h2>
+      <p>Wdrożenie wewnętrznego asystenta AI lepiej odłożyć albo zastąpić innym rozwiązaniem w pięciu sytuacjach:</p>
+      <ul>
+        <li><strong>Mały zespół.</strong> Gdy pytań do IT i HR jest kilka w tygodniu, wystarczy jeden aktualny dokument z odpowiedziami.</li>
+        <li><strong>Brak spisanych procedur.</strong> Asystent odpowiada na podstawie dokumentów. Jeśli wiedza jest tylko w głowach pracowników albo regulaminy są nieaktualne, najpierw trzeba ją spisać i wyznaczyć osobę, która zadba o aktualność dokumentów.</li>
+        <li><strong>Sprawy wymagające człowieka.</strong> Konflikty, skargi i sprawy dyscyplinarne wymagają rozmowy z człowiekiem – asystent może co najwyżej wskazać właściwą osobę.</li>
+        <li><strong>Oczekiwanie nieomylności.</strong> Modele językowe potrafią się mylić. W sprawach płacowych i prawnych odpowiedź asystenta powinien potwierdzić specjalista.</li>
+        <li><strong>Czas pochłania ręczna praca, a nie pytania.</strong> Jeśli zespół głównie przepisuje dane między systemami, lepsza będzie <a href="{{url:service-automation}}">automatyzacja procesów</a>.</li>
+      </ul>
+      <p>Jeśli zespół HR dopiero poznaje sztuczną inteligencję, dobrym początkiem może być <a href="{{url:service-training}}">szkolenie „AI dla działów HR”</a>.</p>
     </div>
   </div>
 </section>
