@@ -128,12 +128,13 @@ def voice_dock(site, page):
     t = lambda k: site.t(k, lang)
     error = t("voice_error").format(email=cfg["email"])
     return (
-        f'<div class="voice-dock" id="voiceDock" data-loading="{attr(t("voice_loading"))}" data-error="{attr(error)}">'
+        f'<aside class="voice-dock" id="voiceDock" aria-label="{attr(t("voice_label"))}" data-loading="{attr(t("voice_loading"))}" data-error="{attr(error)}">'
         f'<p class="voice-dock-msg" role="status" aria-live="polite"></p>'
         f'<div class="voice-dock-bar"><span class="voice-orb" aria-hidden="true"></span>'
-        f'<button type="button" class="voice-dock-call" data-voice="call" title="{attr(t("voice_hint"))}">{icon("phone", "")}<span class="vl-long">{esc(t("voice_call"))}</span><span class="vl-short">{esc(t("voice_call_short"))}</span></button>'
+        f'<button type="button" class="voice-dock-call" data-voice="call" aria-describedby="voiceHint" title="{attr(t("voice_hint"))}">{icon("phone", "")}<span class="vl-long">{esc(t("voice_call"))}</span><span class="vl-short">{esc(t("voice_call_short"))}</span></button>'
         f'<button type="button" class="voice-dock-text" data-voice="text" aria-label="{attr(t("voice_text"))}" title="{attr(t("voice_text"))}">{icon("chat", "")}</button>'
-        f'</div></div>\n')
+        f'<span class="sr-only" id="voiceHint">{esc(t("voice_hint"))}</span>'
+        f'</div></aside>\n')
 
 
 # --------------------------------------------------------------------------- contact form
@@ -142,7 +143,7 @@ def contact_section(site, page):
     t = lambda k: site.t(k, lang)
     c = site.cfg
     preset = page.get("contact_service", "")
-    heading = page.get("contact_heading") or t("contact_heading")
+    heading = (page.get("contact_heading") or t("contact_heading")).replace("<br>", " <br>")   # the space keeps the words apart in plain text
     desc = page.get("contact_desc") or t("contact_desc")
     opts = [("", t("f_service_ph"))] + [(v, t(f"f_opt_{v}")) for v in ("chatbot", "voicebot", "automation", "training", "other")]
     options = "".join(
@@ -162,6 +163,7 @@ def contact_section(site, page):
         f'<input type="hidden" name="_subject" value="{attr(t("f_subject"))}">'
         f'<input type="hidden" name="page" value="{attr(site.abs(page.url))}">'
         f'<div class="cf-hp" aria-hidden="true"><label>{esc(t("form_hp"))} <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>'
+        f'<p class="cf-req-note"><span aria-hidden="true">*</span> {esc(t("f_required_note"))}</p>'
         f'<div class="cfr">'
         f'<div class="cfg"><label class="cfl" for="name">{esc(t("f_name"))} {req}</label><input type="text" class="cfi" id="name" name="name" autocomplete="name" required></div>'
         f'<div class="cfg"><label class="cfl" for="company">{esc(t("f_company"))}</label><input type="text" class="cfi" id="company" name="company" autocomplete="organization"></div>'
@@ -171,8 +173,8 @@ def contact_section(site, page):
         f'</div>'
         f'<div class="cfg"><label class="cfl" for="service">{esc(t("f_service"))}</label><select class="cfi cfs" id="service" name="service">{options}</select></div>'
         f'<div class="cfg"><label class="cfl" for="message">{esc(t("f_message"))} {req}</label><textarea class="cfi cft" id="message" name="message" rows="4" placeholder="{attr(t("f_message_ph"))}" required></textarea></div>'
-        f'<button type="submit" class="cf-btn">{esc(t("cta_consult"))}{icon("arrow-right", "")}</button>'
         f'<p class="cf-status" role="status" aria-live="polite"></p>'
+        f'<button type="submit" class="cf-btn">{esc(t("cta_consult"))}{icon("arrow-right", "")}</button>'
         f'<p class="cf-note">{note}</p>'
         f'</form></div></div></div></div></section>')
 
@@ -300,7 +302,7 @@ def pricing_tabs(site, lang):
         panels.append(
             f'<div class="pricing-content{"" if i == 0 else " is-hidden"}" id="pricing-{key}" role="tabpanel" aria-labelledby="tab-{key}" tabindex="0">'
             f'<h3 class="pricing-content-title">{esc(label)}</h3>{body}</div>')
-    return f'<div class="pricing-tabs" role="tablist" aria-label="{attr(site.t("cta_pricing", lang))}">{"".join(tabs)}</div>{"".join(panels)}'
+    return f'<div class="pricing-tabs" role="tablist" aria-label="{attr(site.t("pricing_tabs_label", lang))}">{"".join(tabs)}</div>{"".join(panels)}'
 
 
 # --------------------------------------------------------------------------- offer cards

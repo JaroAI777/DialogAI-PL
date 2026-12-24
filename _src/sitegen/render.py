@@ -481,7 +481,7 @@ def render(site, page, assets):
     body_html = (
         f'<a class="skip-link" href="#main">{esc(site.t("skip", lang))}</a>\n'
         f"{C.nav(site, page)}\n"
-        f'<main id="main">\n{main_html}\n</main>\n'
+        f'<main id="main" tabindex="-1">\n{main_html}\n</main>\n'
         f"{C.footer(site, page)}\n{C.voice_dock(site, page)}")
     head_html = head(site, page, assets, body_html)
     return (f'<!DOCTYPE html>\n{banner}\n<html lang="{LANG_TAG[lang]}">\n<head>\n{head_html}\n</head>\n<body>\n'

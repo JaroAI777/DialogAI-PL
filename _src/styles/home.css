@@ -3,15 +3,14 @@
    ========================================================================== */
 .hero{min-height:min(100vh,1080px);min-height:min(100svh,1080px);background:var(--gradient-hero);position:relative;display:flex;align-items:center;overflow:hidden}
 .hero::before{content:'';position:absolute;inset:0;background:var(--pattern);opacity:.5;pointer-events:none}
-.hero-grid{position:absolute;inset:-80px 0 0 -80px;background-image:linear-gradient(rgba(59,130,246,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(59,130,246,.1) 1px,transparent 1px);background-size:80px 80px;animation:gridMove 20s linear infinite;pointer-events:none}
-@keyframes gridMove{0%{transform:translate(0,0)}100%{transform:translate(80px,80px)}}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(59,130,246,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(59,130,246,.1) 1px,transparent 1px);background-size:80px 80px;pointer-events:none}
 .hero-glow{position:absolute;width:600px;height:600px;border-radius:50%;filter:blur(100px);opacity:.4;pointer-events:none}
 .hero-glow-1{top:-200px;right:-100px;background:var(--primary-500)}
 .hero-glow-2{bottom:-200px;left:-100px;background:var(--primary-600)}
 .hero-container{max-width:var(--container);margin:0 auto;padding:8rem 2rem 4rem;position:relative;z-index:10;display:flex;flex-direction:column;align-items:center;text-align:center;width:100%}
 .hero-content{max-width:820px;display:flex;flex-direction:column;align-items:center}
 .hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);padding:.5rem 1rem;border-radius:50px;font-size:.875rem;color:var(--primary-100);margin-bottom:2rem;animation:fadeInUp .8s ease both}
-.hero-badge-dot{width:8px;height:8px;background:#22c55e;border-radius:50%;animation:pulse 2s infinite}
+.hero-badge-dot{width:8px;height:8px;background:#22c55e;border-radius:50%;animation:pulse 2s 2}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.9)}}
 .hero-title{font-family:var(--font-display);font-size:clamp(2.25rem,5vw,4rem);font-weight:800;color:var(--white);line-height:1.1;margin-bottom:1.5rem;text-wrap:balance;animation:fadeInUp .7s ease both}
 .hero-title-highlight{background:linear-gradient(135deg,var(--primary-300) 0%,var(--primary-400) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;color:var(--primary-300)}
@@ -48,13 +47,15 @@
 @media (max-width:1200px){.process-steps{grid-template-columns:repeat(3,1fr);row-gap:2.5rem}.process-steps::before{display:none}}
 @media (max-width:768px){
   .hero-stats{grid-template-columns:repeat(2,1fr);gap:2rem 1.25rem}
-  .hero-voice{display:none}
   .services,.pricing,.products,.process{padding:4.5rem 0}
   .process-steps{grid-template-columns:1fr 1fr}
 }
 @media (max-width:480px){
+  /* Ciasne odstępy: główny przycisk mieści się na pierwszym ekranie małego telefonu (bez warunku na wysokość okna, bo ta zmienia się przy przewijaniu) */
   .hero-actions{flex-direction:column;width:100%}
-  .hero-container{padding:6.5rem 1.25rem 3rem}
-  .hero-subtitle{font-size:1.125rem}
+  .hero-container{padding:5.5rem 1.25rem 2rem}
+  .hero-badge{margin-bottom:1rem}
+  .hero-title{margin-bottom:.875rem}
+  .hero-subtitle{font-size:1rem;line-height:1.6;margin-bottom:1.25rem}
   .process-steps{grid-template-columns:1fr}
 }

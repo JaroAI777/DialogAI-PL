@@ -269,8 +269,8 @@
   "en": "Back to the home page"
  },
  "voice_loading": {
-  "pl": "Łączenie z asystentem…",
-  "en": "Connecting to the assistant…"
+  "pl": "Łączenie z asystentem… Wczytujemy widżet dostawcy (ElevenLabs).",
+  "en": "Connecting to the assistant… Loading the provider's widget (ElevenLabs)."
  },
  "more_solution": {
   "pl": "Zobacz rozwiązanie",
@@ -311,5 +311,17 @@
  "og_image_alt": {
   "pl": "Grafika DialogAI z logo i hasłem: {title}",
   "en": "DialogAI card with the logo and the headline: {title}"
+ },
+ "f_required_note": {
+  "pl": "pola wymagane",
+  "en": "required fields"
+ },
+ "voice_label": {
+  "pl": "Asystent głosowy AI",
+  "en": "AI voice assistant"
+ },
+ "pricing_tabs_label": {
+  "pl": "Cennik – wybierz obszar",
+  "en": "Pricing – choose an area"
  }
 }
