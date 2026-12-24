@@ -192,6 +192,7 @@ a.contact-detail:hover{color:var(--white);transform:translateX(4px)}
 .cf-status.err{border-color:#fecaca;background:rgba(220,38,38,.25)}
 .cf-status:focus{outline:none}
 .cf-status a{color:inherit}
+.contact-form-new.is-sent{display:grid;align-content:center}
 .contact-form-new.is-sent>:not(.cf-status){display:none}
 .cf-req-note{margin-bottom:.875rem;font-size:.875rem;color:rgba(255,255,255,.92)}
 .cf-note{margin-top:.75rem;font-size:.875rem;line-height:1.6;color:rgba(255,255,255,.92)}
