@@ -27,7 +27,8 @@ Każda strona to jeden plik w `_src/pages/<język>/…html`: nagłówek `<!--met
   "parent": "service-chatbots",         // klucz strony nadrzędnej (okruszki), opcjonalnie
   "updated": "2026-12-24",              // data ostatniej zmiany treści (wymagana)
   "published": "2026-12-24",            // tylko artykuły
-  "contact_service": "chatbot",         // wstępny wybór w formularzu: chatbot | voicebot | automation | training | other
+  "contact_service": "chatbot",         // wstępny wybór w formularzu: chatbot | voicebot | automation | training | other; dobiera też nagłówek sekcji kontaktu
+  "contact_heading": "…",               // opcjonalnie własny nagłówek sekcji kontaktu (łamanie wiersza: <br>)
   "related": ["pricing", "faq"],        // karty „Zobacz też” na dole (klucze stron)
   "faq": [ {"q": "Pytanie?", "a": "<p>Odpowiedź w HTML.</p>"} ],   // opcjonalnie "group": "Nazwa grupy" (strona FAQ)
   "schema": {"type": "Service", "service_type": "Wdrożenie chatbota AI"}   // oferty i ceny generator dobiera sam

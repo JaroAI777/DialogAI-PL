@@ -143,7 +143,8 @@ def contact_section(site, page):
     t = lambda k: site.t(k, lang)
     c = site.cfg
     preset = page.get("contact_service", "")
-    heading = (page.get("contact_heading") or t("contact_heading")).replace("<br>", " <br>")   # the space keeps the words apart in plain text
+    heading_key = f"contact_heading_{preset}" if f"contact_heading_{preset}" in site.i18n else "contact_heading"
+    heading = (page.get("contact_heading") or t(heading_key)).replace("<br>", " <br>")   # the space keeps the words apart in plain text
     desc = page.get("contact_desc") or t("contact_desc")
     opts = [("", t("f_service_ph"))] + [(v, t(f"f_opt_{v}")) for v in ("chatbot", "voicebot", "automation", "training", "other")]
     options = "".join(

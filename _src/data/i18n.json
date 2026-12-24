@@ -69,8 +69,8 @@
   "en": "Setup"
  },
  "popular": {
-  "pl": "Popularny",
-  "en": "Popular"
+  "pl": "Polecany",
+  "en": "Recommended"
  },
  "net": {
   "pl": "netto",
@@ -163,6 +163,22 @@
  "contact_heading": {
   "pl": "Gotowy na AI<br>w Twojej firmie?",
   "en": "Ready for AI<br>in your business?"
+ },
+ "contact_heading_chatbot": {
+  "pl": "Porozmawiajmy o chatbocie AI<br>dla Twojej firmy",
+  "en": "Let's talk about an AI chatbot<br>for your company"
+ },
+ "contact_heading_voicebot": {
+  "pl": "Porozmawiajmy o voicebocie AI<br>dla Twojej firmy",
+  "en": "Let's talk about an AI voicebot<br>for your company"
+ },
+ "contact_heading_automation": {
+  "pl": "Porozmawiajmy o automatyzacji<br>w Twojej firmie",
+  "en": "Let's talk about automation<br>in your company"
+ },
+ "contact_heading_training": {
+  "pl": "Porozmawiajmy o szkoleniu AI<br>dla Twojego zespołu",
+  "en": "Let's talk about AI training<br>for your team"
  },
  "contact_desc": {
   "pl": "Bezpłatna konsultacja – sprawdź, jak AI może usprawnić obsługę klienta i codzienną pracę Twojej firmy.",

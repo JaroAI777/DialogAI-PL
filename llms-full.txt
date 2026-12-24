@@ -1765,21 +1765,21 @@ Poniższy scenariusz jest poglądowy – to nie zapis rozmowy z prawdziwym klien
 
 Przykładowa rozmowa (scenariusz poglądowy)
 
-Cześć, gdzie jest moje zamówienie? Miało dojść wczoraj.
+Klient: Cześć, gdzie jest moje zamówienie? Miało dojść wczoraj.
 
-Cześć! Jestem asystentem AI sklepu. Sprawdzę to – podaj, proszę, numer zamówienia i adres e-mail użyty przy zakupie.
+Chatbot: Cześć! Jestem asystentem AI sklepu. Sprawdzę to – podaj, proszę, numer zamówienia i adres e-mail użyty przy zakupie.
 
-Zamówienie 10482, anna@example.com.
+Klient: Zamówienie 10482, anna@example.com.
 
-Dziękuję. Zamówienie 10482 zostało wczoraj przekazane kurierowi i jest w drodze.
+Chatbot: Dziękuję. Zamówienie 10482 zostało wczoraj przekazane kurierowi i jest w drodze.
 
-A jeśli buty okażą się za małe?
+Klient: A jeśli buty okażą się za małe?
 
-Możesz je zwrócić na zasadach opisanych w regulaminie sklepu. Jeśli zdecydujesz się na zwrot, przygotuję formularz i etykietę.
+Chatbot: Możesz je zwrócić na zasadach opisanych w regulaminie sklepu. Jeśli zdecydujesz się na zwrot, przygotuję formularz i etykietę.
 
-Wolę porozmawiać z kimś z obsługi.
+Klient: Wolę porozmawiać z kimś z obsługi.
 
-Oczywiście. Przekazuję konsultantowi całą naszą dotychczasową rozmowę.
+Chatbot: Oczywiście. Przekazuję konsultantowi całą naszą dotychczasową rozmowę.
 
 Dwa szczegóły warto przenieść do prawdziwego wdrożenia. Chatbot przedstawia się jako asystent AI, bo unijny AI Act (art. 50) przewiduje obowiązek informowania rozmówcy, że ma do czynienia z systemem AI. Status podaje dopiero po sprawdzeniu numeru zamówienia i adresu e-mail, żeby informacja nie trafiła do osoby postronnej.
 
@@ -1988,23 +1988,23 @@ Scenariusz poglądowy: fikcyjna firma sprzedaje oprogramowanie magazynowe, odwie
 
 Przykładowa rozmowa (scenariusz poglądowy)
 
-Dzień dobry! Jestem asystentem AI tej firmy. Pomóc w wyborze wariantu z cennika?
+Chatbot: Dzień dobry! Jestem asystentem AI tej firmy. Pomóc w wyborze wariantu z cennika?
 
-Tak. Szukamy systemu magazynowego dla hurtowni, na razie pracujemy w arkuszach.
+Odwiedzający: Tak. Szukamy systemu magazynowego dla hurtowni, na razie pracujemy w arkuszach.
 
-Rozumiem. Ile osób będzie korzystać z systemu i kiedy chcielibyście go uruchomić?
+Chatbot: Rozumiem. Ile osób będzie korzystać z systemu i kiedy chcielibyście go uruchomić?
 
-Około 20 osób, jeszcze w tym kwartale.
+Odwiedzający: Około 20 osób, jeszcze w tym kwartale.
 
-Dziękuję. Przy takiej skali warto porozmawiać z doradcą. Podaj służbowy adres e-mail, a pokażę wolne terminy rozmowy.
+Chatbot: Dziękuję. Przy takiej skali warto porozmawiać z doradcą. Podaj służbowy adres e-mail, a pokażę wolne terminy rozmowy.
 
-(podaje służbowy adres e-mail)
+Odwiedzający: (podaje służbowy adres e-mail)
 
-Wolne terminy to wtorek o 10:00 i środa o 14:00. Który termin wybierasz?
+Chatbot: Wolne terminy to wtorek o 10:00 i środa o 14:00. Który termin wybierasz?
 
-Wtorek o 10:00.
+Odwiedzający: Wtorek o 10:00.
 
-Zarezerwowane. Doradca zobaczy w CRM kontekst tej rozmowy, więc nie trzeba będzie niczego powtarzać.
+Chatbot: Zarezerwowane. Doradca zobaczy w CRM kontekst tej rozmowy, więc nie trzeba będzie niczego powtarzać.
 
 W takim scenariuszu LeadBot wykonuje w tle trzy czynności:
 
@@ -2136,17 +2136,17 @@ HelpDesk AI korzysta z wiedzy Twojej firmy (RAG, Retrieval-Augmented Generation)
 
 Przykładowa rozmowa (scenariusz poglądowy)
 
-Nie działa mi VPN. Co mam zrobić?
+Pracownik: Nie działa mi VPN. Co mam zrobić?
 
-Według instrukcji działu IT najpierw zaktualizuj aplikację VPN i zaloguj się ponownie. Pomogło?
+Asystent AI: Według instrukcji działu IT najpierw zaktualizuj aplikację VPN i zaloguj się ponownie. Pomogło?
 
-Nie, nadal widzę błąd.
+Pracownik: Nie, nadal widzę błąd.
 
-Zakładam zgłoszenie dla zespołu IT i dołączam opis problemu. Status zgłoszenia sprawdzisz tutaj, na czacie.
+Asystent AI: Zakładam zgłoszenie dla zespołu IT i dołączam opis problemu. Status zgłoszenia sprawdzisz tutaj, na czacie.
 
-Dzięki. Chcę jeszcze zgłosić pracę zdalną na piątek.
+Pracownik: Dzięki. Chcę jeszcze zgłosić pracę zdalną na piątek.
 
-Przekażę zgłoszenie do systemu HR. Potwierdzasz: praca zdalna, najbliższy piątek?
+Asystent AI: Przekażę zgłoszenie do systemu HR. Potwierdzasz: praca zdalna, najbliższy piątek?
 
 Funkcje
 
@@ -2343,19 +2343,19 @@ Rozmowę, która wykracza poza umówienie wizyty lub proste pytanie, przekierowu
 
 Przykładowa rozmowa telefoniczna (scenariusz poglądowy)
 
-Dzień dobry, tu rejestracja przychodni. Jestem automatycznym asystentem AI, a rozmowa jest nagrywana. W czym mogę pomóc?
+Voicebot: Dzień dobry, tu rejestracja przychodni. Jestem automatycznym asystentem AI, a rozmowa jest nagrywana. W czym mogę pomóc?
 
-Chciałabym umówić wizytę u internisty w przyszłym tygodniu, po szesnastej.
+Pacjentka: Chciałabym umówić wizytę u internisty w przyszłym tygodniu, po szesnastej.
 
-Sprawdzam kalendarz. Wolne terminy to wtorek o 16:30 i czwartek o 17:15. Który Pani wybiera?
+Voicebot: Sprawdzam kalendarz. Wolne terminy to wtorek o 16:30 i czwartek o 17:15. Który Pani wybiera?
 
-Czwartek o 17:15.
+Pacjentka: Czwartek o 17:15.
 
-Rezerwuję czwartek, 17:15. Potwierdzenie wyślę SMS-em. Czy mogę pomóc w czymś jeszcze?
+Voicebot: Rezerwuję czwartek, 17:15. Potwierdzenie wyślę SMS-em. Czy mogę pomóc w czymś jeszcze?
 
-Tak, chcę jeszcze zapytać o wyniki badań.
+Pacjentka: Tak, chcę jeszcze zapytać o wyniki badań.
 
-W tej sprawie połączę Panią z pracownikiem rejestracji.
+Voicebot: W tej sprawie połączę Panią z pracownikiem rejestracji.
 
 Funkcje
 

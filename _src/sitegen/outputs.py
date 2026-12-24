@@ -110,6 +110,7 @@ class _Markdown(HTMLParser):
         self.cell = None
         self.row = None
         self.table = None
+        self.chat = False   # inside an example conversation: its screen-reader labels say who speaks, so they are kept
 
     def _text(self, text):
         if self.cell is not None:
@@ -130,7 +131,8 @@ class _Markdown(HTMLParser):
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         classes = (a.get("class") or "").split()
-        skip_me = tag in self.SKIP or "sr-only" in classes or "card-more" in classes or "pricing-ribbon" in classes \
+        self.chat = self.chat or "chat-demo" in classes
+        skip_me = tag in self.SKIP or ("sr-only" in classes and not self.chat) or "card-more" in classes or "pricing-ribbon" in classes \
             or "product-link" in classes or a.get("aria-hidden") == "true" \
             or (tag == "a" and ("btn" in classes or "pb" in classes or "data-msg" in a))   # buttons are not content
         self.stack.append((tag, skip_me))
@@ -192,6 +194,8 @@ class _Markdown(HTMLParser):
                 break
         if self.skip:
             return
+        if tag == "figure":
+            self.chat = False
         if tag in ("h1", "h2", "h3", "h4", "h5", "p", "summary", "caption"):
             self._nl()
         elif tag in ("ul", "ol"):

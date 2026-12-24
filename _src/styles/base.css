@@ -263,6 +263,7 @@ a.contact-detail:hover{color:var(--white);transform:translateX(4px)}
   .btn{width:100%}
   .section-container,.container,.nav-container,.footer-container{padding-left:1.25rem;padding-right:1.25rem}
   .footer-grid{grid-template-columns:1fr}
+  .footer-company span{white-space:normal}
 }
 /* Niskie okno (telefon poziomo, duże powiększenie): nagłówek przewija się z treścią, zamiast zasłaniać ćwierć ekranu */
 @media (max-height:520px){
