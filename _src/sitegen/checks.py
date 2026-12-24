@@ -10,17 +10,21 @@ from html.parser import HTMLParser
 from .model import DRAFT_MARKERS as MODEL_DRAFT_MARKERS
 from .util import ROOT, image_size, shows_amount, strip_tags, visible_text
 
-TITLE_MAX = 65
-DESC_MIN, DESC_MAX = 70, 165
+TITLE_MAX = 60
+DESC_MIN, DESC_MAX = 70, 155
 AMOUNT_RE = re.compile(r"(?:(\d{1,3}(?:[ \u00a0.,]\d{3})+|\d{3,})[ \u00a0]?(?:PLN|zł)\b)|(?:PLN[ \u00a0](\d{1,3}(?:[ \u00a0.,]\d{3})+|\d{3,}))")
 VAT_RE = re.compile(r"\bVAT[ (]{0,2}23\s*%|\b23\s*%\s*VAT\b")
 DRAFT_MARKERS = MODEL_DRAFT_MARKERS + ("TODO", "Lorem ipsum")
+# Statements that may appear only when there is a document or data to back them up (see AUTHORING.md, section 4).
+PROOF_NEEDED_RE = re.compile(r"\b98 ?%|\b(?:powyżej|above|over) 98\b|\bPCI[ -]?DSS\b|\b50\+|\bwiodąc\w*|\bleading (?:provider|company|AI)\b|\bbez ukrytych kosztów|\bno hidden (?:costs?|fees)", re.I)
+PRICE_CHECK_DAYS = 120      # after that many days the prices of other companies should be checked again
 TEMPLATES = {"home", "page", "service", "pricing", "article", "hub", "faq", "about", "contact", "legal", "notfound", "redirect"}
 # Pola nagłówka strony ze zwykłym tekstem, których nie widać w treści strony (kwoty w nich też muszą się zgadzać z cennikiem).
 META_TEXT = ("title", "description", "og_title", "card_text")
 # Adresy, które nie mogą zniknąć z wyszukiwarek: zapomniany znacznik roboczy, „noindex” albo zmiana adresu to błąd, nie ostrzeżenie.
-MUST_INDEX = ("/", "/chatboty-ai/", "/voiceboty-ai/", "/automatyzacja-procesow-ai/", "/szkolenia-ai/", "/cennik/", "/kontakt/", "/o-nas/",
-              "/en/", "/en/pricing/", "/en/contact/", "/en/about/")
+MUST_INDEX = ("/", "/chatboty-ai/", "/voiceboty-ai/", "/automatyzacja-procesow-ai/", "/szkolenia-ai/", "/cennik/", "/faq/", "/kontakt/", "/o-nas/",
+              "/wdrozenia-ai-krakow/", "/wiedza/", "/en/", "/en/ai-chatbots/", "/en/ai-voicebots/", "/en/ai-process-automation/", "/en/ai-training/",
+              "/en/pricing/", "/en/faq/", "/en/contact/", "/en/about/")
 # Pliki HTML, które świadomie leżą w repozytorium poza generatorem (muszą mieć własne noindex).
 UNMANAGED_HTML_OK = {"email/podpis.html"}
 # Budżet szybkości: tyle bajtów (gzip) mieści się w pierwszej porcji danych z serwera, więc nagłówek strony widać od razu.
@@ -118,6 +122,25 @@ def _check_product_plans(site, errors):
                 errors.append(f'offer.json: rozwiązanie „{prod["title"]}” ma inną cenę niż pakiet „{prod["plan"]}” w pricing.json (albo nie ma takiego pakietu)')
 
 
+def _check_questions(site, errors):
+    """One question, one page: the same question answered on two pages makes them compete in search results."""
+    seen = {}
+    for page in site.pages:
+        for qa in page.get("faq") or [] if page.indexable else []:
+            key = (page.lang, " ".join(qa["q"].casefold().split()))
+            if key in seen:
+                errors.append(f'{page.rel}: pytanie „{qa["q"]}” jest już na stronie {seen[key]} – zostaw je w jednym miejscu')
+            seen[key] = page.rel
+
+
+def reminders(site):
+    """Things to do from time to time. They never stop the build."""
+    today = datetime.date.today()
+    old = [p.rel for p in site.pages if p.get("allow_amounts") and p.get("updated")
+           and (today - datetime.date.fromisoformat(p.get("updated"))).days > PRICE_CHECK_DAYS]
+    return [f"ceny innych firm sprawdzono ponad {PRICE_CHECK_DAYS} dni temu – sprawdź źródła i popraw datę: {', '.join(sorted(old))}"] if old else []
+
+
 def allowed_amounts(site):
     amounts = set()
     for cat in site.pricing["categories"].values():
@@ -186,6 +209,7 @@ def run(site, outputs, stale=()):
     titles, descs = {}, {}
     amounts_ok = allowed_amounts(site)
     _check_product_plans(site, errors)
+    _check_questions(site, errors)
 
     for rel, (page, text) in outputs.items():
         if page is None or not rel.endswith(".html") or page.template == "redirect":
@@ -264,7 +288,13 @@ def run(site, outputs, stale=()):
             if marker in plain:
                 warnings.append(f"{where}: treść robocza – znacznik „{marker}” (strona nie jest gotowa do publikacji)")
         if VAT_RE.search(strip_tags(visible)) and page.template != "legal":
-            errors.append(f"{where}: treść zawiera stawkę VAT — właściciel usunął tę informację ze strony")
+            errors.append(f"{where}: treść zawiera stawkę VAT – strona jej nie podaje (zob. CLAUDE.md)")
+        for source in (plain, title, desc):
+            claim = PROOF_NEEDED_RE.search(source.replace("\u00a0", " "))
+            if claim:
+                errors.append(f"{where}: „{claim.group(0)}” – takie stwierdzenie wymaga dowodu (PROOF_NEEDED_RE w checks.py)")
+        if page.get("noindex") and page.template not in ("legal", "notfound"):
+            warnings.append(f"{where}: pole noindex ukrywa tę stronę przed wyszukiwarkami – usuń je, jeśli strona jest gotowa")
 
     # --- key pages must stay in search engines --------------------------------
     indexed = {p.url for p in site.pages if p.indexable}

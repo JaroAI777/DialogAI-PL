@@ -130,6 +130,9 @@ if (form) {
 var service = form.querySelector('#service');
 var message = form.querySelector('#message');
 var autoMsg = '';
+var origin = /[?&](utm_source=[\w.%-]{1,60})/.exec(location.search);
+var pageField = form.querySelector('[name="page"]');
+if (origin && pageField) pageField.value += '?' + origin[1];
 doc.addEventListener('click', function (e) {
 var el = e.target.closest ? e.target.closest('[data-service],[data-msg],a[href$="#kontakt"]') : null;
 if (!el || form.contains(el)) return;

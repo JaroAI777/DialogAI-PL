@@ -115,6 +115,8 @@ Co jakiś czas warto sprawdzić, czy asystent nadal działa – przypięta wersj
 
 Formularz wysyła wiadomości przez Formspree (adres w `_src/data/site.json`, pole `form_endpoint`).
 Przy testach nie wysyłaj formularza bez potrzeby – każda wysyłka to prawdziwy e-mail.
+W wiadomości pole `page` to adres podstrony (z oznaczeniem `utm_source`, jeśli było w linku), a `source` – odpowiedź
+na nieobowiązkowe pytanie „Skąd o nas wiesz?”.
 
 ## Pliki spoza generatora
 

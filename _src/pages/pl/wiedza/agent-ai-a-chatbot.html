@@ -11,12 +11,12 @@
   "nav_label": "Agent AI a chatbot",
   "kicker": "Poradnik",
   "card_kicker": "Wybór rozwiązania",
-  "lead": "Chatbot odpowiada na pytania – według scenariusza albo na podstawie bazy wiedzy firmy. Agent AI to system oparty na modelu językowym, który sam dobiera kolejne kroki i wykonuje je w systemach firmy – np. zapisuje kontakt w CRM albo zakłada zgłoszenie – w granicach nadanych uprawnień. Do powtarzalnych pytań zwykle wystarcza chatbot, do stałej sekwencji kroków – zwykła automatyzacja, a agent ma sens, gdy kolejność działań zależy od treści sprawy.",
+  "lead": "Chatbot odpowiada na pytania – według scenariusza albo na podstawie bazy wiedzy firmy. Agent AI to system oparty na modelu językowym, który sam dobiera kolejne kroki i wykonuje je w systemach firmy – np. zapisuje kontakt w CRM albo zakłada zgłoszenie – w granicach nadanych uprawnień. Do powtarzalnych pytań zwykle wystarcza chatbot, do stałej sekwencji kroków – zwykła automatyzacja, a agent ma sens, gdy kolejność działań zależy od treści sprawy. Ceny mają trzy poziomy: gotowe narzędzie w abonamencie, małe wdrożenie o wąskim zakresie i wdrożenie na zamówienie dla jednej firmy.",
   "published": "2026-12-24",
   "updated": "2026-12-24",
   "contact_service": "chatbot",
   "related": ["service-chatbots", "service-automation", "kb-chatbot-vs-voicebot"],
-  "allow_amounts": [249, 490, 500, 1500, 2490, 3990, 5000, 6000, 6490, 7490, 8000, 10490, 15000, 20000, 35000, 80000],
+  "allow_amounts": [249, 490, 500, 1500, 2000, 2490, 3000, 3990, 5000, 6000, 6490, 7490, 8000, 10000, 10490, 15000, 20000, 35000, 40000, 80000, 300000],
   "faq": [
     {
       "q": "Czym agent AI różni się od asystenta AI?",
@@ -32,7 +32,7 @@
     },
     {
       "q": "Ile kosztuje agent AI dla firmy?",
-      "a": "<p>U trzech polskich dostawców (Fundacja AI, MKM Labs, Nexivio) ceny wdrożenia agenta AI do jednego celu lub procesu zaczynają się od 5 000–8 000 zł netto, a większe projekty kosztują od 10 490 do 80 000 zł netto – według publicznych cen sprawdzonych 24 grudnia 2026 r. Co miesiąc dochodzą zużycie modelu językowego, platforma lub serwer i opieka – w jednej z tych firm obowiązkowa, w innej opcjonalna. DialogAI nie ma w ofercie osobnego produktu o nazwie „agent AI”; ceny naszych rozwiązań, które działają w innych systemach, podaje <a href=\"#oferta-dialogai\">tabela rozwiązań DialogAI</a>.</p>"
+      "a": "<p>Małe wdrożenie agenta AI do jednego celu lub procesu kosztuje od 5 000–8 000 zł netto, a większe projekty od 10 490 do 80 000 zł netto (cenniki trzech polskich wykonawców, stan na 24 grudnia 2026 r. [6][8][10]). Inny wykonawca podaje orientacyjnie 500–3 000 zł miesięcznie za gotową platformę w abonamencie, 10 000–40 000 zł za agenta na platformie low-code i 40 000–300 000 zł za agenta budowanego od zera, bez informacji, czy to kwoty netto [12]. Po wdrożeniu dochodzą co miesiąc zużycie modelu językowego, platforma lub serwer i opieka – u jednego wykonawcy obowiązkowa [6], u innego opcjonalna [11]. DialogAI nie ma w ofercie osobnego produktu o nazwie „agent AI”; ceny naszych rozwiązań, które działają w innych systemach, podaje <a href=\"#oferta-dialogai\">tabela rozwiązań DialogAI</a>.</p>"
     },
     {
       "q": "Od czego zacząć, jeśli nie wiem, czy potrzebuję agenta AI?",
@@ -48,7 +48,7 @@
     <li><strong>Chatbot</strong> odpowiada na pytania: trzyma się scenariusza (chatbot regułowy) albo korzysta z modelu językowego i bazy wiedzy firmy (chatbot AI).</li>
     <li><strong>Agent AI</strong> nie tylko odpowiada, ale też działa: model językowy sam dobiera kolejne kroki i wykonuje wieloetapowe zadania w systemach firmy, w granicach nadanych uprawnień.</li>
     <li><strong>Co wybrać:</strong> chatbota, gdy klienci pytają wciąż o to samo; zwykłą automatyzację, gdy kroki są zawsze takie same; agenta AI, gdy kolejność działań zależy od treści sprawy.</li>
-    <li><strong>Koszt:</strong> u trzech polskich dostawców (Fundacja AI, MKM Labs, Nexivio) ceny wdrożenia agenta AI do jednego celu lub procesu zaczynają się od 5 000–8 000 zł netto, a chatbota z bazą wiedzy – od 3 990–6 000 zł netto, zależnie od dostawcy (ceny sprawdzone 24 grudnia 2026 r. [6]–[11]). Do tego dochodzą koszty miesięczne.</li>
+    <li><strong>Koszt ma trzy poziomy</strong> (ceny innych firm, stan na 24 grudnia 2026 r.). Gotowa platforma z agentem w abonamencie: orientacyjnie 500–3 000 zł miesięcznie [12]. Małe wdrożenie o wąskim zakresie: chatbot z bazą wiedzy od 3 990–6 000 zł netto, a agent do jednego procesu od 5 000–8 000 zł netto (trzy cenniki [6][7][8][10]). Wdrożenie na zamówienie dla jednej firmy: chatbot z integracją CRM lub ERP 15 000–40 000 zł [13], a agent od 10 000–40 000 zł na platformie low-code do 40 000–300 000 zł przy budowie od zera [12]. Źródła [12] i [13] nie podają, czy to kwoty netto. Rozwiązania DialogAI należą do trzeciego poziomu.</li>
     <li><strong>Ryzyko:</strong> chatbot może źle odpowiedzieć, a agent – źle zadziałać. Dlatego ważne działania powinien zatwierdzać człowiek.</li>
   </ul>
 </div>
@@ -148,37 +148,54 @@
   <li><strong>testy</strong> – Anthropic zaleca obszerne testy w odizolowanym środowisku [1];</li>
   <li><strong>zużycie modelu językowego</strong> – agent zwykle wywołuje model wielokrotnie w jednej sprawie [4], a każde wywołanie zwiększa zużycie [8].</li>
 </ul>
-<p>Sprawdziliśmy trzech polskich dostawców, którzy publikują ceny i chatbota, i agenta AI. To nie jest przegląd całego rynku, a zakresy usług się różnią.</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Ceny chatbota i agenta AI u trzech dostawców">
+<p>Ceny na rynku układają się w trzy poziomy: <strong>gotowe narzędzie w abonamencie</strong>, które konfigurujesz samodzielnie, <strong>małe wdrożenie</strong> o wąskim zakresie i <strong>wdrożenie na zamówienie</strong>, w którym zakres i integracje powstają pod procesy jednej firmy. Kwoty w tabeli pochodzą z publicznych cenników i artykułów pięciu polskich wykonawców. To nie jest przegląd całego rynku, a zakresy usług się różnią.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Ceny chatbota i agenta AI na trzech poziomach zakresu">
   <table class="cols-3">
-    <caption>Publiczne ceny wdrożenia u trzech dostawców (stan na 24 grudnia 2026 r., kolejność alfabetyczna)</caption>
+    <caption>Chatbot a agent AI – ceny według zakresu (pięciu wykonawców, stan na 24 grudnia 2026 r.). Gwiazdka: źródło nie podaje, czy to kwota netto, czy brutto.</caption>
     <thead>
       <tr>
-        <th scope="col">Dostawca</th>
-        <th scope="col">Chatbot z bazą wiedzy</th>
-        <th scope="col">Agent AI: cena, zakres i koszty miesięczne</th>
+        <th scope="col">Co dostajesz</th>
+        <th scope="col">Wdrożenie</th>
+        <th scope="col">Koszty miesięczne</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <th scope="row">Fundacja AI [6][7]</th>
-        <td><strong>od 3 990 zł netto</strong>; <br>opieka od 249 zł netto miesięcznie, obowiązkowa przez min. 3 miesiące</td>
-        <td><strong>od 6 490 zł netto</strong> – 1 proces, 1–2 narzędzia; agent przygotowuje wynik, a zatwierdza go człowiek (agent wielonarzędziowy: od 10 490 zł netto); <br>co miesiąc koszty technologii i opieka od 490 zł netto, obowiązkowa przez min. 3 miesiące</td>
+        <th scope="row">Poziom 1. Gotowa platforma z agentem AI w abonamencie</th>
+        <td>bez programisty: konfigurujesz bazę wiedzy i integracje [12]</td>
+        <td><strong>500–3 000 zł*</strong> [12]</td>
       </tr>
       <tr>
-        <th scope="row">MKM Labs [8][9]</th>
-        <td><strong>5 000–15 000 zł netto</strong>, razem z kwalifikacją leadów i wpisem do CRM</td>
-        <td><strong>5 000–15 000 zł netto</strong> – 1 proces (kilka agentów połączonych z ERP albo CRM: 20 000–80 000 zł netto); <br>co miesiąc zużycie modelu, serwer i opieka</td>
+        <th scope="row">Poziom 2. Mały chatbot z bazą wiedzy</th>
+        <td><strong>od 3 990 zł netto</strong> [7]; <br><strong>od 6 000 zł netto</strong> [10]; <br><strong>5 000–15 000 zł netto</strong> z kwalifikacją leadów i wpisem do CRM [8][9]; <br><strong>od 7 490 zł netto</strong> z umawianiem spotkań albo statusem zamówienia [7]</td>
+        <td>opieka od 249 zł netto, obowiązkowa przez min. 3 miesiące, a do tego koszty technologii [7]</td>
       </tr>
       <tr>
-        <th scope="row">Nexivio [10][11]</th>
-        <td><strong>od 6 000 zł netto</strong></td>
-        <td><strong>od 8 000 zł netto</strong> – 1 cel (agent zaawansowany: 15 000–35 000 zł netto); integracje mogą podnieść cenę, od 1 500 zł netto za połączenie dwóch systemów; <br>co miesiąc zużycie modelu i platforma albo serwer, a opieka od 500 zł netto jest opcjonalna</td>
+        <th scope="row">Poziom 2. Agent AI do jednego celu lub procesu</th>
+        <td><strong>5 000–15 000 zł netto</strong> [8]; <br><strong>od 6 490 zł netto</strong> – 1–2 narzędzia, wynik zatwierdza człowiek [6]; <br><strong>od 8 000 zł netto</strong> [10]</td>
+        <td>opieka od 490 zł netto, obowiązkowa przez min. 3 miesiące [6], albo od 500 zł netto, opcjonalna [11]; <br>osobno zużycie modelu oraz platforma lub serwer [6][8][11]</td>
+      </tr>
+      <tr>
+        <th scope="row">Poziom 3. Chatbot AI z integracją CRM lub ERP</th>
+        <td><strong>15 000–40 000 zł*</strong> [13]; <br>u innego wykonawcy samo połączenie AI z CRM lub ERP <strong>od 15 000 zł netto</strong> [14]</td>
+        <td>utrzymanie i rozwój: 500–3 000 zł* [13]</td>
+      </tr>
+      <tr>
+        <th scope="row">Poziom 3. Agent z wieloma narzędziami albo kilka agentów</th>
+        <td><strong>od 10 490 zł netto</strong> – agent wielonarzędziowy [6]; <br><strong>15 000–35 000 zł netto</strong> – wieloetapowe planowanie i integracje [10]; <br><strong>20 000–80 000 zł netto</strong> – kilka agentów połączonych z ERP albo CRM [8]</td>
+        <td>te same pozycje co przy agencie do jednego procesu [6][8][11]</td>
+      </tr>
+      <tr>
+        <th scope="row">Poziom 3. Agent AI budowany dla jednej firmy</th>
+        <td><strong>10 000–40 000 zł*</strong> na platformie low-code; <br><strong>40 000–300 000 zł*</strong> od zera [12]</td>
+        <td>utrzymanie na platformie low-code: 500–2 000 zł*; <br>łącznie z modelem, serwerem i opieką w firmie średniej wielkości: 3 000–10 000 zł* [12]</td>
       </tr>
     </tbody>
   </table>
 </div>
-<p>U dwóch dostawców najtańszy agent kosztuje więcej niż najtańszy chatbot z bazą wiedzy. W MKM Labs chatbot z wpisem do CRM i agent do jednego procesu mają te same widełki, a cena agenta rośnie z liczbą integracji [8][9]. Liczy się więc zakres, a nie nazwa: w Fundacji AI chatbot, który umawia spotkania albo sprawdza status zamówienia, kosztuje od 7 490 zł netto [7], czyli więcej niż jej najtańszy agent. Inne cenniki, także z niższymi cenami chatbota z bazą wiedzy, zestawia poradnik <a href="{{url:kb-chatbot-cost}}">ile kosztuje chatbot AI dla firmy</a>.</p>
+<p>Kwoty [12] i [13] są orientacyjne i pochodzą od jednego wykonawcy; widełki [13] opiera on na własnych projektach i cennikach rynkowych. Platforma low-code to narzędzie, w którym rozwiązanie składa się głównie z gotowych bloków. Granica między drugim a trzecim poziomem jest płynna.</p>
+<p>Rozwiązania DialogAI opisane <a href="#oferta-dialogai">niżej</a> należą do trzeciego poziomu: to wdrożenia na zamówienie dla jednej firmy. Przy prostej potrzebie sprawdź najpierw poziom pierwszy i drugi – tańsze narzędzie może wystarczyć.</p>
+<p>O cenie decyduje zakres, a nie nazwa. W dwóch z trzech cenników małych wdrożeń najtańszy agent kosztuje więcej niż najtańszy chatbot z bazą wiedzy [6][7][10]. W trzecim chatbot z wpisem do CRM i agent do jednego procesu mają te same widełki, a cena agenta rośnie z liczbą integracji [8][9]. Bywa też odwrotnie: u jednego z wykonawców chatbot, który umawia spotkania albo sprawdza status zamówienia, kosztuje więcej [7] niż najprostszy agent [6]. Zapytaj również, czy integracje są w cenie – samo połączenie dwóch systemów może kosztować od 1 500 zł netto [11]. Inne cenniki, także z niższymi cenami chatbota z bazą wiedzy, zestawia poradnik <a href="{{url:kb-chatbot-cost}}">ile kosztuje chatbot AI dla firmy</a>.</p>
 
 <h2 id="ryzyka">Jakie ryzyka niesie agent AI i jak je ograniczyć?</h2>
 <p>Główne ryzyko agenta AI to błędne działanie, a nie tylko błędna odpowiedź. Projekt OWASP poświęcony bezpieczeństwu generatywnej AI (OWASP Gen AI Security Project) opisuje podatność, która do niego prowadzi – nadmierną sprawczość (Excessive Agency). System może wtedy wykonać szkodliwe działanie w reakcji na nieoczekiwaną, niejednoznaczną lub zmanipulowaną odpowiedź modelu, a przyczyną jest zwykle nadmiar funkcji, uprawnień lub autonomii [4]. Przykładowy scenariusz OWASP: spreparowany e-mail skłania asystenta poczty do przesłania poufnych informacji atakującemu [4].</p>
@@ -197,9 +214,9 @@
 <p>Chatbot wystarczy, gdy klient potrzebuje odpowiedzi, a prosta automatyzacja – gdy kroki są zawsze takie same. Anthropic radzi szukać najprostszego rozwiązania i komplikować je tylko w razie potrzeby [1]. Według OpenAI agent ma sens przy złożonych decyzjach, trudnych do utrzymania regułach lub pracy na danych nieustrukturyzowanych, np. treści dokumentów; w pozostałych przypadkach może wystarczyć rozwiązanie działające według stałych reguł [2].</p>
 <p>Agent AI nie jest potrzebny, nie opłaca się albo nie powinien działać samodzielnie, gdy:</p>
 <ul>
-  <li><strong>klienci pytają wciąż o to samo</strong> – odpowie chatbot, a gdy różnych pytań jest tylko kilkanaście, często wystarczy strona z odpowiedziami;</li>
+  <li><strong>klienci pytają wciąż o to samo</strong> – odpowie chatbot, często gotowe narzędzie w abonamencie, a gdy różnych pytań jest tylko kilkanaście, może wystarczyć strona z odpowiedziami;</li>
   <li><strong>kroki są zawsze takie same</strong>, np. po opłaceniu zamówienia system wystawia fakturę i wysyła ją klientowi – to zadanie dla zwykłej automatyzacji;</li>
-  <li><strong>spraw jest mało</strong> – według Nexivio przy kilku dokumentach tygodniowo koszt agenta nie zwróci się w rozsądnym czasie [10], a MKM Labs odradza go, gdy sprawa zdarza się kilka razy w miesiącu [8];</li>
+  <li><strong>spraw jest mało</strong> – jeden z wykonawców pisze, że przy kilku dokumentach tygodniowo koszt agenta nie zwróci się w rozsądnym czasie [10], a inny odradza agenta, gdy sprawa zdarza się kilka razy w miesiącu [8];</li>
   <li><strong>dane są w nieładzie</strong> – najpierw je uporządkuj i sprawdź, czy systemy da się połączyć (przez API, a gdy go brakuje, np. przez robota RPA);</li>
   <li><strong>decyzja jest nieodwracalna albo dotyczy pieniędzy lub spraw pracowniczych</strong> – agent może ją przygotować, ale podjąć powinien ją człowiek;</li>
   <li><strong>nikt nie będzie agenta nadzorował</strong> – ktoś musi przeglądać dziennik działań i przejmować przekazane sprawy.</li>
@@ -246,8 +263,8 @@
     </tbody>
   </table>
 </div>
-<p>Kwoty z dopiskiem „od” to ceny minimalne: dokładną wycenę ustalamy po bezpłatnej konsultacji, a zakres prac określa indywidualna umowa. Kwoty przy DialogBot Pro, LeadBocie i HelpDesk AI nie określają opłat po uruchomieniu – informację o ewentualnym abonamencie podajemy w wycenie.</p>
-<p>Pakiety porównasz w <a href="{{url:pricing}}">cenniku DialogAI</a>. DialogBot Starter kosztuje więcej niż najtańsze chatboty z tabeli innych dostawców, więc porównuj zakresy, a nie same kwoty.</p>
+<p>Kwoty z dopiskiem „od” to ceny minimalne: dokładną wycenę ustalamy po bezpłatnej konsultacji, a zakres prac określa indywidualna umowa. Przy rozwiązaniach DialogBot Pro, LeadBot i HelpDesk AI informację o ewentualnym abonamencie po uruchomieniu podajemy w wycenie – poproś o rozpisanie tej pozycji w ofercie.</p>
+<p>DialogBot Starter nie jest najtańszą opcją na rynku, dlatego porównuj zakresy, a nie same kwoty. Pakiet obejmuje widżet czatu na stronie WWW, język polski i jeden dodatkowy, 1 integrację (CRM lub e-mail), SLA 99,0% oraz 2 h szkolenia. Bazę wiedzy na danych firmy (RAG) cennik wymienia tylko w pakiecie DialogBot Enterprise; zakres bazy wiedzy w pakiecie Starter ustalamy podczas bezpłatnej konsultacji. Okres, którego dotyczy limit interakcji, ustalamy przed podpisaniem umowy. Wszystkie pakiety porównasz w <a href="{{url:pricing}}">cenniku DialogAI</a>.</p>
 
 <h2 id="zrodla">Źródła</h2>
 <ol class="sources">
@@ -262,5 +279,8 @@
   <li>MKM Labs, <a href="https://mkmlabs.pl/blog/ile-kosztuje-chatbot-ai/" target="_blank" rel="noopener">Ile kosztuje chatbot AI dla firmy w 2026?</a>, aktualizacja 5.11.2026 (dostęp: 24.12.2026).</li>
   <li>Nexivio, <a href="https://nexivio.pl/uslugi/agenci-ai.html" target="_blank" rel="noopener">Agent AI dla firmy – wdrożenie od 8 000 PLN</a>, aktualizacja 20.10.2026 (dostęp: 24.12.2026).</li>
   <li>Nexivio, <a href="https://nexivio.pl/blog/ile-kosztuje-agent-ai-dla-firmy.html" target="_blank" rel="noopener">Ile kosztuje agent AI dla firmy (2026) – wdrożenie i koszty miesięczne</a>, 18.10.2026 (dostęp: 24.12.2026).</li>
+  <li>HeyNeuron, <a href="https://heyneuron.com/pl/blog/agent-ai-dla-firmy-wdrozenie-koszty" target="_blank" rel="noopener">Agent AI dla firmy – ile kosztuje, jak wdrożyć i czy się opłaca w 2026?</a>, 6.03.2026 (dostęp: 24.12.2026).</li>
+  <li>HeyNeuron, <a href="https://heyneuron.com/pl/blog/voicebot-vs-chatbot-porownanie-dla-firm" target="_blank" rel="noopener">Voicebot vs chatbot – które rozwiązanie AI wybrać dla firmy w 2026?</a>, 15.04.2026 (dostęp: 24.12.2026).</li>
+  <li>KC Mobile, <a href="https://kcmobile.pl/artykuly/ile-kosztuje-wdrozenie-chatbota-ai/" target="_blank" rel="noopener">Wdrożenie chatbota AI: ile kosztuje w 2026? Cennik i utrzymanie</a>, aktualizacja 15.11.2026 (dostęp: 24.12.2026).</li>
 </ol>
 <p class="note">Ceny innych dostawców sprawdzono 24 grudnia 2026 r. w źródłach podanych powyżej; mogły się zmienić.</p>

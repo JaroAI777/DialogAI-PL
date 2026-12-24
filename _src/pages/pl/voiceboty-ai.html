@@ -50,10 +50,6 @@
       "a": "<p>Gdy sprawa jest zbyt złożona, voicebot przekierowuje rozmówcę do konsultanta. Zasady przekazywania rozmów – przy jakich sprawach, do kogo i w jakich godzinach – zapisuje się w scenariuszu. Warto też z góry ustalić, co voicebot ma zrobić, gdy konsultanci są niedostępni.</p>"
     },
     {
-      "q": "Czy rozmowy z voicebotem są nagrywane?",
-      "a": "<p>Tak, rozmowy z voicebotem są nagrywane i automatycznie transkrybowane. Na początku połączenia trzeba poinformować rozmówcę o nagrywaniu i o tym, że rozmawia z systemem AI – ten drugi obowiązek przewiduje art. 50 unijnego aktu w sprawie sztucznej inteligencji (AI Act). Zasady przetwarzania nagrań i transkrypcji określa umowa powierzenia przetwarzania danych.</p>"
-    },
-    {
       "q": "Z jakimi centralami telefonicznymi i systemami łączycie voicebota?",
       "a": "<p>Voicebota łączymy m.in. z centralami PBX (Asterisk, FreePBX, 3CX, Avaya) i operatorami VoIP (Twilio, Vonage). Może też współpracować z systemami rezerwacji (Calendly, Booksy, Moment.pl lub własny system firmy), systemami CRM (Salesforce, HubSpot, Pipedrive), systemami zgłoszeń (Freshdesk, Zendesk) i bramkami SMS (SMSAPI, SMSPlanet). Integracja z CRM jest w cenniku elementem pakietu VoiceAssist Professional, a zakres integracji ustalamy dla każdego wdrożenia na etapie analizy.</p>"
     }
@@ -114,7 +110,7 @@
         <dt>Ankiety telefoniczne</dt>
         <dd>Prowadzi badania satysfakcji i NPS (wskaźnik skłonności do polecania firmy) oraz zbiera opinie po wizycie lub zakupie.</dd>
         <dt>Kampanie wychodzące</dt>
-        <dd>Automatycznie dzwoni do klientów z Twojej bazy ze spersonalizowanym przekazem (pakiet VoiceAssist Professional).</dd>
+        <dd>Automatycznie dzwoni ze spersonalizowanym przekazem do klientów z Twojej bazy, którzy wyrazili zgodę na taki kontakt (pakiet VoiceAssist Professional).</dd>
       </dl>
       <h3 id="dla-kogo">Dla jakich firm jest voicebot AI?</h3>
       <p>Voicebot do obsługi infolinii, umawiania wizyt i ankiet telefonicznych (VoiceAssist) jest przeznaczony m.in. dla klinik medycznych, gabinetów stomatologicznych, serwisów samochodowych, firm ubezpieczeniowych, call center i firm windykacyjnych. Warto go rozważyć zwłaszcza wtedy, gdy ponad 30% połączeń pozostaje nieodebranych albo czas oczekiwania na linii przekracza 2 minuty. To nasza orientacyjna wskazówka, a nie norma rynkowa.</p>
@@ -211,11 +207,11 @@
       <h2 id="dane-i-rodo-h">Voicebot a RODO: co z nagrywaniem rozmów i informowaniem o AI?</h2>
       <p>Voicebot AI przetwarza głos i dane rozmówców, dlatego zasady warto ustalić przed pierwszym połączeniem.</p>
       <ul>
-        <li><strong>Informacja o AI.</strong> Art. 50 unijnego aktu w sprawie sztucznej inteligencji (AI Act) przewiduje obowiązek informowania rozmówcy, że ma do czynienia z systemem AI. Voicebot powinien więc na początku rozmowy przedstawić się jako asystent AI. Warto też od razu powiedzieć rozmówcy, jak połączyć się z konsultantem. Od kiedy stosuje się ten przepis, kto odpowiada za taką informację i jak ją sformułować, wyjaśnia poradnik <a href="{{url:kb-ai-act}}">AI Act a chatbot i voicebot</a>.</li>
+        <li><strong>Informacja o AI.</strong> Art. 50 <a href="https://eur-lex.europa.eu/legal-content/PL/TXT/?uri=CELEX:02024R1689-20260727" target="_blank" rel="noopener">unijnego aktu w sprawie sztucznej inteligencji (AI Act)</a> przewiduje obowiązek informowania rozmówcy, że ma do czynienia z systemem AI. Voicebot powinien więc na początku rozmowy przedstawić się jako asystent AI. Warto też od razu powiedzieć rozmówcy, jak połączyć się z konsultantem. Od kiedy stosuje się ten przepis, kto odpowiada za taką informację i jak ją sformułować, wyjaśnia poradnik <a href="{{url:kb-ai-act}}">AI Act a chatbot i voicebot</a>.</li>
         <li><strong>Klonowanie głosu i analiza sentymentu.</strong> Mogą się z nimi wiązać dodatkowe obowiązki z art. 50 ust. 2–4 AI Act – omów je z prawnikiem przed uruchomieniem.</li>
         <li><strong>Nagrywanie.</strong> Rozmowy z voicebotem są nagrywane i transkrybowane. Rozmówcę trzeba o tym poinformować na początku połączenia. Powinien też móc się dowiedzieć, kto i w jakim celu przetwarza jego dane.</li>
-        <li><strong>Role według RODO.</strong> Administratorem danych rozmówców jest co do zasady Twoja firma, a firma, która wdraża voicebota i przetwarza te dane w jej imieniu, jest podmiotem przetwarzającym (art. 28 RODO). Zasady przetwarzania danych, w tym lokalizację serwerów i dostawców modeli AI, określa umowa powierzenia przetwarzania danych.</li>
-        <li><strong>Połączenia wychodzące.</strong> Połączenia marketingowe wymagają uprzedniej zgody odbiorcy, czyli abonenta lub użytkownika końcowego (Prawo komunikacji elektronicznej).</li>
+        <li><strong>Role według RODO.</strong> Administratorem danych rozmówców jest co do zasady Twoja firma, a firma, która wdraża voicebota i przetwarza te dane w jej imieniu, jest podmiotem przetwarzającym (<a href="https://eur-lex.europa.eu/legal-content/PL/TXT/?uri=CELEX:02016R0679-20160504" target="_blank" rel="noopener">art. 28 RODO</a>). Zasady przetwarzania danych, w tym lokalizację serwerów i dostawców modeli AI, określa umowa powierzenia przetwarzania danych.</li>
+        <li><strong>Połączenia wychodzące.</strong> Połączenia marketingowe wymagają uprzedniej zgody odbiorcy, czyli abonenta lub użytkownika końcowego (art. 398 <a href="https://eli.gov.pl/eli/DU/2024/1221/ogl/pol" target="_blank" rel="noopener">Prawa komunikacji elektronicznej</a>).</li>
         <li><strong>Dane o zdrowiu.</strong> W placówkach medycznych rozmówca może wspomnieć o stanie zdrowia, a dane o zdrowiu RODO chroni szczególnie. Voicebot powinien więc zadawać tylko pytania niezbędne do załatwienia sprawy.</li>
       </ul>
       <p>To informacje ogólne, a nie porada prawna – treść komunikatów i dokumentów warto skonsultować z prawnikiem lub inspektorem ochrony danych.</p>

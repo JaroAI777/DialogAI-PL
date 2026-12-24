@@ -28,9 +28,8 @@ Static site for DialogAI (brand of DIALOG Prosta Spółka Akcyjna, Poland), serv
 
 ## Owner decisions (do not change without the owner's explicit request)
 
-- The sentence about net prices and 23% VAT under the price list was removed at the owner's request
-  (December 2026). Do not add it back and do not add new VAT / "netto" / "brutto" statements. Existing ones
-  (training cards, terms) stay as they are.
+- The price pages carry no VAT or net/gross statement beyond the existing ones (training cards, terms). Keep it that
+  way: ask the owner before adding one.
 - The phone number is not published on the site (`flags.show_phone` in `site.json`).
 - Registry court and share capital in the footer are switched by `flags.show_court_capital`.
 - `flags.hide_widget_branding` keeps the previous behaviour of the voice widget; changing it is the owner's call.

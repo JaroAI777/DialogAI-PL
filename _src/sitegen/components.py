@@ -138,6 +138,11 @@ def voice_dock(site, page):
 
 
 # --------------------------------------------------------------------------- contact form
+# Answers to "how did you hear about us": what the owner sees in the e-mail (the same in every language) and the label key.
+SOURCES = (("wyszukiwarka", "search"), ("asystent AI", "ai"), ("polecenie", "referral"), ("media społecznościowe", "social"),
+           ("katalog firm", "directory"), ("inne źródło", "other"))
+
+
 def contact_section(site, page):
     lang = page.lang
     t = lambda k: site.t(k, lang)
@@ -149,6 +154,8 @@ def contact_section(site, page):
     opts = [("", t("f_service_ph"))] + [(v, t(f"f_opt_{v}")) for v in ("chatbot", "voicebot", "automation", "training", "other")]
     options = "".join(
         f'<option value="{attr(v)}"{" selected" if v == preset and v else ""}>{esc(label)}</option>' for v, label in opts)
+    sources = "".join(f'<option value="{attr(v)}">{esc(t(k))}</option>' for v, k in
+                      [("", "f_source_ph")] + [(value, f"f_src_{key}") for value, key in SOURCES])
     details = f'<a href="mailto:{attr(c["email"])}" class="contact-detail">{icon("mail", "")}{esc(c["email"])}</a>'
     if c["flags"].get("show_phone"):
         details += f'<a href="tel:{attr(c["phone"].replace(" ", ""))}" class="contact-detail">{icon("phone", "")}{esc(c["phone"])}</a>'
@@ -174,6 +181,8 @@ def contact_section(site, page):
         f'</div>'
         f'<div class="cfg"><label class="cfl" for="service">{esc(t("f_service"))}</label><select class="cfi cfs" id="service" name="service">{options}</select></div>'
         f'<div class="cfg"><label class="cfl" for="message">{esc(t("f_message"))} {req}</label><textarea class="cfi cft" id="message" name="message" rows="4" placeholder="{attr(t("f_message_ph"))}" required></textarea></div>'
+        f'<div class="cfg"><label class="cfl" for="source">{esc(t("f_source"))}</label><select class="cfi cfs" id="source" name="source" aria-describedby="source-hint">{sources}</select>'
+        f'<p class="cf-hint" id="source-hint">{esc(t("f_source_hint"))}</p></div>'
         f'<p class="cf-status" role="status" aria-live="polite"></p>'
         f'<button type="submit" class="cf-btn">{esc(t("cta_consult"))}{icon("arrow-right", "")}</button>'
         f'<p class="cf-note">{note}</p>'

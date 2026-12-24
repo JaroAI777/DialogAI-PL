@@ -55,6 +55,8 @@ def build(check_only=False, strict=False):
         print("OSTRZEŻENIE:", message)
     for message in errors:
         print("BŁĄD:", message)
+    for message in checks.reminders(site):
+        print("PRZYPOMNIENIE:", message)
     if errors or (strict and warnings):
         print(f"\nBudowanie przerwane: {len(errors)} błędów, {len(warnings)} ostrzeżeń.")
         return 1

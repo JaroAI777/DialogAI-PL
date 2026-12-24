@@ -11,12 +11,12 @@
   "nav_label": "Chatbot czy voicebot?",
   "kicker": "Poradnik",
   "card_kicker": "Wybór rozwiązania",
-  "lead": "Chatbot odpisuje klientom na stronie WWW i w komunikatorach, a voicebot rozmawia z nimi głosem, np. przez telefon. Wybierz chatbota, jeśli klienci najczęściej piszą, a voicebota, jeśli najczęściej dzwonią i część połączeń przepada. W DialogAI najmniejszy pakiet chatbota (na stronę WWW) kosztuje 15 000 PLN za wdrożenie i 1 500 PLN miesięcznie, a najmniejszy pakiet voicebota – 25 000 PLN za wdrożenie i 3 000 PLN miesięcznie.",
+  "lead": "Chatbot odpisuje klientom na stronie WWW i w komunikatorach, a voicebot rozmawia z nimi głosem, np. przez telefon. Wybierz chatbota, jeśli klienci najczęściej piszą, a voicebota, jeśli najczęściej dzwonią i część połączeń przepada. Oba rozwiązania kupisz na trzech poziomach: jako gotowe narzędzie w abonamencie, małe wdrożenie o wąskim zakresie albo wdrożenie na zamówienie dla jednej firmy. Przy prostych potrzebach zacznij od dwóch pierwszych. Pakiety DialogAI należą do trzeciego: najmniejszy pakiet chatbota (na stronę WWW) kosztuje 15 000 PLN za wdrożenie i 1 500 PLN miesięcznie, a najmniejszy pakiet voicebota – 25 000 PLN za wdrożenie i 3 000 PLN miesięcznie.",
   "published": "2026-12-24",
   "updated": "2026-12-24",
   "contact_service": "other",
   "related": ["service-chatbots", "service-voicebots", "kb-chatbot-cost"],
-  "allow_amounts": [33000, 61000, 169, 269],
+  "allow_amounts": [33000, 61000, 169, 269, 500, 1500, 1790, 2500, 3000, 5000, 8000, 9000, 15000, 35000, 40000, 80000],
   "faq": [
     {
       "q": "Od czego powinna zacząć mała firma: od chatbota czy od voicebota?",
@@ -46,6 +46,7 @@
 <li><strong>Wybierz chatbota,</strong> gdy klienci najczęściej piszą lub szukają odpowiedzi na stronie – np. pytają o status zamówienia, zwroty lub ofertę.</li>
 <li><strong>Wybierz voicebota,</strong> gdy klienci najczęściej dzwonią – np. żeby umówić wizytę, zgłosić usterkę lub zadać proste pytanie – a część połączeń przepada.</li>
 <li><strong>Koszt i czas w DialogAI:</strong> chatbot na stronę WWW (DialogBot Starter) – {{price:plan.dialogbot-starter.setup}} za wdrożenie i {{price:plan.dialogbot-starter.monthly}} miesięcznie, wdrożenie od 2 tygodni; voicebot do umawiania wizyt i najczęstszych pytań (VoiceAssist Starter) – {{price:plan.voiceassist-starter.setup}} za wdrożenie i {{price:plan.voiceassist-starter.monthly}} miesięcznie, wdrożenie od 3 tygodni. Komunikatory, śledzenie zamówień i kampanie wychodzące są w cenniku dopiero w wyższych pakietach.</li>
+<li><strong>Trzy poziomy cen na rynku</strong> (24 grudnia 2026 r.): gotowe narzędzie w abonamencie – np. 39 USD miesięcznie za czat z AI [4] albo od 169 zł netto miesięcznie za asystenta telefonicznego [5]; małe wdrożenie o wąskim zakresie – u jednego wykonawcy od 1 790 zł netto za chatbota [7] i od 2 500 zł netto za voicebota [8]; wdrożenie na zamówienie dla jednej firmy – u innego wykonawcy orientacyjnie 15 000–40 000 zł za chatbota AI połączonego z CRM lub ERP i 15 000–80 000 zł za voicebota (źródło nie podaje, czy to kwoty netto) [6]. Pakiety DialogAI należą do trzeciego poziomu.</li>
 <li><strong>Chatbot i voicebot razem</strong> mają sens, gdy te same pytania wracają i w telefonach, i w wiadomościach. Zacznij od jednego kanału.</li>
 <li><strong>Ani chatbot, ani voicebot</strong> nie jest potrzebny, gdy kontaktów jest mało albo każda sprawa jest inna.</li>
 </ul></div>
@@ -82,14 +83,28 @@
 </tbody>
 </table>
 </div>
-<p>Zakres tych pakietów według cennika:</p>
+<p>Chatbot wypada taniej od voicebota także w orientacyjnych widełkach innego polskiego wykonawcy, który wdraża oba rozwiązania na zamówienie [6]:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Orientacyjne koszty chatbota i voicebota na zamówienie u innego polskiego wykonawcy">
+<table class="cols-3">
+<caption>Chatbot i voicebot na zamówienie – orientacyjne widełki jednego polskiego wykonawcy spoza DialogAI (stan na 24 grudnia 2026 r.) [6]</caption>
+<thead><tr><th scope="col">Pozycja</th><th scope="col" class="num">Chatbot</th><th scope="col" class="num">Voicebot</th></tr></thead>
+<tbody>
+<tr><th scope="row">Wdrożenie: prosty bot</th><td class="num">5 000–15 000 zł (bot regułowy: FAQ, zbieranie kontaktów)</td><td class="num">15 000–35 000 zł (potwierdzanie wizyt, IVR)</td></tr>
+<tr><th scope="row">Wdrożenie: bot AI z integracjami</th><td class="num">15 000–40 000 zł (CRM lub ERP)</td><td class="num">35 000–80 000 zł</td></tr>
+<tr><th scope="row">Utrzymanie miesięcznie</th><td class="num">500–3 000 zł (z rozwojem bota)</td><td class="num">1 500–8 000 zł (w tym minuty połączeń)</td></tr>
+</tbody>
+</table>
+</div>
+<p>To widełki z jednego źródła, oparte według autora na własnych projektach i cennikach rynkowych; źródło nie podaje, czy są to kwoty netto, czy brutto [6]. Bot regułowy prowadzi rozmowę według gotowego scenariusza, więc jego ceny nie porównuj z ceną chatbota AI. Kwot za utrzymanie nie zestawiaj wprost z abonamentem DialogAI: u tego wykonawcy obejmują one także rozwój chatbota, a przy voicebocie minuty połączeń.</p>
+<p>Między <a href="#kiedy-nie">gotowym narzędziem w abonamencie</a> a wdrożeniem na zamówienie jest jeszcze małe wdrożenie o wąskim zakresie. Jeden z polskich wykonawców podaje od 1 790 zł netto za prostego chatbota z bazą wiedzy na stronę WWW [7] oraz 2 500 zł netto za prostego voicebota lub 5 000–9 000 zł netto za voicebota z integracjami [8] (stan na 24 grudnia 2026 r.). To opłaty jednorazowe: utrzymanie i zużycie modelu językowego są w obu cennikach płatne osobno, a przy voicebocie także minuty połączeń.</p>
+<p>Pakiety DialogAI to wdrożenia na zamówienie dla jednej firmy, czyli trzeci poziom. Pakiety Starter nie są najtańszą opcją na rynku, dlatego porównuj zakresy, a nie same kwoty. Według cennika pakiety Starter obejmują:</p>
 <ul>
 <li><strong>DialogBot Starter:</strong> do 50 interakcji, widżet czatu na stronie WWW, polski i 1 dodatkowy język, 1 integracja (CRM lub e-mail).</li>
 <li><strong>VoiceAssist Starter:</strong> umawianie wizyt, najczęstsze pytania i przekierowania; do 20 scenariuszy, do 10 jednoczesnych rozmów, nagrania i transkrypcje.</li>
 </ul>
 <p>Bazę wiedzy na danych firmy (RAG) cennik wymienia tylko w pakiecie DialogBot Enterprise; zakres bazy wiedzy w pakietach DialogBot Starter i Professional ustalamy podczas bezpłatnej konsultacji.</p>
-<p>Przy większym ruchu, komunikatorach lub śledzeniu zamówień punktem odniesienia jest pakiet DialogBot Professional, a przy połączeniach wychodzących (np. potwierdzaniu wizyt) – VoiceAssist Professional. Gotowe rozwiązania, np. chatbot dla sklepu internetowego (DialogBot Pro, {{price:product.dialogbot-pro}}, wdrożenie 1–2 tygodnie), mają własne ceny i terminy, a podana kwota nie określa opłat po uruchomieniu – informację o ewentualnym abonamencie podajemy w wycenie.</p>
-<p>Kwoty w tabeli to suma dwóch pozycji z cennika, a nie oferta. Cennik DialogAI nie określa, czy abonament obejmuje minuty połączeń i telefonię (voicebot) ani zużycie modelu językowego (oba boty). Zapytaj o to i o sposób liczenia limitu interakcji, a ustalenia zapisz w umowie. Pełny zakres pakietów pokazują <a href="{{url:pricing#chatboty}}">cennik chatbotów AI</a> i <a href="{{url:pricing#voiceboty}}">cennik voicebotów AI</a>, a ceny innych dostawców – poradniki <a href="{{url:kb-chatbot-cost}}">Ile kosztuje chatbot AI</a> i <a href="{{url:kb-voicebot-cost}}">Ile kosztuje voicebot AI</a>.</p>
+<p>Przy większym ruchu, komunikatorach lub śledzeniu zamówień punktem odniesienia jest pakiet DialogBot Professional, a przy połączeniach wychodzących (np. potwierdzaniu wizyt) – VoiceAssist Professional. Gotowe rozwiązania, np. chatbot dla sklepu internetowego (DialogBot Pro, {{price:product.dialogbot-pro}}, wdrożenie 1–2 tygodnie), mają własne ceny i terminy, a informację o ewentualnym abonamencie po uruchomieniu podajemy w wycenie.</p>
+<p>Koszt 12 miesięcy w DialogAI (33 000 i 61 000 PLN) to suma opłaty wdrożeniowej i abonamentu z cennika, a nie oferta. Pula minut, telefonia i zużycie modelu językowego nie są w niej wyszczególnione: ustalamy je przed podpisaniem umowy, podobnie jak okres, którego dotyczy limit interakcji. Poproś o rozpisanie tych pozycji w ofercie i dopilnuj, żeby trafiły do umowy. Pełny zakres pakietów pokazują <a href="{{url:pricing#chatboty}}">cennik chatbotów AI</a> i <a href="{{url:pricing#voiceboty}}">cennik voicebotów AI</a>, a ceny innych dostawców – poradniki <a href="{{url:kb-chatbot-cost}}">Ile kosztuje chatbot AI</a> i <a href="{{url:kb-voicebot-cost}}">Ile kosztuje voicebot AI</a>.</p>
 <p>W DialogAI wdrażamy <a href="{{url:service-chatbots}}">chatboty AI</a> i <a href="{{url:service-voicebots}}">voiceboty AI</a>, więc mamy w tym interes – dlatego podajemy źródła i kryteria, które sprawdzisz samodzielnie, i opisujemy też tańsze możliwości.</p>
 
 <h2 id="jak-wybrac">Chatbot czy voicebot: jak wybrać na podstawie statystyk kontaktu z klientami?</h2>
@@ -116,7 +131,7 @@
 
 <h2 id="oba-kanaly">Kiedy warto mieć chatbota i voicebota na jednej bazie wiedzy?</h2>
 <p>Chatbota i voicebota warto mieć jednocześnie wtedy, gdy te same pytania regularnie trafiają do firmy i przez telefon, i na piśmie. Wspólna baza wiedzy – jeden zestaw aktualnych cen, godzin, zasad i procedur – zmniejsza ryzyko, że klient usłyszy przez telefon co innego, niż przeczyta na czacie.</p>
-<p>Bezpieczniej zacząć od jednego kanału, zmierzyć, ile spraw bot załatwia sam, i dopiero potem dodać drugi. W cenniku DialogAI chatbot i voicebot to osobne pakiety, bez wersji łączonej, więc o wycenę wspólnego projektu i o to, czy oba boty mogą korzystać z jednej bazy wiedzy, trzeba zapytać osobno.</p>
+<p>Bezpieczniej zacząć od jednego kanału, zmierzyć, ile spraw bot załatwia sam, i dopiero potem dodać drugi. W DialogAI chatbot i voicebot to osobne pakiety. Jeśli planujesz oba, poproś o wycenę wspólnego projektu i zapytaj, czy oba boty mogą korzystać z jednej bazy wiedzy.</p>
 
 <h2 id="ivr-i-live-chat">Czym voicebot różni się od IVR, a chatbot od czatu na żywo?</h2>
 <p>Voicebotowi mówisz własnymi słowami, o co chodzi, a IVR prowadzi Cię przez menu. Chatbot odpisuje automatycznie, a na czacie na żywo odpisuje człowiek.</p>
@@ -132,12 +147,12 @@
 <li><strong>Każda sprawa jest inna.</strong> Negocjacje, spory i indywidualne porady powinien prowadzić człowiek.</li>
 <li><strong>Informacje są nieaktualne lub niespisane.</strong> Najpierw je uporządkuj, bo bot powtórzy zawarte w nich błędy.</li>
 <li><strong>Klienci chcą tylko zarezerwować termin</strong> i chętnie robią to online. Wtedy może wystarczyć kalendarz rezerwacji na stronie.</li>
-<li><strong>Potrzeby są proste.</strong> Sprawdź najpierw gotowe narzędzie w abonamencie.</li>
+<li><strong>Potrzeby są proste.</strong> Sprawdź najpierw gotowe narzędzie w abonamencie, a jeśli nie ma go kto skonfigurować – małe wdrożenie o wąskim zakresie.</li>
 </ul>
-<p>Gotowe narzędzie może być wielokrotnie tańsze niż wdrożenie na zamówienie według cennika DialogAI. Dwa przykłady z publicznych cenników (stan na 24 grudnia 2026 r.):</p>
+<p>Gotowe narzędzie może być wielokrotnie tańsze niż wdrożenie na zamówienie. Dwa przykłady z publicznych cenników (stan na 24 grudnia 2026 r.):</p>
 <ul>
-<li>Plan Starter firmy Tidio (czat z AI) kosztuje 39 USD miesięcznie przy płatności miesięcznej albo 33 USD przy rocznej (390 USD za rok). Limit to 50 rozmów miesięcznie, wspólny dla AI i pracowników.</li>
-<li>Asystent Telefoniczny AI firmy home.pl kosztuje od 169 zł netto miesięcznie po bezpłatnym pierwszym miesiącu. Najtańszy plan obejmuje 30 odebranych połączeń, a rezerwację wizyt cennik wymienia od planu za 269 zł netto miesięcznie.</li>
+<li><strong>Czat z AI na stronie:</strong> plan Starter narzędzia Tidio kosztuje 39 USD miesięcznie przy płatności miesięcznej albo 33 USD przy rocznej (390 USD za rok). Limit to 50 rozmów miesięcznie, wspólny dla AI i pracowników [4].</li>
+<li><strong>Asystent telefoniczny AI:</strong> gotowa usługa w abonamencie kosztuje od 169 zł netto miesięcznie po bezpłatnym pierwszym miesiącu. Najtańszy plan obejmuje 30 odebranych połączeń, a rezerwacja wizyt jest dostępna od planu za 269 zł netto miesięcznie [5].</li>
 </ul>
 <p>Zakres jest inny niż w projekcie na zamówienie, więc porównaj limity i integracje.</p>
 
@@ -152,8 +167,8 @@
 </ul>
 
 <h2 id="obowiazki">Jakie obowiązki informacyjne wiążą się z chatbotem, a jakie z voicebotem?</h2>
-<p>W obu kanałach rozmówca powinien od początku wiedzieć, że rozmawia z AI. Na czacie najprościej napisać to w pierwszej wiadomości, a w rozmowie telefonicznej – powiedzieć w powitaniu. Obowiązek informowania o interakcji z systemem AI przewiduje art. 50 ust. 1 AI Act, adresowany do dostawców systemów AI i stosowany od 2 sierpnia 2026 r. (art. 113). Dostawcą może być także firma, która zleciła stworzenie bota i oddaje go do użytku pod własną nazwą (art. 3 pkt 3). Treść przepisu i wyjątki omawia poradnik <a href="{{url:kb-ai-act}}">AI Act a chatbot i voicebot</a>.</p>
-<p>Gdy bot zbiera dane osobowe od rozmówcy, administrator tych danych co do zasady podaje mu informacje wymienione w art. 13 RODO, m.in. kim jest i w jakim celu przetwarza dane. Na czacie można dodać link do pełnej treści, a przez telefon – podać najważniejsze informacje w powitaniu i wskazać, gdzie jest reszta. Jeśli rozmowa jest nagrywana, powiedz o tym na początku. Połączenia i wiadomości z ofertą handlową wymagają uprzedniej zgody odbiorcy (art. 398 ust. 1 Prawa komunikacji elektronicznej).</p>
+<p>W obu kanałach rozmówca powinien od początku wiedzieć, że rozmawia z AI. Na czacie najprościej napisać to w pierwszej wiadomości, a w rozmowie telefonicznej – powiedzieć w powitaniu. Obowiązek informowania o interakcji z systemem AI przewiduje art. 50 ust. 1 AI Act, adresowany do dostawców systemów AI i stosowany od 2 sierpnia 2026 r. (art. 113). Dostawcą może być także firma, która zleciła stworzenie bota i oddaje go do użytku pod własną nazwą (art. 3 pkt 3) [1]. Treść przepisu i wyjątki omawia poradnik <a href="{{url:kb-ai-act}}">AI Act a chatbot i voicebot</a>.</p>
+<p>Gdy bot zbiera dane osobowe od rozmówcy, administrator tych danych co do zasady podaje mu informacje wymienione w art. 13 RODO, m.in. kim jest i w jakim celu przetwarza dane [2]. Na czacie można dodać link do pełnej treści, a przez telefon – podać najważniejsze informacje w powitaniu i wskazać, gdzie jest reszta. Jeśli rozmowa jest nagrywana, powiedz o tym na początku. Połączenia i wiadomości z ofertą handlową wymagają uprzedniej zgody odbiorcy (art. 398 ust. 1 Prawa komunikacji elektronicznej) [3].</p>
 
 <h2 id="zrodla">Źródła</h2>
 <ol class="sources">
@@ -162,5 +177,8 @@
 <li>Kancelaria Sejmu, <a href="https://api.sejm.gov.pl/eli/acts/DU/2024/1221/text/U/D20241221Lj.pdf" target="_blank" rel="noopener">ustawa z dnia 12 lipca 2024 r. – Prawo komunikacji elektronicznej, tekst ujednolicony (PDF)</a>, art. 398 (dostęp: 24.12.2026).</li>
 <li>Tidio, <a href="https://www.tidio.com/pl/pricing/" target="_blank" rel="noopener">cennik Tidio</a> (dostęp: 24.12.2026).</li>
 <li>home.pl, <a href="https://home.pl/pulse-ai/asystent-telefoniczny-ai/" target="_blank" rel="noopener">Asystent Telefoniczny AI</a> (dostęp: 24.12.2026).</li>
+<li>HeyNeuron, <a href="https://heyneuron.com/pl/blog/voicebot-vs-chatbot-porownanie-dla-firm" target="_blank" rel="noopener">Voicebot vs chatbot – które rozwiązanie AI wybrać dla firmy w 2026?</a> (dostęp: 24.12.2026).</li>
+<li>SimpleFast.ai, <a href="https://www.simplefast.ai/uslugi/chatboty/cennik" target="_blank" rel="noopener">Ile kosztuje chatbot AI dla firmy? Cennik 2026</a> (dostęp: 24.12.2026).</li>
+<li>SimpleFast.ai, <a href="https://www.simplefast.ai/uslugi/voiceboty/cennik" target="_blank" rel="noopener">Ile kosztuje voicebot w Polsce w 2026 roku</a> (dostęp: 24.12.2026).</li>
 </ol>
 <p class="note">Ten poradnik ma charakter informacyjny i nie jest poradą prawną. Stan prawny na 24 grudnia 2026 r. Ceny innych dostawców sprawdzono 24 grudnia 2026 r. w źródłach podanych powyżej; mogły się zmienić.</p>

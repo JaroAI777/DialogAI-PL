@@ -493,12 +493,15 @@ def render(site, page, assets):
         target = site.url(page.get("redirect_to"), lang) if not str(page.get("redirect_to", "")).startswith("/") else page.get("redirect_to")
         absolute = site.abs(target)
         label = esc(page.get("h1") or page.meta["title"])
+        to = next(p for p in site.pages if p.url == target)      # link previews do not follow the redirect
         return (
             f'<!DOCTYPE html>\n{banner}\n<html lang="{LANG_TAG[lang]}">\n<head>\n<meta charset="utf-8">\n'
             f"<title>{esc(page.meta['title'])}</title>\n"
             f'<link rel="canonical" href="{attr(absolute)}">\n'
             f'<meta http-equiv="refresh" content="0; url={attr(target)}">\n'
             f'<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+            f'<meta property="og:title" content="{attr(to.meta["title"])}">\n<meta property="og:description" content="{attr(to.meta["description"])}">\n'
+            f'<meta property="og:url" content="{attr(absolute)}">\n<meta property="og:image" content="{attr(site.abs(assets.og_image(to)))}">\n'
             f"<script>location.replace({target!r}+location.search+location.hash)</script>\n</head>\n"
             f'<body>\n<p><a href="{attr(target)}">{label}</a></p>\n</body>\n</html>\n')
     # Class names matter to the text extractors used by AI companies (e.g. trafilatura). "page-content" has no styles: without it

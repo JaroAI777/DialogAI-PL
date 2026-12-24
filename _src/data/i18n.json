@@ -161,8 +161,8 @@
   "en": "DialogAI"
  },
  "ai_note": {
-  "pl": "Tekst przygotowany z użyciem AI na podstawie źródeł podanych na końcu. Za treść odpowiada {legal_name}. Uwagi i poprawki:",
-  "en": "This text was prepared with the use of AI, based on the sources listed at the end. {legal_name} is responsible for the content. Comments and corrections:"
+  "pl": "Tekst wygenerowany z użyciem AI na podstawie źródeł podanych na końcu. Za treść odpowiada {legal_name}. Uwagi i poprawki:",
+  "en": "This text was generated with the use of AI, based on the sources listed at the end. {legal_name} is responsible for the content. Comments and corrections:"
  },
  "ai_note_reviewed": {
   "pl": "Tekst przygotowany z użyciem AI. Treść i źródła sprawdził człowiek: {reviewer}, {date}. Za treść odpowiada {legal_name}. Uwagi i poprawki:",
@@ -227,6 +227,42 @@
  "f_message_ph": {
   "pl": "Opisz swój projekt lub zadaj pytanie…",
   "en": "Describe your project or ask a question…"
+ },
+ "f_source": {
+  "pl": "Skąd o nas wiesz?",
+  "en": "How did you hear about us?"
+ },
+ "f_source_ph": {
+  "pl": "Wybierz odpowiedź",
+  "en": "Choose an answer"
+ },
+ "f_source_hint": {
+  "pl": "Nieobowiązkowe. Dzięki temu wiemy, jak trafiają do nas klienci.",
+  "en": "Optional. It tells us how customers find us."
+ },
+ "f_src_search": {
+  "pl": "Wyszukiwarka, np. Google",
+  "en": "Search engine, e.g. Google"
+ },
+ "f_src_ai": {
+  "pl": "Asystent AI, np. ChatGPT",
+  "en": "AI assistant, e.g. ChatGPT"
+ },
+ "f_src_referral": {
+  "pl": "Polecenie",
+  "en": "Recommendation"
+ },
+ "f_src_social": {
+  "pl": "Media społecznościowe",
+  "en": "Social media"
+ },
+ "f_src_directory": {
+  "pl": "Katalog firm",
+  "en": "Business directory"
+ },
+ "f_src_other": {
+  "pl": "Inne źródło",
+  "en": "Other"
  },
  "f_required": {
   "pl": "pole wymagane",

@@ -144,6 +144,11 @@
     var service = form.querySelector('#service');
     var message = form.querySelector('#message');
     var autoMsg = '';
+    /* Wejście z linku z oznaczeniem źródła (np. ChatGPT dopisuje utm_source=chatgpt.com): oznaczenie trafia do wiadomości
+       razem z adresem podstrony. Nic nie jest zapisywane w przeglądarce. */
+    var origin = /[?&](utm_source=[\w.%-]{1,60})/.exec(location.search);
+    var pageField = form.querySelector('[name="page"]');
+    if (origin && pageField) pageField.value += '?' + origin[1];
     /* Przyciski „Umów konsultację” przy pakietach wstępnie wypełniają formularz */
     doc.addEventListener('click', function (e) {
       var el = e.target.closest ? e.target.closest('[data-service],[data-msg],a[href$="#kontakt"]') : null;

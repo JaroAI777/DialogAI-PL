@@ -16,8 +16,8 @@ Każda strona to jeden plik w `_src/pages/<język>/…html`: nagłówek `<!--met
   "lang": "pl",
   "url": "/chatboty-ai/",               // adres; kończy się ukośnikiem
   "template": "service",                // home | page | service | article | hub | faq | about | contact | legal | notfound | redirect
-  "title": "…",                         // <title>, do 60–65 znaków, kończy się „| DialogAI”
-  "description": "…",                   // meta description, 120–160 znaków, zwykły tekst
+  "title": "…",                         // <title>, do 60 znaków, kończy się „| DialogAI”
+  "description": "…",                   // meta description, 120–155 znaków, zwykły tekst
   "h1": "…",                            // nagłówek H1 (zwykły tekst)
   "kicker": "Usługa",                   // mały napis nad H1 (opcjonalnie)
   "lead": "…",                          // 1–3 zdania pod H1: definicja + dla kogo + cena/czas (zwykły tekst)
@@ -40,6 +40,7 @@ Każda strona to jeden plik w `_src/pages/<język>/…html`: nagłówek `<!--met
 
 W JSON nie ma komentarzy (powyższe `//` to tylko objaśnienia). `lead`, `facts`, `h1`, pytania FAQ to zwykły
 tekst (bez HTML i bez znaczników `{{…}}`). Odpowiedzi FAQ (`a`) to HTML i mogą zawierać znaczniki.
+To samo pytanie może stać tylko na jednej stronie w danym języku – powtórka zatrzymuje budowanie.
 
 Pod nagłówkiem stron usług i cennika generator sam wypisuje, czyja to oferta (dane z `site.json`), i datę
 aktualizacji z pola `updated`; na stronach `page` i prawnych tylko datę. Nie powtarzaj tego w treści.
@@ -158,7 +159,8 @@ tak, jak podaje je źródło, z datą sprawdzenia; kwoty spoza cennika DialogAI 
 2. **Zakazane**: nowe liczby i procenty o firmie lub efektach wdrożeń, nazwy klientów, opinie, case studies,
    certyfikaty, nagrody, liczba wdrożeń, lata doświadczenia, wielkość zespołu, nazwiska; słowa „wiodący”,
    „najlepszy”, „nr 1”, „lider”; gwarancje efektów („gwarantujemy”, „na pewno”); stwierdzenia typu „w pełni
-   zgodne z RODO” (zamiast tego opisz, co konkretnie robimy).
+   zgodne z RODO” (zamiast tego opisz, co konkretnie robimy). Część takich stwierdzeń zatrzymuje budowanie
+   (`PROOF_NEEDED_RE` w `checks.py`); wyjątek dodaj dopiero wtedy, gdy jest dokument, który je potwierdza.
 3. **Ceny**: tylko z danych, przez znaczniki. Nie dopisuj „netto”, „brutto” ani informacji o VAT (wyjątek: karty
    i tabela szkoleń same dodają „netto”, bo tak jest w cenniku). Nie przeliczaj cen (np. koszt roczny) —
    chyba że to proste dodawanie pokazane wprost jako przykład.
@@ -186,6 +188,8 @@ python3 _src/build.py            # buduje stronę; błędy jakości przerywają 
 python3 _src/build.py --check    # sprawdza, czy opublikowane pliki zgadzają się ze źródłami
 python3 _src/build.py --strict   # ostrzeżenia traktuje jak błędy
 ```
+
+Wiersz „PRZYPOMNIENIE” (np. o cenach innych firm sprawdzonych ponad cztery miesiące temu) nie zatrzymuje budowania.
 
 Generator sam sprawdza m.in.: jeden H1, unikalne tytuły i opisy, długości tytułów i opisów, poprawność linków
 wewnętrznych i kotwic, atrybuty obrazków, zgodność kwot z cennikiem, poprawność JSON-LD, brak plików z obcych
