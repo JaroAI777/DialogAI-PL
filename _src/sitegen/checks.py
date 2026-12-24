@@ -79,6 +79,16 @@ class _Scan(HTMLParser):
         self.text.append(data)
 
 
+# Dopisek zaraz po linku do strony w innym języku: czytelnik wie, co otworzy, więc taki link nie jest ostrzeżeniem.
+LANG_NOTE = {"en": "(page in Polish)", "pl": "(strona po angielsku)"}
+
+
+def _link_without_note(text, path, note):
+    """True when at least one link to `path` in the generated HTML is not followed by the language note."""
+    pattern = re.compile(r'<a\b[^>]*\bhref="' + re.escape(path) + r'(?:[?#][^"]*)?"[^>]*>.*?</a>(\s*' + re.escape(note) + r')?', re.S)
+    return any(not match.group(1) for match in pattern.finditer(text))
+
+
 def allowed_amounts(site):
     amounts = set()
     for cat in site.pricing["categories"].values():
@@ -206,7 +216,8 @@ def run(site, outputs):
                     inbound[target_url] += 1
                 other = next(p for p in site.pages if p.url == target_url)
                 # (the language switch links to the same page or to the other language's home page: not reported)
-                if other.lang != page.lang and page.template != "redirect" and other.key not in (page.key, "home"):
+                if (other.lang != page.lang and page.template != "redirect" and other.key not in (page.key, "home")
+                        and _link_without_note(outputs[page.out_path][1], target_url, LANG_NOTE[page.lang])):
                     foreign.setdefault(page.rel, set()).add(target_url)
                 if frag and frag not in scans[target_url].ids:
                     errors.append(f"{page.rel}: kotwica #{frag} nie istnieje na stronie {target_url}")
@@ -250,7 +261,7 @@ def run(site, outputs):
 
     for rel, targets in sorted(foreign.items()):
         warnings.append(f"{rel}: linki do stron w innym języku ({', '.join(sorted(targets))}) – dodaj wersję językową "
-                        "albo dopisek przy linku, np. „(page in Polish)”")
+                        f"albo dopisek zaraz po linku: „{LANG_NOTE['en']}” / „{LANG_NOTE['pl']}”")
 
     # --- llms-full.txt: plain text for AI assistants must be clean -------------------------
     full = (outputs.get("llms-full.txt") or (None, ""))[1]

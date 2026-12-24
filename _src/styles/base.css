@@ -205,6 +205,7 @@ a.contact-detail:hover{color:var(--white);transform:translateX(4px)}
 .footer-copyright{font-size:.875rem;color:rgba(255,255,255,.72)}
 .footer-company{font-size:.875rem;color:rgba(255,255,255,.72);line-height:1.7;margin-top:.375rem}
 .footer-company span{white-space:nowrap}
+@media (max-width:360px){.footer-company span{white-space:normal}}
 
 /* --- Animacje wejścia (tylko gdy działa JavaScript i użytkownik nie ogranicza ruchu) --- */
 .js .animate-on-scroll{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}

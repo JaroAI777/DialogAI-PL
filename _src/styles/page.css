@@ -67,11 +67,16 @@
 @media (max-width:640px){
   .table-wrap .hide-sm{display:none}
   .table-wrap table:is(.cols-2,.cols-3,.sm-3){min-width:0;font-size:.875rem}
-  .table-wrap table:is(.cols-2,.cols-3,.sm-3) :is(th,td){padding:.625rem;overflow-wrap:break-word;hyphens:auto}
+  .table-wrap table:is(.cols-2,.cols-3,.sm-3) :is(th,td){padding:.625rem .5rem;overflow-wrap:break-word;hyphens:auto}
   .table-wrap table:is(.cols-2,.cols-3,.sm-3) :is(thead th,td.num,th.num){white-space:normal}
   .table-wrap table:is(.cols-2,.cols-3,.sm-3) caption{padding:.75rem .625rem .375rem}
   .table-wrap table:not(.cols-2,.cols-3,.sm-3) tbody th{position:sticky;left:0;background:var(--white);box-shadow:1px 0 0 var(--gray-200);max-width:42vw}
   .table-wrap{background:linear-gradient(to left,var(--white),rgba(255,255,255,0)) right/28px 100% no-repeat local,linear-gradient(to left,rgba(15,23,42,.14),rgba(15,23,42,0)) right/12px 100% no-repeat scroll,var(--white)}
+}
+@media (max-width:400px){
+  .table-wrap table:is(.cols-2,.cols-3,.sm-3){font-size:.8125rem}
+  .table-wrap table:is(.cols-2,.cols-3,.sm-3) thead th{font-size:.8125rem}
+  .table-wrap table:is(.cols-2,.cols-3,.sm-3) :is(th,td){padding-inline:.4375rem}
 }
 
 /* Układ: treść + panel boczny */
@@ -182,7 +187,8 @@
 .fact-box dd a{color:var(--primary-700)}
 
 @media (max-width:1100px){
-  .layout-aside{grid-template-columns:1fr;gap:2.5rem}
+  /* minmax(0,…): szeroka tabela przewija się w swojej ramce, zamiast poszerzać całą stronę */
+  .layout-aside{grid-template-columns:minmax(0,1fr);gap:2.5rem}
   .aside-box{position:static}
   .feature-grid--4{grid-template-columns:repeat(2,1fr)}
 }

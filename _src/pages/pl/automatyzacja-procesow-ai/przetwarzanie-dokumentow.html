@@ -16,11 +16,7 @@
     {"label": "Umów bezpłatną konsultację", "href": "#kontakt", "style": "primary"},
     {"label": "Zobacz cennik", "href": "key:pricing#automatyzacja", "style": "secondary"}
   ],
-  "related": [
-    "service-automation",
-    "pricing",
-    "faq"
-  ],
+  "related": ["kb-ksef", "service-automation", "pricing"],
   "schema": {
     "type": "Service",
     "service_type": "Automatyczne przetwarzanie dokumentów (OCR i AI)"
@@ -49,6 +45,10 @@
     {
       "q": "Czy DocuAI pobiera faktury z poczty e-mail?",
       "a": "<p>Tak – DocuAI automatycznie pobiera załączniki z Outlooka i Gmaila. Faktur przysłanych e-mailem nie trzeba więc zapisywać i wgrywać ręcznie. Rozwiązanie łączymy też z dyskami Google Drive, OneDrive i SharePoint, a dokumenty papierowe trzeba najpierw zeskanować lub sfotografować.</p>"
+    },
+    {
+      "q": "Czy DocuAI opłaca się, jeśli większość faktur odbieram z KSeF?",
+      "a": "<p>Do samych faktur z KSeF nie, bo to pliki XML, których nie trzeba odczytywać przez OCR. O opłacalności decyduje liczba dokumentów spoza KSeF, na przykład umów i zamówień w plikach PDF, skanach lub na zdjęciach. Policz je w jednym miesiącu i porównaj koszt ręcznego wpisywania z kosztem rozwiązania. Czy i jak połączyć DocuAI z KSeF, sprawdzamy podczas bezpłatnej konsultacji.</p>"
     },
     {
       "q": "Czym OCR faktur różni się od przetwarzania dokumentów z AI?",
@@ -153,10 +153,18 @@
       <h2 id="dla-kogo-h">Dla kogo jest automatyczne przetwarzanie faktur i dokumentów?</h2>
       <p>Automatyczne przetwarzanie dokumentów (DocuAI) jest przeznaczone dla biur rachunkowych, działów księgowości, kancelarii prawnych i firm logistycznych. Orientacyjne sygnały, że warto je rozważyć:</p>
       <ul class="checklist">
-        <li>firma przetwarza ponad 200 faktur miesięcznie (<a href="#cena">pakiet w cenniku</a> obejmuje od 500 dokumentów miesięcznie – przy mniejszej liczbie zapytaj, czy będzie odpowiedni);</li>
+        <li>co miesiąc ręcznie wprowadzasz wiele dokumentów spoza KSeF, np. PDF-ów, skanów i zdjęć (<a href="#cena">pakiet w cenniku</a> obejmuje od 500 dokumentów miesięcznie – przy mniejszej liczbie zapytaj, czy będzie odpowiedni);</li>
         <li>ręczne wprowadzanie dokumentów zajmuje więcej niż jeden etat;</li>
         <li>błędy przy wprowadzaniu danych generują koszty.</li>
       </ul>
+      <h2 id="ksef-h">Do jakich dokumentów przydaje się DocuAI po wdrożeniu KSeF?</h2>
+      <p>Do faktur, które pobierasz z KSeF (Krajowego Systemu e-Faktur), OCR nie jest potrzebny. To pliki XML, które program księgowy może wczytać bez rozpoznawania obrazu. DocuAI przydaje się do dokumentów, które nadal przychodzą jako PDF, skan lub zdjęcie, na przykład:</p>
+      <ul>
+        <li>faktur od dostawców, którzy nie mają w Polsce siedziby ani stałego miejsca prowadzenia działalności i nie wystawiają ich w KSeF;</li>
+        <li>umów i zamówień;</li>
+        <li>korespondencji.</li>
+      </ul>
+      <p>Zanim zamówisz DocuAI, policz dokumenty spoza KSeF z jednego miesiąca. Jeśli jest ich niewiele, osobne rozwiązanie może się nie opłacać. Terminy, wyjątki i przykładowe obliczenie znajdziesz w poradniku <a href="{{url:kb-ksef}}">Automatyzacja dokumentów po KSeF</a>.</p>
     </div>
   </div>
 </section>

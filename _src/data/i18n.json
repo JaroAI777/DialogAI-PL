@@ -78,7 +78,7 @@
  },
  "plan": {
   "pl": "Pakiet",
-  "en": "Plan"
+  "en": "Package"
  },
  "monthly_fee": {
   "pl": "Opłata miesięczna",
@@ -90,7 +90,7 @@
  },
  "plans_compared": {
   "pl": "porównanie pakietów",
-  "en": "plans compared"
+  "en": "packages compared"
  },
  "programs_prices": {
   "pl": "programy i ceny",
@@ -206,11 +206,11 @@
  },
  "f_opt_chatbot": {
   "pl": "Chatbot AI",
-  "en": "AI Chatbot"
+  "en": "AI chatbot"
  },
  "f_opt_voicebot": {
   "pl": "Voicebot AI",
-  "en": "AI Voicebot"
+  "en": "AI voicebot"
  },
  "f_opt_automation": {
   "pl": "Automatyzacja",
@@ -218,7 +218,7 @@
  },
  "f_opt_training": {
   "pl": "Szkolenia AI",
-  "en": "AI Training"
+  "en": "AI training"
  },
  "f_opt_other": {
   "pl": "Inne",

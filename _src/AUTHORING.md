@@ -165,6 +165,8 @@ tak, jak podaje je źródło, z datą sprawdzenia; kwoty spoza cennika DialogAI 
    pierwsze zdanie odpowiada wprost, całość 2–4 zdania.
 8. **Linki wewnętrzne**: w treści co najmniej trzy linki do powiązanych stron (`{{url:…}}`), z opisowym tekstem
    linku (nie „kliknij tutaj”).
+   Jeśli strona docelowa istnieje tylko w drugim języku, dopisz zaraz po linku „(page in Polish)” albo
+   „(strona po angielsku)” – bez tego generator zgłosi ostrzeżenie.
 9. Teksty prawne (regulamin, polityki) zmienia się tylko za zgodą właściciela.
 
 ## 5. Budowanie i sprawdzanie

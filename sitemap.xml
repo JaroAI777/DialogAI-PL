@@ -10,6 +10,9 @@
   <url>
     <loc>https://dialogai.pl/automatyzacja-procesow-ai/</loc>
     <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://dialogai.pl/automatyzacja-procesow-ai/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dialogai.pl/en/ai-process-automation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dialogai.pl/automatyzacja-procesow-ai/"/>
   </url>
   <url>
     <loc>https://dialogai.pl/cennik/</loc>
@@ -21,10 +24,16 @@
   <url>
     <loc>https://dialogai.pl/chatboty-ai/</loc>
     <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://dialogai.pl/chatboty-ai/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dialogai.pl/en/ai-chatbots/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dialogai.pl/chatboty-ai/"/>
   </url>
   <url>
     <loc>https://dialogai.pl/faq/</loc>
     <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://dialogai.pl/faq/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dialogai.pl/en/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dialogai.pl/faq/"/>
   </url>
   <url>
     <loc>https://dialogai.pl/kontakt/</loc>
@@ -43,10 +52,16 @@
   <url>
     <loc>https://dialogai.pl/szkolenia-ai/</loc>
     <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://dialogai.pl/szkolenia-ai/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dialogai.pl/en/ai-training/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dialogai.pl/szkolenia-ai/"/>
   </url>
   <url>
     <loc>https://dialogai.pl/voiceboty-ai/</loc>
     <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://dialogai.pl/voiceboty-ai/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dialogai.pl/en/ai-voicebots/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dialogai.pl/voiceboty-ai/"/>
   </url>
   <url>
     <loc>https://dialogai.pl/wdrozenia-ai-krakow/</loc>
@@ -89,6 +104,10 @@
     <lastmod>2026-12-24</lastmod>
   </url>
   <url>
+    <loc>https://dialogai.pl/wiedza/automatyzacja-dokumentow-po-ksef/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
     <loc>https://dialogai.pl/wiedza/chatbot-czy-voicebot/</loc>
     <lastmod>2026-12-24</lastmod>
   </url>
@@ -119,11 +138,46 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dialogai.pl/o-nas/"/>
   </url>
   <url>
+    <loc>https://dialogai.pl/en/ai-chatbots/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://dialogai.pl/chatboty-ai/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dialogai.pl/en/ai-chatbots/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dialogai.pl/chatboty-ai/"/>
+  </url>
+  <url>
+    <loc>https://dialogai.pl/en/ai-process-automation/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://dialogai.pl/automatyzacja-procesow-ai/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dialogai.pl/en/ai-process-automation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dialogai.pl/automatyzacja-procesow-ai/"/>
+  </url>
+  <url>
+    <loc>https://dialogai.pl/en/ai-training/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://dialogai.pl/szkolenia-ai/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dialogai.pl/en/ai-training/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dialogai.pl/szkolenia-ai/"/>
+  </url>
+  <url>
+    <loc>https://dialogai.pl/en/ai-voicebots/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://dialogai.pl/voiceboty-ai/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dialogai.pl/en/ai-voicebots/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dialogai.pl/voiceboty-ai/"/>
+  </url>
+  <url>
     <loc>https://dialogai.pl/en/contact/</loc>
     <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://dialogai.pl/kontakt/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dialogai.pl/en/contact/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dialogai.pl/kontakt/"/>
+  </url>
+  <url>
+    <loc>https://dialogai.pl/en/faq/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://dialogai.pl/faq/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dialogai.pl/en/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dialogai.pl/faq/"/>
   </url>
   <url>
     <loc>https://dialogai.pl/en/pricing/</loc>

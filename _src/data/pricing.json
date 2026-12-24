@@ -5,7 +5,7 @@
     "chatbots": {
       "label": {
         "pl": "Chatboty AI",
-        "en": "AI Chatbots"
+        "en": "AI chatbots"
       },
       "plans": [
         {
@@ -16,7 +16,7 @@
           },
           "desc": {
             "pl": "Dla małych i średnich firm.",
-            "en": "For small and medium businesses."
+            "en": "For small and medium-sized businesses."
           },
           "monthly": 1500,
           "monthly_from": false,
@@ -57,7 +57,7 @@
           },
           "desc": {
             "pl": "Obsługa wielokanałowa, ponad 100 zapytań dziennie.",
-            "en": "Multi-channel customer service."
+            "en": "Multi-channel customer service, over 100 enquiries a day."
           },
           "monthly": 3500,
           "monthly_from": false,
@@ -100,7 +100,7 @@
           },
           "desc": {
             "pl": "Dedykowana infrastruktura dla dużych organizacji.",
-            "en": "Dedicated enterprise infrastructure."
+            "en": "Dedicated infrastructure for large organisations."
           },
           "monthly": 8000,
           "monthly_from": true,
@@ -138,7 +138,7 @@
     "voicebots": {
       "label": {
         "pl": "Voiceboty AI",
-        "en": "AI Voicebots"
+        "en": "AI voicebots"
       },
       "plans": [
         {
@@ -344,7 +344,7 @@
           "id": "custom",
           "name": {
             "pl": "Rozwiązanie dedykowane",
-            "en": "Custom Solution"
+            "en": "Custom solution"
           },
           "desc": {
             "pl": "Indywidualna automatyzacja.",
@@ -360,7 +360,7 @@
           "setup_from": false,
           "setup_label": {
             "pl": "Bezpłatna analiza i wycena",
-            "en": "Free analysis & quote"
+            "en": "Free analysis and quote"
           },
           "features": {
             "pl": [
@@ -581,7 +581,7 @@
         "contact_service": "training",
         "contact_msg": {
           "pl": "Jestem zainteresowany/a szkoleniem: AI dla działów HR. Proszę o kontakt.",
-          "en": "I'm interested in: AI for HR. Please contact me."
+          "en": "I'm interested in: AI for HR Departments. Please contact me."
         }
       },
       {
@@ -613,7 +613,7 @@
         "contact_service": "training",
         "contact_msg": {
           "pl": "Jestem zainteresowany/a szkoleniem: Budowanie chatbotów – warsztat. Proszę o kontakt.",
-          "en": "I'm interested in: Building Chatbots Workshop. Please contact me."
+          "en": "I'm interested in: Building Chatbots – Workshop. Please contact me."
         }
       },
       {
@@ -661,8 +661,8 @@
           "en": "5 days (40h)"
         },
         "target": {
-          "pl": "Pełna ścieżka",
-          "en": "Full program"
+          "pl": "Zespoły z różnych działów",
+          "en": "Cross-departmental teams"
         },
         "desc": {
           "pl": "Od podstaw po zaawansowane AI. Teoria + praktyka + projekt + certyfikat.",
@@ -677,7 +677,7 @@
         "contact_service": "training",
         "contact_msg": {
           "pl": "Jestem zainteresowany/a programem AI Academy – certyfikat. Proszę o kontakt.",
-          "en": "I'm interested in: AI Academy Certificate. Please contact me."
+          "en": "I'm interested in: AI Academy – Certificate. Please contact me."
         }
       }
     ]

@@ -14,11 +14,7 @@
     {"label": "Umów bezpłatną konsultację", "href": "#kontakt", "style": "primary"},
     {"label": "Zobacz cennik", "href": "key:pricing#automatyzacja", "style": "secondary"}
   ],
-  "related": [
-    "usecase-documents",
-    "service-training",
-    "pricing"
-  ],
+  "related": ["usecase-documents", "kb-ksef", "pricing"],
   "schema": {
     "type": "Service",
     "service_type": "Automatyzacja procesów biznesowych z AI",
@@ -87,6 +83,7 @@
           </tbody>
         </table>
       </div>
+      <p>Czym taka automatyzacja różni się od agenta AI, który sam dobiera kolejne kroki, wyjaśnia poradnik <a href="{{url:kb-agent-vs-chatbot}}">agent AI a chatbot</a>.</p>
     </div>
   </div>
 </section>
@@ -258,7 +255,7 @@
       <ul>
         <li><strong>Mała skala.</strong> Jeśli proces zajmuje tylko kilka godzin w miesiącu, oszczędność zwykle nie pokryje abonamentu i opłaty wdrożeniowej. Pakiet do przetwarzania dokumentów (DocuAI) jest w cenniku przewidziany dla 500–50 000 dokumentów miesięcznie – przy mniejszej liczbie zapytaj, czy będzie odpowiedni.</li>
         <li><strong>Nieustalony proces.</strong> Jeśli każdy wykonuje go inaczej albo zasady często się zmieniają, najpierw trzeba go uporządkować i spisać.</li>
-        <li><strong>Dane są już uporządkowane.</strong> E-faktury w formacie XML można wczytać bez OCR, więc często wystarczy zwykła integracja między systemami. AI przydaje się przy dokumentach, które nadal przychodzą jako PDF, skan lub zdjęcie.</li>
+        <li><strong>Dane są już uporządkowane.</strong> E-faktury w formacie XML można wczytać bez OCR, więc często wystarczy zwykła integracja między systemami. Faktury z KSeF to pliki XML, więc OCR przydaje się do dokumentów spoza tego systemu – kiedy taka automatyzacja się opłaca, wyjaśnia poradnik <a href="{{url:kb-ksef}}">Automatyzacja dokumentów po KSeF</a>.</li>
         <li><strong>Dane na papierze lub zamknięte systemy.</strong> Dokumenty papierowe trzeba najpierw skanować. Gdy system nie ma API, pozostaje zwykle robot RPA, a takie połączenie bywa wrażliwe na zmiany interfejsu programu.</li>
         <li><strong>Decyzje, za które odpowiada człowiek.</strong> W negocjacjach, sporach czy sprawach kadrowych AI może przygotować materiał, ale rozstrzygać powinien człowiek.</li>
         <li><strong>Oczekiwanie pracy bez nadzoru.</strong> OCR i modele AI nie są nieomylne, więc proces musi przewidywać sprawdzanie wątpliwych przypadków przez człowieka.</li>

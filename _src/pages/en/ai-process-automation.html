@@ -1,0 +1,279 @@
+<!--meta
+{
+  "key": "service-automation",
+  "lang": "en",
+  "url": "/en/ai-process-automation/",
+  "template": "service",
+  "title": "AI Process Automation for Business | DialogAI",
+  "description": "AI process automation: invoice and contract data capture, document workflows, ERP data entry. Subscription from PLN 2,500 a month, setup from PLN 20,000.",
+  "h1": "AI process automation for business",
+  "kicker": "Service",
+  "nav_label": "Automation",
+  "contact_service": "automation",
+  "actions": [
+    {"label": "Book a free consultation", "href": "#kontakt", "style": "primary"},
+    {"label": "See pricing", "href": "key:pricing#automatyzacja", "style": "secondary"}
+  ],
+  "related": [
+    "service-training",
+    "pricing"
+  ],
+  "schema": {
+    "type": "Service",
+    "service_type": "AI process automation for business",
+    "offers_category": "automation"
+  },
+  "lead": "AI process automation combines classic automation (RPA) with artificial intelligence: software reads documents, classifies them and passes the data to your ERP system, or guides each case through its approval stages. DialogAI designs and implements these solutions for companies where manual data entry takes up a lot of time – including accounting firms and accounts departments. The subscription starts from PLN 2,500 per month, the one-off setup fee from PLN 20,000, and implementation takes 2 weeks or more (the ready-made solution for documents: 1–2 weeks).",
+  "facts": [
+    "subscription from PLN 2,500 per month",
+    "setup fee from PLN 20,000",
+    "implementation from 2 weeks",
+    "free consultation"
+  ],
+  "faq_title": "Frequently asked questions about AI process automation",
+  "faq": [
+    {
+      "q": "What does the price of process automation depend on?",
+      "a": "<p>The price of process automation depends on the solution you choose and the scope of the project. Document processing (DocuAI) costs {{price:plan.docuai.monthly}} per month, with setup {{price:plan.docuai.setup}}, and workflow automation (WorkflowAI) costs {{price:plan.workflowai.monthly}} per month, with setup {{price:plan.workflowai.setup}}. Custom solutions are priced individually, and the analysis and quote are free. The <a href=\"{{url:pricing#automatyzacja}}\">process automation price list</a> shows what each package includes.</p>"
+    },
+    {
+      "q": "How long does it take to implement process automation?",
+      "a": "<p>Implementing process automation takes 2 weeks or more. The exception is the ready-made solution for documents (DocuAI), which takes 1–2 weeks to implement. The timescale depends mainly on the number of systems to connect and the number of exceptions in the process, and the schedule is drawn up at the analysis stage, after a free consultation.</p>"
+    },
+    {
+      "q": "What is the difference between RPA and AI automation?",
+      "a": "<p>RPA performs repetitive tasks according to fixed rules, while AI helps where the content is difficult to describe with rules. An RPA robot can copy data from one system to another, but reading a scanned invoice requires OCR, and documents with varying layouts require AI models as well. In practice, the two techniques are combined: AI reads the document, and a robot or an API integration saves the data in the system.</p>"
+    },
+    {
+      "q": "Do you need to replace your ERP system to automate processes?",
+      "a": "<p>Usually not – automation is connected to the software your company already uses. Among other systems, DialogAI connects process automation to these ERP systems: SAP, Comarch ERP Optima, enova365 and Symfonia. Other programs can usually be connected through an API (REST, SOAP), if they provide one, or with RPA robots (UiPath, Power Automate), which operate a program through its user interface. During the free consultation, we check whether your system can be connected.</p>"
+    },
+    {
+      "q": "Can AI automation make mistakes?",
+      "a": "<p>Yes – OCR and AI models make mistakes, and an RPA robot may stop working when the interface of a program changes. This is why you need to decide before launch who checks unclear cases. At DialogAI, we build a prototype before implementation and use data to test how it works; the WorkflowAI package includes a dashboard with KPIs and alerts. For details of how data read from invoices is checked, see <a href=\"{{url:usecase-documents}}\">automated invoice and document processing</a> (page in Polish).</p>"
+    },
+    {
+      "q": "Does process automation require a data processing agreement (GDPR)?",
+      "a": "<p>Yes, if the process involves personal data and the solution provider processes it on your behalf – this is required by Article 28 of the GDPR. This applies, for example, to contracts, HR documents and invoices that contain data about individuals. How personal data is processed, including the location of servers and the AI model providers, is set out in the data processing agreement (DPA). This is general information, not legal advice.</p>"
+    },
+    {
+      "q": "Where should a company start with process automation?",
+      "a": "<p>Start with one process that is repeated often and has clear rules – for example, entering data from invoices that arrive as PDF files or scans. Working with DialogAI starts with a free consultation. Fill in the <a href=\"#kontakt\">contact form</a> or write to <a href=\"mailto:{{site:email}}\">{{site:email}}</a>.</p>"
+    }
+  ],
+  "updated": "2026-12-24"
+}
+-->
+<section class="section" id="czym-jest" aria-labelledby="czym-jest-h">
+  <div class="container container--narrow">
+    <div class="prose">
+      <h2 id="czym-jest-h">What is AI process automation?</h2>
+      <p>AI process automation means that software carries out repetitive office tasks – including those that require reading and understanding an invoice, a contract, a form or an email. It combines two techniques:</p>
+      <ul>
+        <li><strong>RPA</strong> (robotic process automation) – software robots perform the same steps in your company’s systems as an employee would: they log in, copy data and fill in fields.</li>
+        <li><strong>Artificial intelligence</strong> – OCR (optical character recognition) and AI models read text from scans and photos, recognise the type of document and extract data from it.</li>
+      </ul>
+      <p>In DialogAI’s solutions, the two techniques work together: AI reads and assesses the content, and an RPA robot or an API integration saves the result in your systems. Combining RPA and AI also makes it possible to automate steps that used to require human judgement – for example, recognising the type of document.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Comparison of classic RPA automation and AI automation">
+        <table>
+          <caption>RPA and AI – what is the difference?</caption>
+          <thead><tr><th scope="col">Feature</th><th scope="col">Classic automation (RPA)</th><th scope="col">AI automation</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Input data</th><td>Structured: fields in a system, spreadsheets, files with a fixed layout</td><td>Unstructured data too: scans, photos, PDF files and the text of emails</td></tr>
+            <tr><th scope="row">How it works</th><td>Fixed “if… then…” rules</td><td>Models that recognise text and its meaning</td></tr>
+            <tr><th scope="row">Unusual case</th><td>The robot usually stops or makes an error if the rules do not cover the exception</td><td>The model can often handle it, but it may be wrong – a person should check any unclear result</td></tr>
+            <tr><th scope="row">Typical task</th><td>Moving data from one system to another</td><td>Reading the NIP (Polish tax ID), amounts and dates from a scanned invoice</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" id="procesy" aria-labelledby="procesy-h">
+  <div class="container">
+    <header class="section-header">
+      <p class="section-eyebrow">Use cases</p>
+      <h2 class="section-title" id="procesy-h">Which business processes are worth automating with AI?</h2>
+      <p class="section-subtitle">The best candidates for automation are frequent, repetitive processes based on documents or data that someone currently retypes by hand.</p>
+    </header>
+    <div class="split">
+      <div class="prose">
+        <h3>How can you tell that a process is worth automating?</h3>
+        <ul class="checklist">
+          <li>It is repeated often – for example, it involves hundreds of documents a month.</li>
+          <li>It has clear rules, and the exceptions can be described.</li>
+          <li>It uses data in digital form: PDF files, scans, emails or records in your systems.</li>
+          <li>It involves retyping data by hand, for example from an invoice into the ERP system.</li>
+          <li>Mistakes or delays in the process cost money.</li>
+        </ul>
+        <p>DialogAI’s ready-made solution for documents (DocuAI) is intended for accounting firms, accounts departments, law firms and logistics companies, among others. To find out how it works and what it covers, see <a href="{{url:usecase-documents}}">automated invoice and document processing</a> (page in Polish).</p>
+      </div>
+      <div class="panel">
+        <h3>Examples of processes to automate</h3>
+        <ul class="checklist">
+          <li>Processing purchase and sales invoices – reading the data and saving it in the ERP system</li>
+          <li>Recording contracts and contract amendments</li>
+          <li>Document workflows – routing to the right people, approvals, notifications</li>
+          <li>Onboarding new employees: documents, access rights, training</li>
+          <li>Generating reports and data dashboards</li>
+          <li>Handling email correspondence</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="rozwiazania" aria-labelledby="rozwiazania-h">
+  <div class="container">
+    <header class="section-header">
+      <p class="section-eyebrow">Solutions</p>
+      <h2 class="section-title" id="rozwiazania-h">What automation solutions does DialogAI offer?</h2>
+      <p class="section-subtitle">DialogAI offers two ready-made solutions, which we adapt to your company’s systems and processes, as well as custom projects.</p>
+    </header>
+    <ul class="feature-grid">
+      <li class="feature-card">
+        <div class="feature-icon">{{icon:document}}</div>
+        <h3>Automated processing of invoices and other documents (DocuAI)</h3>
+        <p>DocuAI automatically reads and classifies invoices, contracts, forms and correspondence, then extracts data from them – including from scans, photos and documents with an unusual layout. It checks that NIP numbers (Polish tax IDs) and amounts are correct, detects duplicates and passes the data to the ERP system.</p>
+        <p class="card-meta"><strong>{{price:plan.docuai.monthly}} per month · setup {{price:plan.docuai.setup}}</strong></p>
+      </li>
+      <li class="feature-card">
+        <div class="feature-icon">{{icon:refresh}}</div>
+        <h3>Automated document routing and workflows (WorkflowAI)</h3>
+        <p>WorkflowAI guides each case from one stage to the next: it routes documents to the right people, collects approvals and sends notifications. It uses RPA robots (UiPath or Power Automate) and system APIs (REST, SOAP). The package also includes a dashboard with KPIs (key performance indicators) and alerts, and a quarterly performance review.</p>
+        <p class="card-meta"><strong>{{price:plan.workflowai.monthly}} per month · setup {{price:plan.workflowai.setup}}</strong></p>
+      </li>
+      <li class="feature-card">
+        <div class="feature-icon">{{icon:puzzle}}</div>
+        <h3>Custom solution</h3>
+        <p>A project for processes that the ready-made solutions do not cover. We start with a free analysis and quote. The scope includes a full process analysis and integrations with your systems. The SLA (service level agreement) terms are agreed with you.</p>
+        <p class="card-meta"><strong>Custom pricing</strong></p>
+      </li>
+    </ul>
+  </div>
+  <div class="container container--narrow">
+    <div class="callout prose">
+      <h3>What might an automated invoice workflow look like?</h3>
+      <p>The steps below are an illustrative example. The details depend on your company’s process and systems.</p>
+      <ol>
+        <li>An invoice arrives by email as a PDF file or a scan.</li>
+        <li>AI reads the NIP (Polish tax ID), amounts, dates and other data from the invoice.</li>
+        <li>The system checks the extracted data, and an employee reviews unclear cases.</li>
+        <li>The invoice goes to the person who approves it, and the system sends a notification.</li>
+        <li>After approval, the data is saved in the ERP system – through an API or by an RPA robot.</li>
+      </ol>
+      <p>DocuAI covers reading and checking the data; WorkflowAI covers approvals and notifications. In the price list, these are two separate packages.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" id="integracje" aria-labelledby="integracje-h">
+  <div class="container">
+    <header class="section-header">
+      <p class="section-eyebrow">Integrations</p>
+      <h2 class="section-title" id="integracje-h">Which systems can DialogAI connect process automation to?</h2>
+      <p class="section-subtitle">DialogAI connects automation to ERP systems, accounting and HR software, email and reporting tools, among others.</p>
+    </header>
+    <div class="split">
+      <div class="prose">
+        <h3>Three ways to connect</h3>
+        <ul>
+          <li><strong>API</strong> (REST or SOAP) – the systems exchange data directly. This is usually the most stable method.</li>
+          <li><strong>RPA robot</strong> (UiPath or Power Automate) – operates a program through its user interface, just as an employee does. This is useful when a system has no API.</li>
+          <li><strong>Email and cloud storage</strong> – documents can come in for processing as email attachments (Outlook, Gmail) or from cloud storage.</li>
+        </ul>
+        <p>If your system is not on the list, <a href="#kontakt">contact us</a> – during the free consultation we will check whether it can be connected through an API or with an RPA robot.</p>
+      </div>
+      <div class="panel">
+        <h3>Systems and tools that automation can be connected to</h3>
+        <div class="chip-groups">
+          <div><p class="chip-group-title">ERP systems</p><ul class="chips"><li>SAP</li><li>Comarch ERP Optima</li><li>enova365</li><li>Symfonia</li></ul></div>
+          <div><p class="chip-group-title">Accounting and invoicing</p><ul class="chips"><li>wFirma</li><li>inFakt</li><li>Fakturownia</li></ul></div>
+          <div><p class="chip-group-title">Email</p><ul class="chips"><li>Gmail</li><li>Outlook</li><li>Exchange</li></ul></div>
+          <div><p class="chip-group-title">Cloud storage</p><ul class="chips"><li>Google Drive</li><li>OneDrive</li><li>SharePoint</li></ul></div>
+          <div><p class="chip-group-title">HR systems</p><ul class="chips"><li>TETA</li><li>Workday</li><li>BambooHR</li></ul></div>
+          <div><p class="chip-group-title">Reporting (BI)</p><ul class="chips"><li>Power BI</li><li>Tableau</li><li>Metabase</li></ul></div>
+          <div><p class="chip-group-title">RPA and API</p><ul class="chips"><li>UiPath</li><li>Power Automate</li><li>REST</li><li>SOAP</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="cennik" aria-labelledby="cennik-h">
+  <div class="container">
+    <header class="section-header">
+      <p class="section-eyebrow">Pricing</p>
+      <h2 class="section-title" id="cennik-h">How much does AI process automation cost?</h2>
+      <p class="section-subtitle">The price of a ready-made DialogAI solution has two parts: a one-off setup fee and a monthly subscription. The subscription starts from {{price:plan.docuai.monthly}} per month, and the setup fee {{price:plan.docuai.setup}}.</p>
+    </header>
+    {{pricing_cards:automation}}
+  </div>
+  <div class="container container--narrow">
+    <p class="pricing-note">The word “from” next to the setup fee means the minimum price – the final amount depends on the scope of the project.</p>
+    <p class="section-more"><a class="btn btn-outline" href="{{url:pricing#automatyzacja}}">See the full price list for process automation{{icon:arrow-right}}</a></p>
+  </div>
+</section>
+
+<section class="section section--alt section--light" id="wdrozenie" aria-labelledby="wdrozenie-h">
+  <div class="container">
+    <header class="section-header">
+      <p class="section-eyebrow">Implementation</p>
+      <h2 class="section-title" id="wdrozenie-h">How is process automation implemented, and how long does it take?</h2>
+      <p class="section-subtitle">Implementing process automation takes 2 weeks or more. The exception is the ready-made solution for documents (DocuAI), which we implement in 1–2 weeks. At DialogAI, every project runs in six stages – from a free consultation to ongoing support.</p>
+    </header>
+    <div class="split">
+      <div class="prose">
+        <h3>What does the timescale depend on?</h3>
+        <p>The implementation time depends mainly on:</p>
+        <ul>
+          <li>the number of systems to connect and whether they provide an API,</li>
+          <li>the number of exceptions in the process,</li>
+          <li>the quality and variety of the documents.</li>
+        </ul>
+        <p>The project schedule is drawn up at the analysis stage. Before the solution goes into everyday use, we build a prototype (proof of concept) and use data to test how it works.</p>
+      </div>
+      <div class="panel">
+        <h3>What should you prepare before the consultation?</h3>
+        <ul class="checklist">
+          <li>A step-by-step description of the process: who does what, and in which system</li>
+          <li>Sample documents, including unusual ones (with personal data redacted)</li>
+          <li>Figures: how many documents or cases there are per month and how much time they take</li>
+          <li>A list of the systems used in the process</li>
+          <li>The most common exceptions and errors</li>
+        </ul>
+      </div>
+    </div>
+    {{process_steps}}
+  </div>
+</section>
+
+<section class="section" id="kiedy-nie" aria-labelledby="kiedy-nie-h">
+  <div class="container container--narrow">
+    <div class="prose">
+      <h2 id="kiedy-nie-h">When is AI process automation not worth it?</h2>
+      <p>A ready-made solution involves a one-off setup fee and a monthly subscription, and automating a process does not always save enough time to cover that cost. There are six situations in which it is better to postpone automation or look for a different solution:</p>
+      <ul>
+        <li><strong>Small scale.</strong> If the process takes only a few hours a month, the savings will usually not cover the subscription and the setup fee. According to the price list, the document processing package (DocuAI) is intended for 500–50,000 documents per month – if you have fewer, ask us whether it would be suitable.</li>
+        <li><strong>No established process.</strong> If everyone carries out the process differently or the rules change often, the process first needs to be organised and written down.</li>
+        <li><strong>The data is already structured.</strong> E-invoices in XML format can be imported without OCR, so a standard integration between systems is often enough. Invoices from KSeF, Poland’s national e-invoicing system, are XML files, so OCR is useful for documents that come from outside that system. Our guide to <a href="{{url:kb-ksef}}">document automation after KSeF</a> (page in Polish) explains when it pays off.</li>
+        <li><strong>Paper-based data or closed systems.</strong> Paper documents have to be scanned first. If a system has no API, an RPA robot is usually the only option, and this type of connection can be affected by changes to the program’s interface.</li>
+        <li><strong>Decisions that a person is responsible for.</strong> In negotiations, disputes or HR matters, AI can prepare supporting material, but a person should make the decision.</li>
+        <li><strong>Expecting automation to run without supervision.</strong> OCR and AI models are not infallible, so the process must include a step in which a person checks unclear cases.</li>
+      </ul>
+      <p>If repetitive questions from customers or employees, rather than documents, take up the most time, an <a href="{{url:service-chatbots}}">AI chatbot</a> or an <a href="{{url:service-voicebots}}">AI voicebot</a> will be a better choice. If your team first needs to learn how to choose processes for automation, start with <a href="{{url:service-training}}">AI training for companies</a> – DialogAI offers a two-day programme called “Process Automation with AI”.</p>
+      <div class="callout">
+        <p class="callout-title">A simple cost-effectiveness test</p>
+        <p>Multiply the number of hours the process takes per month by the hourly cost of labour. The result is the upper limit of the savings on labour alone – the actual savings will be lower, because a person still checks unclear cases. Add the cost of errors and delays that can be avoided. Compare the total with the monthly cost of automation: the monthly subscription plus a monthly share of the setup fee (the setup fee divided by the number of months in which you want the investment to pay for itself).</p>
+      </div>
+    </div>
+    <div class="cta-band">
+      <div>
+        <h3>Not sure whether your process is suitable for automation?</h3>
+        <p>Describe it in a few sentences – the first consultation is free.</p>
+      </div>
+      <a class="btn btn-secondary" href="#kontakt" data-service="automation" data-msg="I would like to check whether my process is suitable for automation. Please contact me.">Book a free consultation</a>
+    </div>
+  </div>
+</section>
