@@ -36,6 +36,12 @@
 .prose a:hover{color:var(--primary-900);text-decoration-thickness:2px}
 .prose strong{color:var(--gray-900);font-weight:700}
 .prose .checklist{margin-left:0}
+.prose blockquote{margin:1.5rem 0;padding:1rem 1.375rem;border-left:4px solid var(--gray-300);background:var(--gray-50);border-radius:0 12px 12px 0;color:var(--gray-800)}
+.prose blockquote p:last-of-type{margin-bottom:0}
+.prose blockquote footer,.prose blockquote cite{display:block;margin-top:.625rem;font-size:.9375rem;font-style:normal;color:var(--gray-600)}
+.prose .sources{font-size:.9375rem;line-height:1.65;color:var(--gray-600);overflow-wrap:anywhere}
+.prose .sources li{margin-bottom:.625rem}
+.prose .note{font-size:.9375rem;line-height:1.65;color:var(--gray-600);border-top:1px solid var(--gray-200);padding-top:1.125rem;margin-top:2rem}
 .prose--legal{font-size:1rem}
 .prose--legal h2{font-size:1.375rem;margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--gray-200)}
 .prose--legal h2:first-of-type{border-top:0;padding-top:0}

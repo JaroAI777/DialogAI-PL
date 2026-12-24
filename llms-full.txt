@@ -1079,9 +1079,50 @@ Szkolenia AI kosztują od 5 000 PLN za jednodniowe wprowadzenie do AI w biznesie
 URL: https://dialogai.pl/wiedza/
 Aktualizacja: 2026-12-24
 
-Poradniki DialogAI o chatbotach AI, voicebotach i automatyzacji procesów: koszty, wybór dostawcy, przebieg wdrożenia oraz wymagania prawne.
+Poradniki DialogAI dla firm, które rozważają chatbota AI, voicebota lub automatyzację procesów: ile to kosztuje, jak wybrać rozwiązanie i wykonawcę oraz jakie obowiązki wynikają z przepisów.
 
-[W PRZYGOTOWANIU]
+Poradniki
+
+### Poradniki dla firm
+
+Każdy poradnik zaczyna się od krótkiej odpowiedzi, a dalej pokazuje szczegóły, przykłady i źródła.
+
+### Jak powstają nasze poradniki?
+
+- Każdy poradnik ma datę publikacji, a po zmianach – także datę aktualizacji.
+- Ceny DialogAI pochodzą z naszego [cennika](https://dialogai.pl/cennik/). Ceny innych dostawców i dane o rynku podajemy ze źródłem i datą sprawdzenia.
+- Przepisy cytujemy z oficjalnych tekstów i podajemy stan prawny. Poradniki o przepisach mają charakter informacyjny i nie są poradą prawną.
+- Wdrażamy chatboty, voiceboty i automatyzacje, więc mamy w tym interes. Dlatego opisujemy także sytuacje, w których takie rozwiązanie się nie opłaca.
+
+Masz pytanie, na które nie ma tu odpowiedzi? Zajrzyj do [najczęstszych pytań](https://dialogai.pl/faq/) albo [napisz do nas](https://dialogai.pl/kontakt/).
+
+Usługi
+
+### Czym zajmuje się DialogAI?
+
+-
+
+#### [Chatboty AI](https://dialogai.pl/chatboty-ai/)
+
+Chatbot AI oparty na LLM i wiedzy Twojej firmy (RAG): strona WWW, Messenger, WhatsApp. Integracje z CRM i e-commerce. Pakiety od 1 500 PLN miesięcznie.
+
+-
+
+#### [Voiceboty AI](https://dialogai.pl/voiceboty-ai/)
+
+Voicebot AI odbiera i wykonuje połączenia po polsku: infolinia, umawianie i potwierdzanie wizyt, ankiety. Integracje z PBX i CRM. Od 3 000 PLN miesięcznie.
+
+-
+
+#### [Automatyzacja](https://dialogai.pl/automatyzacja-procesow-ai/)
+
+Automatyzacja procesów z AI: faktury i dokumenty, obieg zatwierdzeń, integracje z ERP i RPA. Abonament od 2 500 PLN, wdrożenie od 20 000 PLN.
+
+-
+
+#### [Szkolenia AI](https://dialogai.pl/szkolenia-ai/)
+
+Szkolenia AI dla firm: prompt engineering, AI w marketingu, obsłudze klienta i HR, strategia AI, warsztaty techniczne. Stacjonarnie, online lub hybrydowo.
 
 ---
 

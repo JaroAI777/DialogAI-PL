@@ -224,6 +224,8 @@ def run(site, outputs):
 
     # --- language pairs -------------------------------------------------------
     for page in site.pages:
+        if page.template == "hub" and not site.children(page.key, page.lang):
+            warnings.append(f"{page.rel}: strona zbiorcza nie ma jeszcze żadnych stron podrzędnych (nie publikuj pustej)")
         if page.template == "redirect":
             continue
         if page.lang != site.cfg["default_language"] and site.page(page.key, site.cfg["default_language"]) is None:

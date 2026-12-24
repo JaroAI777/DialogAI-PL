@@ -33,7 +33,7 @@ Najważniejsze fakty:
 
 - [O nas](https://dialogai.pl/o-nas/): DialogAI to marka spółki DIALOG Prosta Spółka Akcyjna z Nawojowej Góry pod Krakowem (KRS 0001262480). Kim jesteśmy, jak pracujemy i jak nas sprawdzić.
 - [Cennik](https://dialogai.pl/cennik/): Ile kosztuje chatbot AI, voicebot i automatyzacja? Cennik DialogAI: wdrożenie od 15 000 PLN, abonament od 1 500 PLN miesięcznie, szkolenia AI od 5 000 PLN.
-- [Wiedza](https://dialogai.pl/wiedza/): Poradniki DialogAI o chatbotach AI, voicebotach i automatyzacji procesów: koszty, wybór dostawcy, przebieg wdrożenia oraz wymagania prawne.
+- [Wiedza](https://dialogai.pl/wiedza/): Poradniki DialogAI o chatbotach AI, voicebotach i automatyzacji procesów: koszty, wybór rozwiązania i wykonawcy oraz obowiązki wynikające z przepisów.
 - [FAQ](https://dialogai.pl/faq/): Odpowiedzi na najczęstsze pytania: ile kosztuje chatbot AI i voicebot, ile trwa wdrożenie, jakie integracje, gdzie są dane, jak wyglądają szkolenia AI.
 - [Kontakt](https://dialogai.pl/kontakt/): Skontaktuj się z DialogAI: formularz i e-mail kontakt@dialogai.pl. DIALOG P.S.A., ul. Nawoja 17, 32-065 Nawojowa Góra pod Krakowem. Bezpłatna konsultacja.
 
