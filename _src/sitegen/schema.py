@@ -19,10 +19,6 @@ KNOWS_ABOUT = {
            "large language models (LLM)", "retrieval-augmented generation (RAG)", "intelligent document processing (OCR)",
            "customer service automation", "RPA"],
 }
-ORG_DESC = {
-    "pl": "DialogAI projektuje i wdraża chatboty AI, voiceboty AI oraz automatyzację procesów biznesowych, a także prowadzi szkolenia AI dla firm w Polsce.",
-    "en": "DialogAI designs and implements AI chatbots, AI voicebots and business process automation, and delivers AI training for companies in Poland.",
-}
 
 
 class Ids:
@@ -51,7 +47,7 @@ def organization(site, lang, full):
         return node
     a = c["address"]
     node.update({
-        "description": ORG_DESC[lang],
+        "description": c["description"][lang],
         "email": c["email"],
         "address": {"@type": "PostalAddress", "streetAddress": a["street"], "postalCode": a["postal_code"],
                     "addressLocality": a["city"], "addressRegion": a["region"], "addressCountry": a["country_code"]},
@@ -81,7 +77,7 @@ def website(site, lang):
     ids = Ids(site)
     return {
         "@type": "WebSite", "@id": ids.website, "url": site.base + "/", "name": site.cfg["brand"],
-        "alternateName": ["DialogAI.pl", "Dialog AI"], "description": ORG_DESC[lang],
+        "alternateName": ["DialogAI.pl", "dialogai.pl"], "description": site.cfg["description"][lang],
         "publisher": {"@id": ids.org}, "inLanguage": [LANG_TAG[l] for l in site.cfg["languages"]],
     }
 

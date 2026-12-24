@@ -73,7 +73,7 @@ def manifest(site):
     data = {
         "name": "DialogAI — chatboty, voiceboty i automatyzacja AI",
         "short_name": cfg["brand"],
-        "description": "Chatboty AI, voiceboty AI, automatyzacja procesów i szkolenia AI dla firm.",
+        "description": site.cfg["tagline"][site.cfg["default_language"]] + ".",
         "lang": cfg["default_language"],
         "start_url": "/",
         "scope": "/",
@@ -284,20 +284,27 @@ def llms(site):
     lines = [
         f"# {cfg['brand']}",
         "",
-        f"> {cfg['brand']} to polska firma technologiczna ({cfg['legal_name']}), która projektuje i wdraża chatboty AI, "
-        "voiceboty AI (boty głosowe) oraz automatyzację procesów biznesowych opartą na sztucznej inteligencji, "
-        "a także prowadzi szkolenia AI dla firm. Obsługuje firmy w całej Polsce, zdalnie i na miejscu, po polsku i po angielsku.",
+        f"> {cfg['description'][lang]}",
         "",
-        "Najważniejsze fakty (stan na dzień publikacji strony):",
+        "Najważniejsze fakty:",
         "",
     ]
-    for svc in site.offer["services"]:
-        lines.append(f"- {svc['title'][lang]}: {fmt_price(svc['from_price'], lang, True)}".replace("\u00a0", " "))
+    cats = site.pricing["categories"]
+    for cat_key, label in (("chatbots", "Chatboty AI"), ("voicebots", "Voiceboty AI"), ("automation", "Automatyzacja procesów")):
+        first = cats[cat_key]["plans"][0]
+        lines.append(
+            f"- {label}: abonament od {fmt_price(first['monthly'], lang)} miesięcznie, "
+            f"wdrożenie od {fmt_price(first['setup'], lang)} (pakiet {first['name'][lang]})".replace("\u00a0", " "))
+    trainings = site.pricing["trainings"]["items"]
+    lines.append(
+        f"- Szkolenia AI dla firm: {len(trainings)} programów, od {fmt_price(min(t['price'] for t in trainings), lang)} "
+        f"do {fmt_price(max(t['price'] for t in trainings), lang)}".replace("\u00a0", " "))
     lines += [
         f"- Kontakt: {cfg['email']} (formularz: {site.abs(site.url('contact', lang))})",
         f"- Dane rejestrowe: {cfg['legal_name']}, {a['street']}, {a['postal_code']} {a['city']}, NIP {cfg['nip']}, "
         f"REGON {cfg['regon']}, KRS {cfg['krs']}",
-        "- Języki obsługi: polski, angielski",
+        f"- Siedziba: {a['city']} pod Krakowem (gmina Krzeszowice, powiat krakowski, województwo małopolskie)",
+        "- Języki strony: polski, angielski",
         "- Ceny podawane są w złotych (PLN); pełny cennik: " + site.abs(site.url("pricing", lang)),
         "",
     ]

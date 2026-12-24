@@ -13,6 +13,15 @@
     "languages": "pl, en"
   },
   "legal_name_prose": "DIALOG Prosta Spółka Akcyjna",
+  "description": {
+    "_comment": "Jedno stałe zdanie o firmie – używane w danych strukturalnych, llms.txt i jako wzór opisu w katalogach firm.",
+    "pl": "DialogAI (dialogai.pl) to marka spółki DIALOG Prosta Spółka Akcyjna z Nawojowej Góry pod Krakowem, która projektuje i wdraża chatboty AI, voiceboty i automatyzacje procesów oraz prowadzi szkolenia AI dla firm.",
+    "en": "DialogAI (dialogai.pl) is the brand of DIALOG Prosta Spółka Akcyjna, a company based in Nawojowa Góra near Kraków, Poland, that designs and deploys AI chatbots, AI voicebots and process automation and runs AI training for companies."
+  },
+  "tagline": {
+    "pl": "Chatboty, voiceboty i automatyzacje AI dla firm",
+    "en": "AI chatbots, voicebots and automation for business"
+  },
   "legal_name_short": "DIALOG P.S.A.",
   "address": {
     "street": "ul. Nawoja 17",
