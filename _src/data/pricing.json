@@ -1,685 +1,2072 @@
 {
-  "_comment": "Jedno źródło prawdy dla cen. Kwoty w PLN (netto – tak jak na stronie). Zmieniaj ceny tylko tutaj, potem uruchom: python3 _src/build.py",
-  "currency": "PLN",
-  "categories": {
-    "chatbots": {
-      "label": {
-        "pl": "Chatboty AI",
-        "en": "AI chatbots"
-      },
-      "plans": [
-        {
-          "id": "dialogbot-starter",
-          "name": {
-            "pl": "DialogBot Starter",
-            "en": "DialogBot Starter"
-          },
-          "desc": {
-            "pl": "Dla małych i średnich firm.",
-            "en": "For small and medium-sized businesses."
-          },
-          "monthly": 1500,
-          "monthly_from": false,
-          "price_label": null,
-          "setup": 15000,
-          "setup_from": false,
-          "setup_label": null,
-          "features": {
-            "pl": [
-              "Do 50 interakcji",
-              "Widżet czatu na stronie WWW",
-              "Polski + 1 język",
-              "1 integracja (CRM/e-mail)",
-              "SLA 99,0% · e-mail 24 h",
-              "2 h szkolenia"
-            ],
-            "en": [
-              "Up to 50 interactions / day",
-              "Website chat widget",
-              "Polish + 1 language",
-              "1 integration (CRM/email)",
-              "SLA 99.0% · Email 24h",
-              "2h training"
-            ]
-          },
-          "featured": false,
-          "contact_service": "chatbot",
-          "contact_msg": {
-            "pl": "Jestem zainteresowany/a pakietem DialogBot Starter. Proszę o kontakt.",
-            "en": "I'm interested in DialogBot Starter. Please contact me."
-          }
-        },
-        {
-          "id": "dialogbot-professional",
-          "name": {
-            "pl": "DialogBot Professional",
-            "en": "DialogBot Professional"
-          },
-          "desc": {
-            "pl": "Obsługa wielokanałowa, ponad 100 zapytań dziennie.",
-            "en": "Multi-channel customer service, over 100 enquiries a day."
-          },
-          "monthly": 3500,
-          "monthly_from": false,
-          "price_label": null,
-          "setup": 35000,
-          "setup_from": false,
-          "setup_label": null,
-          "features": {
-            "pl": [
-              "Do 200 interakcji",
-              "WWW, Messenger, WhatsApp, Instagram",
-              "Polski + 3 języki",
-              "Do 5 integracji (CRM, ERP, płatności)",
-              "Śledzenie zamówień, reklamacje",
-              "SLA 99,5% · telefon i e-mail 4 h",
-              "8 h szkolenia + dokumentacja"
-            ],
-            "en": [
-              "Up to 200 interactions / day",
-              "Website, Messenger, WhatsApp, Instagram",
-              "Polish + 3 languages",
-              "Up to 5 integrations (CRM, ERP, payments)",
-              "Order tracking, complaints",
-              "SLA 99.5% · Phone+email 4h",
-              "8h training + documentation"
-            ]
-          },
-          "featured": true,
-          "contact_service": "chatbot",
-          "contact_msg": {
-            "pl": "Jestem zainteresowany/a pakietem DialogBot Professional. Proszę o kontakt.",
-            "en": "I'm interested in DialogBot Professional. Please contact me."
-          }
-        },
-        {
-          "id": "dialogbot-enterprise",
-          "name": {
-            "pl": "DialogBot Enterprise",
-            "en": "DialogBot Enterprise"
-          },
-          "desc": {
-            "pl": "Dedykowana infrastruktura dla dużych organizacji.",
-            "en": "Dedicated infrastructure for large organisations."
-          },
-          "monthly": 8000,
-          "monthly_from": true,
-          "price_label": null,
-          "setup": 80000,
-          "setup_from": true,
-          "setup_label": null,
-          "features": {
-            "pl": [
-              "Nieograniczone interakcje i kanały",
-              "RAG na danych firmy + dedykowane API",
-              "Analiza sentymentu, testy A/B",
-              "Dedykowana instancja / on-premise",
-              "SLA 99,9% · opiekun 24/7",
-              "16 h szkolenia + warsztat"
-            ],
-            "en": [
-              "Unlimited interactions & channels",
-              "RAG on your data + custom API",
-              "Sentiment analysis, A/B testing",
-              "Dedicated instance / on-premise",
-              "SLA 99.9% · Dedicated support 24/7",
-              "16h training + workshop"
-            ]
-          },
-          "featured": false,
-          "contact_service": "chatbot",
-          "contact_msg": {
-            "pl": "Jestem zainteresowany/a pakietem DialogBot Enterprise. Proszę o kontakt.",
-            "en": "I'm interested in DialogBot Enterprise. Please contact me."
-          }
-        }
-      ]
+ "_comment": "Jedno źródło prawdy dla cen. Kwoty w PLN (netto – tak jak na stronie). Zmieniaj ceny tylko tutaj, potem uruchom: python3 _src/build.py. Pakiet: setup (wdrożenie), monthly (abonament), included (limit miesięczny), overage (cena powyżej limitu), specs (wiersze tabeli porównawczej z pola compare). Pole service: linia usług, do której należy gotowe rozwiązanie. usage: wielkości ruchu w tabeli miesięcznych rachunków.",
+ "currency": "PLN",
+ "categories": {
+  "chatbots": {
+   "label": {
+    "pl": "Chatboty AI",
+    "en": "AI chatbots"
+   },
+   "unit": {
+    "pl": {
+     "many": "rozmów",
+     "next": "kolejna rozmowa",
+     "per": "za rozmowę",
+     "one": "rozmowa"
     },
-    "voicebots": {
-      "label": {
-        "pl": "Voiceboty AI",
-        "en": "AI voicebots"
-      },
-      "plans": [
-        {
-          "id": "voiceassist-starter",
-          "name": {
-            "pl": "VoiceAssist Starter",
-            "en": "VoiceAssist Starter"
-          },
-          "desc": {
-            "pl": "Umawianie wizyt, FAQ, przekierowania.",
-            "en": "Appointments, FAQ, call routing."
-          },
-          "monthly": 3000,
-          "monthly_from": false,
-          "price_label": null,
-          "setup": 25000,
-          "setup_from": false,
-          "setup_label": null,
-          "features": {
-            "pl": [
-              "Do 20 scenariuszy",
-              "Do 10 jednoczesnych rozmów",
-              "Naturalny głos AI",
-              "Nagrania + transkrypcje",
-              "SLA 99,0% · e-mail 24 h"
-            ],
-            "en": [
-              "Up to 20 scenarios",
-              "Up to 10 concurrent calls",
-              "Natural AI voice",
-              "Recordings + transcriptions",
-              "SLA 99.0% · Email 24h"
-            ]
-          },
-          "featured": false,
-          "contact_service": "voicebot",
-          "contact_msg": {
-            "pl": "Jestem zainteresowany/a pakietem VoiceAssist Starter. Proszę o kontakt.",
-            "en": "I'm interested in VoiceAssist Starter. Please contact me."
-          }
-        },
-        {
-          "id": "voiceassist-professional",
-          "name": {
-            "pl": "VoiceAssist Professional",
-            "en": "VoiceAssist Professional"
-          },
-          "desc": {
-            "pl": "Infolinia + CRM + kampanie wychodzące.",
-            "en": "Customer service line + CRM + outbound campaigns."
-          },
-          "monthly": 6000,
-          "monthly_from": false,
-          "price_label": null,
-          "setup": 55000,
-          "setup_from": false,
-          "setup_label": null,
-          "features": {
-            "pl": [
-              "Do 100 scenariuszy",
-              "Do 50 jednoczesnych rozmów",
-              "Kampanie wychodzące + DTMF",
-              "Testy A/B skuteczności",
-              "SLA 99,5% · telefon 4 h"
-            ],
-            "en": [
-              "Up to 100 scenarios",
-              "Up to 50 concurrent calls",
-              "Outbound campaigns + DTMF",
-              "A/B performance testing",
-              "SLA 99.5% · Phone 4h"
-            ]
-          },
-          "featured": true,
-          "contact_service": "voicebot",
-          "contact_msg": {
-            "pl": "Jestem zainteresowany/a pakietem VoiceAssist Professional. Proszę o kontakt.",
-            "en": "I'm interested in VoiceAssist Professional. Please contact me."
-          }
-        },
-        {
-          "id": "voiceassist-enterprise",
-          "name": {
-            "pl": "VoiceAssist Enterprise",
-            "en": "VoiceAssist Enterprise"
-          },
-          "desc": {
-            "pl": "Klonowanie głosu marki, on-premise.",
-            "en": "Brand voice cloning, on-premise."
-          },
-          "monthly": 12000,
-          "monthly_from": true,
-          "price_label": null,
-          "setup": 120000,
-          "setup_from": true,
-          "setup_label": null,
-          "features": {
-            "pl": [
-              "Nieograniczone scenariusze",
-              "Dedykowany głos (TTS) / klonowanie głosu",
-              "Dedykowana instancja",
-              "Szyfrowanie i audyt",
-              "SLA 99,9% · opiekun 24/7"
-            ],
-            "en": [
-              "Unlimited scenarios",
-              "Custom TTS / voice cloning",
-              "Dedicated instance",
-              "Encryption and audit",
-              "SLA 99.9% · Dedicated support 24/7"
-            ]
-          },
-          "featured": false,
-          "contact_service": "voicebot",
-          "contact_msg": {
-            "pl": "Jestem zainteresowany/a pakietem VoiceAssist Enterprise. Proszę o kontakt.",
-            "en": "I'm interested in VoiceAssist Enterprise. Please contact me."
-          }
-        }
-      ]
-    },
-    "automation": {
-      "label": {
-        "pl": "Automatyzacja",
-        "en": "Automation"
-      },
-      "plans": [
-        {
-          "id": "docuai",
-          "name": {
-            "pl": "DocuAI",
-            "en": "DocuAI"
-          },
-          "desc": {
-            "pl": "Przetwarzanie dokumentów z OCR.",
-            "en": "Document processing with OCR."
-          },
-          "monthly": 2500,
-          "monthly_from": false,
-          "price_label": null,
-          "setup": 20000,
-          "setup_from": true,
-          "setup_label": null,
-          "features": {
-            "pl": [
-              "Faktury, umowy, zamówienia",
-              "OCR ze sprawdzaniem NIP, kwot i duplikatów",
-              "Comarch ERP, SAP, Symfonia, enova365",
-              "500–50 000 dokumentów miesięcznie"
-            ],
-            "en": [
-              "Invoices, contracts, orders",
-              "OCR with checks of tax IDs, amounts and duplicates",
-              "Comarch ERP, SAP, Symfonia, enova365",
-              "500–50,000 docs/month"
-            ]
-          },
-          "featured": false,
-          "contact_service": "automation",
-          "contact_msg": {
-            "pl": "Jestem zainteresowany/a rozwiązaniem DocuAI (automatyzacja dokumentów). Proszę o kontakt.",
-            "en": "I'm interested in DocuAI (document automation). Please contact me."
-          }
-        },
-        {
-          "id": "workflowai",
-          "name": {
-            "pl": "WorkflowAI",
-            "en": "WorkflowAI"
-          },
-          "desc": {
-            "pl": "Automatyzacja procesów z RPA i AI.",
-            "en": "Process automation with RPA and AI."
-          },
-          "monthly": 4000,
-          "monthly_from": false,
-          "price_label": null,
-          "setup": 30000,
-          "setup_from": true,
-          "setup_label": null,
-          "features": {
-            "pl": [
-              "RPA (UiPath / Power Automate)",
-              "Dowolne API (REST, SOAP)",
-              "Panel z KPI i alertami",
-              "Kwartalna analiza efektywności"
-            ],
-            "en": [
-              "RPA (UiPath / Power Automate)",
-              "Any API (REST, SOAP)",
-              "Dashboard with KPIs & alerts",
-              "Quarterly performance review"
-            ]
-          },
-          "featured": true,
-          "contact_service": "automation",
-          "contact_msg": {
-            "pl": "Jestem zainteresowany/a rozwiązaniem WorkflowAI (automatyzacja procesów). Proszę o kontakt.",
-            "en": "I'm interested in WorkflowAI (process automation). Please contact me."
-          }
-        },
-        {
-          "id": "custom",
-          "name": {
-            "pl": "Rozwiązanie dedykowane",
-            "en": "Custom solution"
-          },
-          "desc": {
-            "pl": "Indywidualna automatyzacja.",
-            "en": "Custom automation."
-          },
-          "monthly": null,
-          "monthly_from": false,
-          "price_label": {
-            "pl": "Wycena indywidualna",
-            "en": "Custom pricing"
-          },
-          "setup": null,
-          "setup_from": false,
-          "setup_label": {
-            "pl": "Bezpłatna analiza i wycena",
-            "en": "Free analysis and quote"
-          },
-          "features": {
-            "pl": [
-              "Pełna analiza procesów",
-              "Dowolne integracje",
-              "Dedykowany zespół",
-              "SLA do uzgodnienia"
-            ],
-            "en": [
-              "Full process analysis",
-              "Any integrations",
-              "Dedicated team",
-              "SLA to be agreed"
-            ]
-          },
-          "featured": false,
-          "contact_service": "automation",
-          "contact_msg": {
-            "pl": "Jestem zainteresowany/a dedykowanym rozwiązaniem automatyzacji. Proszę o kontakt.",
-            "en": "I'm interested in a custom automation solution. Please contact me."
-          }
-        }
-      ]
+    "en": {
+     "many": "conversations",
+     "next": "each further conversation",
+     "per": "per conversation",
+     "one": "conversation"
     }
-  },
-  "trainings": {
-    "label": {
-      "pl": "Szkolenia",
-      "en": "Training"
+   },
+   "usage": [
+    300,
+    500,
+    1000,
+    1500,
+    3000
+   ],
+   "compare": [
+    {
+     "key": "channels",
+     "label": {
+      "pl": "Kanały",
+      "en": "Channels"
+     }
     },
-    "items": [
-      {
-        "id": "wprowadzenie-do-ai-w-biznesie",
-        "title": {
-          "pl": "Wprowadzenie do AI w biznesie",
-          "en": "Introduction to AI in Business"
-        },
-        "days": 1,
-        "hours": 8,
-        "duration": {
-          "pl": "1 dzień (8 h)",
-          "en": "1 day (8h)"
-        },
-        "target": {
-          "pl": "Kadra zarządzająca, menedżerowie",
-          "en": "Management, executives"
-        },
-        "desc": {
-          "pl": "Przegląd możliwości AI, praktyki wdrażania, analiza przypadków użycia i ROI.",
-          "en": "AI capabilities overview, implementation practices, use case and ROI analysis."
-        },
-        "price": 5000,
-        "group_max": 15,
-        "group": {
-          "pl": "do 15 osób",
-          "en": "up to 15 people"
-        },
-        "contact_service": "training",
-        "contact_msg": {
-          "pl": "Jestem zainteresowany/a szkoleniem: Wprowadzenie do AI w biznesie. Proszę o kontakt.",
-          "en": "I'm interested in: Introduction to AI in Business. Please contact me."
-        }
+    {
+     "key": "languages",
+     "label": {
+      "pl": "Języki",
+      "en": "Languages"
+     }
+    },
+    {
+     "key": "knowledge",
+     "label": {
+      "pl": "Baza wiedzy",
+      "en": "Knowledge base"
+     }
+    },
+    {
+     "key": "integrations",
+     "label": {
+      "pl": "Połączenia z systemami",
+      "en": "Connections to your systems"
+     }
+    },
+    {
+     "key": "handover",
+     "label": {
+      "pl": "Gdy bot nie zna odpowiedzi",
+      "en": "When the bot does not know"
+     }
+    },
+    {
+     "key": "acceptance",
+     "label": {
+      "pl": "Test przed uruchomieniem",
+      "en": "Test before launch"
+     }
+    },
+    {
+     "key": "changes",
+     "label": {
+      "pl": "Godziny na zmiany w abonamencie",
+      "en": "Hours of changes included"
+     }
+    },
+    {
+     "key": "report",
+     "label": {
+      "pl": "Raport",
+      "en": "Report"
+     }
+    },
+    {
+     "key": "lead_time",
+     "label": {
+      "pl": "Czas wdrożenia",
+      "en": "Implementation time"
+     }
+    }
+   ],
+   "plans": [
+    {
+     "id": "dialogbot-starter",
+     "name": {
+      "pl": "DialogBot Starter",
+      "en": "DialogBot Starter"
+     },
+     "desc": {
+      "pl": "Dla firmy, która chce odpowiadać na częste pytania klientów na swojej stronie.",
+      "en": "For a company that wants to answer frequent customer questions on its website."
+     },
+     "setup": 4900,
+     "setup_from": false,
+     "monthly": 490,
+     "monthly_from": false,
+     "included": 500,
+     "overage": 0.5,
+     "specs": {
+      "channels": {
+       "pl": "strona WWW",
+       "en": "website"
       },
-      {
-        "id": "prompt-engineering",
-        "title": {
-          "pl": "Prompt Engineering",
-          "en": "Prompt Engineering"
-        },
-        "days": 1,
-        "hours": 8,
-        "duration": {
-          "pl": "1 dzień (8 h)",
-          "en": "1 day (8h)"
-        },
-        "target": {
-          "pl": "Marketing, sprzedaż, biuro",
-          "en": "Marketing, sales, office"
-        },
-        "desc": {
-          "pl": "Chain-of-thought, few-shot learning, praca z aktualnymi modelami GPT i Claude.",
-          "en": "Chain-of-thought, few-shot learning, working with current GPT and Claude models."
-        },
-        "price": 6000,
-        "group_max": 12,
-        "group": {
-          "pl": "do 12 osób",
-          "en": "up to 12 people"
-        },
-        "contact_service": "training",
-        "contact_msg": {
-          "pl": "Jestem zainteresowany/a szkoleniem: Prompt Engineering. Proszę o kontakt.",
-          "en": "I'm interested in: Prompt Engineering. Please contact me."
-        }
+      "languages": {
+       "pl": "1 język, np. polski",
+       "en": "1 language, e.g. Polish or English"
       },
-      {
-        "id": "strategia-ai-dla-firmy",
-        "title": {
-          "pl": "Strategia AI dla firmy",
-          "en": "AI Strategy for Business"
-        },
-        "days": 1,
-        "hours": 8,
-        "duration": {
-          "pl": "1 dzień (8 h)",
-          "en": "1 day (8h)"
-        },
-        "target": {
-          "pl": "Zarząd, dyrektorzy",
-          "en": "C-level, directors"
-        },
-        "desc": {
-          "pl": "Plan wdrożenia, budżetowanie, zarządzanie zmianą.",
-          "en": "Implementation roadmap, budgeting, change management."
-        },
-        "price": 8000,
-        "group_max": 8,
-        "group": {
-          "pl": "do 8 osób",
-          "en": "up to 8 people"
-        },
-        "contact_service": "training",
-        "contact_msg": {
-          "pl": "Jestem zainteresowany/a szkoleniem: Strategia AI dla firmy. Proszę o kontakt.",
-          "en": "I'm interested in: AI Strategy for Business. Please contact me."
-        }
+      "knowledge": {
+       "pl": "do 40 stron tekstu",
+       "en": "up to 40 pages of text"
       },
-      {
-        "id": "ai-w-marketingu-i-sprzedazy",
-        "title": {
-          "pl": "AI w marketingu i sprzedaży",
-          "en": "AI in Marketing & Sales"
-        },
-        "days": 1,
-        "hours": 8,
-        "duration": {
-          "pl": "1 dzień (8 h)",
-          "en": "1 day (8h)"
-        },
-        "target": {
-          "pl": "Marketing, e-commerce",
-          "en": "Marketing, e-commerce"
-        },
-        "desc": {
-          "pl": "Automatyzacja kampanii, personalizacja, generowanie leadów.",
-          "en": "Campaign automation, personalisation, lead generation."
-        },
-        "price": 6000,
-        "group_max": 12,
-        "group": {
-          "pl": "do 12 osób",
-          "en": "up to 12 people"
-        },
-        "contact_service": "training",
-        "contact_msg": {
-          "pl": "Jestem zainteresowany/a szkoleniem: AI w marketingu i sprzedaży. Proszę o kontakt.",
-          "en": "I'm interested in: AI in Marketing & Sales. Please contact me."
-        }
+      "integrations": {
+       "pl": "e-mail do Twojej firmy",
+       "en": "email to your company"
       },
-      {
-        "id": "ai-w-obsludze-klienta",
-        "title": {
-          "pl": "AI w obsłudze klienta",
-          "en": "AI in Customer Service"
-        },
-        "days": 1,
-        "hours": 8,
-        "duration": {
-          "pl": "1 dzień (8 h)",
-          "en": "1 day (8h)"
-        },
-        "target": {
-          "pl": "Obsługa klienta, contact center",
-          "en": "Customer service, contact centre"
-        },
-        "desc": {
-          "pl": "Chatboty w praktyce, automatyzacja FAQ, analiza sentymentu.",
-          "en": "Chatbots in practice, FAQ automation, sentiment analysis."
-        },
-        "price": 6000,
-        "group_max": 12,
-        "group": {
-          "pl": "do 12 osób",
-          "en": "up to 12 people"
-        },
-        "contact_service": "training",
-        "contact_msg": {
-          "pl": "Jestem zainteresowany/a szkoleniem: AI w obsłudze klienta. Proszę o kontakt.",
-          "en": "I'm interested in: AI in Customer Service. Please contact me."
-        }
+      "handover": {
+       "pl": "zbiera kontakt i wysyła go e-mailem",
+       "en": "collects contact details and emails them to you"
       },
-      {
-        "id": "ai-dla-dzialow-hr",
-        "title": {
-          "pl": "AI dla działów HR",
-          "en": "AI for HR Departments"
-        },
-        "days": 1,
-        "hours": 8,
-        "duration": {
-          "pl": "1 dzień (8 h)",
-          "en": "1 day (8h)"
-        },
-        "target": {
-          "pl": "HR, rekrutacja, działy szkoleń (L&D)",
-          "en": "HR, recruitment, L&D"
-        },
-        "desc": {
-          "pl": "Automatyzacja rekrutacji, onboarding, chatboty HR.",
-          "en": "Recruitment automation, onboarding, HR chatbots."
-        },
-        "price": 6000,
-        "group_max": 12,
-        "group": {
-          "pl": "do 12 osób",
-          "en": "up to 12 people"
-        },
-        "contact_service": "training",
-        "contact_msg": {
-          "pl": "Jestem zainteresowany/a szkoleniem: AI dla działów HR. Proszę o kontakt.",
-          "en": "I'm interested in: AI for HR Departments. Please contact me."
-        }
+      "acceptance": {
+       "pl": "30 pytań, 2 rundy poprawek",
+       "en": "30 questions, 2 rounds of corrections"
       },
-      {
-        "id": "budowanie-chatbotow-warsztat",
-        "title": {
-          "pl": "Budowanie chatbotów – warsztat",
-          "en": "Building Chatbots – Workshop"
-        },
-        "days": 2,
-        "hours": 16,
-        "duration": {
-          "pl": "2 dni (16 h)",
-          "en": "2 days (16h)"
-        },
-        "target": {
-          "pl": "Zespoły IT, kierownicy projektów",
-          "en": "IT teams, project managers"
-        },
-        "desc": {
-          "pl": "Architektura, RAG, integracje, testowanie. LangChain i LlamaIndex.",
-          "en": "Architecture, RAG, integrations, testing. LangChain and LlamaIndex."
-        },
-        "price": 12000,
-        "group_max": 10,
-        "group": {
-          "pl": "do 10 osób",
-          "en": "up to 10 people"
-        },
-        "contact_service": "training",
-        "contact_msg": {
-          "pl": "Jestem zainteresowany/a szkoleniem: Budowanie chatbotów – warsztat. Proszę o kontakt.",
-          "en": "I'm interested in: Building Chatbots – Workshop. Please contact me."
-        }
+      "changes": {
+       "pl": "1 h miesięcznie",
+       "en": "1 h a month"
       },
-      {
-        "id": "automatyzacja-procesow-z-ai",
-        "title": {
-          "pl": "Automatyzacja procesów z AI",
-          "en": "Process Automation with AI"
-        },
-        "days": 2,
-        "hours": 16,
-        "duration": {
-          "pl": "2 dni (16 h)",
-          "en": "2 days (16h)"
-        },
-        "target": {
-          "pl": "Operacje, IT",
-          "en": "Operations, IT"
-        },
-        "desc": {
-          "pl": "RPA + AI: identyfikacja procesów, integracja z ERP.",
-          "en": "RPA + AI: process identification, ERP integration."
-        },
-        "price": 12000,
-        "group_max": 10,
-        "group": {
-          "pl": "do 10 osób",
-          "en": "up to 10 people"
-        },
-        "contact_service": "training",
-        "contact_msg": {
-          "pl": "Jestem zainteresowany/a szkoleniem: Automatyzacja procesów z AI. Proszę o kontakt.",
-          "en": "I'm interested in: Process Automation with AI. Please contact me."
-        }
+      "report": {
+       "pl": "co miesiąc",
+       "en": "monthly"
       },
-      {
-        "id": "ai-academy-certyfikat",
-        "title": {
-          "pl": "AI Academy – certyfikat",
-          "en": "AI Academy – Certificate"
-        },
-        "days": 5,
-        "hours": 40,
-        "duration": {
-          "pl": "5 dni (40 h)",
-          "en": "5 days (40h)"
-        },
-        "target": {
-          "pl": "Zespoły z różnych działów",
-          "en": "Cross-departmental teams"
-        },
-        "desc": {
-          "pl": "Od podstaw po zaawansowane AI. Teoria + praktyka + projekt + certyfikat.",
-          "en": "From basics to advanced AI. Theory + practice + project + certificate."
-        },
-        "price": 25000,
-        "group_max": 12,
-        "group": {
-          "pl": "do 12 osób",
-          "en": "up to 12 people"
-        },
-        "contact_service": "training",
-        "contact_msg": {
-          "pl": "Jestem zainteresowany/a programem AI Academy – certyfikat. Proszę o kontakt.",
-          "en": "I'm interested in: AI Academy – Certificate. Please contact me."
-        }
+      "lead_time": {
+       "pl": "2–3 tygodnie",
+       "en": "2–3 weeks"
       }
-    ]
+     },
+     "features": {
+      "pl": [
+       "1 strona WWW (cały serwis), 1 język",
+       "Baza wiedzy do 40 stron tekstu",
+       "Odpowiedzi z linkiem do źródła",
+       "Gdy bot nie zna odpowiedzi, zbiera kontakt i wysyła go e-mailem",
+       "Test na 30 pytaniach, głównie od Twoich klientów, i 2 rundy poprawek",
+       "1 godzina na zmiany w miesiącu i miesięczny raport",
+       "Uruchomienie w 2–3 tygodnie"
+      ],
+      "en": [
+       "1 website (all its pages), 1 language",
+       "Knowledge base of up to 40 pages of text",
+       "Answers with a link to the source",
+       "When the bot does not know, it collects contact details and emails them to you",
+       "A test on 30 questions, mostly from your customers, and 2 rounds of corrections",
+       "1 hour of changes a month and a monthly report",
+       "Live in 2–3 weeks"
+      ]
+     },
+     "featured": false,
+     "contact_service": "chatbot",
+     "contact_msg": {
+      "pl": "Interesuje mnie pakiet DialogBot Starter. Proszę o kontakt.",
+      "en": "I’m interested in DialogBot Starter. Please contact me."
+     }
+    },
+    {
+     "id": "dialogbot-professional",
+     "name": {
+      "pl": "DialogBot Professional",
+      "en": "DialogBot Professional"
+     },
+     "desc": {
+      "pl": "Dla firmy, która rozmawia z klientami w kilku kanałach i chce połączyć bota ze swoimi systemami.",
+      "en": "For a company that talks to customers on several channels and wants the bot connected to its systems."
+     },
+     "setup": 14900,
+     "setup_from": false,
+     "monthly": 990,
+     "monthly_from": false,
+     "included": 1500,
+     "overage": 0.5,
+     "specs": {
+      "channels": {
+       "pl": "strona WWW i 2 kanały",
+       "en": "website and 2 channels"
+      },
+      "languages": {
+       "pl": "2 języki",
+       "en": "2 languages"
+      },
+      "knowledge": {
+       "pl": "do 200 stron tekstu",
+       "en": "up to 200 pages of text"
+      },
+      "integrations": {
+       "pl": "2 systemy: w jednym bot odczytuje i zapisuje dane, w drugim tylko zapisuje",
+       "en": "2 systems: the bot reads and saves data in one and only saves data in the other"
+      },
+      "handover": {
+       "pl": "przekazuje rozmowę pracownikowi razem z jej treścią",
+       "en": "hands the conversation to your staff with its full text"
+      },
+      "acceptance": {
+       "pl": "60 pytań, 2 rundy poprawek",
+       "en": "60 questions, 2 rounds of corrections"
+      },
+      "changes": {
+       "pl": "2 h miesięcznie",
+       "en": "2 h a month"
+      },
+      "report": {
+       "pl": "co miesiąc, z przeglądem próbki rozmów",
+       "en": "monthly, with a review of sample conversations"
+      },
+      "lead_time": {
+       "pl": "4–6 tygodni",
+       "en": "4–6 weeks"
+      }
+     },
+     "features": {
+      "pl": [
+       "Strona WWW i 2 kanały do wyboru: WhatsApp, Messenger lub Instagram",
+       "2 języki, baza wiedzy do 200 stron tekstu",
+       "Połączenie z 2 systemami, np. z kalendarzem (odczyt i zapis) i z CRM (tylko zapis)",
+       "Przekazanie rozmowy pracownikowi razem z jej treścią",
+       "Test na 60 pytaniach i 2 rundy poprawek",
+       "2 godziny na zmiany w miesiącu, raport i przegląd próbki rozmów",
+       "Uruchomienie w 4–6 tygodni"
+      ],
+      "en": [
+       "Your website and 2 channels of your choice: WhatsApp, Messenger or Instagram",
+       "2 languages, knowledge base of up to 200 pages of text",
+       "Connection to 2 systems, e.g. a calendar (read and write) and a CRM (write only)",
+       "Conversations handed to your staff with their full text",
+       "A test on 60 questions and 2 rounds of corrections",
+       "2 hours of changes a month, a report and a review of sample conversations",
+       "Live in 4–6 weeks"
+      ]
+     },
+     "featured": true,
+     "contact_service": "chatbot",
+     "contact_msg": {
+      "pl": "Interesuje mnie pakiet DialogBot Professional. Proszę o kontakt.",
+      "en": "I’m interested in DialogBot Professional. Please contact me."
+     }
+    },
+    {
+     "id": "dialogbot-indywidualny",
+     "name": {
+      "pl": "DialogBot Indywidualny",
+      "en": "DialogBot Custom"
+     },
+     "desc": {
+      "pl": "Dla firmy z kilkoma systemami, działami lub grupami użytkowników.",
+      "en": "For a company with several systems, departments or groups of users."
+     },
+     "setup": 29900,
+     "setup_from": true,
+     "monthly": 1990,
+     "monthly_from": true,
+     "included": 3000,
+     "overage": 0.5,
+     "specs": {
+      "channels": {
+       "pl": "strona WWW i 3 kanały",
+       "en": "website and 3 channels"
+      },
+      "languages": {
+       "pl": "2 języki",
+       "en": "2 languages"
+      },
+      "knowledge": {
+       "pl": "do 300 stron tekstu",
+       "en": "up to 300 pages of text"
+      },
+      "integrations": {
+       "pl": "3 systemy, w tym ERP (bot zapisuje tam szkic dokumentu)",
+       "en": "3 systems, including an ERP (the bot saves a draft document there)"
+      },
+      "handover": {
+       "pl": "kieruje rozmowę razem z jej treścią do właściwego działu",
+       "en": "routes the conversation with its full text to the right department"
+      },
+      "acceptance": {
+       "pl": "osobny test po każdym etapie",
+       "en": "a separate test after every stage"
+      },
+      "changes": {
+       "pl": "4 h miesięcznie",
+       "en": "4 h a month"
+      },
+      "report": {
+       "pl": "co miesiąc, z przeglądem próbki rozmów, i spotkanie raz na kwartał",
+       "en": "monthly, with a review of sample conversations, and a meeting once a quarter"
+      },
+      "lead_time": {
+       "pl": "10–14 tygodni, etapami",
+       "en": "10–14 weeks, in stages"
+      }
+     },
+     "features": {
+      "pl": [
+       "Cena „od” obejmuje stronę WWW i 3 kanały, 2 języki i do 300 stron tekstu",
+       "Połączenie z 3 systemami, w tym z ERP (bot zapisuje tam szkic dokumentu)",
+       "Logowanie i uprawnienia dla 2 grup użytkowników",
+       "Wdrożenie etapami, każdy etap z osobnym testem",
+       "4 godziny na zmiany w miesiącu, raport i spotkanie raz na kwartał",
+       "Stała cena po analizie procesu"
+      ],
+      "en": [
+       "The “from” price covers your website and 3 channels, 2 languages and up to 300 pages of text",
+       "Connection to 3 systems, including an ERP (the bot saves a draft document there)",
+       "Login and permissions for 2 groups of users",
+       "Implementation in stages, each with its own test",
+       "4 hours of changes a month, a report and a meeting once a quarter",
+       "A fixed price after the process analysis"
+      ]
+     },
+     "featured": false,
+     "contact_service": "chatbot",
+     "contact_msg": {
+      "pl": "Interesuje mnie pakiet DialogBot Indywidualny. Proszę o kontakt.",
+      "en": "I’m interested in DialogBot Custom. Please contact me."
+     }
+    }
+   ]
+  },
+  "voicebots": {
+   "label": {
+    "pl": "Voiceboty AI",
+    "en": "AI voicebots"
+   },
+   "unit": {
+    "pl": {
+     "many": "minut",
+     "next": "kolejna minuta",
+     "per": "za minutę",
+     "one": "minuta"
+    },
+    "en": {
+     "many": "minutes",
+     "next": "each further minute",
+     "per": "per minute",
+     "one": "minute"
+    }
+   },
+   "usage": [
+    300,
+    500,
+    1000,
+    1500,
+    3000
+   ],
+   "compare": [
+    {
+     "key": "scenarios",
+     "label": {
+      "pl": "Scenariusze rozmów",
+      "en": "Call scenarios"
+     }
+    },
+    {
+     "key": "booking",
+     "label": {
+      "pl": "Terminy",
+      "en": "Appointments"
+     }
+    },
+    {
+     "key": "integrations",
+     "label": {
+      "pl": "Połączenia z systemami",
+      "en": "Connections to your systems"
+     }
+    },
+    {
+     "key": "calls",
+     "label": {
+      "pl": "Rozmowy jednocześnie",
+      "en": "Simultaneous calls"
+     }
+    },
+    {
+     "key": "sms",
+     "label": {
+      "pl": "SMS-y w abonamencie",
+      "en": "Text messages included"
+     }
+    },
+    {
+     "key": "number",
+     "label": {
+      "pl": "Numer telefonu",
+      "en": "Phone number"
+     }
+    },
+    {
+     "key": "handover",
+     "label": {
+      "pl": "Gdy potrzebny jest człowiek",
+      "en": "When a person is needed"
+     }
+    },
+    {
+     "key": "acceptance",
+     "label": {
+      "pl": "Test przed uruchomieniem",
+      "en": "Test before launch"
+     }
+    },
+    {
+     "key": "changes",
+     "label": {
+      "pl": "Godziny na zmiany w abonamencie",
+      "en": "Hours of changes included"
+     }
+    },
+    {
+     "key": "report",
+     "label": {
+      "pl": "Raport",
+      "en": "Report"
+     }
+    },
+    {
+     "key": "lead_time",
+     "label": {
+      "pl": "Czas wdrożenia",
+      "en": "Implementation time"
+     }
+    }
+   ],
+   "plans": [
+    {
+     "id": "voiceassist-starter",
+     "name": {
+      "pl": "VoiceAssist Starter",
+      "en": "VoiceAssist Starter"
+     },
+     "desc": {
+      "pl": "Dla firmy, która nie nadąża z odbieraniem telefonów w jednej powtarzalnej sprawie.",
+      "en": "For a company that gets more calls about the same thing than its staff can answer."
+     },
+     "setup": 5900,
+     "setup_from": false,
+     "monthly": 790,
+     "monthly_from": false,
+     "included": 500,
+     "overage": 0.79,
+     "specs": {
+      "scenarios": {
+       "pl": "1, np. umówienie wizyty",
+       "en": "1, e.g. booking an appointment"
+      },
+      "booking": {
+       "pl": "nowe rezerwacje; zmiany i odwołania przyjmuje pracownik",
+       "en": "new bookings; changes and cancellations go to your staff"
+      },
+      "integrations": {
+       "pl": "Kalendarz Google lub Outlook",
+       "en": "Google Calendar or Outlook"
+      },
+      "calls": {
+       "pl": "2",
+       "en": "2"
+      },
+      "sms": {
+       "pl": "100 miesięcznie",
+       "en": "100 a month"
+      },
+      "number": {
+       "pl": "polski numer albo przekierowanie z Twojego",
+       "en": "a Polish number or forwarding from yours"
+      },
+      "handover": {
+       "pl": "łączy z Twoim numerem",
+       "en": "transfers the call to your number"
+      },
+      "acceptance": {
+       "pl": "30 rozmów próbnych, 2 rundy poprawek",
+       "en": "30 trial calls, 2 rounds of corrections"
+      },
+      "changes": {
+       "pl": "1 h miesięcznie",
+       "en": "1 h a month"
+      },
+      "lead_time": {
+       "pl": "3–4 tygodnie",
+       "en": "3–4 weeks"
+      },
+      "report": {
+       "pl": "co miesiąc",
+       "en": "monthly"
+      }
+     },
+     "features": {
+      "pl": [
+       "1 scenariusz, czyli 1 rodzaj sprawy: umówienie nowej wizyty albo przyjęcie zgłoszenia",
+       "Wpis do Kalendarza Google lub Outlook; zmiany i odwołania przyjmuje pracownik",
+       "Polski numer albo przekierowanie z Twojego; na życzenie łączy z pracownikiem",
+       "2 rozmowy jednocześnie, 100 SMS-ów w miesiącu",
+       "Na początku rozmowy voicebot mówi, że jest AI i że rozmowa jest nagrywana",
+       "Test: 30 rozmów próbnych i 2 rundy poprawek",
+       "1 godzina na zmiany w miesiącu i miesięczny raport",
+       "Uruchomienie w 3–4 tygodnie"
+      ],
+      "en": [
+       "1 scenario, i.e. 1 type of call: booking a new appointment or taking a message",
+       "Entries in Google Calendar or Outlook; changes and cancellations go to your staff",
+       "A Polish number or call forwarding from yours; transfers the call to your staff on request",
+       "2 simultaneous calls, 100 text messages a month",
+       "At the start, the voicebot says that it is AI and that the call is recorded",
+       "Test: 30 trial calls and 2 rounds of corrections",
+       "1 hour of changes a month and a monthly report",
+       "Live in 3–4 weeks"
+      ]
+     },
+     "featured": false,
+     "contact_service": "voicebot",
+     "contact_msg": {
+      "pl": "Interesuje mnie pakiet VoiceAssist Starter. Proszę o kontakt.",
+      "en": "I’m interested in VoiceAssist Starter. Please contact me."
+     }
+    },
+    {
+     "id": "voiceassist-professional",
+     "name": {
+      "pl": "VoiceAssist Professional",
+      "en": "VoiceAssist Professional"
+     },
+     "desc": {
+      "pl": "Dla firmy, która chce umawiać, przekładać i odwoływać terminy przez telefon w swoim systemie.",
+      "en": "For a company that wants to book, move and cancel appointments by phone in its own system."
+     },
+     "setup": 11900,
+     "setup_from": false,
+     "monthly": 1590,
+     "monthly_from": false,
+     "included": 1500,
+     "overage": 0.79,
+     "specs": {
+      "scenarios": {
+       "pl": "do 3",
+       "en": "up to 3"
+      },
+      "booking": {
+       "pl": "umawianie, przekładanie i odwoływanie",
+       "en": "booking, moving and cancelling"
+      },
+      "integrations": {
+       "pl": "1 system z API",
+       "en": "1 system with an API"
+      },
+      "calls": {
+       "pl": "5",
+       "en": "5"
+      },
+      "sms": {
+       "pl": "300 miesięcznie",
+       "en": "300 a month"
+      },
+      "number": {
+       "pl": "polski numer albo przekierowanie z Twojego",
+       "en": "a Polish number or forwarding from yours"
+      },
+      "handover": {
+       "pl": "łączy z Twoim numerem",
+       "en": "transfers the call to your number"
+      },
+      "acceptance": {
+       "pl": "60 rozmów próbnych, 2 rundy poprawek",
+       "en": "60 trial calls, 2 rounds of corrections"
+      },
+      "changes": {
+       "pl": "2 h miesięcznie",
+       "en": "2 h a month"
+      },
+      "lead_time": {
+       "pl": "5–7 tygodni",
+       "en": "5–7 weeks"
+      },
+      "report": {
+       "pl": "co miesiąc, z przeglądem próbki rozmów",
+       "en": "monthly, with a review of sample calls"
+      }
+     },
+     "features": {
+      "pl": [
+       "Do 3 scenariuszy, np. rezerwacja, częste pytania, zgłoszenie",
+       "Umawianie, przekładanie i odwoływanie terminów w 1 systemie z API",
+       "5 rozmów jednocześnie, 300 SMS-ów w miesiącu",
+       "Połączenie z pracownikiem na życzenie rozmówcy",
+       "Na początku rozmowy voicebot mówi, że jest AI i że rozmowa jest nagrywana",
+       "Test: 60 rozmów próbnych i 2 rundy poprawek",
+       "2 godziny na zmiany w miesiącu, raport i przegląd próbki rozmów",
+       "Uruchomienie w 5–7 tygodni"
+      ],
+      "en": [
+       "Up to 3 scenarios, e.g. booking appointments, answering common questions, taking messages",
+       "Booking, moving and cancelling appointments in 1 system with an API",
+       "5 simultaneous calls, 300 text messages a month",
+       "Transfer to a person when the caller asks for it",
+       "At the start, the voicebot says that it is AI and that the call is recorded",
+       "Test: 60 trial calls and 2 rounds of corrections",
+       "2 hours of changes a month, a report and a review of sample calls",
+       "Live in 5–7 weeks"
+      ]
+     },
+     "featured": true,
+     "contact_service": "voicebot",
+     "contact_msg": {
+      "pl": "Interesuje mnie pakiet VoiceAssist Professional. Proszę o kontakt.",
+      "en": "I’m interested in VoiceAssist Professional. Please contact me."
+     }
+    },
+    {
+     "id": "voiceassist-indywidualny",
+     "name": {
+      "pl": "VoiceAssist Indywidualny",
+      "en": "VoiceAssist Custom"
+     },
+     "desc": {
+      "pl": "Dla firmy z centralą telefoniczną, kilkoma działami i większym ruchem.",
+      "en": "For a company with a phone system, several departments and higher call volumes."
+     },
+     "setup": 24900,
+     "setup_from": true,
+     "monthly": 2790,
+     "monthly_from": true,
+     "included": 3000,
+     "overage": 0.79,
+     "specs": {
+      "scenarios": {
+       "pl": "do 5",
+       "en": "up to 5"
+      },
+      "booking": {
+       "pl": "umawianie, przekładanie i odwoływanie",
+       "en": "booking, moving and cancelling"
+      },
+      "integrations": {
+       "pl": "centrala telefoniczna i 1 system z API, np. CRM lub kalendarz",
+       "en": "phone system and 1 system with an API, e.g. a CRM or a calendar"
+      },
+      "calls": {
+       "pl": "10",
+       "en": "10"
+      },
+      "sms": {
+       "pl": "600 miesięcznie",
+       "en": "600 a month"
+      },
+      "number": {
+       "pl": "Twoja centrala telefoniczna",
+       "en": "your phone system"
+      },
+      "handover": {
+       "pl": "łączy z właściwym działem",
+       "en": "transfers the call to the right department"
+      },
+      "acceptance": {
+       "pl": "osobny test po każdym etapie",
+       "en": "a separate test after every stage"
+      },
+      "changes": {
+       "pl": "3 h miesięcznie",
+       "en": "3 h a month"
+      },
+      "lead_time": {
+       "pl": "10–14 tygodni, etapami",
+       "en": "10–14 weeks, in stages"
+      },
+      "report": {
+       "pl": "co miesiąc, z przeglądem próbki rozmów, i spotkanie raz na kwartał",
+       "en": "monthly, with a review of sample calls, and a meeting once a quarter"
+      }
+     },
+     "features": {
+      "pl": [
+       "Cena „od” obejmuje do 5 scenariuszy",
+       "Połączenie z centralą telefoniczną i 1 systemem z API, np. CRM lub kalendarzem",
+       "10 rozmów jednocześnie, 600 SMS-ów w miesiącu",
+       "Kierowanie rozmów do właściwego działu",
+       "Na początku rozmowy voicebot mówi, że jest AI i że rozmowa jest nagrywana",
+       "Wdrożenie etapami, każdy etap z osobnym testem",
+       "3 godziny na zmiany w miesiącu, raport i spotkanie raz na kwartał",
+       "Stała cena po analizie procesu"
+      ],
+      "en": [
+       "The “from” price covers up to 5 scenarios",
+       "Connection to your phone system and 1 system with an API, e.g. a CRM or a calendar",
+       "10 simultaneous calls, 600 text messages a month",
+       "Calls routed to the right department",
+       "At the start, the voicebot says that it is AI and that the call is recorded",
+       "Implementation in stages, each with its own test",
+       "3 hours of changes a month, a report and a meeting once a quarter",
+       "A fixed price after the process analysis"
+      ]
+     },
+     "featured": false,
+     "contact_service": "voicebot",
+     "contact_msg": {
+      "pl": "Interesuje mnie pakiet VoiceAssist Indywidualny. Proszę o kontakt.",
+      "en": "I’m interested in VoiceAssist Custom. Please contact me."
+     }
+    }
+   ]
+  },
+  "automation": {
+   "label": {
+    "pl": "Automatyzacja procesów",
+    "en": "Process automation"
+   },
+   "unit": {
+    "pl": {
+     "many": "uruchomień",
+     "next": "kolejne uruchomienie",
+     "per": "za uruchomienie",
+     "one": "uruchomienie"
+    },
+    "en": {
+     "many": "runs",
+     "next": "each further run",
+     "per": "per run",
+     "one": "run"
+    }
+   },
+   "compare": [
+    {
+     "key": "processes",
+     "label": {
+      "pl": "Procesy",
+      "en": "Processes"
+     }
+    },
+    {
+     "key": "integrations",
+     "label": {
+      "pl": "Połączone programy",
+      "en": "Connected programs"
+     }
+    },
+    {
+     "key": "ai",
+     "label": {
+      "pl": "Kroki z AI",
+      "en": "AI steps"
+     }
+    },
+    {
+     "key": "approval",
+     "label": {
+      "pl": "Kontrola człowieka",
+      "en": "Human control"
+     }
+    },
+    {
+     "key": "errors",
+     "label": {
+      "pl": "Gdy coś pójdzie nie tak",
+      "en": "When something goes wrong"
+     }
+    },
+    {
+     "key": "acceptance",
+     "label": {
+      "pl": "Test przed uruchomieniem",
+      "en": "Test before launch"
+     }
+    },
+    {
+     "key": "changes",
+     "label": {
+      "pl": "Godziny na zmiany w abonamencie",
+      "en": "Hours of changes included"
+     }
+    },
+    {
+     "key": "report",
+     "label": {
+      "pl": "Raport",
+      "en": "Report"
+     }
+    },
+    {
+     "key": "lead_time",
+     "label": {
+      "pl": "Czas wdrożenia",
+      "en": "Implementation time"
+     }
+    }
+   ],
+   "plans": [
+    {
+     "id": "workflowai-starter",
+     "name": {
+      "pl": "WorkflowAI Starter",
+      "en": "WorkflowAI Starter"
+     },
+     "desc": {
+      "pl": "Dla firmy, która chce zautomatyzować jeden powtarzalny proces i sprawdzić efekt.",
+      "en": "For a company that wants to automate one repetitive process and see the result."
+     },
+     "setup": 3900,
+     "setup_from": false,
+     "monthly": 390,
+     "monthly_from": false,
+     "included": 1000,
+     "overage": 0.15,
+     "monthly_optional": true,
+     "specs": {
+      "processes": {
+       "pl": "1",
+       "en": "1"
+      },
+      "integrations": {
+       "pl": "do 3, z gotowym połączeniem",
+       "en": "up to 3 that n8n or Make can already connect to"
+      },
+      "ai": {
+       "pl": "1, np. odczyt treści",
+       "en": "1, e.g. reading the content"
+      },
+      "approval": {
+       "pl": "zatwierdzanie we wskazanym miejscu",
+       "en": "approval at the point you choose"
+      },
+      "errors": {
+       "pl": "powiadomienie i dziennik działań",
+       "en": "an alert and an activity log"
+      },
+      "acceptance": {
+       "pl": "15 Twoich przykładów na proces, 2 rundy poprawek",
+       "en": "15 of your examples per process, 2 rounds of corrections"
+      },
+      "changes": {
+       "pl": "1 h miesięcznie z opieką",
+       "en": "1 h a month with the care plan"
+      },
+      "lead_time": {
+       "pl": "1–2 tygodnie",
+       "en": "1–2 weeks"
+      },
+      "report": {
+       "pl": "co miesiąc z opieką",
+       "en": "monthly with the care plan"
+      }
+     },
+     "features": {
+      "pl": [
+       "1 proces i do 3 programów z gotowym połączeniem",
+       "1 krok z AI, np. odczyt treści lub podział wiadomości",
+       "Zatwierdzanie przez człowieka tam, gdzie wskażesz",
+       "Powiadomienie o błędzie i dziennik działań",
+       "Abonament (opieka) jest opcjonalny: bez niego przenosimy automatyzację na Twoje konto",
+       "W abonamencie: serwer, model AI i 1 godzina na zmiany w miesiącu",
+       "Gotowe w 1–2 tygodnie"
+      ],
+      "en": [
+       "1 process and up to 3 programs that n8n or Make can already connect to",
+       "1 AI step, e.g. reading content or sorting messages",
+       "Approval by a person wherever you want it",
+       "An error alert and an activity log",
+       "The subscription (care plan) is optional: without it we move the automation to your account",
+       "The care plan covers the server, the AI model and 1 hour of changes a month",
+       "Live in 1–2 weeks"
+      ]
+     },
+     "featured": false,
+     "contact_service": "automation",
+     "contact_msg": {
+      "pl": "Interesuje mnie pakiet WorkflowAI Starter. Proszę o kontakt.",
+      "en": "I’m interested in WorkflowAI Starter. Please contact me."
+     }
+    },
+    {
+     "id": "workflowai-professional",
+     "name": {
+      "pl": "WorkflowAI Professional",
+      "en": "WorkflowAI Professional"
+     },
+     "desc": {
+      "pl": "Dla firmy, która chce połączyć kilka procesów i programów, z których korzysta na co dzień.",
+      "en": "For a company that wants to connect several processes and the programs it uses every day."
+     },
+     "setup": 9900,
+     "setup_from": false,
+     "monthly": 790,
+     "monthly_from": false,
+     "included": 3000,
+     "overage": 0.15,
+     "specs": {
+      "processes": {
+       "pl": "do 3",
+       "en": "up to 3"
+      },
+      "integrations": {
+       "pl": "do 5, z API",
+       "en": "up to 5, with an API"
+      },
+      "ai": {
+       "pl": "w każdym procesie, w którym mają sens",
+       "en": "in every process where they make sense"
+      },
+      "approval": {
+       "pl": "zatwierdzanie we wskazanych miejscach",
+       "en": "approval at the points you choose"
+      },
+      "errors": {
+       "pl": "powiadomienie, dziennik działań i ochrona przed podwójnym zapisem",
+       "en": "an alert, an activity log and protection against duplicate entries"
+      },
+      "acceptance": {
+       "pl": "15 Twoich przykładów na proces, 2 rundy poprawek",
+       "en": "15 of your examples per process, 2 rounds of corrections"
+      },
+      "changes": {
+       "pl": "2 h miesięcznie",
+       "en": "2 h a month"
+      },
+      "lead_time": {
+       "pl": "4–6 tygodni",
+       "en": "4–6 weeks"
+      },
+      "report": {
+       "pl": "co miesiąc",
+       "en": "monthly"
+      }
+     },
+     "features": {
+      "pl": [
+       "Do 3 procesów i do 5 programów z API",
+       "Zatwierdzanie przez człowieka i ochrona przed podwójnym zapisem",
+       "Powiadomienia o błędach i dziennik działań",
+       "Opis każdego procesu dla Twojego zespołu",
+       "2 godziny na zmiany w miesiącu i miesięczny raport",
+       "Gotowe w 4–6 tygodni"
+      ],
+      "en": [
+       "Up to 3 processes and up to 5 programs with an API",
+       "Approval by a person and protection against duplicate entries",
+       "Error alerts and an activity log",
+       "A description of every process for your team",
+       "2 hours of changes a month and a monthly report",
+       "Live in 4–6 weeks"
+      ]
+     },
+     "featured": true,
+     "contact_service": "automation",
+     "contact_msg": {
+      "pl": "Interesuje mnie pakiet WorkflowAI Professional. Proszę o kontakt.",
+      "en": "I’m interested in WorkflowAI Professional. Please contact me."
+     }
+    },
+    {
+     "id": "workflowai-indywidualny",
+     "name": {
+      "pl": "WorkflowAI Indywidualny",
+      "en": "WorkflowAI Custom"
+     },
+     "desc": {
+      "pl": "Dla firmy, która chce wprowadzać automatyzacje etapami, także z zapisem do ERP.",
+      "en": "For a company that wants to roll out automation in stages, including entries in its ERP."
+     },
+     "setup": 24900,
+     "setup_from": true,
+     "monthly": 1490,
+     "monthly_from": true,
+     "included": 6000,
+     "overage": 0.15,
+     "specs": {
+      "processes": {
+       "pl": "do 6",
+       "en": "up to 6"
+      },
+      "integrations": {
+       "pl": "uzgodnione programy z API i 1 ERP",
+       "en": "agreed programs with an API and 1 ERP"
+      },
+      "ai": {
+       "pl": "w każdym procesie, w którym mają sens",
+       "en": "in every process where they make sense"
+      },
+      "approval": {
+       "pl": "zatwierdzanie we wskazanych miejscach; dane trafiają do ERP jako szkic",
+       "en": "approval at the points you choose; data enters the ERP as a draft"
+      },
+      "errors": {
+       "pl": "powiadomienie, dziennik działań i ochrona przed podwójnym zapisem",
+       "en": "an alert, an activity log and protection against duplicate entries"
+      },
+      "acceptance": {
+       "pl": "osobny test po każdym etapie",
+       "en": "a separate test after every stage"
+      },
+      "changes": {
+       "pl": "4 h miesięcznie",
+       "en": "4 h a month"
+      },
+      "lead_time": {
+       "pl": "10–14 tygodni, etapami",
+       "en": "10–14 weeks, in stages"
+      },
+      "report": {
+       "pl": "co miesiąc i spotkanie raz na kwartał",
+       "en": "monthly, and a meeting once a quarter"
+      }
+     },
+     "features": {
+      "pl": [
+       "Cena „od” obejmuje do 6 procesów",
+       "Zapis do 1 ERP jako szkic do zatwierdzenia i ochrona przed podwójnym zapisem",
+       "Wdrożenie etapami, każdy etap z osobnym testem",
+       "4 godziny na zmiany w miesiącu, raport i spotkanie raz na kwartał",
+       "Stała cena po analizie procesu"
+      ],
+      "en": [
+       "The “from” price covers up to 6 processes",
+       "Entries in 1 ERP as drafts for approval, with protection against duplicates",
+       "Implementation in stages, each with its own test",
+       "4 hours of changes a month, a report and a meeting once a quarter",
+       "A fixed price after the process analysis"
+      ]
+     },
+     "featured": false,
+     "contact_service": "automation",
+     "contact_msg": {
+      "pl": "Interesuje mnie pakiet WorkflowAI Indywidualny. Proszę o kontakt.",
+      "en": "I’m interested in WorkflowAI Custom. Please contact me."
+     }
+    }
+   ]
+  },
+  "ready": {
+   "label": {
+    "pl": "Gotowe rozwiązania",
+    "en": "Ready-made solutions"
+   },
+   "unit": {
+    "pl": {
+     "many": "rozmów",
+     "next": "kolejna rozmowa",
+     "per": "za rozmowę",
+     "one": "rozmowa"
+    },
+    "en": {
+     "many": "conversations",
+     "next": "each further conversation",
+     "per": "per conversation",
+     "one": "conversation"
+    }
+   },
+   "compare": [
+    {
+     "key": "task",
+     "label": {
+      "pl": "Zadanie",
+      "en": "Task"
+     }
+    },
+    {
+     "key": "knowledge",
+     "label": {
+      "pl": "Materiały",
+      "en": "Source material"
+     }
+    },
+    {
+     "key": "integrations",
+     "label": {
+      "pl": "Połączenie",
+      "en": "Connection"
+     }
+    },
+    {
+     "key": "acceptance",
+     "label": {
+      "pl": "Test przed uruchomieniem",
+      "en": "Test before launch"
+     }
+    },
+    {
+     "key": "changes",
+     "label": {
+      "pl": "Godziny na zmiany w abonamencie",
+      "en": "Hours of changes included"
+     }
+    },
+    {
+     "key": "report",
+     "label": {
+      "pl": "Raport",
+      "en": "Report"
+     }
+    },
+    {
+     "key": "lead_time",
+     "label": {
+      "pl": "Czas wdrożenia",
+      "en": "Implementation time"
+     }
+    }
+   ],
+   "plans": [
+    {
+     "id": "leadbot",
+     "name": {
+      "pl": "LeadBot",
+      "en": "LeadBot"
+     },
+     "desc": {
+      "pl": "Chatbot, który zbiera zapytania ze strony i wstępnie je ocenia.",
+      "en": "A chatbot that collects enquiries from your website and pre-qualifies them."
+     },
+     "setup": 6900,
+     "setup_from": false,
+     "monthly": 490,
+     "monthly_from": false,
+     "included": 500,
+     "overage": 0.5,
+     "service": "chatbots",
+     "specs": {
+      "task": {
+       "pl": "zbiera i wstępnie ocenia zapytania",
+       "en": "collects and pre-qualifies enquiries"
+      },
+      "knowledge": {
+       "pl": "do 40 stron tekstu",
+       "en": "up to 40 pages of text"
+      },
+      "integrations": {
+       "pl": "1 CRM albo 1 kalendarz",
+       "en": "1 CRM or 1 calendar"
+      },
+      "acceptance": {
+       "pl": "30 pytań, 2 rundy poprawek",
+       "en": "30 questions, 2 rounds of corrections"
+      },
+      "changes": {
+       "pl": "1 h miesięcznie",
+       "en": "1 h a month"
+      },
+      "lead_time": {
+       "pl": "2–3 tygodnie",
+       "en": "2–3 weeks"
+      },
+      "report": {
+       "pl": "co miesiąc",
+       "en": "monthly"
+      }
+     },
+     "features": {
+      "pl": [
+       "Wszystko z pakietu DialogBot Starter",
+       "Do 8 pytań kwalifikujących, ustalonych z Twoim handlowcem",
+       "Zapis kontaktu w 1 CRM albo spotkania w 1 kalendarzu",
+       "E-mail do handlowca z podsumowaniem rozmowy",
+       "Zgoda na kontakt zapisana razem z danymi",
+       "Uruchomienie w 2–3 tygodnie"
+      ],
+      "en": [
+       "Everything in DialogBot Starter",
+       "Up to 8 qualifying questions agreed with your sales team",
+       "The contact saved in 1 CRM or a meeting in 1 calendar",
+       "An email to your salesperson with a summary of the conversation",
+       "Consent to contact stored together with the details",
+       "Live in 2–3 weeks"
+      ]
+     },
+     "featured": false,
+     "contact_service": "chatbot",
+     "contact_msg": {
+      "pl": "Interesuje mnie pakiet LeadBot. Proszę o kontakt.",
+      "en": "I’m interested in LeadBot. Please contact me."
+     }
+    },
+    {
+     "id": "dialogbot-sklep",
+     "name": {
+      "pl": "DialogBot Sklep",
+      "en": "DialogBot Shop"
+     },
+     "desc": {
+      "pl": "Chatbot, który odpowiada na pytania o produkty, dostawę i status zamówienia.",
+      "en": "A chatbot that answers questions about products, delivery and order status."
+     },
+     "setup": 7900,
+     "setup_from": false,
+     "monthly": 690,
+     "monthly_from": false,
+     "included": 1000,
+     "overage": 0.5,
+     "usage": [
+      500,
+      1000,
+      1800,
+      3000
+     ],
+     "service": "chatbots",
+     "specs": {
+      "task": {
+       "pl": "odpowiada na pytania o produkty, dostawę i status zamówienia",
+       "en": "answers questions about products, delivery and order status"
+      },
+      "knowledge": {
+       "pl": "do 40 stron tekstu i katalog sklepu",
+       "en": "up to 40 pages of text and the shop catalogue"
+      },
+      "integrations": {
+       "pl": "1 platforma sklepowa z API",
+       "en": "1 shop platform with an API"
+      },
+      "acceptance": {
+       "pl": "30 pytań, 2 rundy poprawek",
+       "en": "30 questions, 2 rounds of corrections"
+      },
+      "changes": {
+       "pl": "1 h miesięcznie",
+       "en": "1 h a month"
+      },
+      "lead_time": {
+       "pl": "3–4 tygodnie",
+       "en": "3–4 weeks"
+      },
+      "report": {
+       "pl": "co miesiąc",
+       "en": "monthly"
+      }
+     },
+     "features": {
+      "pl": [
+       "Wszystko z pakietu DialogBot Starter",
+       "Połączenie z 1 platformą sklepową przez API",
+       "Odpowiedzi o produktach, cenach i dostępności z aktualnego katalogu",
+       "Status zamówienia po podaniu jego numeru i adresu e-mail klienta",
+       "Zwrot lub reklamacja: bot zbiera dane i przekazuje sprawę pracownikowi",
+       "Uruchomienie w 3–4 tygodnie"
+      ],
+      "en": [
+       "Everything in DialogBot Starter",
+       "Connected to 1 shop platform through its API",
+       "Answers about products, prices and stock from the current catalogue",
+       "Order status after the customer gives the order number and email address",
+       "Returns and complaints: the bot collects the details and hands the case to your staff",
+       "Live in 3–4 weeks"
+      ]
+     },
+     "featured": false,
+     "contact_service": "chatbot",
+     "contact_msg": {
+      "pl": "Interesuje mnie pakiet DialogBot Sklep. Proszę o kontakt.",
+      "en": "I’m interested in DialogBot Shop. Please contact me."
+     }
+    },
+    {
+     "id": "helpdesk-ai",
+     "name": {
+      "pl": "HelpDesk AI",
+      "en": "HelpDesk AI"
+     },
+     "desc": {
+      "pl": "Wewnętrzny asystent, który odpowiada pracownikom na pytania do działów IT i HR.",
+      "en": "An internal assistant that answers employees’ questions to the IT and HR departments."
+     },
+     "setup": 9900,
+     "setup_from": false,
+     "monthly": 690,
+     "monthly_from": false,
+     "included": 1000,
+     "overage": 0.5,
+     "service": "chatbots",
+     "specs": {
+      "task": {
+       "pl": "odpowiada pracownikom na pytania do działów IT i HR",
+       "en": "answers employees’ questions to the IT and HR departments"
+      },
+      "knowledge": {
+       "pl": "do 150 dokumentów, razem do 1 000 stron",
+       "en": "up to 150 documents, 1,000 pages in total"
+      },
+      "integrations": {
+       "pl": "logowanie kontem Microsoft lub Google, zgłoszenia e-mailem",
+       "en": "login with a Microsoft or Google account, tickets by email"
+      },
+      "acceptance": {
+       "pl": "30 pytań, 2 rundy poprawek",
+       "en": "30 questions, 2 rounds of corrections"
+      },
+      "changes": {
+       "pl": "1 h miesięcznie",
+       "en": "1 h a month"
+      },
+      "lead_time": {
+       "pl": "3–4 tygodnie",
+       "en": "3–4 weeks"
+      },
+      "report": {
+       "pl": "co miesiąc, z listą brakujących dokumentów",
+       "en": "monthly, with a list of missing documents"
+      }
+     },
+     "features": {
+      "pl": [
+       "Do 150 dokumentów (razem do 1 000 stron): regulaminy, instrukcje, procedury",
+       "Logowanie kontem firmowym Microsoft lub Google",
+       "Odpowiedź z nazwą dokumentu i linkiem",
+       "Brak odpowiedzi: zgłoszenie e-mailem do właściwej osoby",
+       "Raport brakujących dokumentów (bez nazwisk pytających) i 1 godzina na zmiany w miesiącu",
+       "Uruchomienie w 3–4 tygodnie"
+      ],
+      "en": [
+       "Up to 150 documents (1,000 pages in total): company policies, instructions and procedures",
+       "Login with a company Microsoft or Google account",
+       "Answers with the name of the document and a link",
+       "No answer: a ticket by email to the right person",
+       "A report of missing documents (without the names of those who asked) and 1 hour of changes a month",
+       "Live in 3–4 weeks"
+      ]
+     },
+     "featured": false,
+     "contact_service": "chatbot",
+     "contact_msg": {
+      "pl": "Interesuje mnie pakiet HelpDesk AI. Proszę o kontakt.",
+      "en": "I’m interested in HelpDesk AI. Please contact me."
+     }
+    },
+    {
+     "id": "docuai",
+     "name": {
+      "pl": "DocuAI",
+      "en": "DocuAI"
+     },
+     "desc": {
+      "pl": "Odczyt danych z dokumentów i przekazanie ich do Twojego systemu.",
+      "en": "Reads data from documents and passes it to your system."
+     },
+     "setup": 9900,
+     "setup_from": true,
+     "monthly": 590,
+     "monthly_from": false,
+     "included": 500,
+     "overage": 0.6,
+     "usage": [
+      300,
+      500,
+      1000
+     ],
+     "usage_extra": "erp",
+     "unit": {
+      "pl": {
+       "many": "dokumentów",
+       "next": "kolejny dokument",
+       "per": "za dokument",
+       "one": "dokument"
+      },
+      "en": {
+       "many": "documents",
+       "next": "each further document",
+       "per": "per document",
+       "one": "document"
+      }
+     },
+     "service": "automation",
+     "specs": {
+      "task": {
+       "pl": "odczytuje dane z dokumentów",
+       "en": "reads data from documents"
+      },
+      "knowledge": {
+       "pl": "1 rodzaj dokumentu, np. zamówienia",
+       "en": "1 type of document, e.g. orders"
+      },
+      "integrations": {
+       "pl": "1 system przez API lub plik importu",
+       "en": "1 system through an API or an import file"
+      },
+      "acceptance": {
+       "pl": "100 Twoich dokumentów, 2 rundy poprawek",
+       "en": "100 of your documents, 2 rounds of corrections"
+      },
+      "changes": {
+       "pl": "1 h miesięcznie",
+       "en": "1 h a month"
+      },
+      "lead_time": {
+       "pl": "4–6 tygodni",
+       "en": "4–6 weeks"
+      },
+      "report": {
+       "pl": "co miesiąc",
+       "en": "monthly"
+      }
+     },
+     "features": {
+      "pl": [
+       "Cena „od” obejmuje 1 rodzaj dokumentu, np. zamówienia lub faktury zagraniczne",
+       "Odczyt z PDF, skanu, Excela lub treści e-maila",
+       "Sprawdzenie sum, numerów i brakujących pól",
+       "Ekran do zatwierdzania niepewnych pozycji",
+       "Przekazanie do 1 systemu przez API lub plik importu (zapis wprost do ERP to dodatek)",
+       "Przed uruchomieniem test na 100 Twoich dokumentach i raport, ile danych odczytaliśmy poprawnie",
+       "1 godzina na zmiany w miesiącu i miesięczny raport",
+       "Uruchomienie w 4–6 tygodni"
+      ],
+      "en": [
+       "The “from” price covers 1 type of document, e.g. orders or foreign invoices",
+       "Reads PDFs, scans, Excel files and emails",
+       "Checks totals, numbers and missing fields",
+       "A screen for approving uncertain items",
+       "Passed to 1 system through an API or an import file (direct entry in an ERP is an extra)",
+       "Before launch, a test on 100 of your documents and a report on how much data was read correctly",
+       "1 hour of changes a month and a monthly report",
+       "Live in 4–6 weeks"
+      ]
+     },
+     "featured": false,
+     "contact_service": "automation",
+     "contact_msg": {
+      "pl": "Interesuje mnie pakiet DocuAI. Proszę o kontakt.",
+      "en": "I’m interested in DocuAI. Please contact me."
+     }
+    }
+   ]
   }
+ },
+ "extras": {
+  "groups": {
+   "entry": {
+    "pl": "Pierwszy krok przed wdrożeniem w DialogAI: rozmowa, analiza, pilotaż",
+    "en": "The first step before implementation at DialogAI: call, analysis, pilot"
+   },
+   "options": {
+    "pl": "Dodatki i prace poza pakietem – ceny DialogAI",
+    "en": "Extras and work outside the package – DialogAI prices"
+   }
+  },
+  "items": [
+   {
+    "id": "call",
+    "group": "entry",
+    "name": {
+     "pl": "Rozmowa 30 minut",
+     "en": "30-minute call"
+    },
+    "price": 0,
+    "price_from": false,
+    "unit": null,
+    "note": {
+     "pl": "Sprawdzamy, czy AI ma sens w Twojej sprawie, i podajemy cenę pakietu. Gdy wystarczy gotowe narzędzie, mówimy o tym wprost.",
+     "en": "We check whether AI makes sense in your case and give you the price of a package. If an off-the-shelf tool is enough, we say so."
+    }
+   },
+   {
+    "id": "analysis",
+    "group": "entry",
+    "name": {
+     "pl": "Analiza procesu",
+     "en": "Process analysis"
+    },
+    "price": 990,
+    "price_from": false,
+    "unit": null,
+    "note": {
+     "pl": "W 5 dni roboczych od otrzymania informacji sprawdzamy do 3 procesów. Dostajesz porównanie czasu i kosztu przed zmianą i po niej, listę rzeczy, których nie warto automatyzować, i stałą cenę na piśmie. Całą kwotę odejmujemy od wdrożenia zamówionego w ciągu 90 dni.",
+     "en": "We check up to 3 processes within 5 working days of receiving the information about them. You get a comparison of time and cost before and after the change, a list of things not worth automating and a fixed price in writing. We deduct the full amount from an implementation ordered within 90 days."
+    }
+   },
+   {
+    "id": "pilot",
+    "group": "entry",
+    "name": {
+     "pl": "Pilotaż",
+     "en": "Pilot"
+    },
+    "price": 2900,
+    "price_from": false,
+    "unit": null,
+    "note": {
+     "pl": "Działająca próba na Twoich materiałach: chatbot, voicebot na numerze testowym albo odczyt 100 dokumentów. Jeśli po 2 rundach poprawek nie przejdzie uzgodnionego testu, w ciągu 14 dni zwracamy całą kwotę. Jeśli przejdzie, odejmujemy ją od wdrożenia zamówionego w ciągu 90 dni.",
+     "en": "A working trial on your material: a chatbot, a voicebot on a test number or reading 100 documents. If it does not pass the agreed test after 2 rounds of corrections, we refund the full amount within 14 days. If it does, we deduct it from an implementation ordered within 90 days."
+    }
+   },
+   {
+    "id": "channel",
+    "group": "options",
+    "name": {
+     "pl": "Kolejny kanał chatbota",
+     "en": "Another chatbot channel"
+    },
+    "price": 1900,
+    "price_from": false,
+    "unit": {
+     "pl": "za kanał",
+     "en": "per channel"
+    },
+    "note": {
+     "pl": "WhatsApp, Messenger lub Instagram, bez dopłaty do abonamentu. Opłaty Meta za WhatsApp płacisz bezpośrednio.",
+     "en": "WhatsApp, Messenger or Instagram, with no change to the subscription. You pay Meta’s WhatsApp fees directly."
+    }
+   },
+   {
+    "id": "integration",
+    "group": "options",
+    "name": {
+     "pl": "Połączenie z kolejnym systemem",
+     "en": "Connection to another system"
+    },
+    "price": 2900,
+    "price_from": false,
+    "unit": {
+     "pl": "za system",
+     "en": "per system"
+    },
+    "note": {
+     "pl": "Odczyt i zapis przez gotowe API. System bez API wyceniamy po analizie.",
+     "en": "Reading and writing data through the system’s own API (a way for programs to exchange data). We quote for a system without an API after a process analysis."
+    }
+   },
+   {
+    "id": "erp",
+    "group": "options",
+    "name": {
+     "pl": "Zapis do ERP",
+     "en": "Entries in an ERP"
+    },
+    "price": 4900,
+    "price_from": true,
+    "unit": null,
+    "note": {
+     "pl": "Dane trafiają do ERP jako szkic, który zatwierdza pracownik.",
+     "en": "Data enters the ERP as a draft that your staff approve."
+    }
+   },
+   {
+    "id": "language",
+    "group": "options",
+    "name": {
+     "pl": "Kolejny język chatbota",
+     "en": "Another chatbot language"
+    },
+    "price": 900,
+    "price_from": false,
+    "unit": {
+     "pl": "za język",
+     "en": "per language"
+    },
+    "note": {
+     "pl": "Z osobnym testem na 30 pytaniach.",
+     "en": "With a separate test on 30 questions."
+    }
+   },
+   {
+    "id": "voice-language",
+    "group": "options",
+    "name": {
+     "pl": "Kolejny język voicebota",
+     "en": "Another voicebot language"
+    },
+    "price": 1500,
+    "price_from": false,
+    "unit": {
+     "pl": "za język",
+     "en": "per language"
+    },
+    "note": {
+     "pl": "Z osobnym testem na rozmowach próbnych.",
+     "en": "With a separate test on trial calls."
+    }
+   },
+   {
+    "id": "knowledge",
+    "group": "options",
+    "name": {
+     "pl": "Kolejne 50 stron bazy wiedzy",
+     "en": "Another 50 pages of knowledge base"
+    },
+    "price": 700,
+    "price_from": false,
+    "unit": null,
+    "note": {
+     "pl": "W cenie jest przygotowanie treści i test. Strona to 1 800 znaków ze spacjami.",
+     "en": "The price covers preparing the content and a test. A page is 1,800 characters including spaces."
+    }
+   },
+   {
+    "id": "scenario",
+    "group": "options",
+    "name": {
+     "pl": "Kolejny scenariusz voicebota",
+     "en": "Another voicebot scenario"
+    },
+    "price": 2500,
+    "price_from": false,
+    "unit": {
+     "pl": "za scenariusz",
+     "en": "per scenario"
+    },
+    "note": {
+     "pl": "Nowy rodzaj rozmowy, np. odpowiedzi na częste pytania.",
+     "en": "A new type of call, e.g. callers with common questions."
+    }
+   },
+   {
+    "id": "document-type",
+    "group": "options",
+    "name": {
+     "pl": "Kolejny rodzaj dokumentu w DocuAI",
+     "en": "Another type of document in DocuAI"
+    },
+    "price": 2900,
+    "price_from": false,
+    "unit": {
+     "pl": "za rodzaj",
+     "en": "per type"
+    },
+    "note": {
+     "pl": "Z osobnym raportem trafności na Twoich dokumentach.",
+     "en": "With a separate accuracy report on your documents."
+    }
+   },
+   {
+    "id": "access-level",
+    "group": "options",
+    "name": {
+     "pl": "Drugi poziom dostępu w HelpDesk AI",
+     "en": "A second access level in HelpDesk AI"
+    },
+    "price": 2900,
+    "price_from": true,
+    "unit": null,
+    "note": {
+     "pl": "Różne dokumenty dla różnych grup pracowników.",
+     "en": "Different documents for different groups of employees."
+    }
+   },
+   {
+    "id": "outbound",
+    "group": "options",
+    "name": {
+     "pl": "Połączenia wychodzące (voicebot dzwoni do klientów): uruchomienie",
+     "en": "Outbound calls (the voicebot calls your customers): setup"
+    },
+    "price": 3900,
+    "price_from": false,
+    "unit": null,
+    "note": {
+     "pl": "Tylko do osób i firm, które wcześniej wyraziły zgodę. Przed startem sprawdzamy, jak zgody są zapisane, ale za ich ważność odpowiada Twoja firma.",
+     "en": "Only to people and companies that have given prior consent. We check how consents are recorded before launch, but your company is responsible for their validity."
+    }
+   },
+   {
+    "id": "outbound-monthly",
+    "group": "options",
+    "name": {
+     "pl": "Połączenia wychodzące: abonament",
+     "en": "Outbound calls: subscription"
+    },
+    "price": 690,
+    "price_from": false,
+    "unit": {
+     "pl": "miesięcznie",
+     "en": "a month"
+    },
+    "note": {
+     "pl": "500 minut, kolejna minuta 0,99 PLN. Dodatek do pakietu VoiceAssist.",
+     "en": "500 minutes, each further minute PLN 0.99. An extra for a VoiceAssist package."
+    }
+   },
+   {
+    "id": "sms",
+    "group": "options",
+    "name": {
+     "pl": "Wiadomość SMS",
+     "en": "Text message"
+    },
+    "price": 0.2,
+    "price_from": false,
+    "unit": {
+     "pl": "za wiadomość",
+     "en": "per message"
+    },
+    "note": {
+     "pl": "W pakietach VoiceAssist: wiadomości ponad limit, jeśli włączysz taką obsługę. W automatyzacji, którą prowadzimy: każda wysłana wiadomość.",
+     "en": "In VoiceAssist packages: messages above the allowance, if you switch this on. In an automation that we run: every message sent."
+    }
+   },
+   {
+    "id": "hour",
+    "group": "options",
+    "name": {
+     "pl": "Godzina pracy poza pakietem",
+     "en": "An hour of work outside the package"
+    },
+    "price": 220,
+    "price_from": false,
+    "unit": {
+     "pl": "za godzinę",
+     "en": "per hour"
+    },
+    "note": {
+     "pl": "Najpierw podajemy liczbę godzin. Pracę zaczynamy po Twojej zgodzie.",
+     "en": "We first give you the number of hours. Work starts after you agree."
+    }
+   },
+   {
+    "id": "team-session",
+    "group": "options",
+    "name": {
+     "pl": "Dodatkowe spotkanie z zespołem",
+     "en": "Extra session with your team"
+    },
+    "price": 690,
+    "price_from": false,
+    "unit": null,
+    "note": {
+     "pl": "2 godziny online, np. dla nowych pracowników.",
+     "en": "2 hours online, e.g. for new employees."
+    }
+   },
+   {
+    "id": "travel",
+    "group": "options",
+    "name": {
+     "pl": "Dojazd na szkolenie dalej niż 150 km od Krakowa",
+     "en": "Travel to a course more than 150 km from Kraków"
+    },
+    "price": 900,
+    "price_from": false,
+    "unit": {
+     "pl": "za szkolenie",
+     "en": "per course"
+    },
+    "note": {
+     "pl": "Do 150 km dojazd jest w cenie szkolenia.",
+     "en": "Travel of up to 150 km from Kraków is included in the price of the course."
+    }
+   },
+   {
+    "id": "ready-tool",
+    "group": "options",
+    "name": {
+     "pl": "Konfiguracja gotowego narzędzia",
+     "en": "Configuration of an off-the-shelf tool"
+    },
+    "price": 1500,
+    "price_from": false,
+    "unit": null,
+    "note": {
+     "pl": "Dla firm z małym ruchem, np. do 5 telefonów dziennie. Abonament narzędzia płacisz wprost jego dostawcy.",
+     "en": "For companies with little traffic, e.g. up to 5 calls a day. You pay the tool’s subscription directly to its provider."
+    }
+   }
+  ]
+ },
+ "trainings": {
+  "label": {
+   "pl": "Szkolenia",
+   "en": "Training"
+  },
+  "items": [
+   {
+    "id": "bezpieczne-ai-w-firmie",
+    "title": {
+     "pl": "Bezpieczne AI w firmie",
+     "en": "Safe AI at work"
+    },
+    "days": 1,
+    "hours": 3,
+    "duration": {
+     "pl": "3 godziny",
+     "en": "3 hours"
+    },
+    "target": {
+     "pl": "cały zespół, także osoby bez doświadczenia z AI",
+     "en": "the whole team, including people with no AI experience"
+    },
+    "desc": {
+     "pl": "Co wolno wkleić do AI, jak zareagować na podejrzany telefon, jak sprawdzić przepis podany przez AI i jakie zasady przyjąć w firmie. Kończycie z projektem zasad na jedną stronę.",
+     "en": "What may be pasted into AI, how to check a suspicious call or a regulation that AI may have invented, and which rules to adopt. You finish with a one-page draft of company rules."
+    },
+    "price": 3900,
+    "price_online": 2900,
+    "group_max": 15,
+    "group": {
+     "pl": "do 15 osób, online do 25",
+     "en": "up to 15 people, 25 online"
+    },
+    "contact_service": "training",
+    "contact_msg": {
+     "pl": "Interesuje mnie szkolenie „Bezpieczne AI w firmie”. Proszę o kontakt.",
+     "en": "I’m interested in the “Safe AI at work” course. Please contact me."
+    }
+   },
+   {
+    "id": "ai-w-codziennej-pracy",
+    "title": {
+     "pl": "AI w codziennej pracy",
+     "en": "AI in everyday work"
+    },
+    "days": 1,
+    "hours": 6,
+    "duration": {
+     "pl": "1 dzień (6 h)",
+     "en": "1 day (6 h)"
+    },
+    "target": {
+     "pl": "biuro, administracja, zakupy, logistyka, kierownicy zespołów",
+     "en": "office, administration, purchasing, logistics, team leaders"
+    },
+    "desc": {
+     "pl": "Zlecanie zadań, sprawdzanie odpowiedzi i zapisywanie gotowych instrukcji. Każdy uczestnik pracuje na dwóch własnych zadaniach.",
+     "en": "Giving AI tasks, checking its answers and saving instructions to reuse. Every participant works on two tasks of their own."
+    },
+    "price": 5900,
+    "price_online": 4900,
+    "group_max": 12,
+    "group": {
+     "pl": "do 12 osób",
+     "en": "up to 12 people"
+    },
+    "contact_service": "training",
+    "contact_msg": {
+     "pl": "Interesuje mnie szkolenie „AI w codziennej pracy”. Proszę o kontakt.",
+     "en": "I’m interested in the “AI in everyday work” course. Please contact me."
+    }
+   },
+   {
+    "id": "ai-dla-zarzadu",
+    "title": {
+     "pl": "AI dla zarządu",
+     "en": "AI for management"
+    },
+    "days": 1,
+    "hours": 3.5,
+    "duration": {
+     "pl": "3,5 godziny",
+     "en": "3.5 hours"
+    },
+    "target": {
+     "pl": "zarząd, właściciele, dyrektorzy",
+     "en": "the board, owners, directors"
+    },
+    "desc": {
+     "pl": "Wybieracie jedno wdrożenie AI na próbę (pilotaż), oceniacie jego wartość, koszt i ryzyko i ustalacie, kiedy je zatrzymać. Kończycie z kartą pilotażu, planem na 90 dni i listą pytań do dostawcy AI.",
+     "en": "You choose one pilot, assess its value, cost and risk and decide when to stop it. You finish with a one-page pilot plan, a 90-day plan and a list of questions for AI suppliers."
+    },
+    "price": 4900,
+    "price_online": 3900,
+    "group_max": 8,
+    "group": {
+     "pl": "do 8 osób",
+     "en": "up to 8 people"
+    },
+    "contact_service": "training",
+    "contact_msg": {
+     "pl": "Interesuje mnie szkolenie „AI dla zarządu”. Proszę o kontakt.",
+     "en": "I’m interested in the “AI for management” course. Please contact me."
+    }
+   },
+   {
+    "id": "asystenci-i-agenci-ai",
+    "title": {
+     "pl": "Asystenci i agenci AI",
+     "en": "AI assistants and agents"
+    },
+    "days": 1,
+    "hours": 6,
+    "duration": {
+     "pl": "1 dzień (6 h)",
+     "en": "1 day (6 h)"
+    },
+    "target": {
+     "pl": "osoby, które już pracują z AI",
+     "en": "people who already work with AI"
+    },
+    "desc": {
+     "pl": "Budowa asystenta zespołu na firmowych dokumentach i agenta do zadań wieloetapowych, z zatwierdzaniem przez człowieka.",
+     "en": "Building a team assistant on company documents and an agent for multi-step tasks, with approval by a person."
+    },
+    "price": 5900,
+    "price_online": 4900,
+    "group_max": 10,
+    "group": {
+     "pl": "do 10 osób",
+     "en": "up to 10 people"
+    },
+    "contact_service": "training",
+    "contact_msg": {
+     "pl": "Interesuje mnie szkolenie „Asystenci i agenci AI”. Proszę o kontakt.",
+     "en": "I’m interested in the “AI assistants and agents” course. Please contact me."
+    }
+   },
+   {
+    "id": "automatyzacja-bez-kodu",
+    "title": {
+     "pl": "Automatyzacja bez kodu: n8n i Make",
+     "en": "No-code automation: n8n and Make"
+    },
+    "days": 2,
+    "hours": 12,
+    "duration": {
+     "pl": "2 dni (12 h)",
+     "en": "2 days (12 h)"
+    },
+    "target": {
+     "pl": "osoby odpowiedzialne za procesy, operacje i IT",
+     "en": "people responsible for processes, operations and IT"
+    },
+    "desc": {
+     "pl": "Pierwszego dnia wspólny przepływ: formularz lub e-mail, krok z AI, zatwierdzenie i obsługa błędów. Drugiego dnia każdy buduje własny.",
+     "en": "On day one the group builds a shared flow: a form or an email, an AI step, approval and error handling. On day two everyone builds their own."
+    },
+    "price": 10900,
+    "price_online": 8900,
+    "group_max": 8,
+    "group": {
+     "pl": "do 8 osób",
+     "en": "up to 8 people"
+    },
+    "contact_service": "training",
+    "contact_msg": {
+     "pl": "Interesuje mnie szkolenie „Automatyzacja bez kodu: n8n i Make”. Proszę o kontakt.",
+     "en": "I’m interested in the “No-code automation: n8n and Make” course. Please contact me."
+    }
+   },
+   {
+    "id": "ai-w-sprzedazy-i-marketingu",
+    "title": {
+     "pl": "AI w sprzedaży i marketingu",
+     "en": "AI in sales and marketing"
+    },
+    "days": 1,
+    "hours": 6,
+    "duration": {
+     "pl": "1 dzień (6 h)",
+     "en": "1 day (6 h)"
+    },
+    "target": {
+     "pl": "handlowcy i dział marketingu",
+     "en": "salespeople and the marketing team"
+    },
+    "desc": {
+     "pl": "Informacje o kliencie ze wskazanym źródłem, oferta i wiadomość po spotkaniu, głos marki w kilku kanałach, warianty reklam i plan testu.",
+     "en": "Customer research with sources, a quote and a follow-up message, the brand voice across channels, ad variants and a test plan."
+    },
+    "price": 5900,
+    "price_online": 4900,
+    "group_max": 10,
+    "group": {
+     "pl": "do 10 osób",
+     "en": "up to 10 people"
+    },
+    "contact_service": "training",
+    "contact_msg": {
+     "pl": "Interesuje mnie szkolenie „AI w sprzedaży i marketingu”. Proszę o kontakt.",
+     "en": "I’m interested in the “AI in sales and marketing” course. Please contact me."
+    }
+   },
+   {
+    "id": "ai-w-obsludze-klienta",
+    "title": {
+     "pl": "AI w obsłudze klienta",
+     "en": "AI in customer service"
+    },
+    "days": 1,
+    "hours": 6,
+    "duration": {
+     "pl": "1 dzień (6 h)",
+     "en": "1 day (6 h)"
+    },
+    "target": {
+     "pl": "pracownicy i kierownicy obsługi klienta",
+     "en": "customer service staff and managers"
+    },
+    "desc": {
+     "pl": "Odpowiedzi z bazy wiedzy ze wskazanym źródłem, sprawy, których AI nie rozstrzyga, artykuły bazy wiedzy i sprawdzanie chatbota 20 pytaniami.",
+     "en": "Answers from the knowledge base with their source, cases that AI must not decide, knowledge base articles and checking a chatbot with 20 questions."
+    },
+    "price": 5900,
+    "price_online": 4900,
+    "group_max": 10,
+    "group": {
+     "pl": "do 10 osób",
+     "en": "up to 10 people"
+    },
+    "contact_service": "training",
+    "contact_msg": {
+     "pl": "Interesuje mnie szkolenie „AI w obsłudze klienta”. Proszę o kontakt.",
+     "en": "I’m interested in the “AI in customer service” course. Please contact me."
+    }
+   },
+   {
+    "id": "ai-w-ksiegowosci-i-finansach",
+    "title": {
+     "pl": "AI w księgowości i finansach",
+     "en": "AI in accounting and finance"
+    },
+    "days": 1,
+    "hours": 6,
+    "duration": {
+     "pl": "1 dzień (6 h)",
+     "en": "1 day (6 h)"
+    },
+    "target": {
+     "pl": "biura rachunkowe, działy księgowości, kontrolingu i finansów",
+     "en": "accounting firms and in-house accounting, control and finance teams"
+    },
+    "desc": {
+     "pl": "Uzgadnianie zestawień, faktury XML z KSeF, sprawdzanie dekretacji i cytowanych przepisów. Faktury do ćwiczeń są fikcyjne.",
+     "en": "Reconciling lists, XML invoices from KSeF (the Polish e-invoicing system), checking which ledger accounts AI proposes and whether the regulations it quotes are real. The invoices used in the exercises are fictitious."
+    },
+    "price": 5900,
+    "price_online": 4900,
+    "group_max": 10,
+    "group": {
+     "pl": "do 10 osób",
+     "en": "up to 10 people"
+    },
+    "contact_service": "training",
+    "contact_msg": {
+     "pl": "Interesuje mnie szkolenie „AI w księgowości i finansach”. Proszę o kontakt.",
+     "en": "I’m interested in the “AI in accounting and finance” course. Please contact me."
+    }
+   },
+   {
+    "id": "ai-w-hr",
+    "title": {
+     "pl": "AI w HR",
+     "en": "AI in HR"
+    },
+    "days": 1,
+    "hours": 6,
+    "duration": {
+     "pl": "1 dzień (6 h)",
+     "en": "1 day (6 h)"
+    },
+    "target": {
+     "pl": "działy HR i kadr, osoby prowadzące rekrutacje",
+     "en": "HR teams and people who recruit"
+    },
+    "desc": {
+     "pl": "Ogłoszenia o pracę, plan wprowadzenia nowego pracownika, zbiorcze podsumowania ankiet i granice użycia AI w rekrutacji. Bez automatycznej oceny kandydatów.",
+     "en": "Job adverts, onboarding, staff surveys summarised by group and the limits of AI in recruitment. No automatic scoring of candidates."
+    },
+    "price": 5900,
+    "price_online": 4900,
+    "group_max": 10,
+    "group": {
+     "pl": "do 10 osób",
+     "en": "up to 10 people"
+    },
+    "contact_service": "training",
+    "contact_msg": {
+     "pl": "Interesuje mnie szkolenie „AI w HR”. Proszę o kontakt.",
+     "en": "I’m interested in the “AI in HR” course. Please contact me."
+    }
+   }
+  ]
+ }
 }

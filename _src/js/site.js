@@ -325,6 +325,10 @@
       }
     }, 250);
   };
+  /* Długie tabele na szerokim ekranie: przeglądarka bez ::details-content nie pokaże ich samym stylem */
+  if (window.matchMedia('(min-width: 701px)').matches && !(window.CSS && CSS.supports && CSS.supports('selector(::details-content)'))) {
+    $$('.fold').forEach(function (d) { d.open = true; });
+  }
   window.openVoiceAgent = function (mode) {
     mode = mode === 'text' ? 'text' : 'call';
     if (widgetState === 2) {

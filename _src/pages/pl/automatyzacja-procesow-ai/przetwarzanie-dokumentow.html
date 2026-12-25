@@ -4,9 +4,9 @@
   "lang": "pl",
   "url": "/automatyzacja-procesow-ai/przetwarzanie-dokumentow/",
   "template": "service",
-  "title": "OCR faktur i dokumentów z AI – zapis w ERP | DialogAI",
-  "description": "OCR faktur, umów i zamówień wspierany przez AI: odczyt danych z PDF, skanów i zdjęć, sprawdzanie NIP i kwot, wykrywanie duplikatów, zapis w systemie ERP.",
-  "h1": "OCR faktur i dokumentów z AI – automatyczny odczyt i zapis w ERP",
+  "title": "Odczyt zamówień z PDF do ERP i OCR faktur | DialogAI",
+  "description": "Automatyczny odczyt zamówień, faktur zagranicznych i skanów. Raport trafności na 100 Twoich dokumentach, {{price:plan.docuai.setup}} i {{price:plan.docuai.monthly}} miesięcznie.",
+  "h1": "Automatyczny odczyt zamówień i faktur spoza KSeF: PDF, skany, e-maile",
   "kicker": "Automatyzacja · dokumenty",
   "nav_label": "Przetwarzanie dokumentów (DocuAI)",
   "breadcrumb": "Przetwarzanie dokumentów",
@@ -14,53 +14,55 @@
   "contact_service": "automation",
   "actions": [
     {"label": "Umów bezpłatną konsultację", "href": "#kontakt", "style": "primary"},
-    {"label": "Zobacz cennik", "href": "key:pricing#automatyzacja", "style": "secondary"}
+    {"label": "Zobacz cenę i zakres", "href": "#cena", "style": "secondary"}
   ],
-  "related": ["kb-ksef", "service-automation", "pricing"],
+  "related": ["kb-ksef", "service-automation", "training-ai-w-ksiegowosci-i-finansach"],
   "schema": {
     "type": "Service",
     "service_type": "Automatyczne przetwarzanie dokumentów (OCR i AI)"
   },
-  "lead": "Automatyczne przetwarzanie dokumentów polega na tym, że oprogramowanie samo odczytuje faktury, umowy i zamówienia z plików PDF, skanów i zdjęć, wyodrębnia z nich dane, sprawdza je i zapisuje w systemie ERP. DialogAI wdraża w tym celu rozwiązanie DocuAI – dla biur rachunkowych, działów księgowości, kancelarii prawnych i firm logistycznych. Abonament kosztuje {{price:plan.docuai.monthly}} miesięcznie, jednorazowa opłata wdrożeniowa – {{price:plan.docuai.setup}}, a wdrożenie trwa 1–2 tygodnie.",
+  "lead": "DocuAI to gotowe rozwiązanie DialogAI, które odczytuje dane z dokumentów i przekazuje je do Twojego systemu. Przydaje się firmom, które przepisują zamówienia, faktury zagraniczne lub protokoły z plików PDF, skanów, Excela i e-maili. Wdrożenie kosztuje {{price:plan.docuai.setup}} i trwa {{spec:docuai.lead_time}}, a abonament {{price:plan.docuai.monthly}} miesięcznie obejmuje {{included:docuai}}.",
   "facts": [
-    "abonament {{price:plan.docuai.monthly}} miesięcznie",
-    "opłata wdrożeniowa {{price:plan.docuai.setup}}",
-    "wdrożenie 1–2 tygodnie",
-    "faktury, umowy, zamówienia"
+    "{{included:docuai}} miesięcznie w abonamencie",
+    "raport trafności przed uruchomieniem",
+    "niepewne pozycje zatwierdza człowiek",
+    "wdrożenie {{spec:docuai.lead_time}}"
   ],
-  "faq_title": "Najczęstsze pytania o automatyczne przetwarzanie dokumentów",
+  "allow_amounts": [60, 890, 1010, 1600, 14800, 21880],
+  "calculated_from": {"plan.docuai.setup": 9900, "extra.erp": 4900, "plan.docuai.monthly": 590, "plan.docuai.overage": 0.6},
+  "faq_title": "Najczęstsze pytania o odczyt dokumentów z AI",
   "faq": [
     {
       "q": "Ile kosztuje automatyczne przetwarzanie faktur i dokumentów?",
-      "a": "<p>Automatyczne przetwarzanie faktur i dokumentów z DocuAI kosztuje {{price:plan.docuai.monthly}} miesięcznie, a jednorazowa opłata wdrożeniowa wynosi {{price:plan.docuai.setup}}. Ostateczną kwotę ustalamy po bezpłatnej konsultacji i analizie potrzeb. Zakres pakietu, w tym liczbę dokumentów miesięcznie, znajdziesz w <a href=\"{{url:pricing#automatyzacja}}\">cenniku automatyzacji procesów</a>.</p>"
+      "a": "<p>Wdrożenie DocuAI kosztuje {{price:plan.docuai.setup}}, a abonament {{price:plan.docuai.monthly}} miesięcznie. W abonamencie jest {{included:docuai}}, a kolejny kosztuje {{price:plan.docuai.overage}}. Przykład: przy 1 000 dokumentów miesięcznie i włączonej obsłudze ponad limit rachunek to 890 PLN. Pierwszy rok w limicie kosztuje {{price:plan.docuai.first_year}}.</p>"
+    },
+    {
+      "q": "Czy DocuAI odczyta kilka rodzajów dokumentów?",
+      "a": "<p>Tak, ale cena „od” obejmuje jeden rodzaj, np. zamówienia od klientów. Każdy kolejny rodzaj, np. protokoły odbioru, kosztuje {{price:extra.document-type}} i dostaje osobny raport trafności. Najlepiej zacząć od tego rodzaju, którego jest najwięcej.</p>"
     },
     {
       "q": "Ile trwa wdrożenie DocuAI?",
-      "a": "<p>Wdrożenie DocuAI trwa 1–2 tygodnie. Termin zależy głównie od liczby systemów do połączenia oraz od jakości i różnorodności dokumentów. Harmonogram ustalamy na etapie analizy, a przed wdrożeniem testujemy prototyp na danych.</p>"
+      "a": "<p>Wdrożenie trwa {{spec:docuai.lead_time}}, licząc od otrzymania dokumentów i dostępów. W tym czasie przygotowujemy odczyt, sprawdzamy go na 100 Twoich dokumentach i wprowadzamy do 2 rund poprawek. Prosimy też o ok. 20 innych dokumentów do przygotowania odczytu, żeby test był uczciwy. Uruchamiamy po zaliczeniu uzgodnionego testu.</p>"
     },
     {
       "q": "Czy OCR odczyta każdą fakturę bezbłędnie?",
-      "a": "<p>Nie – każdy system OCR popełnia błędy, zwłaszcza przy słabym skanie, nieostrym zdjęciu albo nietypowym układzie faktury. Dlatego DocuAI sprawdza poprawność numerów NIP, weryfikuje kwoty i wykrywa duplikaty, a prototyp testujemy na danych jeszcze przed wdrożeniem. Wątpliwe faktury powinien sprawdzić pracownik.</p>"
+      "a": "<p>Nie, każdy OCR popełnia błędy, zwłaszcza przy słabym skanie lub nietypowym układzie. Dlatego DocuAI sprawdza sumy, numery i brakujące pola, a niepewne pozycje pokazuje pracownikowi. Skalę błędów na Twoich dokumentach zobaczysz w raporcie trafności przed uruchomieniem.</p>"
     },
     {
       "q": "Czy DocuAI pobiera faktury z poczty e-mail?",
-      "a": "<p>Tak – DocuAI automatycznie pobiera załączniki z Outlooka i Gmaila. Faktur przysłanych e-mailem nie trzeba więc zapisywać i wgrywać ręcznie. Rozwiązanie łączymy też z dyskami Google Drive, OneDrive i SharePoint, a dokumenty papierowe trzeba najpierw zeskanować lub sfotografować.</p>"
+      "a": "<p>Tak, możemy połączyć DocuAI ze skrzynką, np. w Outlooku lub Gmailu. Odczytuje wtedy załączniki i dane wpisane w treści e-maila. Dokument papierowy trzeba najpierw zeskanować.</p>"
     },
     {
       "q": "Czy DocuAI opłaca się, jeśli większość faktur odbieram z KSeF?",
-      "a": "<p>Do samych faktur z KSeF nie, bo to pliki XML, których nie trzeba odczytywać przez OCR. O opłacalności decyduje liczba dokumentów spoza KSeF, na przykład umów i zamówień w plikach PDF, skanach lub na zdjęciach. Policz je w jednym miesiącu i porównaj koszt ręcznego wpisywania z kosztem rozwiązania. Czy i jak połączyć DocuAI z KSeF, sprawdzamy podczas bezpłatnej konsultacji.</p>"
-    },
-    {
-      "q": "Czym OCR faktur różni się od przetwarzania dokumentów z AI?",
-      "a": "<p>OCR zamienia obraz dokumentu na tekst, a przetwarzanie dokumentów z AI dodatkowo ustala, co ten tekst oznacza. Sam OCR zwraca na przykład ciąg cyfr, a model AI rozpoznaje, że to NIP sprzedawcy, a nie numer faktury. DocuAI łączy oba elementy, a potem sprawdza dane i zapisuje je w systemie ERP.</p>"
+      "a": "<p>Zwykle nie, jeśli poza KSeF zostaje niewiele dokumentów. Faktury z KSeF to pliki XML, które może pobrać program księgowy, więc nie wymagają OCR. Policz zamówienia, faktury zagraniczne i skany z jednego miesiąca. Przykładowy rachunek pokazuje poradnik <a href=\"{{url:kb-ksef#oplacalnosc}}\">automatyzacja dokumentów po KSeF</a>.</p>"
     },
     {
       "q": "Czy przetwarzanie dokumentów obejmuje też obieg dokumentów i akceptację faktur?",
-      "a": "<p>Nie – obieg dokumentów i zatwierdzanie faktur to zakres osobnego rozwiązania DialogAI: automatyzacji przepływów pracy (WorkflowAI). Kieruje ono dokumenty do właściwych osób, zbiera zatwierdzenia i wysyła powiadomienia. DocuAI odczytuje, klasyfikuje i sprawdza dokumenty oraz zapisuje dane w systemie ERP. Oba rozwiązania opisujemy na stronie o <a href=\"{{url:service-automation}}\">automatyzacji procesów z AI</a>.</p>"
+      "a": "<p>Obejmuje jeden ekran, na którym pracownik zatwierdza niepewne pozycje. Obieg z kilkoma akceptującymi, przypomnieniami i kierowaniem do działów to osobna automatyzacja (WorkflowAI). Opisuje ją strona <a href=\"{{url:service-automation}}\">automatyzacja procesów z AI</a>.</p>"
     },
     {
       "q": "Czy do automatycznego przetwarzania dokumentów potrzebna jest umowa powierzenia danych?",
-      "a": "<p>Tak, jeśli dokumenty zawierają dane osobowe, a dostawca przetwarza je w Twoim imieniu – wymaga tego art. 28 RODO. Umowa powierzenia określa m.in. lokalizację serwerów i dostawców modeli AI. Biuro rachunkowe, które przetwarza dane w imieniu swoich klientów, potrzebuje też ich pisemnej zgody na dalsze powierzenie danych. Ta odpowiedź ma charakter ogólny i nie jest poradą prawną.</p>"
+      "a": "<p>Tak, jeśli dokumenty zawierają dane osobowe, a my przetwarzamy je w Twoim imieniu (art. 28 RODO). Miejsce przechowywania danych i listę dostawców podajemy przed podpisaniem umowy i zapisujemy w umowie powierzenia. Biuro rachunkowe potrzebuje też pisemnej zgody swoich klientów na dalsze powierzenie danych. To informacja ogólna, a nie porada prawna.</p>"
     }
   ],
   "updated": "2026-12-24"
@@ -69,102 +71,72 @@
 <section class="section" id="jak-dziala" aria-labelledby="jak-dziala-h">
   <div class="container container--narrow">
     <div class="prose">
-      <h2 id="jak-dziala-h">Jak działa automatyczne przetwarzanie dokumentów?</h2>
-      <p>Automatyczne przetwarzanie dokumentów łączy dwie techniki: OCR i modele AI. OCR (optyczne rozpoznawanie znaków) zamienia obraz dokumentu na tekst. Modele AI rozumieją strukturę dokumentu: rozpoznają jego rodzaj i wskazują, która wartość jest numerem NIP, która kwotą, a która datą.</p>
-      <p>W DialogAI służy do tego <strong>DocuAI</strong> – gotowe rozwiązanie, które dopasowujemy do systemów i procesów Twojej firmy. Dokument przechodzi w nim przez cztery etapy:</p>
+      <h2 id="jak-dziala-h">Jak działa automatyczny odczyt dokumentów?</h2>
+      <p>Program odczytuje dokument, sprawdza dane, a wątpliwości pokazuje człowiekowi. Łączy dwie techniki. OCR (optyczne rozpoznawanie znaków) zamienia obraz na tekst. Model AI ustala, co ten tekst oznacza, np. że dany ciąg cyfr to numer zamówienia, a nie telefon.</p>
+      <p>W rozwiązaniu DialogAI (DocuAI) dokument przechodzi przez pięć kroków:</p>
     </div>
     <ol class="steps">
-      <li><h3>Przyjęcie dokumentu</h3><p>Dokument trafia do DocuAI jako plik PDF, skan lub zdjęcie. Załączniki z Outlooka i Gmaila są pobierane automatycznie.</p></li>
-      <li><h3>Odczyt i klasyfikacja</h3><p>OCR zamienia obraz na tekst, a modele AI rozpoznają rodzaj dokumentu i wyodrębniają z niego dane.</p></li>
-      <li><h3>Walidacja</h3><p>DocuAI sprawdza odczytane dane i wykrywa duplikaty.</p></li>
-      <li><h3>Zapis i archiwum</h3><p>Dane są zapisywane automatycznie w systemie ERP, a dokument trafia do przeszukiwalnego archiwum.</p></li>
+      <li><h3>Przyjęcie</h3><p>Dokument trafia do DocuAI jako PDF, skan, plik Excel albo treść e-maila.</p></li>
+      <li><h3>Odczyt</h3><p>AI znajduje uzgodnione pola, np. numer, datę, klienta, pozycje, ilości i kwoty.</p></li>
+      <li><h3>Sprawdzenie</h3><p>Program porównuje sumy, sprawdza numery i zaznacza brakujące pola.</p></li>
+      <li><h3>Zatwierdzenie</h3><p>Niepewne pozycje pojawiają się na ekranie, na którym pracownik potwierdza je albo poprawia.</p></li>
+      <li><h3>Przekazanie</h3><p>Dane trafiają do jednego systemu przez API (sposób wymiany danych między programami) albo jako plik importu.</p></li>
     </ol>
-    <div class="callout">
-      <p class="callout-title">Co zostaje po stronie człowieka?</p>
-      <p>Automatyczny odczyt nie eliminuje pracy człowieka, tylko ją zmienia: zamiast przepisywać dane z każdego dokumentu, pracownik kontroluje wynik odczytu i poprawia błędy.</p>
-    </div>
   </div>
 </section>
 
 <section class="section section--alt" id="dokumenty" aria-labelledby="dokumenty-h">
   <div class="container container--narrow">
     <header class="section-header">
-      <p class="section-eyebrow">Dokumenty</p>
-      <h2 class="section-title" id="dokumenty-h">Jakie dokumenty można odczytywać automatycznie?</h2>
-      <p class="section-subtitle">DocuAI, rozwiązanie DialogAI do przetwarzania dokumentów, odczytuje i klasyfikuje dokumenty firmowe oraz wyodrębnia z nich dane.</p>
+      <p class="section-eyebrow">Zakres</p>
+      <h2 class="section-title" id="dokumenty-h">Jakie dokumenty odczytuje DocuAI?</h2>
+      <p class="section-subtitle">Cena „od” obejmuje jeden rodzaj dokumentu. Wybierz ten, którego przepisywanie zajmuje najwięcej czasu.</p>
     </header>
-    <dl class="data-list fact-box">
-      <dt>Rodzaje dokumentów</dt>
-      <dd>Faktury, umowy, zamówienia, formularze i korespondencja.</dd>
-      <dt>Format dokumentu</dt>
-      <dd>Pliki PDF, skany i zdjęcia, także dokumenty o nietypowym układzie. Im gorsza jakość skanu lub zdjęcia, tym większe ryzyko błędów odczytu.</dd>
-      <dt>Dane z faktur</dt>
-      <dd>Numery NIP, kwoty, daty i pozycje faktury.</dd>
-      <dt>Przykładowe zastosowania</dt>
-      <dd>Odczyt faktur zakupowych i sprzedażowych oraz umów i aneksów.</dd>
-    </dl>
-    <div class="callout">
-      <p class="callout-title">Dokumenty a dane osobowe</p>
-      <p>Faktury, umowy i korespondencja często zawierają dane osobowe, na przykład dane osób prowadzących jednoosobową działalność gospodarczą. Zasady przetwarzania danych, w tym lokalizację serwerów i dostawców modeli AI, określa umowa powierzenia przetwarzania danych.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Rodzaje dokumentów i odczytywane dane">
+      <table>
+        <caption>Przykładowe rodzaje dokumentów i dane do odczytu</caption>
+        <thead><tr><th scope="col">Rodzaj dokumentu</th><th scope="col">Skąd przychodzi</th><th scope="col">Co odczytuje DocuAI</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Zamówienia od klientów</th><td>PDF, Excel lub treść e-maila</td><td>Klient, numer, pozycje, ilości, termin dostawy</td></tr>
+          <tr><th scope="row">Faktury zagraniczne</th><td>PDF lub skan</td><td>Numer, sprzedawca, daty, waluta, pozycje, kwoty</td></tr>
+          <tr><th scope="row">Protokoły odbioru lub dostawy</th><td>Skan lub PDF</td><td>Numer, data, miejsce, lista pozycji, uwagi</td></tr>
+        </tbody>
+      </table>
     </div>
-  </div>
-</section>
-
-<section class="section" id="funkcje" aria-labelledby="funkcje-h">
-  <div class="container">
-    <header class="section-header">
-      <p class="section-eyebrow">Funkcje</p>
-      <h2 class="section-title" id="funkcje-h">Co potrafi system OCR do faktur i dokumentów (DocuAI)?</h2>
-    </header>
-    <ul class="feature-grid">
-      <li class="feature-card"><div class="feature-icon">{{icon:document}}</div><h3>OCR faktur i innych dokumentów</h3><p>Odczytuje tekst z plików PDF, skanów i zdjęć.</p></li>
-      <li class="feature-card"><div class="feature-icon">{{icon:search}}</div><h3>Wyodrębnianie danych</h3><p>Znajduje na fakturze numery NIP, kwoty, daty i pozycje.</p></li>
-      <li class="feature-card"><div class="feature-icon">{{icon:puzzle}}</div><h3>Klasyfikacja dokumentów</h3><p>Rozdziela dokumenty na faktury, umowy, zamówienia i korespondencję.</p></li>
-      <li class="feature-card"><div class="feature-icon">{{icon:shield}}</div><h3>Walidacja danych</h3><p>Sprawdza poprawność numerów NIP, weryfikuje kwoty i wykrywa duplikaty.</p></li>
-      <li class="feature-card"><div class="feature-icon">{{icon:link}}</div><h3>Eksport do systemu ERP</h3><p>Zapisuje dane w systemie ERP, np. Comarch ERP Optima, enova365, SAP Business One lub Symfonia.</p></li>
-      <li class="feature-card"><div class="feature-icon">{{icon:database}}</div><h3>Archiwum dokumentów</h3><p>Oznacza dokumenty tagami i zapisuje je w przeszukiwalnej bazie.</p></li>
-    </ul>
-  </div>
-</section>
-
-<section class="section section--alt" id="integracje" aria-labelledby="integracje-h">
-  <div class="container">
-    <div class="split">
-      <div class="prose">
-        <h2 id="integracje-h">Z jakimi systemami ERP i księgowymi łączymy automatyczny odczyt faktur?</h2>
-        <p>DialogAI łączy DocuAI m.in. z systemami ERP, programami księgowymi, dyskami w chmurze i pocztą e-mail. Odczytane dane trafiają automatycznie do systemu ERP, a załączniki z Outlooka i Gmaila DocuAI pobiera samodzielnie.</p>
-        <p>Korzystasz z innego programu? Możliwość połączenia zależy m.in. od tego, czy udostępnia on API lub import danych. <a href="#kontakt">Napisz do nas</a> – sprawdzimy to podczas bezpłatnej konsultacji.</p>
-      </div>
-      <div class="panel">
-        <div class="chip-groups">
-          <div><p class="chip-group-title">Systemy ERP</p><ul class="chips"><li>Comarch ERP Optima</li><li>enova365</li><li>SAP Business One</li><li>Symfonia</li></ul></div>
-          <div><p class="chip-group-title">Księgowość i fakturowanie</p><ul class="chips"><li>wFirma</li><li>inFakt</li><li>Fakturownia</li></ul></div>
-          <div><p class="chip-group-title">Dyski w chmurze</p><ul class="chips"><li>Google Drive</li><li>OneDrive</li><li>SharePoint</li></ul></div>
-          <div><p class="chip-group-title">Poczta e-mail</p><ul class="chips"><li>Outlook</li><li>Gmail</li></ul></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="dla-kogo" aria-labelledby="dla-kogo-h">
-  <div class="container container--narrow">
     <div class="prose">
-      <h2 id="dla-kogo-h">Dla kogo jest automatyczne przetwarzanie faktur i dokumentów?</h2>
-      <p>Automatyczne przetwarzanie dokumentów (DocuAI) jest przeznaczone dla biur rachunkowych, działów księgowości, kancelarii prawnych i firm logistycznych. Orientacyjne sygnały, że warto je rozważyć:</p>
-      <ul class="checklist">
-        <li>co miesiąc ręcznie wprowadzasz wiele dokumentów spoza KSeF, np. PDF-ów, skanów i zdjęć (<a href="#cena">pakiet w cenniku</a> obejmuje od 500 dokumentów miesięcznie – przy mniejszej liczbie zapytaj, czy będzie odpowiedni);</li>
-        <li>ręczne wprowadzanie dokumentów zajmuje więcej niż jeden etat;</li>
-        <li>błędy przy wprowadzaniu danych generują koszty.</li>
-      </ul>
-      <h2 id="ksef-h">Do jakich dokumentów przydaje się DocuAI po wdrożeniu KSeF?</h2>
-      <p>Do faktur, które pobierasz z KSeF (Krajowego Systemu e-Faktur), OCR nie jest potrzebny. To pliki XML, które program księgowy może wczytać bez rozpoznawania obrazu. DocuAI przydaje się do dokumentów, które nadal przychodzą jako PDF, skan lub zdjęcie, na przykład:</p>
-      <ul>
-        <li>faktur od dostawców, którzy nie mają w Polsce siedziby ani stałego miejsca prowadzenia działalności i nie wystawiają ich w KSeF;</li>
-        <li>umów i zamówień;</li>
-        <li>korespondencji.</li>
-      </ul>
-      <p>Zanim zamówisz DocuAI, policz dokumenty spoza KSeF z jednego miesiąca. Jeśli jest ich niewiele, osobne rozwiązanie może się nie opłacać. Terminy, wyjątki i przykładowe obliczenie znajdziesz w poradniku <a href="{{url:kb-ksef}}">Automatyzacja dokumentów po KSeF</a>.</p>
+      <h3 id="ksef-h">Co z krajowymi fakturami z KSeF?</h3>
+      <p>Faktury z KSeF (Krajowego Systemu e-Faktur) nie potrzebują OCR, bo są plikami XML z uporządkowanymi danymi. Może je pobierać program księgowy. Fakturę, która jest w KSeF, księguj z pliku XML, nie z PDF.</p>
+      <p>DocuAI przydaje się do przetwarzania faktur spoza KSeF. Są to przede wszystkim faktury od dostawców, którzy nie mają w Polsce siedziby ani stałego miejsca prowadzenia działalności. Wyjątki i terminy opisuje poradnik <a href="{{url:kb-ksef}}">automatyzacja dokumentów po KSeF</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="raport-trafnosci" aria-labelledby="raport-trafnosci-h">
+  <div class="container container--narrow">
+    <header class="section-header">
+      <p class="section-eyebrow">Test przed uruchomieniem</p>
+      <h2 class="section-title" id="raport-trafnosci-h">Jak czytać raport trafności?</h2>
+      <p class="section-subtitle">Raport pokazuje, co DocuAI odczytało dobrze, a co źle na 100 Twoich dokumentach. Dostajesz go przed uruchomieniem.</p>
+    </header>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Elementy raportu trafności">
+      <table>
+        <caption>Cztery rzeczy, które warto sprawdzić w raporcie</caption>
+        <thead><tr><th scope="col">Część raportu</th><th scope="col">Co oznacza</th><th scope="col">Na co patrzeć</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Pola krytyczne</th><td>Dane, w których pomyłka kosztuje: kwota, waluta, ilość, numer dokumentu</td><td>Mają osobny, wyższy próg zaliczenia</td></tr>
+          <tr><th scope="row">Pozostałe pola</th><td>Dane pomocnicze, np. opis pozycji lub uwagi</td><td>Próg może być niższy, bo błąd łatwo poprawić</td></tr>
+          <tr><th scope="row">Zatrzymane do sprawdzenia</th><td>Program ma wątpliwość i pyta człowieka</td><td>To nie ukryty błąd, ale praca, którą trzeba wliczyć w koszt</td></tr>
+          <tr><th scope="row">Błędy niezauważone</th><td>Program odczytał źle i tego nie zaznaczył</td><td>Najważniejsza liczba w raporcie, zwłaszcza dla pól krytycznych</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose">
+      <h3>Kto ustala próg i co się dzieje potem?</h3>
+      <p>Pola krytyczne i progi ustalamy razem i zapisujemy przed testem. Nie wystarczy jedna średnia dla całego raportu, bo może ukryć błędy w kwotach. Dlatego wynik podajemy dla każdego pola osobno.</p>
+      <p>Do człowieka trafiają pozycje, przy których suma się nie zgadza, brakuje pola lub odczyt jest niepewny. Jeśli wynik jest poniżej progu, robimy do 2 rund poprawek.</p>
+      <p>Bez zaliczonego testu nie uruchamiamy rozwiązania: nie płacisz wtedy ostatniej raty i możesz zakończyć projekt. W pakiecie DocuAI nie zwracamy rat wpłaconych wcześniej, dlatego możesz zacząć od pilotażu na 100 dokumentach.</p>
+      <p>Nie podajemy z góry procentu trafności, bo zależy on od Twoich dokumentów: jakości skanów, układu i języka.</p>
+      <div class="callout"><p class="callout-title">Możesz sprawdzić to przed wdrożeniem</p><p>Pilotaż za {{price:extra.pilot}} to próbny odczyt 100 Twoich dokumentów. Dokument zaliczamy, gdy nie ma w nim błędu, którego program nie oznaczył do sprawdzenia. Próba jest udana przy co najmniej 90 zaliczonych dokumentach, w tym wszystkich, które wcześniej oznaczymy razem jako krytyczne. Jeśli po 2 rundach poprawek się nie uda, zwracamy całą kwotę w 14 dni. Jeśli się uda, odejmujemy ją od wdrożenia zamówionego w ciągu 90 dni.</p></div>
     </div>
   </div>
 </section>
@@ -173,46 +145,71 @@
   <div class="container container--narrow">
     <header class="section-header">
       <p class="section-eyebrow">Cena i termin</p>
-      <h2 class="section-title" id="cena-h">Ile kosztuje przetwarzanie dokumentów z AI i ile trwa wdrożenie?</h2>
-      <p class="section-subtitle">Cena rozwiązania DocuAI ma dwie części: miesięczny abonament i jednorazową opłatę wdrożeniową.</p>
+      <h2 class="section-title" id="cena-h">Ile kosztuje DocuAI i co jest w cenie?</h2>
+      <p class="section-subtitle">Wdrożenie kosztuje {{price:plan.docuai.setup}}, a abonament {{price:plan.docuai.monthly}} miesięcznie. Stałą cenę podajemy na piśmie, gdy znamy dokumenty i system docelowy. Zasady płatności opisuje <a href="{{url:pricing#zasady}}">cennik</a>.</p>
     </header>
     <dl class="data-list fact-box">
-      <dt>Abonament</dt>
-      <dd>{{price:plan.docuai.monthly}} miesięcznie.</dd>
-      <dt>Opłata wdrożeniowa</dt>
-      <dd>Jednorazowo {{price:plan.docuai.setup}} – ostateczna kwota zależy od zakresu wdrożenia.</dd>
-      <dt>Zakres pakietu</dt>
-      <dd>Faktury, umowy i zamówienia. W cenniku pakiet jest przewidziany dla 500–50 000 dokumentów miesięcznie. Masz ich mniej? Zapytaj podczas bezpłatnej konsultacji, czy pakiet będzie odpowiedni.</dd>
+      <dt>W cenie wdrożenia</dt>
+      <dd>Jeden rodzaj dokumentu, ekran zatwierdzania, przekazanie do jednego systemu, raport trafności na 100 dokumentach, 2 rundy poprawek i 2 godziny szkolenia zespołu online.</dd>
+      <dt>W abonamencie</dt>
+      <dd>{{included:docuai}} miesięcznie, model AI, serwer, naprawy bez dopłat, miesięczny raport i 1 godzina na zmiany w miesiącu.</dd>
+      <dt>Jak liczymy dokument</dt>
+      <dd>Jeden dokument to do 3 stron. Dłuższy liczymy jako kilka, np. 7 stron to 3 dokumenty.</dd>
+      <dt>Po przekroczeniu limitu</dt>
+      <dd>Przy 80% limitu wysyłamy powiadomienie. Domyślnie kolejne dokumenty czekają do następnego miesiąca. Jeśli odczytujesz zamówienia, które trzeba zrealizować od razu, włącz obsługę ponad limit: {{price:plan.docuai.overage}} za dokument.</dd>
       <dt>Czas wdrożenia</dt>
-      <dd>1–2 tygodnie. Harmonogram ustalamy na etapie analizy.</dd>
-      <dt>Etapy współpracy z DialogAI</dt>
-      <dd>Konsultacja, analiza, prototyp testowany na danych, wdrożenie, testy akceptacyjne i wsparcie.</dd>
-      <dt>Co warto przygotować</dt>
-      <dd>Przykładowe dokumenty, także nietypowe (z zakrytymi danymi osobowymi), szacunkową liczbę dokumentów miesięcznie i nazwę systemu ERP lub programu księgowego.</dd>
-      <dt>Od czego zacząć</dt>
-      <dd>Od bezpłatnej konsultacji – wypełnij <a href="#kontakt">formularz kontaktowy</a> lub napisz na adres <a href="mailto:{{site:email}}">{{site:email}}</a>.</dd>
+      <dd>{{spec:docuai.lead_time}} od otrzymania dokumentów i dostępów.</dd>
+      <dt>Dodatki</dt>
+      <dd>Kolejny rodzaj dokumentu: {{price:extra.document-type}}. Połączenie z kolejnym systemem: {{price:extra.integration}}. Zapis wprost do ERP: {{price:extra.erp}}. Razem z nim wdrożenie kosztuje od 14 800 PLN, a pierwszy rok od 21 880 PLN.</dd>
+      <dt>Umowa</dt>
+      <dd>Bez okresu minimalnego, z miesięcznym wypowiedzeniem. Cena abonamentu nie zmienia się przez 12 miesięcy od uruchomienia. Po zakończeniu DocuAI przestaje działać, bo korzysta z naszego serwera i modelu AI, a Twoje dane przekazujemy w ciągu 14 dni.</dd>
     </dl>
-    <div class="callout">
-      <p class="callout-title">Potrzebujesz też obiegu dokumentów i zatwierdzeń?</p>
-      <p>Kierowanie dokumentów do właściwych osób i zbieranie zatwierdzeń obejmuje osobny pakiet – automatyzacja przepływów pracy (WorkflowAI). Oba pakiety porównasz w <a href="{{url:pricing#automatyzacja}}">cenniku automatyzacji procesów</a>.</p>
+    {{bill_table:docuai}}
+    <div class="prose">
+      <h3>Po jakim czasie wdrożenie się zwraca?</h3>
+      <p>Decyduje liczba dokumentów. Przykład: firma wpisuje do ERP 400 zamówień miesięcznie i na każdym oszczędza 4 minuty, a godzina pracy kosztuje ją 60 PLN. To 1 600 PLN oszczędności miesięcznie, a po odjęciu abonamentu zostaje 1 010 PLN.</p>
+      <p>Wdrożenie z zapisem wprost do ERP (od 14 800 PLN) zwraca się wtedy po ok. 15 miesiącach, a bez tego dodatku ({{price:plan.docuai.setup}}) po ok. 10. To nasze wyliczenie, a nie wynik wdrożenia u klienta. Podstaw własne liczby albo prześlij je nam, a policzymy to podczas bezpłatnej rozmowy.</p>
     </div>
-    <p class="section-more"><a class="btn btn-solid" href="#kontakt" data-service="automation" data-msg="Jestem zainteresowany/a rozwiązaniem DocuAI (automatyzacja dokumentów). Proszę o kontakt.">Zapytaj o wycenę DocuAI{{icon:arrow-right}}</a></p>
+    <p class="section-more"><a class="btn btn-solid" href="#kontakt" data-service="automation" data-msg="Interesuje mnie odczyt dokumentów (DocuAI). Rodzaj dokumentu, liczba w miesiącu i system docelowy: ">Zapytaj o cenę dla swoich dokumentów{{icon:arrow-right}}</a></p>
   </div>
 </section>
 
-<section class="section" id="kiedy-nie" aria-labelledby="kiedy-nie-h">
+<section class="section" id="integracje" aria-labelledby="integracje-h">
+  <div class="container">
+    <div class="split">
+      <div class="prose">
+        <h2 id="integracje-h">Do jakich systemów mogą trafić odczytane dane?</h2>
+        <p>Do jednego systemu, który ma API lub przyjmuje plik importu. Może to być program do faktur, CRM (program do obsługi kontaktów z klientami) albo zwykły arkusz. Połączenie sprawdzamy przed podpisaniem umowy.</p>
+        <p>Klient często wpisuje w zamówieniu inną nazwę produktu niż ta w Twoim systemie. Przed podpisaniem umowy ustalamy, czy DocuAI ma tylko odczytać pozycje, czy też przypisać je do Twoich kodów produktów. Zakres i cenę tej pracy podajemy na piśmie.</p>
+        <p>Dla ERP, czyli programu do zarządzania firmą, przygotowujemy w cenie plik importu. Zapis wprost do ERP to dodatek ({{price:extra.erp}}): dane trafiają tam jako szkic, który zatwierdza pracownik. Możliwości zależą od wersji i licencji.</p>
+        <p>System bez API i bez importu wyceniamy dopiero po <a href="{{url:pricing#pierwszy-krok}}">analizie procesu</a> za {{price:extra.analysis}}.</p>
+      </div>
+      <div class="panel">
+        <h3>Przykłady systemów, które możemy połączyć</h3>
+        <div class="chip-groups">
+          <div><p class="chip-group-title">ERP (zależnie od wersji i licencji)</p><ul class="chips"><li>Comarch ERP Optima</li><li>Subiekt GT (z dodatkiem Sfera)</li><li>enova365</li><li>Symfonia</li><li>SAP</li></ul></div>
+          <div><p class="chip-group-title">Programy do faktur</p><ul class="chips"><li>Fakturownia</li><li>wFirma</li><li>inFakt</li></ul></div>
+          <div><p class="chip-group-title">Pliki</p><ul class="chips"><li>Excel</li><li>CSV</li><li>XML</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" id="kiedy-nie" aria-labelledby="kiedy-nie-h">
   <div class="container container--narrow">
     <div class="prose">
-      <h2 id="kiedy-nie-h">Kiedy automatyczne przetwarzanie dokumentów nie jest dobrym rozwiązaniem?</h2>
-      <p>DocuAI nie sprawdzi się w każdej firmie. Oto pięć sytuacji, w których zwykle nie warto go wdrażać:</p>
+      <h2 id="kiedy-nie-h">Kiedy DocuAI się nie opłaca?</h2>
+      <p>Najczęściej wtedy, gdy dokumentów do przepisania jest mało. Rozważ inne rozwiązanie w pięciu sytuacjach:</p>
       <ul>
-        <li><strong>Dokumentów jest mało.</strong> Przy kilkudziesięciu fakturach miesięcznie ręczne wprowadzanie danych zwykle kosztuje mniej niż abonament ({{price:plan.docuai.monthly}} miesięcznie) i opłata wdrożeniowa. Prosty test opłacalności znajdziesz na stronie o <a href="{{url:service-automation}}">automatyzacji procesów z AI</a>.</li>
-        <li><strong>Dokumenty przychodzą już jako dane.</strong> Pliki ustrukturyzowane, na przykład e-faktury w formacie XML, zawierają dane gotowe do wczytania – OCR nie jest do nich potrzebny. Automatyczny odczyt ma wtedy sens tylko dla dokumentów, które nadal przychodzą jako PDF, skan lub zdjęcie.</li>
-        <li><strong>Dokumenty są pisane odręcznie albo nieczytelne.</strong> Pismo odręczne, wyblakłe wydruki i nieostre zdjęcia każdy OCR odczytuje gorzej niż czysty druk, więc taki odczyt wymaga częstych ręcznych poprawek.</li>
-        <li><strong>Oczekujesz pracy bez nadzoru.</strong> Żaden OCR nie jest bezbłędny, a walidacja wychwytuje tylko część pomyłek – na przykład błędny NIP lub duplikat. Trzeba więc zaplanować czas na kontrolę wyników.</li>
-        <li><strong>Problemem jest obieg dokumentów, a nie ich odczyt.</strong> Jeśli faktury długo czekają na akceptację, lepszym wyborem będzie <a href="{{url:service-automation}}">automatyzacja obiegu dokumentów i przepływów pracy</a> (WorkflowAI).</li>
+        <li><strong>Masz mniej niż ok. 250 dokumentów miesięcznie.</strong> W naszym przykładzie ręczne wpisywanie kosztuje wtedy mniej niż wdrożenie i abonament. Z zapisem wprost do ERP ten próg rośnie do ok. 300 dokumentów. Założenia i rachunek dla dwóch firm pokazuje <a href="{{url:kb-ksef#oplacalnosc}}">przykład w poradniku o KSeF</a>.</li>
+        <li><strong>Prawie wszystko to krajowe faktury z KSeF.</strong> Wystarczy program księgowy, który je pobiera.</li>
+        <li><strong>Wystarczy odczyt w gotowym narzędziu.</strong> Niektóre programy księgowe mają własny OCR. Sprawdź najpierw swój. Gotowe narzędzie możemy też skonfigurować za {{price:extra.ready-tool}}.</li>
+        <li><strong>Dokumenty są pisane ręcznie albo nieczytelne.</strong> Pismo odręczne, wyblakłe wydruki i nieostre zdjęcia wymagają wielu poprawek.</li>
+        <li><strong>Problemem jest akceptacja, a nie przepisywanie.</strong> Gdy faktury długo czekają na zgodę, lepsza będzie <a href="{{url:service-automation}}">automatyzacja obiegu dokumentów</a> (WorkflowAI).</li>
       </ul>
-      <p>Jeśli Twój zespół poświęca więcej czasu na powtarzalne pytania klientów niż na dokumenty, zacznij od <a href="{{url:service-chatbots}}">chatbota AI</a>. Nie masz pewności, czy Twoje dokumenty nadają się do automatyzacji? <a href="#kontakt">Napisz do nas</a> – pierwsza konsultacja jest bezpłatna.</p>
+      <h3>Co przygotować przed rozmową?</h3>
+      <p>Wystarczą trzy informacje: rodzaj dokumentu, liczba w miesiącu i nazwa systemu, do którego mają trafić dane. Pomoże też kilka przykładów z zakrytymi danymi osobowymi. Opisz to w <a href="#kontakt">formularzu kontaktowym</a>. Pierwsza rozmowa trwa 30 minut i jest bezpłatna.</p>
     </div>
   </div>
 </section>

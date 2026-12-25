@@ -1,0 +1,662 @@
+{
+ "_comment": "Program każdego szkolenia: efekty (outcomes), bloki zajęć z czasem w minutach (agenda), ćwiczenia (exercises), przykładowe zadania do wyboru (tasks, nieobowiązkowe), co zostaje w firmie (keeps) i co przygotować (needs). Suma minut musi się zgadzać z polem hours w pricing.json. Zdania „nie potrzebujesz…” wpisuj na stronie szkolenia, a nie w needs: to pole trafia też do danych strukturalnych jako wymagania.",
+ "items": {
+  "bezpieczne-ai-w-firmie": {
+   "outcomes": {
+    "pl": [
+     "przypisać dokument do jednego z trzech koszyków: wklejam, najpierw anonimizuję, nie wklejam nigdy",
+     "przerwać podejrzany telefon lub polecenie przelewu i potwierdzić je pod znanym numerem",
+     "znaleźć w pliku instrukcję ukrytą po to, żeby oszukać AI",
+     "sprawdzić odpowiedź AI, zanim trafi do klienta lub przełożonego",
+     "zgłosić pomyłkę i wiedzieć, komu ją zgłosić"
+    ],
+    "en": [
+     "sort a document into one of three categories: safe to paste, anonymise first, never paste",
+     "end a suspicious call or put a payment request on hold, and check it by calling a known number",
+     "find an instruction hidden in a file to mislead the AI",
+     "check an AI answer before it reaches a client or a manager",
+     "report a mistake and know whom to report it to"
+    ]
+   },
+   "agenda": [
+    {
+     "min": 15,
+     "text": "Test początkowy: 10 krótkich sytuacji z pracy"
+    },
+    {
+     "min": 35,
+     "text": "Co dzieje się z danymi: konto prywatne (także płatne), konto firmowe, AI wbudowane w inny program"
+    },
+    {
+     "min": 40,
+     "text": "Ćwiczenie: 15 dokumentów do trzech koszyków, anonimizacja na przykładach"
+    },
+    {
+     "min": 35,
+     "text": "Ćwiczenie „prawda czy oszustwo?”: ukryta instrukcja w pliku, telefon z głosem podrobionym za zgodą tej osoby, zmyślony przepis"
+    },
+    {
+     "min": 30,
+     "text": "Projekt zasad firmy na jedną stronę, według gotowego wzoru: narzędzia z ankiety, dane, sprawdzanie odpowiedzi, komu zgłosić pomyłkę"
+    },
+    {
+     "min": 10,
+     "text": "Art. 4 AI Act: jakie działania podejmuje firma i jak je udokumentować"
+    },
+    {
+     "min": 15,
+     "text": "Test końcowy (10 nowych sytuacji) i kolejne kroki"
+    }
+   ],
+   "exercises": [
+    "spis narzędzi AI, których zespół naprawdę używa – z ankiety, bez szukania winnych",
+    "15 przykładowych dokumentów do trzech koszyków",
+    "trzy sytuacje do sprawdzenia: telefon, plik i przepis"
+   ],
+   "keeps": [
+    "projekt zasad korzystania z AI na jedną stronę",
+    "karta trzech koszyków danych do powieszenia przy biurku",
+    "lista obecności, program i zbiorczy wynik testu do rejestru szkoleń"
+   ],
+   "needs": [
+    "obecność osoby, która może zatwierdzić zasady w firmie",
+    "krótka ankieta wypełniona przez uczestników przed szkoleniem"
+   ]
+  },
+  "ai-w-codziennej-pracy": {
+   "outcomes": {
+    "pl": [
+     "przekazać AI zadanie z celem, materiałem, ograniczeniami i wzorem wyniku",
+     "zdecydować, czego nie wolno wkleić, a co trzeba najpierw zanonimizować",
+     "znaleźć w odpowiedzi zmyślony fakt, błędną liczbę i pominięty warunek",
+     "przygotować e-mail i notatkę ze spotkania oraz zestawienie z własnego pliku",
+     "zapisać powtarzalne zadanie jako instrukcję, z której skorzysta kolega"
+    ],
+    "en": [
+     "give AI a task with a goal, source material, limits and an example of the result",
+     "decide what must not be pasted and what has to be anonymised first",
+     "find an invented fact, a wrong number and a missed condition in an answer",
+     "prepare an email and meeting notes, and a summary table from their own file",
+     "save a recurring task as an instruction that a colleague can use"
+    ]
+   },
+   "agenda": [
+    {
+     "min": 20,
+     "text": "Test początkowy: jedno zadanie, 15 minut, bez podpowiedzi"
+    },
+    {
+     "min": 40,
+     "text": "Co model robi dobrze, a czego nie umie; trzy koszyki danych"
+    },
+    {
+     "min": 60,
+     "text": "Zlecanie zadania: cel, materiał, ograniczenia, wzór – własne zadanie nr 1 i zapis pierwszej instrukcji"
+    },
+    {
+     "min": 60,
+     "text": "Którą odpowiedź podpiszesz? Sześć odpowiedzi, część z podłożonymi błędami"
+    },
+    {
+     "min": 60,
+     "text": "Dokumenty, e-maile, notatki, arkusze: ćwiczenia w wybranym narzędziu"
+    },
+    {
+     "min": 60,
+     "text": "Własne zadanie nr 2: od materiału do gotowego wyniku"
+    },
+    {
+     "min": 30,
+     "text": "Zapisanie instrukcji i sprawdzenie jej w parach"
+    },
+    {
+     "min": 20,
+     "text": "Test końcowy: zadanie tej samej trudności na innym materiale"
+    },
+    {
+     "min": 10,
+     "text": "Plan na 30 dni"
+    }
+   ],
+   "exercises": [
+    "dwa własne zadania przyniesione na szkolenie, zanonimizowane",
+    "ocena sześciu gotowych odpowiedzi na podstawie dokumentu źródłowego"
+   ],
+   "keeps": [
+    "instrukcje do własnych zadań każdego uczestnika, zapisane w zwykłych plikach",
+    "jednostronicowa karta: czego nie wklejać do AI i jak sprawdzić odpowiedź",
+    "plan na 30 dni"
+   ],
+   "needs": [
+    "laptop i firmowe konto w narzędziu AI dla każdego uczestnika, zwykle w płatnym planie; przy Microsoft Copilot może wystarczyć plan Microsoft 365",
+    "dwa pliki z własnej pracy bez danych osobowych i poufnych"
+   ],
+   "tasks": [
+    "odpowiedź na zapytanie klienta lub dostawcy",
+    "notatka i lista zadań po spotkaniu",
+    "streszczenie długiego dokumentu z pytaniami do autora",
+    "zestawienie z własnego pliku Excel, np. zamówień lub kosztów",
+    "instrukcja stanowiskowa z luźnych notatek",
+    "zgłoszenie awarii lub protokół kontroli jakości w jednym stałym układzie"
+   ]
+  },
+  "asystenci-i-agenci-ai": {
+   "outcomes": {
+    "pl": [
+     "dobrać rozwiązanie do zadania: rozmowa, projekt, agent albo automatyzacja",
+     "zbudować asystenta zespołu z instrukcją i kilkoma dokumentami i sprawdzić go na 10 pytaniach",
+     "zlecić agentowi zadanie wieloetapowe z punktem, w którym czeka on na zgodę człowieka",
+     "ograniczyć uprawnienia i rozpoznać instrukcję ukrytą w dokumencie",
+     "zapisać instrukcję i dokumenty asystenta w zwykłych plikach, żeby dało się go odtworzyć w innym narzędziu"
+    ],
+    "en": [
+     "match the tool to the task: a chat, a project, an agent or an automation",
+     "build a team assistant from an instruction and a few documents and check it with 10 questions",
+     "give an agent a multi-step task with a point where it waits for a person’s approval",
+     "limit permissions and recognise an instruction hidden in a document",
+     "save the assistant’s instruction and documents as ordinary files so that it can be recreated in another tool"
+    ]
+   },
+   "agenda": [
+    {
+     "min": 20,
+     "text": "Test początkowy: dobierz rozwiązanie do pięciu sytuacji"
+    },
+    {
+     "min": 40,
+     "text": "Od rozmowy do agenta: co daje każdy stopień i ile kosztuje pomyłka; pokaz pracy w przeglądarce i zadania cyklicznego"
+    },
+    {
+     "min": 80,
+     "text": "Budowa asystenta: instrukcja, dokumenty, czego ma nie robić"
+    },
+    {
+     "min": 40,
+     "text": "Próba złamania asystenta: 10 pytań kontrolnych, w tym 3 bez odpowiedzi w dokumentach"
+    },
+    {
+     "min": 40,
+     "text": "Zanim uruchomisz agenta: ukryte instrukcje, uprawnienia i zatwierdzanie"
+    },
+    {
+     "min": 80,
+     "text": "Agent na własnym zadaniu z kilku kroków: kopie plików i punkt zatwierdzenia"
+    },
+    {
+     "min": 40,
+     "text": "Własny asystent lub agent: dokończenie i opis dla zespołu"
+    },
+    {
+     "min": 20,
+     "text": "Test końcowy i plan na 30 dni"
+    }
+   ],
+   "exercises": [
+    "asystent oparty na prawdziwej procedurze lub cenniku firmy",
+    "agent na własnym powtarzalnym zadaniu, uruchamiany na zajęciach na kopii plików"
+   ],
+   "keeps": [
+    "asystent zapisany jako plik z instrukcją, gotowy do przeniesienia do innego narzędzia",
+    "zestaw 10 pytań kontrolnych do powtórzenia po każdej zmianie",
+    "karta uprawnień: do czego agent ma dostęp i co zatwierdza człowiek",
+    "plan na 30 dni"
+   ],
+   "needs": [
+    "ukończone szkolenie „AI w codziennej pracy” albo regularna praca z AI",
+    "laptop i firmowe konto w narzędziu AI dla każdego uczestnika, w planie z funkcją agenta – czy Twój ją ma, sprawdzamy przed rezerwacją terminu",
+    "zgoda działu IT na użycie agenta",
+    "kopie plików bez danych osobowych i poufnych, nie oryginały"
+   ],
+   "tasks": [
+    "asystent, który odpowiada na pytania o procedurę lub cennik",
+    "porównanie kilku ofert dostawców w jednej tabeli",
+    "porządkowanie plików według ustalonych nazw",
+    "cotygodniowe podsumowanie wskazanych dokumentów",
+    "wersja robocza raportu do zatwierdzenia przez kierownika"
+   ]
+  },
+  "automatyzacja-bez-kodu": {
+   "outcomes": {
+    "pl": [
+     "opisać proces i policzyć, czy opłaca się go automatyzować",
+     "zbudować w n8n albo Make przepływ z krokiem AI i zatwierdzeniem przez człowieka",
+     "obsłużyć błędne dane, brak odpowiedzi i duplikaty",
+     "ustawić dziennik działań, powiadomienie o błędzie i minimalne uprawnienia",
+     "przygotować kartę pilotażu, czyli małej próby w firmie: zakres, osoba odpowiedzialna, koszt miesięczny, warunek zatrzymania"
+    ],
+    "en": [
+     "describe a process and work out whether automating it pays off",
+     "build a flow in n8n or Make with an AI step and a person’s approval",
+     "handle wrong data, missing answers and duplicates",
+     "set up a log, an error alert and minimum permissions",
+     "prepare a one-page plan for a pilot, a small trial in the company: scope, owner, monthly cost, stop condition"
+    ]
+   },
+   "agenda": [
+    {
+     "part": "Dzień 1",
+     "min": 20,
+     "text": "Test początkowy: opis procesu i ryzyk"
+    },
+    {
+     "min": 70,
+     "text": "Mapa własnego procesu i ranking: częstotliwość, czas, koszt błędu"
+    },
+    {
+     "min": 90,
+     "text": "Pierwszy przepływ: formularz lub e-mail → odczyt danych → arkusz"
+    },
+    {
+     "min": 90,
+     "text": "Krok AI: klasyfikacja i odczyt, wynik w stałym formacie, zatwierdzanie"
+    },
+    {
+     "min": 60,
+     "text": "Psujemy przepływ: zły plik, pusta wartość, duplikat"
+    },
+    {
+     "min": 30,
+     "text": "Wybór procesu na dzień 2 i zadanie między dniami"
+    },
+    {
+     "part": "Dzień 2",
+     "min": 150,
+     "text": "Omówienie zadania i budowa własnego przepływu na danych testowych"
+    },
+    {
+     "min": 60,
+     "text": "Połączenie z testowym CRM albo z plikami faktur z KSeF (XML)"
+    },
+    {
+     "min": 60,
+     "text": "Dziennik, błędy, uprawnienia i koszty: kredyty w Make albo wykonania w n8n, zużycie modelu AI"
+    },
+    {
+     "min": 50,
+     "text": "Karta pilotażu i pokaz przepływu grupie"
+    },
+    {
+     "min": 40,
+     "text": "Test końcowy: pięć przypadków próbnych na własnym przepływie, i plan na 30 dni"
+    }
+   ],
+   "exercises": [
+    "własny proces od mapy do działającego prototypu na danych testowych"
+   ],
+   "keeps": [
+    "plik z przepływem do wczytania na koncie firmy (połączenia i hasła ustawia się tam od nowa)",
+    "mapa własnego procesu z policzoną opłacalnością",
+    "karta pilotażu i lista kontrolna przed uruchomieniem",
+    "pięć przypadków próbnych do powtórzenia po każdej zmianie",
+    "plan na 30 dni"
+   ],
+   "needs": [
+    "podstawy pracy z AI",
+    "laptop, konto w n8n albo Make i dostęp do modelu AI dla każdego uczestnika – potrzebny plan i jego koszt podajemy przed rezerwacją terminu",
+    "opis jednego procesu, dane testowe oraz testowa skrzynka e-mail i arkusz online, np. w Google lub Microsoft 365",
+    "zgoda działu IT na połączenia z systemami"
+   ],
+   "tasks": [
+    "formularz lub e-mail → wpis w arkuszu i powiadomienie",
+    "zamówienie z e-maila → tabela do sprawdzenia",
+    "zgłoszenie serwisowe → właściwy pracownik i termin",
+    "faktury XML z KSeF → zestawienie do opisu",
+    "brakujący dokument → przypomnienie i eskalacja"
+   ]
+  },
+  "ai-w-sprzedazy-i-marketingu": {
+   "outcomes": {
+    "pl": [
+     "zebrać informacje o kliencie i wskazać źródło każdego faktu",
+     "przygotować ofertę i wiadomość po spotkaniu z własnych materiałów, bez zmyślonych obietnic",
+     "opisać głos marki w jednym pliku i utrzymać go w kilku kanałach",
+     "przygotować warianty reklam i plan testu, który sprawdza człowiek",
+     "oznaczyć treści, które tego wymagają (art. 50 AI Act)"
+    ],
+    "en": [
+     "gather information about a customer and give the source of every fact",
+     "prepare a quote and a follow-up message from their own materials, without invented promises",
+     "describe the brand voice in one file and keep it across channels",
+     "prepare ad variants and a test plan that a person checks",
+     "label content that requires it (Article 50 of the EU AI Act)"
+    ]
+   },
+   "agenda": [
+    {
+     "min": 20,
+     "text": "Test początkowy: wiadomość do klienta na podstawie notatki"
+    },
+    {
+     "min": 30,
+     "text": "Podstawy dla działu: jak zlecić zadanie AI, co wolno wkleić i kto odpowiada za ofertę"
+    },
+    {
+     "min": 60,
+     "text": "Przygotowanie do spotkania: informacje o kliencie ze źródłem, pytania i możliwe zastrzeżenia"
+    },
+    {
+     "min": 60,
+     "text": "Notatka z rozmowy → wpis do CRM → oferta → wiadomość po spotkaniu"
+    },
+    {
+     "min": 60,
+     "text": "Głos marki i jeden temat w trzech formatach"
+    },
+    {
+     "min": 50,
+     "text": "Reklamy: warianty, plan testu, sprawdzenie twierdzeń i oznaczeń"
+    },
+    {
+     "min": 50,
+     "text": "Własne zadanie: od materiału do wyniku i zapisanej instrukcji"
+    },
+    {
+     "min": 30,
+     "text": "Test końcowy i plan na 30 dni"
+    }
+   ],
+   "exercises": [
+    "krótka oferta albo trzy warianty reklamy z planem testu dla prawdziwego produktu firmy"
+   ],
+   "keeps": [
+    "plik z głosem marki",
+    "szablon oferty i wiadomości po spotkaniu",
+    "lista twierdzeń, których AI nie może dopisywać",
+    "instrukcja do własnego zadania każdego uczestnika i plan na 30 dni"
+   ],
+   "needs": [
+    "własna oferta, cennik i trzy przykłady dobrych tekstów",
+    "notatka z jednego spotkania bez danych klienta",
+    "laptop i firmowe konto w narzędziu AI dla każdego uczestnika, z włączonym wyszukiwaniem w internecie"
+   ],
+   "tasks": [
+    "informacje o firmie i pytania przed pierwszym spotkaniem",
+    "oferta na podstawie notatki i cennika",
+    "wpis do CRM i wiadomość po spotkaniu",
+    "odpowiedź na zastrzeżenie klienta, np. do ceny",
+    "jeden temat jako post, newsletter i tekst na stronę",
+    "trzy warianty reklamy i plan testu"
+   ]
+  },
+  "ai-w-obsludze-klienta": {
+   "outcomes": {
+    "pl": [
+     "odpowiedzieć klientowi na podstawie bazy wiedzy i wskazać źródło",
+     "rozpoznać sprawy, których AI nie może rozstrzygnąć, i przekazać je człowiekowi",
+     "przerobić powtarzające się pytania na artykuł bazy wiedzy",
+     "przejrzeć próbkę zanonimizowanych odpowiedzi według karty jakości, bez oceniania pracowników przez AI",
+     "ocenić chatbota lub voicebota zestawem 20 pytań"
+    ],
+    "en": [
+     "answer a customer from the knowledge base and give the source",
+     "recognise cases that AI must not decide and hand them over to a person",
+     "turn recurring questions into a knowledge base article",
+     "review a sample of anonymised answers with a quality card, without AI scoring the staff",
+     "assess a chatbot or voicebot with a set of 20 questions"
+    ]
+   },
+   "agenda": [
+    {
+     "min": 20,
+     "text": "Test początkowy: odpowiedź na trudny e-mail klienta"
+    },
+    {
+     "min": 30,
+     "text": "Podstawy dla działu: jak zlecić zadanie AI, co wolno wkleić i kto odpowiada za odpowiedź"
+    },
+    {
+     "min": 60,
+     "text": "Streszczenie długiej korespondencji, odpowiedź z bazy wiedzy ze wskazanym źródłem i krótka odpowiedź po angielsku"
+    },
+    {
+     "min": 50,
+     "text": "Trudny klient, reklamacja i czerwone linie, czyli sprawy tylko dla człowieka"
+    },
+    {
+     "min": 60,
+     "text": "Od zgłoszeń do artykułu bazy wiedzy; przegląd próbki odpowiedzi według karty jakości"
+    },
+    {
+     "min": 60,
+     "text": "Test chatbota (20 pytań) na bocie Twojej firmy albo przykładowym; ocena rozmów voicebota z zapisu lub na żywo, jeśli firma go ma; przekazanie do człowieka"
+    },
+    {
+     "min": 50,
+     "text": "Własne zadanie: od materiału do wyniku i zapisanej instrukcji"
+    },
+    {
+     "min": 30,
+     "text": "Test końcowy i plan na 30 dni"
+    }
+   ],
+   "exercises": [
+    "dziesięć zanonimizowanych zgłoszeń z Twojej firmy"
+   ],
+   "keeps": [
+    "karta czerwonych linii i karta jakości odpowiedzi",
+    "20 pytań testowych i karta oceny bota",
+    "wzory odpowiedzi ze źródłami",
+    "instrukcja do własnego zadania każdego uczestnika i plan na 30 dni"
+   ],
+   "needs": [
+    "baza wiedzy lub lista częstych pytań",
+    "co najmniej dziesięć zgłoszeń bez danych osobowych i poufnych",
+    "laptop i firmowe konto w narzędziu AI dla każdego uczestnika"
+   ],
+   "tasks": [
+    "streszczenie wątku z kilkunastu e-maili",
+    "odpowiedź z bazy wiedzy ze wskazanym źródłem",
+    "zebranie faktów i dat do reklamacji, bez proponowania decyzji",
+    "artykuł pomocy z powtarzających się pytań",
+    "odpowiedź w obcym języku, sprawdzona z polskim tekstem",
+    "test chatbota i voicebota z kartą oceny"
+   ]
+  },
+  "ai-w-ksiegowosci-i-finansach": {
+   "outcomes": {
+    "pl": [
+     "uzgodnić dwa zestawienia, np. saldo kontrahenta z zapisami na koncie, i wyjaśnić różnice",
+     "zlecić AI przygotowanie formuły i sprawdzić ją na drugim pliku",
+     "zamienić faktury XML z KSeF w zestawienie i znaleźć przelew bez wymaganego numeru KSeF lub identyfikatora zbiorczego",
+     "ocenić propozycję dekretacji, zamiast ją przepisywać",
+     "sprawdzić, czy cytowany przepis istnieje i czy obowiązywał w dniu zdarzenia"
+    ],
+    "en": [
+     "reconcile two lists, e.g. a supplier’s or customer’s balance with the ledger entries, and explain the differences",
+     "have AI prepare a formula and check it on a second file",
+     "turn KSeF invoice files (XML) into a list and find a transfer without the required KSeF number or collective identifier",
+     "check which ledger accounts AI proposes for an invoice instead of copying them",
+     "check whether a quoted legal provision exists and was in force on the date in question"
+    ]
+   },
+   "agenda": [
+    {
+     "min": 20,
+     "text": "Test początkowy: krótkie zestawienie z błędem do znalezienia"
+    },
+    {
+     "min": 30,
+     "text": "Podstawy dla działu: jak zlecić zadanie AI, co wolno wkleić i kto odpowiada za księgowanie"
+    },
+    {
+     "min": 60,
+     "text": "Obliczenia wykonuje arkusz: uzgodnienie sald albo wykonania z budżetem, formuła od AI sprawdzona na drugim pliku"
+    },
+    {
+     "min": 70,
+     "text": "Faktury XML z KSeF → zestawienie, także z korektami; numer KSeF lub identyfikator zbiorczy w płatnościach"
+    },
+    {
+     "min": 50,
+     "text": "AI proponuje, księgowy dekretuje: 20 faktur według planu kont, trafność liczy arkusz"
+    },
+    {
+     "min": 50,
+     "text": "Przepisy: który cytat jest zmyślony, a który już nieaktualny?"
+    },
+    {
+     "min": 50,
+     "text": "Własne zadanie: od materiału do wyniku i zapisanej instrukcji"
+    },
+    {
+     "min": 30,
+     "text": "Test końcowy i plan na 30 dni"
+    }
+   ],
+   "exercises": [
+    "zanonimizowany plik z własnej pracy, np. zestawienie sald",
+    "zestaw 20 fikcyjnych faktur z planem kont i kluczem odpowiedzi"
+   ],
+   "keeps": [
+    "szablon uzgodnienia dwóch zestawień",
+    "instrukcja sprawdzania dekretacji",
+    "projekt listy dokumentów dopuszczonych do pracy z AI, do zatwierdzenia przez firmę",
+    "instrukcja do własnego zadania każdego uczestnika i plan na 30 dni"
+   ],
+   "needs": [
+    "laptop z Excelem i firmowe konto w narzędziu AI dla każdego uczestnika",
+    "jeden plik z własnej pracy po anonimizacji"
+   ],
+   "tasks": [
+    "uzgodnienie salda kontrahenta",
+    "zestawienie faktur XML z KSeF, także z korektami",
+    "komentarz do odchyleń od budżetu, w którym każda liczba pochodzi z arkusza",
+    "pismo z urzędu rozpisane na trzy kolumny: czego żąda, do kiedy, co już mamy",
+    "e-mail z prośbą o zmianę numeru rachunku: co i gdzie sprawdzić",
+    "formuła do zestawienia, które powtarza się co miesiąc"
+   ]
+  },
+  "ai-w-hr": {
+   "outcomes": {
+    "pl": [
+     "napisać ogłoszenie i pytania do rozmowy wprost z wymagań stanowiska",
+     "przygotować plan wdrożenia pracownika i odpowiedzi na typowe pytania z regulaminów",
+     "odróżnić użycie dozwolone od takiego, które wymaga konsultacji z prawnikiem i oceny ryzyka",
+     "opracować ankietę pracowniczą w zestawieniach grupowych, bez cytatów wskazujących osobę"
+    ],
+    "en": [
+     "write a job advert and interview questions directly from the requirements of the position",
+     "prepare an onboarding plan and answers to typical questions about internal rules",
+     "tell permitted uses from those that need a lawyer and a risk assessment",
+     "summarise a staff survey by group, without quotes that could identify a person"
+    ]
+   },
+   "agenda": [
+    {
+     "min": 20,
+     "text": "Test początkowy: ogłoszenie z listy wymagań stanowiska"
+    },
+    {
+     "min": 30,
+     "text": "Podstawy dla działu: jak zlecić zadanie AI, co wolno wkleić i kto odpowiada za decyzję"
+    },
+    {
+     "min": 60,
+     "text": "Ogłoszenie i pytania do rozmowy: wymagania, wynagrodzenie, neutralne nazwy stanowisk, pytania niedozwolone"
+    },
+    {
+     "min": 60,
+     "text": "Plan wdrożenia nowej osoby i odpowiedzi na pytania z regulaminu"
+    },
+    {
+     "min": 60,
+     "text": "Ankiety w zestawieniach grupowych i komunikaty napisane prostym językiem"
+    },
+    {
+     "min": 50,
+     "text": "Granice: karta „wolno / po konsultacji / nie” według AI Act, RODO i Kodeksu pracy; kilka prób z dwoma fikcyjnymi CV, które różnią się imieniem lub wiekiem"
+    },
+    {
+     "min": 50,
+     "text": "Własne zadanie: od materiału do wyniku i zapisanej instrukcji"
+    },
+    {
+     "min": 30,
+     "text": "Test końcowy i plan na 30 dni"
+    }
+   ],
+   "exercises": [
+    "ogłoszenie i plan wdrożenia na istniejące stanowisko",
+    "dwa prawie identyczne fikcyjne CV do porównania"
+   ],
+   "keeps": [
+    "karta „wolno / po konsultacji / nie”",
+    "szablony ogłoszenia, planu wdrożenia i komunikatu",
+    "wzór opracowania ankiety w zestawieniach grupowych",
+    "instrukcja do własnego zadania każdego uczestnika i plan na 30 dni"
+   ],
+   "needs": [
+    "laptop z Excelem lub Arkuszami Google i firmowe konto w narzędziu AI dla każdego uczestnika",
+    "opis jednego stanowiska i regulaminy bez danych osobowych"
+   ],
+   "tasks": [
+    "ogłoszenie o pracę z listy wymagań stanowiska",
+    "pytania do rozmowy sprawdzone pod kątem Kodeksu pracy",
+    "plan pierwszych 30 dni nowej osoby",
+    "odpowiedź na pytanie o urlop lub pracę zdalną, z regulaminu",
+    "podsumowanie ankiety w zestawieniach grupowych",
+    "komunikat o zmianie, napisany prostym językiem"
+   ]
+  },
+  "ai-dla-zarzadu": {
+   "outcomes": {
+    "pl": [
+     "wybrać jeden pilotaż według wartości, wykonalności, kosztu i ryzyka",
+     "policzyć koszt pilotażu razem z czasem sprawdzania i utrzymaniem",
+     "ustalić miernik, osobę odpowiedzialną i warunek zatrzymania",
+     "ocenić ofertę dostawcy AI: co jest w cenie, ile kosztuje drugi rok i kto odpowiada za błędy",
+     "zaplanować wsparcie zespołu: czas na naukę, jawne zasady, własny przykład"
+    ],
+    "en": [
+     "choose one pilot by value, feasibility, cost and risk",
+     "work out the cost of a pilot including checking time and maintenance",
+     "set a measure, an owner and a stop condition",
+     "assess an AI supplier’s proposal: what is included, what the second year costs and who is responsible for errors",
+     "plan support for the team: time to learn, clear rules and managers who lead by example"
+    ]
+   },
+   "agenda": [
+    {
+     "min": 15,
+     "text": "Test początkowy: oceń krótką ofertę wdrożenia AI"
+    },
+    {
+     "min": 35,
+     "text": "Co działa w firmach tej wielkości, a co jest marketingiem: pokaz na żywo i wspólna ocena oferty według listy pytań do dostawcy"
+    },
+    {
+     "min": 50,
+     "text": "Lista zadań firmy i ranking"
+    },
+    {
+     "min": 50,
+     "text": "Karta pilotażu: miernik, koszt, ryzyko, warunek zatrzymania"
+    },
+    {
+     "min": 25,
+     "text": "Rola kierownika: czego oczekiwać i co mierzyć"
+    },
+    {
+     "min": 20,
+     "text": "Plan na 30, 60 i 90 dni"
+    },
+    {
+     "min": 15,
+     "text": "Test końcowy: oceń kolejną ofertę, o podobnej trudności"
+    }
+   ],
+   "exercises": [
+    "własna lista zadań i trzy przykładowe oferty dostawców AI",
+    "oferta, którą już masz, bez nazwy dostawcy i danych poufnych – jeśli chcesz ją ocenić"
+   ],
+   "keeps": [
+    "karta pilotażu",
+    "plan na 30, 60 i 90 dni",
+    "lista pytań do dostawcy AI"
+   ],
+   "needs": [
+    "lista pięciu najbardziej czasochłonnych zadań w firmie: ile razy w miesiącu i ile minut zajmuje każde"
+   ]
+  }
+ }
+}

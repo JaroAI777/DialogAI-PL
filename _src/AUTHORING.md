@@ -21,10 +21,11 @@ Każda strona to jeden plik w `_src/pages/<język>/…html`: nagłówek `<!--met
   "h1": "…",                            // nagłówek H1 (zwykły tekst)
   "kicker": "Usługa",                   // mały napis nad H1 (opcjonalnie)
   "lead": "…",                          // 1–3 zdania pod H1: definicja + dla kogo + cena/czas (zwykły tekst)
-  "facts": ["wdrożenie od 2 tygodni"],  // 2–4 krótkie „pigułki” pod leadem (opcjonalnie, zwykły tekst)
+  "facts": ["wdrożenie w 2–3 tygodnie"],  // 2–4 krótkie „pigułki” pod leadem (opcjonalnie, zwykły tekst)
   "nav_label": "Chatboty AI",           // nazwa w menu, okruszkach i kartach linków
   "breadcrumb": "…",                    // krótsza nazwa w okruszkach (opcjonalnie)
   "parent": "service-chatbots",         // klucz strony nadrzędnej (okruszki), opcjonalnie
+  "order": 2,                           // kolejność wśród stron podrzędnych tej samej strony (opcjonalnie)
   "updated": "2026-12-24",              // data ostatniej zmiany treści (wymagana)
   "published": "2026-12-24",            // tylko artykuły
   "contact_service": "chatbot",         // wstępny wybór w formularzu: chatbot | voicebot | automation | training | other; dobiera też nagłówek sekcji kontaktu
@@ -32,7 +33,7 @@ Każda strona to jeden plik w `_src/pages/<język>/…html`: nagłówek `<!--met
   "actions": [{"label": "Zobacz cennik", "href": "key:pricing", "style": "secondary"}],   // przyciski pod leadem; href: „#kotwica”, „key:klucz strony” albo „email”; false = brak
   "related": ["pricing", "faq"],        // karty „Zobacz też” na dole (klucze stron)
   "faq": [ {"q": "Pytanie?", "a": "<p>Odpowiedź w HTML.</p>"} ],   // opcjonalnie "group": "Nazwa grupy" (strona FAQ)
-  "schema": {"type": "Service", "service_type": "Wdrożenie chatbota AI"}   // oferty i ceny generator dobiera sam
+  "schema": {"type": "Service", "service_type": "Wdrożenie chatbota AI"}   // oferty i ceny generator dobiera sam; strona szkolenia: {"type": "Course", "course": "ai-w-hr"}
 }
 -->
 <section class="section"> … </section>
@@ -50,13 +51,20 @@ aktualizacji z pola `updated`; na stronach `page` i prawnych tylko datę. Nie po
 | Znacznik | Wynik |
 |---|---|
 | `{{url:klucz}}`, `{{url:klucz#kotwica}}` | adres strony o danym kluczu — **zawsze** tak linkuj strony wewnętrzne: `<a href="{{url:pricing}}">cennik</a>` |
-| `{{price:plan.dialogbot-starter.monthly}}` / `.setup` | cena pakietu z `_src/data/pricing.json`, np. „1 500 PLN”, „od 80 000 PLN” |
-| `{{price:service.chatboty}}` | cena „od” usługi (chatboty, voiceboty, szkolenia, automatyzacja), np. „od 15 000 PLN” |
-| `{{price:product.leadbot}}` | cena „od” gotowego rozwiązania (dialogbot-pro, docuai, ai-academy, leadbot, helpdesk-ai) |
-| `{{price:training.prompt-engineering}}` | cena szkolenia |
-| `{{pricing_cards:chatbots}}` | karty pakietów (chatbots, voicebots, automation) z przyciskami „Umów konsultację” |
+| `{{price:plan.dialogbot-starter.setup}}` / `.monthly` / `.first_year` / `.overage` | wdrożenie, abonament, koszt pierwszych 12 miesięcy i cena ponad limit pakietu z `_src/data/pricing.json` (np. „4 900 PLN”, „od 29 900 PLN”) |
+| `{{included:dialogbot-starter}}` | miesięczny limit pakietu, np. „500 rozmów” |
+| `{{spec:dialogbot-starter.channels}}` | jedna komórka tabeli porównawczej (klucze: `compare` i `specs` w `pricing.json`) |
+| `{{price:service.chatboty}}` | cena „od” usługi (chatboty, voiceboty, szkolenia, automatyzacja) |
+| `{{price:extra.analysis}}` | cena usługi dodatkowej (identyfikatory: `extras.items` w `pricing.json`) |
+| `{{price:training.ai-w-hr}}`, `{{price:training.ai-w-hr.online}}` | cena szkolenia na miejscu i online |
+| `{{pricing_cards:chatbots}}` | karty pakietów (chatbots, voicebots, automation, ready) z przyciskami „Umów konsultację” |
 | `{{pricing_table:chatbots}}` | tabela porównawcza pakietów |
+| `{{usage_table:chatbots}}` | miesięczny rachunek przy różnym ruchu (chatbots, voicebots), liczony z danych |
+| `{{bill_table:docuai}}` | rachunek i koszt pierwszych 12 miesięcy jednego rozwiązania przy różnym ruchu (pole `usage` pakietu; `usage_extra` dodaje kolumnę z usługą dodatkową) |
+| `{{extras_table:entry}}`, `{{extras_table:options}}`, `{{extras_table:hour,channel}}` | tabela usług dodatkowych: cała grupa albo wybrane pozycje |
 | `{{training_cards}}`, `{{training_cards:id1,id2}}`, `{{training_table}}` | karty / tabela szkoleń |
+| `{{programs}}` | wszystkie szkolenia jedno pod drugim (dla języka bez osobnych stron szkoleń) |
+| `{{program_facts:id}}`, `{{program_agenda:id}}`, `{{program_list:id.outcomes}}` | na stronie szkolenia: ramka z ceną i czasem, program z minutami, lista (`outcomes`, `exercises`, `tasks`, `keeps`, `needs`) z `_src/data/programs.json` |
 | `{{services_grid}}`, `{{products_grid}}`, `{{products_grid:leadbot,docuai}}` | karty usług / gotowych rozwiązań |
 | `{{process_steps}}` | 6 etapów współpracy |
 | `{{links:klucz1,klucz2,klucz3}}` | karty z linkami do stron |
@@ -68,13 +76,15 @@ aktualizacji z pola `updated`; na stronach `page` i prawnych tylko datę. Nie po
 | `{{faq}}` | miejsce na sekcję FAQ z nagłówka (domyślnie trafia na koniec treści) |
 | `{{contact_form}}` | miejsce na formularz kontaktowy (domyślnie trafia na koniec strony) |
 
+Strona szkoleń w każdym języku musi mieć `{{training_cards}}` albo `{{programs}}`: do nich prowadzą linki z cennika.
+
 **Naszych cen nigdy nie wpisuj ręcznie** – ani w treści, ani w nagłówku pliku (`title`, `description`, `card_text`,
 `lead`, `facts`). Używaj znaczników: wtedy cena zmieniona w danych zmienia się na całej stronie. Generator przerywa
 budowanie, gdy znajdzie naszą cenę wpisaną ręcznie albo kwotę, której nie ma w cenniku.
 
 ## 3. Klocki HTML
 
-Treść strony to kolejne sekcje. Sekcje na przemian białe i szare (`section--alt`).
+Treść strony to kolejne sekcje. Sekcje na przemian białe i szare (`section--alt`). Gdy dwie sąsiednie mają takie samo tło, generator sam zmienia drugą.
 
 ```html
 <section class="section" id="funkcje" aria-labelledby="funkcje-h">
@@ -112,6 +122,8 @@ Pozostałe klocki (wszystkie mają gotowe style):
 - kroki: `<ol class="steps"><li><h3>Krok</h3><p>Opis.</p></li></ol>`;
 - tabela: `<div class="table-wrap" tabindex="0" role="region" aria-label="Opis tabeli"><table><caption>…</caption><thead><tr><th scope="col">…</th></tr></thead><tbody><tr><th scope="row">…</th><td>…</td><td class="num">…</td></tr></tbody></table></div>`;
 - ramka faktów (lista „termin – opis”): `<dl class="data-list fact-box"><dt>Cena</dt><dd>…</dd></dl>`;
+- długie tabele, na telefonie zwinięte pod paskiem, na komputerze zawsze otwarte:
+  `<details class="fold"><summary>Porównanie pakietów w tabeli</summary>{{pricing_table:chatbots}}</details>`;
 - przykładowa rozmowa (zawsze z podpisem, że to scenariusz poglądowy):
   `<figure class="chat-demo"><figcaption>Przykładowa rozmowa (scenariusz poglądowy)</figcaption><p class="msg msg--user"><span class="sr-only">Klient: </span>…</p><p class="msg msg--bot"><span class="sr-only">Chatbot: </span>…</p></figure>`;
 - pas z wezwaniem do działania: `<div class="cta-band"><div><h2>…</h2><p>…</p></div><a class="btn btn-secondary" href="#kontakt">Umów bezpłatną konsultację</a></div>`;
@@ -148,12 +160,14 @@ prawdziwą kontrolę i tylko za zgodą tej osoby.
 Zasady poradników: pierwsza jest ramka „W skrócie”, która sama odpowiada na pytanie z tytułu; każdy fakt
 zewnętrzny (cena innego dostawcy, przepis, data, statystyka) ma źródło na liście „Źródła”, otwarte i sprawdzone
 w dniu pisania; przepisy cytujemy dosłownie z oficjalnego tekstu, z numerem artykułu; ceny innych firm podajemy
-tak, jak podaje je źródło, z datą sprawdzenia; kwoty spoza cennika DialogAI trzeba wpisać w polu
-`"allow_amounts"` w nagłówku pliku; jedno zdanie ujawnia, że sami wdrażamy takie rozwiązania.
+tak, jak podaje je źródło, z datą sprawdzenia; jedno zdanie ujawnia, że sami wdrażamy takie rozwiązania.
+Cudze kwoty piszemy z „zł” i wpisujemy do pola `"allow_amounts"` w nagłówku pliku, także te, które dziś są równe
+naszej cenie. Nasze ceny wstawiają znaczniki, zawsze z „PLN”.
 
 Suma policzona z naszych cen (np. koszt pierwszego roku) też trafia do `"allow_amounts"`. Dopisz obok, z jakich cen ją
-policzono: `"calculated_from": {"plan.dialogbot-starter.setup": 15000, "plan.dialogbot-starter.monthly": 1500}`. Gdy cena
-się zmieni, budowanie zatrzyma się i wskaże tekst do przeliczenia.
+policzono: `"calculated_from": {"plan.dialogbot-starter.setup": 4900, "plan.dialogbot-starter.monthly": 490}`. Gdy cena
+się zmieni, budowanie zatrzyma się i wskaże tekst do przeliczenia. Koszt pierwszych 12 miesięcy pakietu ma własny znacznik
+(`.first_year`), więc nie trzeba go liczyć ręcznie.
 
 ## 4. Zasady treści (obowiązkowe)
 
@@ -166,11 +180,12 @@ się zmieni, budowanie zatrzyma się i wskaże tekst do przeliczenia.
    zgodne z RODO” (zamiast tego opisz, co konkretnie robimy). Część takich stwierdzeń zatrzymuje budowanie
    (`PROOF_NEEDED_RE` w `checks.py`); wyjątek dodaj dopiero wtedy, gdy jest dokument, który je potwierdza.
 3. **Ceny**: tylko z danych, przez znaczniki. Nie dopisuj „netto”, „brutto” ani informacji o VAT (wyjątek: karty
-   i tabela szkoleń same dodają „netto”, bo tak jest w cenniku). Nie przeliczaj cen (np. koszt roczny) —
-   chyba że to proste dodawanie pokazane wprost jako przykład.
+   i tabela szkoleń same dodają „netto”, bo tak jest w cenniku). Sumy bierz ze znaczników (`.first_year`,
+   `{{usage_table:…}}`); inne obliczenie pokaż wprost jako przykład i dopisz `calculated_from`. Obiecuj tylko to, co jest
+   w pakiecie: limit, cenę ponad limit, zakres testu i czas wdrożenia opisuje `pricing.json`.
 4. **Telefonu nie publikujemy** (do decyzji właściciela). Kontakt: formularz i `{{site:email}}`.
 5. **Nazwy rozwiązań**: najpierw potrzeba, potem nazwa w nawiasie, np. „chatbot dla sklepu internetowego
-   (DialogBot Pro)”. Nie wymieniaj DataAI ani MailAI.
+   (DialogBot Sklep)”. Nie wymieniaj DataAI, MailAI ani AI Academy.
 6. **Język**: poprawna polszczyzna, forma „Ty” do czytelnika i „my” o firmie, konkretnie i rzeczowo, krótkie
    akapity. Cudzysłowy „…”, myślnik jako półpauza ze spacjami ( – ), zakresy bez spacji (1–2 tygodnie),
    „e-mail”, „24 h”, „widżet”. Zamiast anglicyzmów: testy A/B, kampanie wychodzące, panel, przepływ pracy,

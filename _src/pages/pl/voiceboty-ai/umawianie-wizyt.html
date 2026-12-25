@@ -5,54 +5,58 @@
   "url": "/voiceboty-ai/umawianie-wizyt/",
   "template": "service",
   "title": "Recepcjonistka AI: voicebot do umawiania wizyt | DialogAI",
-  "description": "Wirtualna recepcjonistka AI odbiera telefony, umawia i przekłada wizyty. Voicebot dla przychodni, gabinetów stomatologicznych i serwisów samochodowych.",
-  "h1": "Wirtualna recepcjonistka AI: voicebot do umawiania i potwierdzania wizyt",
-  "kicker": "Voiceboty AI · rejestracja",
+  "description": "Wirtualna recepcjonistka AI odbiera telefony, sprawdza kalendarz i umawia wizyty. Dla serwisów, salonów i szkół: od {{price:plan.voiceassist-starter.setup}} i {{price:plan.voiceassist-starter.monthly}} miesięcznie.",
+  "h1": "Wirtualna recepcjonistka AI: voicebot do umawiania wizyt",
+  "kicker": "Voiceboty AI · umawianie wizyt",
   "nav_label": "Voicebot do umawiania wizyt",
   "breadcrumb": "Umawianie wizyt",
   "parent": "service-voicebots",
   "contact_service": "voicebot",
   "actions": [
     {"label": "Umów bezpłatną konsultację", "href": "#kontakt", "style": "primary"},
-    {"label": "Zobacz cennik", "href": "key:pricing#voiceboty", "style": "secondary"}
+    {"label": "Porównaj pakiety", "href": "#cena", "style": "secondary"}
   ],
   "related": ["service-voicebots", "kb-voicebot-cost", "pricing"],
   "schema": {
     "type": "Service",
     "service_type": "Voicebot AI do umawiania wizyt"
   },
-  "lead": "Voicebot AI do umawiania wizyt, czyli wirtualna recepcjonistka, to automatyczny asystent telefoniczny: odbiera połączenia, sprawdza wolne terminy w kalendarzu, rezerwuje wizytę i wysyła SMS z potwierdzeniem, a zależnie od pakietu może też zadzwonić przed wizytą, aby ją potwierdzić lub przełożyć. DialogAI oferuje takie rozwiązanie (VoiceAssist) przychodniom, gabinetom stomatologicznym i serwisom samochodowym. Pakiet VoiceAssist Starter, który obejmuje umawianie wizyt, kosztuje {{price:plan.voiceassist-starter.monthly}} miesięcznie plus {{price:plan.voiceassist-starter.setup}} jednorazowej opłaty wdrożeniowej, a wdrożenie trwa od 3 tygodni.",
+  "lead": "Voicebot do umawiania wizyt, czyli wirtualna recepcjonistka AI, odbiera telefon, podaje wolne terminy z Twojego kalendarza, zapisuje rezerwację i wysyła SMS z potwierdzeniem. Jest dla firm, w których klienci umawiają się telefonicznie, np. serwisów samochodowych, salonów i szkół językowych. W DialogAI kosztuje od {{price:plan.voiceassist-starter.setup}} za wdrożenie i od {{price:plan.voiceassist-starter.monthly}} miesięcznie, a pakiet Starter uruchamiamy w {{spec:voiceassist-starter.lead_time}}.",
   "facts": [
-    "abonament od {{price:plan.voiceassist-starter.monthly}} miesięcznie",
-    "opłata wdrożeniowa od {{price:plan.voiceassist-starter.setup}}",
-    "wdrożenie od 3 tygodni",
-    "SMS z potwierdzeniem wizyty"
+    "wdrożenie od {{price:plan.voiceassist-starter.setup}}",
+    "od {{price:plan.voiceassist-starter.monthly}} miesięcznie, w tym {{included:voiceassist-starter}}",
+    "SMS z potwierdzeniem",
+    "test na rozmowach próbnych"
   ],
   "faq_title": "Najczęstsze pytania o voicebota do umawiania wizyt",
   "faq": [
     {
       "q": "Ile kosztuje voicebot do umawiania wizyt?",
-      "a": "<p>W DialogAI pakiet VoiceAssist Starter, który obejmuje umawianie wizyt, kosztuje {{price:plan.voiceassist-starter.monthly}} miesięcznie, a jego wdrożenie {{price:plan.voiceassist-starter.setup}}. Pakiet VoiceAssist Professional, który obejmuje kampanie wychodzące, to {{price:plan.voiceassist-professional.monthly}} miesięcznie i {{price:plan.voiceassist-professional.setup}} za wdrożenie. Zakres każdego pakietu pokazuje <a href=\"{{url:pricing#voiceboty}}\">cennik voicebotów AI</a>.</p>"
+      "a": "<p>Voicebot, który zapisuje nowe wizyty (VoiceAssist Starter), kosztuje {{price:plan.voiceassist-starter.setup}} za wdrożenie i {{price:plan.voiceassist-starter.monthly}} miesięcznie, w tym {{included:voiceassist-starter}}. Wersja, która także przekłada i odwołuje wizyty (VoiceAssist Professional), kosztuje {{price:plan.voiceassist-professional.setup}} i {{price:plan.voiceassist-professional.monthly}} miesięcznie, w tym {{included:voiceassist-professional}}. Telefonia i model AI są w abonamencie.</p>"
+    },
+    {
+      "q": "Czy voicebot może przełożyć lub odwołać wizytę?",
+      "a": "<p>Tak, w pakiecie VoiceAssist Professional, gdy Twój system rezerwacji ma API, czyli sposób wymiany danych z innymi programami. W pakiecie Starter voicebot zapisuje tylko nowe wizyty. Prośbę o zmianę lub odwołanie przyjmuje wtedy pracownik.</p>"
     },
     {
       "q": "Czy voicebot automatycznie dzwoni, żeby potwierdzić wizytę?",
-      "a": "<p>Tak, jeśli wybrany pakiet obejmuje połączenia wychodzące. Voicebot dzwoni wtedy przed wizytą, prosi o jej potwierdzenie i pozwala przełożyć termin. Kampanie wychodzące są w cenniku elementem pakietu VoiceAssist Professional, dlatego odpowiedni pakiet wskazujemy przed wyceną. Zakres pakietów porównuje <a href=\"{{url:pricing#voiceboty}}\">cennik voicebotów AI</a>.</p>"
-    },
-    {
-      "q": "Ile trwa wdrożenie voicebota do rejestracji telefonicznej?",
-      "a": "<p>W DialogAI wdrożenie voicebota AI trwa od 3 tygodni. Termin zależy od zakresu projektu i liczby integracji, np. z systemem rezerwacji i centralą telefoniczną – ustalamy go po bezpłatnej konsultacji i analizie potrzeb.</p>"
+      "a": "<p>Nie, pakiety VoiceAssist służą do odbierania telefonów. Potwierdzenie rezerwacji voicebot wysyła SMS-em zaraz po rozmowie. Przypomnienie SMS dzień wcześniej możemy dodać jako osobną automatyzację (WorkflowAI Starter) za {{price:plan.workflowai-starter.setup}}. Połączenia wychodzące są <a href=\"{{url:pricing#dodatki}}\">osobnym dodatkiem</a> i wymagają wcześniejszej zgody odbiorców.</p>"
     },
     {
       "q": "Z jakimi systemami rezerwacji łączy się voicebot?",
-      "a": "<p>Voicebota DialogAI łączymy m.in. z systemami rezerwacji Calendly, Booksy i Moment.pl, a także z własnym systemem rezerwacji firmy. Do wysyłki SMS-ów służą integracje z SMSAPI i SMSPlanet, a po stronie telefonii – z centralami Asterisk, FreePBX, 3CX i Avaya. Zakres integracji ustalamy podczas analizy przed wdrożeniem.</p>"
+      "a": "<p>W pakiecie Starter z Kalendarzem Google lub Outlook, a w Professional z jednym systemem rezerwacji, który ma API. Nie każdy popularny system je udostępnia, dlatego sprawdzamy to przed podpisaniem umowy. Jeśli Twój system nie ma API, powiemy, czy da się pracować na wspólnym kalendarzu.</p>"
+    },
+    {
+      "q": "Czym różni się wdrożenie od gotowej recepcjonistki AI w abonamencie?",
+      "a": "<p>Gotowe narzędzie jest tańsze i uruchamiasz je samodzielnie. My piszemy scenariusz dla Twojej firmy, łączymy go z kalendarzem i sprawdzamy na 30 rozmowach próbnych. Potem wprowadzamy zmiany w ramach godzin z abonamentu. Jeśli sprawa jest prosta i ktoś w firmie może sam ustawić program, zacznij od gotowego. Ceny obu rozwiązań zestawia poradnik <a href=\"{{url:kb-voicebot-cost}}\">ile kosztuje voicebot AI</a>.</p>"
     },
     {
       "q": "Czy voicebot zastąpi recepcję?",
-      "a": "<p>Nie. Voicebot przejmuje powtarzalne rozmowy – umawianie i potwierdzanie wizyt oraz odpowiedzi na najczęstsze pytania – a złożone sprawy przekierowuje do pracownika. Recepcja nadal obsługuje osoby na miejscu i rozmowy, które wymagają decyzji człowieka.</p>"
+      "a": "<p>Nie. Voicebot przejmuje telefony w sprawie terminów, a pozostałe rozmowy łączy z pracownikiem. Recepcja nadal obsługuje osoby na miejscu i sprawy, które wymagają decyzji człowieka.</p>"
     },
     {
-      "q": "Czy trzeba informować pacjentów, że rozmawiają z voicebotem AI?",
-      "a": "<p>Tak. Unijny akt w sprawie sztucznej inteligencji (AI Act) w art. 50 przewiduje obowiązek informowania rozmówcy, że ma do czynienia z systemem AI. Najprościej zrobić to w powitaniu, np. „Jestem automatycznym asystentem AI, a rozmowa jest nagrywana”. Wzmianka o nagrywaniu jest potrzebna, bo każda rozmowa z voicebotem jest nagrywana i automatycznie transkrybowana.</p>"
+      "q": "Czy trzeba informować dzwoniących, że wizytę umawia AI?",
+      "a": "<p>Tak, chyba że jest to dla rozmówcy oczywiste. Wymaga tego art. 50 unijnego aktu w sprawie sztucznej inteligencji (AI Act); przepis stosuje się od 2 sierpnia 2026 r. Voicebot DialogAI mówi o AI i o nagrywaniu na początku każdej rozmowy.</p>"
     }
   ],
   "updated": "2026-12-24"
@@ -63,66 +67,77 @@
     <header class="section-header">
       <p class="section-eyebrow">Jak to działa</p>
       <h2 class="section-title" id="jak-dziala-h">Jak voicebot umawia wizyty przez telefon?</h2>
-      <p class="section-subtitle">Voicebot DialogAI do umawiania wizyt (VoiceAssist) korzysta z rozpoznawania mowy (ASR) i naturalnie brzmiącej syntezy mowy (TTS), dostosowanych do języka polskiego.</p>
+      <p class="section-subtitle">Klient dzwoni na Twój numer i mówi, czego potrzebuje. Voicebot sprawdza kalendarz i zapisuje wizytę w trakcie rozmowy, także po godzinach pracy Twojej firmy.</p>
     </header>
     <div class="split split--center">
       <ol class="steps">
-        <li><h3>Odbiera połączenie</h3><p>Voicebot odbiera telefon i rozumie prośbę, którą rozmówca wypowiada własnymi słowami.</p></li>
-        <li><h3>Sprawdza wolne terminy</h3><p>Dzięki integracji z systemem rezerwacji sprawdza dostępność w kalendarzu i uzgadnia z rozmówcą termin.</p></li>
-        <li><h3>Rezerwuje wizytę i wysyła SMS</h3><p>Wybrany termin rezerwuje w kalendarzu, a rozmówcy wysyła SMS z potwierdzeniem.</p></li>
-        <li><h3>Przekazuje złożone sprawy recepcji</h3><p>Rozmowę, która wykracza poza umówienie wizyty lub proste pytanie, kieruje do pracownika.</p></li>
+        <li><h3>Odbiera telefon</h3><p>Na początku mówi, że jest asystentem AI i że rozmowa jest nagrywana. Potem pyta, w czym pomóc.</p></li>
+        <li><h3>Podaje wolne terminy</h3><p>Sprawdza Twój kalendarz i proponuje godziny, które pasują do prośby klienta.</p></li>
+        <li><h3>Zapisuje wizytę i wysyła SMS</h3><p>Powtarza ustalenia i prosi o potwierdzenie. Potem wpisuje wizytę do kalendarza i wysyła klientowi SMS.</p></li>
+        <li><h3>Łączy z pracownikiem</h3><p>Robi to, gdy klient o to poprosi albo gdy sprawa wykracza poza uzgodniony zakres. Gdy nikt nie odbiera, może zapisać sprawę i wysłać ją e-mailem. Ustalamy to przed startem.</p></li>
       </ol>
       <figure class="chat-demo">
-        <figcaption>Przykładowa rozmowa telefoniczna (scenariusz poglądowy)</figcaption>
-        <p class="msg msg--bot"><span class="sr-only">Voicebot: </span>Dzień dobry, tu rejestracja przychodni. Jestem automatycznym asystentem AI, a rozmowa jest nagrywana. W czym mogę pomóc?</p>
-        <p class="msg msg--user"><span class="sr-only">Pacjentka: </span>Chciałabym umówić wizytę u internisty w przyszłym tygodniu, po szesnastej.</p>
-        <p class="msg msg--bot"><span class="sr-only">Voicebot: </span>Sprawdzam kalendarz. Wolne terminy to wtorek o 16:30 i czwartek o 17:15. Który Pani wybiera?</p>
-        <p class="msg msg--user"><span class="sr-only">Pacjentka: </span>Czwartek o 17:15.</p>
-        <p class="msg msg--bot"><span class="sr-only">Voicebot: </span>Na jakie imię i nazwisko zapisać wizytę?</p>
-        <p class="msg msg--user"><span class="sr-only">Pacjentka: </span><em>(podaje imię i nazwisko)</em></p>
-        <p class="msg msg--bot"><span class="sr-only">Voicebot: </span>Dziękuję. Zapisuję: internista, czwartek, 17:15. Potwierdzenie wyślę SMS-em. Czy mogę pomóc w czymś jeszcze?</p>
-        <p class="msg msg--user"><span class="sr-only">Pacjentka: </span>Tak, chcę jeszcze zapytać o wyniki badań.</p>
-        <p class="msg msg--bot"><span class="sr-only">Voicebot: </span>W tej sprawie połączę Panią z pracownikiem rejestracji.</p>
+        <figcaption>Przykładowa rozmowa w pakiecie Starter (scenariusz poglądowy)</figcaption>
+        <p class="msg msg--bot"><span class="sr-only">Voicebot: </span>Dzień dobry, tu serwis samochodowy. Jestem asystentem AI, a rozmowa jest nagrywana. Informacje o przetwarzaniu danych są na naszej stronie. W czym mogę pomóc?</p>
+        <p class="msg msg--user"><span class="sr-only">Klientka: </span>Chcę umówić przegląd w przyszłym tygodniu, najlepiej rano.</p>
+        <p class="msg msg--bot"><span class="sr-only">Voicebot: </span>Rano mam wolny wtorek o 8:30 i czwartek o 9:00. Który termin Pani pasuje?</p>
+        <p class="msg msg--user"><span class="sr-only">Klientka: </span>Wtorek. Albo nie, jednak czwartek.</p>
+        <p class="msg msg--bot"><span class="sr-only">Voicebot: </span>Dobrze, czwartek o 9:00. Na jakie nazwisko zapisać wizytę i jaki jest model auta?</p>
+        <p class="msg msg--user"><span class="sr-only">Klientka: </span><em>(podaje nazwisko i model)</em></p>
+        <p class="msg msg--bot"><span class="sr-only">Voicebot: </span><em>(powtarza dane)</em> Czy wszystko się zgadza?</p>
+        <p class="msg msg--user"><span class="sr-only">Klientka: </span>Tak. Chcę jeszcze przełożyć wizytę męża.</p>
+        <p class="msg msg--bot"><span class="sr-only">Voicebot: </span>Pani wizyta jest zapisana, potwierdzenie wyślę SMS-em. Zmiany terminów przyjmuje pracownik. Już łączę.</p>
       </figure>
     </div>
+    <p class="section-more">Chcesz usłyszeć, jak brzmi rozmowa z AI? <a href="{{url:service-voicebots#asystent-glosowy}}">Porozmawiaj z asystentem głosowym w przeglądarce</a>. Ten przykład odpowiada na pytania, ale nie umawia wizyt.</p>
   </div>
 </section>
 
-<section class="section section--alt" id="funkcje" aria-labelledby="funkcje-h">
-  <div class="container">
+<section class="section section--alt" id="cena" aria-labelledby="cena-h">
+  <div class="container container--narrow">
     <header class="section-header">
-      <p class="section-eyebrow">Funkcje</p>
-      <h2 class="section-title" id="funkcje-h">Co potrafi voicebot do umawiania wizyt?</h2>
-      <p class="section-subtitle">Voicebot obsługuje połączenia przychodzące i wychodzące. Zakres funkcji zależy od <a href="#cena">pakietu</a>.</p>
+      <p class="section-eyebrow">Pakiety i ceny</p>
+      <h2 class="section-title" id="cena-h">Który pakiet wybrać do umawiania wizyt i ile kosztuje?</h2>
+      <p class="section-subtitle">Starter wystarczy, gdy voicebot ma tylko zapisywać nowe wizyty. Professional wybierz, gdy ma je także przekładać i odwoływać.</p>
     </header>
-    <ul class="feature-grid">
-      <li class="feature-card"><div class="feature-icon">{{icon:clock}}</div><h3>Umawianie wizyt</h3><p>Podaje rozmówcy wolne terminy z kalendarza, zapisuje wybrany i potwierdza go SMS-em.</p></li>
-      <li class="feature-card"><div class="feature-icon">{{icon:refresh}}</div><h3>Potwierdzanie i przekładanie wizyt</h3><p>Przed wizytą automatycznie dzwoni, przypomina o terminie i prosi o potwierdzenie. W tej samej rozmowie można przełożyć wizytę.</p></li>
-      <li class="feature-card"><div class="feature-icon">{{icon:chat}}</div><h3>Odpowiedzi na najczęstsze pytania</h3><p>Odpowiada na powtarzalne pytania, np. o godziny otwarcia lub dojazd, a złożone sprawy przekierowuje do pracownika.</p></li>
-      <li class="feature-card"><div class="feature-icon">{{icon:clipboard}}</div><h3>Opinie po wizycie</h3><p>Prowadzi telefoniczne ankiety satysfakcji i zbiera opinie po wizycie.</p></li>
-      <li class="feature-card"><div class="feature-icon">{{icon:chats}}</div><h3>Wiele rozmów jednocześnie</h3><p>Prowadzi kilka rozmów naraz, więc odbiera telefon także wtedy, gdy recepcja jest zajęta.</p></li>
-      <li class="feature-card"><div class="feature-icon">{{icon:document}}</div><h3>Nagrania i transkrypcje</h3><p>Każda rozmowa jest nagrywana i automatycznie transkrybowana – można sprawdzić, co ustalono.</p></li>
-    </ul>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Porównanie pakietów VoiceAssist Starter i Professional do umawiania wizyt"><table>
+      <caption>Umawianie wizyt w pakietach VoiceAssist</caption>
+      <thead><tr><th scope="col">Zakres</th><th scope="col">Starter</th><th scope="col">Professional</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Wizyty</th><td>{{spec:voiceassist-starter.booking}}</td><td>{{spec:voiceassist-professional.booking}}</td></tr>
+        <tr><th scope="row">Kalendarz</th><td>{{spec:voiceassist-starter.integrations}}</td><td>{{spec:voiceassist-professional.integrations}}, np. system rezerwacji</td></tr>
+        <tr><th scope="row">Rodzaje spraw (scenariusze)</th><td>1: umówienie wizyty</td><td>{{spec:voiceassist-professional.scenarios}}, np. wizyty i częste pytania</td></tr>
+        <tr><th scope="row">Rozmowy jednocześnie</th><td>{{spec:voiceassist-starter.calls}}</td><td>{{spec:voiceassist-professional.calls}}</td></tr>
+        <tr><th scope="row">W abonamencie co miesiąc</th><td>{{included:voiceassist-starter}} i 100 SMS-ów</td><td>{{included:voiceassist-professional}} i 300 SMS-ów</td></tr>
+        <tr><th scope="row">Test przed uruchomieniem</th><td>{{spec:voiceassist-starter.acceptance}}</td><td>{{spec:voiceassist-professional.acceptance}}</td></tr>
+        <tr><th scope="row">Czas wdrożenia</th><td>{{spec:voiceassist-starter.lead_time}}</td><td>{{spec:voiceassist-professional.lead_time}}</td></tr>
+        <tr><th scope="row">Wdrożenie</th><td>{{price:plan.voiceassist-starter.setup}}</td><td>{{price:plan.voiceassist-professional.setup}}</td></tr>
+        <tr><th scope="row">Abonament miesięczny</th><td>{{price:plan.voiceassist-starter.monthly}}</td><td>{{price:plan.voiceassist-professional.monthly}}</td></tr>
+        <tr><th scope="row">Pierwsze 12 miesięcy razem</th><td>{{price:plan.voiceassist-starter.first_year}}</td><td>{{price:plan.voiceassist-professional.first_year}}</td></tr>
+      </tbody></table></div>
+    <div class="prose">
+      <p>Przy wyborze policz też telefony. {{included:voiceassist-starter}} to ok. 12 dwuminutowych rozmów dziennie w dni robocze. Przy 40 telefonach dziennie potrzebujesz ok. 1 700 minut miesięcznie. Rachunek dla takiego ruchu pokazuje sekcja <a href="{{url:service-voicebots#oplacalnosc}}">jak policzyć, czy voicebot się opłaca</a>.</p>
+      <p>Telefonia i model AI są w abonamencie. Po wyczerpaniu limitu minut telefony trafiają na Twój numer, chyba że włączysz obsługę ponad limit: {{price:plan.voiceassist-starter.overage}} za minutę. Limit SMS-ów jest osobny. Kolejna wiadomość kosztuje {{price:extra.sms}}, jeśli włączysz obsługę ponad limit.</p>
+      <p>Uruchamiamy po zaliczeniu testu. Jeśli pakiet Starter nie przejdzie go po 2 rundach poprawek, w ciągu 14 dni zwracamy pierwszą ratę. Nie ma okresu minimalnego: wystarczy miesięczne wypowiedzenie. Voicebot przestaje wtedy działać, a baza wiedzy, instrukcje (w tym scenariusz rozmowy), opis konfiguracji i wyniki testów zostają u Ciebie.</p>
+      <p>Co sprawdzamy, opisuje sekcja <a href="{{url:service-voicebots#testy}}">jak testujemy voicebota</a>, a pozostałe warunki <a href="{{url:pricing#zasady}}">zasady współpracy</a>.</p>
+    </div>
+    <p class="section-more"><a class="btn btn-solid" href="#kontakt" data-service="voicebot" data-msg="Interesuje mnie voicebot do umawiania wizyt. Liczba telefonów dziennie: … Kalendarz lub system rezerwacji: …">Umów bezpłatną konsultację</a></p>
   </div>
 </section>
 
 <section class="section" id="integracje" aria-labelledby="integracje-h">
-  <div class="container">
-    <div class="split">
-      <div class="prose">
-        <h2 id="integracje-h">Z jakimi systemami łączymy voicebota do umawiania wizyt?</h2>
-        <p>Żeby zarezerwować termin, voicebot potrzebuje dostępu do Twojego kalendarza i do telefonii, przez którą odbiera połączenia. DialogAI łączy voicebota m.in. z wymienionymi tu systemami. To lista możliwych integracji – ich zakres ustalamy podczas analizy przed wdrożeniem.</p>
-        <div class="callout"><p class="callout-title">Twojego systemu nie ma na liście?</p><p>Integracja wymaga, aby program do rejestracji udostępniał interfejs (API), przez który voicebot odczyta wolne terminy i zapisze rezerwację. Sprawdzimy to podczas bezpłatnej konsultacji.</p></div>
-      </div>
-      <div class="panel">
-        <div class="chip-groups">
-          <div><p class="chip-group-title">Systemy rezerwacji</p><ul class="chips"><li>Calendly</li><li>Booksy</li><li>Moment.pl</li><li>własne systemy</li></ul></div>
-          <div><p class="chip-group-title">SMS</p><ul class="chips"><li>SMSAPI</li><li>SMSPlanet</li></ul></div>
-          <div><p class="chip-group-title">Centrale telefoniczne (PBX)</p><ul class="chips"><li>Asterisk</li><li>FreePBX</li><li>3CX</li><li>Avaya</li></ul></div>
-          <div><p class="chip-group-title">Operatorzy VoIP</p><ul class="chips"><li>Twilio</li><li>Vonage</li></ul></div>
-          <div><p class="chip-group-title">CRM</p><ul class="chips"><li>Salesforce</li><li>HubSpot</li><li>Pipedrive</li></ul></div>
-        </div>
-      </div>
+  <div class="container container--narrow">
+    <div class="prose">
+      <h2 id="integracje-h">Czego potrzebuje voicebot, żeby umówić wizytę?</h2>
+      <p>Potrzebuje aktualnego kalendarza, połączenia z Twoim numerem telefonu i jasnych zasad rezerwacji.</p>
+      <ul>
+        <li><strong>Kalendarz.</strong> Wszystkie wizyty, także te zapisane na miejscu, muszą trafiać do jednego kalendarza. Inaczej voicebot może zaproponować zajęty termin.</li>
+        <li><strong>System rezerwacji.</strong> W pakiecie Professional łączymy jeden system z API. Nie każdy popularny system je udostępnia, dlatego sprawdzamy to przed umową.</li>
+        <li><strong>Telefon.</strong> Przekierowujesz połączenia ze swojego numeru albo dostajesz od nas osobny polski numer. Zapytaj operatora, czy możesz przekierować tylko połączenia nieodebrane. Voicebot włącza się wtedy dopiero, gdy nikt nie podniesie słuchawki.</li>
+        <li><strong>Zasady.</strong> Ustalamy, ile trwa każdy rodzaj wizyty, w jakich godzinach można ją umówić i o co voicebot ma zapytać.</li>
+      </ul>
+      <h3 id="przypomnienia">Czy klient może dostać przypomnienie dzień przed wizytą?</h3>
+      <p>Tak, przypomnienie SMS możemy dodać jako osobną automatyzację (WorkflowAI Starter) za {{price:plan.workflowai-starter.setup}}. Opieka za {{price:plan.workflowai-starter.monthly}} miesięcznie jest opcjonalna. Program codziennie sprawdza kalendarz i wysyła wiadomość osobom umówionym na następny dzień. Z opieką każdy SMS kosztuje {{price:extra.sms}}, a bez niej płacisz za wiadomości wprost operatorowi. Więcej o takich rozwiązaniach: <a href="{{url:service-automation}}">automatyzacja procesów z AI</a>.</p>
     </div>
   </div>
 </section>
@@ -131,68 +146,46 @@
   <div class="container container--narrow">
     <div class="prose">
       <h2 id="dla-kogo-h">Dla kogo jest voicebot do umawiania wizyt?</h2>
-      <p>Voicebot do umawiania wizyt jest przeznaczony dla firm, w których terminy ustala się przez telefon. To przede wszystkim:</p>
+      <p>Dla firm, w których klienci umawiają się przez telefon, a pracownik często nie może odebrać. Na przykład:</p>
       <ul class="checklist">
-        <li><strong>przychodnie i kliniki</strong> – voicebot dla przychodni działa jak automatyczna rejestracja telefoniczna;</li>
-        <li><strong>gabinety stomatologiczne</strong> – voicebot dla gabinetu odbiera telefon także wtedy, gdy personel zajmuje się pacjentem;</li>
-        <li><strong>serwisy samochodowe</strong> – voicebot umawia klientów na przegląd lub naprawę;</li>
-        <li><strong>inne firmy usługowe</strong>, których klienci rezerwują terminy telefonicznie.</li>
+        <li><strong>serwis samochodowy</strong> – mechanik pracuje przy aucie, a voicebot zapisuje klienta na przegląd lub naprawę;</li>
+        <li><strong>salon fryzjerski lub kosmetyczny</strong> – telefon dzwoni w trakcie zabiegu, a klient od razu dostaje termin;</li>
+        <li><strong>szkoła językowa</strong> – voicebot umawia lekcję próbną lub rozmowę o wyborze kursu;</li>
+        <li><strong>firma usługowa</strong> – voicebot zapisuje oględziny, pomiar albo montaż.</li>
       </ul>
-      <p>Rozwiązanie ma najwięcej sensu, gdy ponad 30% połączeń pozostaje nieodebranych lub czas oczekiwania na linii przekracza 2&nbsp;minuty. To nasza orientacyjna wskazówka, a nie norma rynkowa.</p>
-      <p>Inne zastosowania, np. infolinię i przypomnienia o płatnościach, opisuje strona <a href="{{url:service-voicebots}}">voiceboty AI dla firm</a>.</p>
+      <p>W placówkach medycznych rozmowa może ujawniać dane o zdrowiu, dlatego taki projekt zaczynamy od sprawdzenia wymagań prawnych.</p>
+      <p>Czy to się opłaca, zależy od liczby telefonów i zleceń, które dziś przepadają. Ceny innych firm i gotowych narzędzi zebraliśmy w poradniku <a href="{{url:kb-voicebot-cost}}">ile kosztuje voicebot AI</a>.</p>
     </div>
   </div>
 </section>
 
-<section class="section" id="cena" aria-labelledby="cena-h">
+<section class="section" id="rodo-i-ai" aria-labelledby="rodo-i-ai-h">
   <div class="container container--narrow">
     <div class="prose">
-      <h2 id="cena-h">Ile kosztuje voicebot do umawiania wizyt i ile trwa wdrożenie?</h2>
-      <p>DialogAI wycenia voicebota do umawiania wizyt według pakietów VoiceAssist. Każdy pakiet to jednorazowa opłata wdrożeniowa i miesięczny abonament.</p>
-      <dl class="data-list fact-box">
-        <dt>Umawianie wizyt</dt>
-        <dd>Pakiet VoiceAssist Starter: {{price:plan.voiceassist-starter.monthly}} miesięcznie i {{price:plan.voiceassist-starter.setup}} za wdrożenie. Obejmuje umawianie wizyt, odpowiedzi na najczęstsze pytania i przekierowywanie rozmów.</dd>
-        <dt>Potwierdzanie wizyt</dt>
-        <dd>Wymaga połączeń wychodzących. Kampanie wychodzące, podobnie jak integracja z CRM, są w cenniku elementem pakietu VoiceAssist Professional: {{price:plan.voiceassist-professional.monthly}} miesięcznie i {{price:plan.voiceassist-professional.setup}} za wdrożenie. Odpowiedni pakiet wskazujemy przed wyceną.</dd>
-        <dt>Czas wdrożenia</dt>
-        <dd>Od 3 tygodni – zależnie od zakresu projektu i liczby integracji.</dd>
-        <dt>Limity pakietów</dt>
-        <dd>VoiceAssist Starter: do 20 scenariuszy i 10 jednoczesnych rozmów. VoiceAssist Professional: do 100 scenariuszy i 50 jednoczesnych rozmów. Wszystkie pakiety porównuje <a href="{{url:pricing#voiceboty}}">cennik voicebotów AI</a>.</dd>
-      </dl>
-    </div>
-    <p class="section-more"><a class="btn btn-solid" href="#kontakt" data-service="voicebot" data-msg="Jestem zainteresowany/a voicebotem do umawiania wizyt (VoiceAssist). Proszę o kontakt.">Umów bezpłatną konsultację</a></p>
-  </div>
-</section>
-
-<section class="section section--alt" id="rodo-i-ai" aria-labelledby="rodo-i-ai-h">
-  <div class="container container--narrow">
-    <div class="prose">
-      <h2 id="rodo-i-ai-h">Co z RODO, nagrywaniem rozmów i informacją o AI, gdy wizyty umawia voicebot?</h2>
-      <p>Administratorem danych Twoich pacjentów lub klientów pozostaje co do zasady Twoja firma. Przed uruchomieniem voicebota zadbaj o pięć spraw:</p>
+      <h2 id="rodo-i-ai-h">O czym trzeba uprzedzić klienta, gdy wizytę umawia voicebot?</h2>
       <ul>
-        <li><strong>Informacja o AI.</strong> Rozmówca powinien już w powitaniu usłyszeć, że rozmawia z systemem AI. Taki obowiązek informacyjny przewiduje art. 50 <a href="https://eur-lex.europa.eu/legal-content/PL/TXT/?uri=CELEX:02024R1689-20260727" target="_blank" rel="noopener">unijnego aktu w sprawie sztucznej inteligencji (AI Act)</a>. Od kiedy stosuje się ten przepis, kto odpowiada za taką informację i jak ją sformułować, wyjaśnia poradnik <a href="{{url:kb-ai-act}}">AI Act a chatbot i voicebot</a>.</li>
-        <li><strong>Nagrywanie.</strong> Rozmowy z voicebotem są nagrywane i transkrybowane. Trzeba uprzedzić o tym rozmówcę i mieć podstawę prawną do przetwarzania nagrań.</li>
-        <li><strong>Powierzenie danych.</strong> Firma wdrażająca voicebota działa jako podmiot przetwarzający (<a href="https://eur-lex.europa.eu/legal-content/PL/TXT/?uri=CELEX:02016R0679-20160504" target="_blank" rel="noopener">art. 28 RODO</a>). Zasady przetwarzania danych, w tym lokalizację serwerów i dostawców modeli AI, określa umowa powierzenia przetwarzania danych.</li>
-        <li><strong>Dane o zdrowiu.</strong> W placówce medycznej rozmowa o wizycie może ujawniać informacje o stanie zdrowia, które RODO zalicza do szczególnych kategorii danych osobowych. Voicebot powinien pytać tylko o to, co potrzebne do rezerwacji.</li>
-        <li><strong>Połączenia wychodzące.</strong> Przypomnienie powinno dotyczyć wyłącznie umówionej wizyty. Połączenia marketingowe wymagają wcześniejszej zgody odbiorcy (art. 398 <a href="https://eli.gov.pl/eli/DU/2024/1221/ogl/pol" target="_blank" rel="noopener">Prawa komunikacji elektronicznej</a>).</li>
+        <li><strong>Informacja o AI i nagrywaniu.</strong> Rozmówca słyszy ją na początku połączenia. Podstawę prawną i przykładowe komunikaty opisuje poradnik <a href="{{url:kb-ai-act}}">AI Act a chatbot i voicebot</a>.</li>
+        <li><strong>Dane klientów.</strong> Ich administratorem jest zwykle Twoja firma, a DialogAI przetwarza je w jej imieniu (<a href="https://eur-lex.europa.eu/legal-content/PL/TXT/?uri=CELEX:02016R0679-20160504" target="_blank" rel="noopener">art. 28 RODO</a>). Miejsce przechowywania danych i listę dostawców podajemy przed podpisaniem umowy i zapisujemy w umowie powierzenia.</li>
+        <li><strong>Tylko potrzebne dane.</strong> Voicebot pyta o to, co jest konieczne do rezerwacji, np. nazwisko i rodzaj usługi.</li>
+        <li><strong>SMS bez reklamy.</strong> Potwierdzenie i przypomnienie dotyczą tylko umówionej wizyty. Wiadomość z ofertą to marketing i wymaga wcześniejszej zgody (art. 398 <a href="https://api.sejm.gov.pl/eli/acts/DU/2024/1221/text/U/D20241221Lj.pdf" target="_blank" rel="noopener">Prawa komunikacji elektronicznej</a>).</li>
       </ul>
-      <p>To informacje ogólne, nie porada prawna – szczegóły omów z inspektorem ochrony danych lub prawnikiem.</p>
+      <p>To informacje ogólne, a nie porada prawna. Szczegóły omów z prawnikiem lub inspektorem ochrony danych.</p>
     </div>
   </div>
 </section>
 
-<section class="section" id="kiedy-nie" aria-labelledby="kiedy-nie-h">
+<section class="section section--alt" id="kiedy-nie" aria-labelledby="kiedy-nie-h">
   <div class="container container--narrow">
     <div class="prose">
       <h2 id="kiedy-nie-h">Kiedy voicebot do umawiania wizyt nie jest dobrym rozwiązaniem?</h2>
       <p>Rozważ inne rozwiązanie, gdy:</p>
       <ul>
-        <li><strong>połączeń jest niewiele</strong> – jeśli recepcja bez trudu odbiera wszystkie telefony, opłata wdrożeniowa i abonament mogą się nie zwrócić;</li>
-        <li><strong>nie prowadzisz kalendarza w systemie</strong> – przy zapisach w zeszycie lub w programie bez możliwości integracji voicebot nie sprawdzi wolnych terminów;</li>
-        <li><strong>rozmowa wymaga oceny człowieka</strong> – objawy i pilność wizyty powinien oceniać personel, nie automat;</li>
-        <li><strong>Twoi klienci wolą pisać niż dzwonić</strong> – wtedy lepszym kanałem może być rezerwacja online lub <a href="{{url:service-chatbots}}">chatbot AI na stronie WWW</a>.</li>
+        <li><strong>masz do ok. 5 telefonów dziennie</strong> – zwykle wystarczy gotowe narzędzie; skonfigurujemy je za {{price:extra.ready-tool}}, a jego abonament płacisz wprost dostawcy;</li>
+        <li><strong>zapisujesz wizyty w zeszycie</strong> – najpierw przenieś je do kalendarza online;</li>
+        <li><strong>termin zależy od oceny człowieka</strong> – np. gdy czas naprawy da się podać dopiero po oględzinach. Voicebot może wtedy umówić samo przyjęcie auta, a termin naprawy podaje pracownik;</li>
+        <li><strong>klienci wolą pisać, niż dzwonić</strong> – wtedy lepsza będzie rezerwacja online albo <a href="{{url:service-chatbots}}">chatbot AI na stronie firmy</a>.</li>
       </ul>
-      <p>Rozpoznawanie mowy może zawieść przy słabej jakości połączenia lub nietypowych nazwiskach. Dlatego scenariusz powinien potwierdzać kluczowe dane i zostawiać rozmówcy możliwość połączenia z człowiekiem.</p>
+      <p>Voicebot może źle usłyszeć nazwisko przy słabym zasięgu lub hałasie. Dlatego powtarza ważne dane, a klient może w każdej chwili poprosić o połączenie z człowiekiem.</p>
     </div>
   </div>
 </section>

@@ -5,70 +5,88 @@
   "url": "/cennik/",
   "template": "pricing",
   "title": "Cennik: chatbot AI, voicebot, automatyzacja | DialogAI",
-  "description": "Ile kosztuje chatbot AI, voicebot i automatyzacja? Cennik DialogAI: pakiety od {{price:plan.dialogbot-starter.monthly}} miesięcznie, wdrożenie od {{price:plan.dialogbot-starter.setup}}, szkolenia AI {{price:service.szkolenia}}.",
+  "description": "Chatbot AI od {{price:plan.dialogbot-starter.setup}} i {{price:plan.dialogbot-starter.monthly}} miesięcznie, voicebot od {{price:plan.voiceassist-starter.setup}}, automatyzacja od {{price:plan.workflowai-starter.setup}}. Limity i dopłaty w tabelach.",
   "h1": "Cennik: chatboty AI, voiceboty, automatyzacje i szkolenia",
   "nav_label": "Cennik",
   "kicker": "Cennik",
-  "lead": "Jawny cennik DialogAI: pakiety chatbotów, voicebotów i automatyzacji, gotowe rozwiązania oraz szkolenia AI. Każdy pakiet ma dwie pozycje: jednorazową opłatę za wdrożenie i miesięczny abonament. Zakres pakietów porównują tabele pod kartami.",
-  "facts": ["chatboty AI od {{price:plan.dialogbot-starter.monthly}} miesięcznie", "voiceboty AI od {{price:plan.voiceassist-starter.monthly}} miesięcznie", "szkolenia AI {{price:service.szkolenia}}"],
+  "lead": "Każdy pakiet DialogAI ma cenę wdrożenia, miesięczny abonament, limit i stawkę powyżej limitu. Tylko w WorkflowAI Starter abonament jest opcjonalny. Model AI, serwer i telefonia są w abonamencie. Tabele pokazują zakres pakietów, rachunek przy różnym ruchu i koszt pierwszych 12 miesięcy.",
+  "facts": ["chatbot od {{price:plan.dialogbot-starter.setup}} + {{price:plan.dialogbot-starter.monthly}} miesięcznie", "voicebot od {{price:plan.voiceassist-starter.setup}} + {{price:plan.voiceassist-starter.monthly}} miesięcznie", "automatyzacja od {{price:plan.workflowai-starter.setup}}", "szkolenia {{price:service.szkolenia}}"],
   "updated": "2026-12-24",
+  "allow_amounts": [10000],
   "faq_title": "Najczęstsze pytania o ceny",
   "faq": [
     {
       "q": "Z czego składa się cena chatbota lub voicebota AI?",
-      "a": "<p>Cena każdego pakietu składa się z dwóch pozycji: jednorazowej opłaty za wdrożenie i miesięcznego abonamentu. Przykład: pakiet DialogBot Starter to {{price:plan.dialogbot-starter.setup}} za wdrożenie i {{price:plan.dialogbot-starter.monthly}} miesięcznie, a pakiet VoiceAssist Starter – {{price:plan.voiceassist-starter.setup}} za wdrożenie i {{price:plan.voiceassist-starter.monthly}} miesięcznie. O zużycie modelu językowego, pulę minut i koszty połączeń zapytaj podczas bezpłatnej konsultacji.</p>"
+      "a": "<p>Cena ma dwie części: jednorazowe wdrożenie i miesięczny abonament. Przykład: DialogBot Starter to {{price:plan.dialogbot-starter.setup}} za wdrożenie i {{price:plan.dialogbot-starter.monthly}} miesięcznie, w tym {{included:dialogbot-starter}}. Koszt modelu AI i serwera jest w abonamencie. Pierwszy rok kosztuje {{price:plan.dialogbot-starter.first_year}}, jeśli mieścisz się w limicie.</p>"
     },
     {
-      "q": "Co oznacza „od” przy pakietach Enterprise?",
-      "a": "<p>Pakiety Enterprise wyceniamy indywidualnie, a kwota w cenniku to cena minimalna. Dla DialogBot Enterprise jest to {{price:plan.dialogbot-enterprise.monthly}} miesięcznie i {{price:plan.dialogbot-enterprise.setup}} za wdrożenie, dla VoiceAssist Enterprise – {{price:plan.voiceassist-enterprise.monthly}} miesięcznie i {{price:plan.voiceassist-enterprise.setup}} za wdrożenie. Ostateczna cena zależy od zakresu projektu.</p>"
+      "q": "Co się dzieje po przekroczeniu limitu rozmów lub minut?",
+      "a": "<p>Nic nie dopłacasz bez swojej zgody. Przy 80% limitu wysyłamy powiadomienie. Domyślnie po wyczerpaniu limitu chatbot pokazuje formularz kontaktowy, a telefony trafiają na Twój numer. Dokumenty i uruchomienia automatyzacji ponad limit czekają do następnego miesiąca. Jeśli włączysz obsługę ponad limit, kolejna rozmowa kosztuje {{price:plan.dialogbot-starter.overage}}, a kolejna minuta {{price:plan.voiceassist-starter.overage}}.</p>"
     },
     {
-      "q": "Czy konsultacja i wycena są płatne?",
-      "a": "<p>Nie. Pierwsza konsultacja jest bezpłatna – analizujemy na niej potrzeby i możliwości. W przypadku rozwiązań dedykowanych analiza i wycena również są bezpłatne. Termin konsultacji możesz zaproponować przez <a href=\"#kontakt\">formularz kontaktowy</a>.</p>"
+      "q": "Co oznacza „od” przy cenie pakietu?",
+      "a": "<p>Cena „od” w cenniku DialogAI to cena za zakres opisany na karcie pakietu. Dotyczy pakietów Indywidualnych i odczytu dokumentów (DocuAI), bo ich koszt zależy od systemów, które łączymy. Stałą cenę podajemy na piśmie przed startem: w DocuAI, gdy znamy dokumenty i system docelowy, a w pakietach Indywidualnych zwykle po analizie procesu za {{price:extra.analysis}}. Tę kwotę odejmujemy od wdrożenia zamówionego w ciągu 90 dni.</p>"
     },
     {
-      "q": "Ile kosztują szkolenia AI dla firm?",
-      "a": "<p>Szkolenia AI kosztują od {{price:training.wprowadzenie-do-ai-w-biznesie}} za jednodniowe wprowadzenie do AI w biznesie do {{price:training.ai-academy-certyfikat}} za pięciodniowy program „AI Academy – certyfikat”. Przy każdym programie podajemy czas trwania i maksymalną wielkość grupy. Szkolenia online są o 25% tańsze. Wszystkie programy opisuje strona <a href=\"{{url:service-training}}\">szkolenia AI dla firm</a>.</p>"
+      "q": "Na jak długo podpisuję umowę i czy mogę zrezygnować z abonamentu?",
+      "a": "<p>Abonament na chatbota, voicebota lub automatyzację w DialogAI nie ma okresu minimalnego. Możesz z niego zrezygnować z miesięcznym wyprzedzeniem. Cena abonamentu i stawka powyżej limitu nie zmieniają się przez 12 miesięcy od uruchomienia.</p>"
+    },
+    {
+      "q": "Co zostaje w firmie po zakończeniu abonamentu?",
+      "a": "<p>Zostają pliki: baza wiedzy, instrukcje, opis konfiguracji i wyniki testów. Chatbot lub voicebot przestaje działać, bo korzysta z naszego serwera i modelu AI. Automatyzację przenosimy na Twoje konto, żeby mogła działać dalej. Dane przekazujemy w ciągu 14 dni, a potem usuwamy je u siebie.</p>"
+    },
+    {
+      "q": "Kiedy wystarczy gotowe narzędzie zamiast wdrożenia?",
+      "a": "<p>Zwykle wtedy, gdy masz do 5 telefonów dziennie, odpowiedzi na pytania klientów mieszczą się na jednej stronie tekstu albo faktury krajowe pobierasz z KSeF. Gotowe narzędzie kosztuje wtedy mniej niż nasz pakiet. Możemy je skonfigurować za {{price:extra.ready-tool}}, a abonament płacisz wprost dostawcy.</p>"
     }
   ],
-  "related": ["kb-chatbot-cost", "kb-voicebot-cost", "kb-choose-vendor"],
+  "related": ["kb-chatbot-cost", "kb-voicebot-cost", "kb-automation-cost", "kb-training-cost"],
   "schema": {"offer_catalog": true, "courses": true}
 }
 -->
 <section class="section" id="chatboty" aria-labelledby="chatboty-h">
   <div class="container">
-    <nav class="faq-nav faq-nav--center" aria-label="Części cennika"><ul class="chips"><li><a href="#chatboty">Chatboty AI</a></li><li><a href="#voiceboty">Voiceboty AI</a></li><li><a href="#automatyzacja">Automatyzacja</a></li><li><a href="#gotowe-rozwiazania">Gotowe rozwiązania</a></li><li><a href="#szkolenia">Szkolenia AI</a></li></ul></nav>
+    <nav class="faq-nav faq-nav--center" aria-label="Części cennika"><ul class="chips"><li><a href="#chatboty">Chatboty</a></li><li><a href="#voiceboty">Voiceboty</a></li><li><a href="#automatyzacja">Automatyzacja</a></li><li><a href="#gotowe-rozwiazania">Gotowe rozwiązania</a></li><li><a href="#pierwszy-krok">Pierwszy krok</a></li><li><a href="#dodatki">Dodatki</a></li><li><a href="#zasady">Zasady</a></li><li><a href="#szkolenia">Szkolenia</a></li></ul></nav>
     <header class="section-header">
-      <p class="section-eyebrow">Pakiety DialogBot</p>
-      <h2 class="section-title" id="chatboty-h">Ile kosztuje chatbot AI?</h2>
-      <p class="section-subtitle">Trzy pakiety: od widżetu czatu na stronie WWW po obsługę wielu kanałów i dedykowaną infrastrukturę. Opis usługi: <a href="{{url:service-chatbots}}">chatboty AI dla firm</a>. Co wpływa na cenę, wyjaśnia poradnik <a href="{{url:kb-chatbot-cost}}">ile kosztuje chatbot AI</a>.</p>
+      <p class="section-eyebrow">DialogBot</p>
+      <h2 class="section-title" id="chatboty-h">Cennik chatbotów AI: pakiety DialogBot</h2>
+      <p class="section-subtitle">Chatbot na stronę firmy kosztuje od {{price:plan.dialogbot-starter.setup}} za wdrożenie i od {{price:plan.dialogbot-starter.monthly}} miesięcznie. Opis usługi: <a href="{{url:service-chatbots}}">chatboty AI dla firm</a>. Ceny innych firm porównuje poradnik <a href="{{url:kb-chatbot-cost}}">ile kosztuje chatbot AI</a>.</p>
     </header>
     {{pricing_cards:chatbots}}
+    <details class="fold"><summary>Porównanie pakietów w tabeli</summary>
     {{pricing_table:chatbots}}
-    <p class="pricing-note">O koszty zużycia modelu językowego zapytaj podczas bezpłatnej konsultacji – cennik ich nie określa.</p>
+    </details>
+    {{usage_table:chatbots}}
+    <p class="pricing-note">Od {{included:dialogbot-professional}} miesięcznie abonament Starter z dopłatami kosztuje tyle samo co Professional, więc o wyborze decyduje zakres. Rozmowa to jedna wizyta klienta na czacie, do 20 odpowiedzi bota. Strona bazy wiedzy to 1 800 znaków ze spacjami. CRM to program do obsługi kontaktów z klientami, a ERP – program do zarządzania firmą.</p>
   </div>
 </section>
 <section class="section section--alt" id="voiceboty" aria-labelledby="voiceboty-h">
   <div class="container">
     <header class="section-header">
-      <p class="section-eyebrow">Pakiety VoiceAssist</p>
-      <h2 class="section-title" id="voiceboty-h">Ile kosztuje voicebot AI?</h2>
-      <p class="section-subtitle">Trzy pakiety różniące się liczbą scenariuszy i jednoczesnych rozmów. Opis usługi: <a href="{{url:service-voicebots}}">voiceboty AI dla firm</a>. Jak rozlicza się minuty i telefonię, wyjaśnia poradnik <a href="{{url:kb-voicebot-cost}}">ile kosztuje voicebot AI</a>.</p>
+      <p class="section-eyebrow">VoiceAssist</p>
+      <h2 class="section-title" id="voiceboty-h">Cennik voicebotów AI: pakiety VoiceAssist</h2>
+      <p class="section-subtitle">Voicebot, który odbiera telefony, kosztuje od {{price:plan.voiceassist-starter.setup}} za wdrożenie i od {{price:plan.voiceassist-starter.monthly}} miesięcznie. Telefonia i model AI są w abonamencie. Opis usługi: <a href="{{url:service-voicebots}}">voiceboty AI dla firm</a>. Porównanie z rynkiem: <a href="{{url:kb-voicebot-cost}}">ile kosztuje voicebot AI</a>.</p>
     </header>
     {{pricing_cards:voicebots}}
+    <details class="fold"><summary>Porównanie pakietów w tabeli</summary>
     {{pricing_table:voicebots}}
-    <p class="pricing-note">O pulę minut i koszty połączeń telefonicznych zapytaj podczas bezpłatnej konsultacji – cennik ich nie określa.</p>
+    </details>
+    {{usage_table:voicebots}}
+    <p class="pricing-note">Od {{included:voiceassist-professional}} miesięcznie abonament Starter z dopłatami kosztuje prawie tyle samo co Professional, więc o wyborze decyduje zakres. Rachunek w tabeli obejmuje opłatę miesięczną i minuty, bez SMS-ów ponad limit ({{price:extra.sms}} za wiadomość). Minuta to rzeczywisty czas rozmowy z voicebotem: po połączeniu z pracownikiem limit się nie zużywa. Voicebot mówi po polsku, a każdy kolejny język, np. angielski, kosztuje {{price:extra.voice-language}}. Połączenia wychodzące są osobnym dodatkiem i wymagają wcześniejszej zgody odbiorcy.</p>
   </div>
 </section>
 <section class="section" id="automatyzacja" aria-labelledby="automatyzacja-h">
   <div class="container">
     <header class="section-header">
-      <p class="section-eyebrow">DocuAI · WorkflowAI · projekty dedykowane</p>
-      <h2 class="section-title" id="automatyzacja-h">Ile kosztuje automatyzacja procesów z AI?</h2>
-      <p class="section-subtitle">Przetwarzanie dokumentów, automatyzacja przepływów pracy i rozwiązania wyceniane indywidualnie. Opis usługi: <a href="{{url:service-automation}}">automatyzacja procesów z AI</a>.</p>
+      <p class="section-eyebrow">WorkflowAI</p>
+      <h2 class="section-title" id="automatyzacja-h">Cennik automatyzacji procesów: pakiety WorkflowAI</h2>
+      <p class="section-subtitle">Automatyzacja jednego procesu kosztuje {{price:plan.workflowai-starter.setup}}. Opieka za {{price:plan.workflowai-starter.monthly}} miesięcznie jest opcjonalna: bez niej automatyzacja działa na Twoim koncie. Opis usługi: <a href="{{url:service-automation}}">automatyzacja procesów z AI</a>. Porównanie z rynkiem: <a href="{{url:kb-automation-cost}}">ile kosztuje automatyzacja procesów</a>. Przepisywaniem zamówień i faktur z PDF zajmuje się osobne rozwiązanie, <a href="{{url:usecase-documents}}">DocuAI</a>: wdrożenie {{price:plan.docuai.setup}}.</p>
     </header>
     {{pricing_cards:automation}}
+    <details class="fold"><summary>Porównanie pakietów w tabeli</summary>
     {{pricing_table:automation}}
+    </details>
+    <p class="pricing-note">Limit liczymy w uruchomieniach. Jedno uruchomienie to jedno wykonanie automatyzacji, np. obsługa jednego e-maila. Program z gotowym połączeniem to taki, który narzędzia n8n lub Make obsługują od razu. API to sposób, w jaki programy wymieniają dane bez udziału człowieka. Licencje Twoich programów nie są w cenie. WorkflowAI Starter bez opieki: błędy zgłoszone w ciągu 30 dni od odbioru poprawiamy bez dopłaty, a późniejsza praca kosztuje {{price:extra.hour}} za godzinę.</p>
   </div>
 </section>
 <section class="section section--alt" id="gotowe-rozwiazania" aria-labelledby="gotowe-rozwiazania-h">
@@ -76,19 +94,85 @@
     <header class="section-header">
       <p class="section-eyebrow">Gotowe rozwiązania</p>
       <h2 class="section-title" id="gotowe-rozwiazania-h">Ile kosztują gotowe rozwiązania AI?</h2>
-      <p class="section-subtitle">Gotowe rozwiązania mają własne ceny początkowe i terminy wdrożenia. Podana kwota nie określa opłat po uruchomieniu – informację o ewentualnym abonamencie podajemy w wycenie po bezpłatnej konsultacji.</p>
+      <p class="section-subtitle">To pakiety o znanym zakresie: do zbierania leadów, obsługi sklepu internetowego, pytań pracowników i odczytu dokumentów. Dlatego uruchamiamy je szybciej niż projekt od zera.</p>
     </header>
-    {{products_grid:dialogbot-pro,leadbot,helpdesk-ai,ai-academy}}
+    {{pricing_cards:ready}}
+    <details class="fold"><summary>Porównanie gotowych rozwiązań w tabeli</summary>
+    {{pricing_table:ready}}
+    </details>
+    {{bill_table:dialogbot-sklep}}
+    {{bill_table:docuai}}
+    <p class="pricing-note">W DocuAI dokument to do 3 stron, a dłuższy liczymy jako kilka: 7 stron to 3 dokumenty. Strona w HelpDesk AI to 1 800 znaków ze spacjami. Połączenie z Twoim sklepem, CRM lub ERP sprawdzamy przed podpisaniem umowy.</p>
   </div>
 </section>
-<section class="section" id="szkolenia" aria-labelledby="szkolenia-h">
+<section class="section" id="pierwszy-krok" aria-labelledby="pierwszy-krok-h">
   <div class="container">
     <header class="section-header">
-      <p class="section-eyebrow">9 programów</p>
-      <h2 class="section-title" id="szkolenia-h">Ile kosztują szkolenia AI dla firm?</h2>
-      <p class="section-subtitle">Przy każdym programie podajemy czas trwania i maksymalną wielkość grupy. Szkolenia online są o 25% tańsze. Programy: <a href="{{url:service-training}}">szkolenia AI dla firm</a>.</p>
+      <p class="section-eyebrow">Pierwszy krok</p>
+      <h2 class="section-title" id="pierwszy-krok-h">Jak sprawdzić rozwiązanie przed zakupem?</h2>
+      <p class="section-subtitle">Zacznij od bezpłatnej rozmowy. Przed większym wdrożeniem możesz zamówić analizę procesu albo pilotaż na własnych materiałach.</p>
     </header>
-    {{training_cards}}
+    {{extras_table:entry}}
+    <p class="pricing-note">Pilotaż jest udany, gdy rozwiązanie zaliczy 90% uzgodnionej listy i wszystkie przypadki krytyczne, czyli te, w których błąd byłby kosztowny. Obejmuje chatbota, voicebota albo odczyt dokumentów i jest dostępny dla pakietów z wdrożeniem od {{price:plan.dialogbot-sklep.setup}}. Od ceny wdrożenia odejmujemy jedną z opłat: za analizę albo za pilotaż.</p>
+  </div>
+</section>
+<section class="section section--alt" id="dodatki" aria-labelledby="dodatki-h">
+  <div class="container">
+    <header class="section-header">
+      <p class="section-eyebrow">Dodatki</p>
+      <h2 class="section-title" id="dodatki-h">Ile kosztują dodatki i prace poza pakietem?</h2>
+      <p class="section-subtitle">Pakiet możesz rozszerzyć o kolejny kanał, system, język lub scenariusz. Ceny są jednorazowe, chyba że w tabeli podajemy inną jednostkę.</p>
+    </header>
+    {{extras_table:options}}
+  </div>
+</section>
+<section class="section" id="zasady" aria-labelledby="zasady-h">
+  <div class="container">
+    <header class="section-header">
+      <p class="section-eyebrow">Zasady współpracy</p>
+      <h2 class="section-title" id="zasady-h">Co zawiera abonament i na jakich zasadach współpracujemy?</h2>
+      <p class="section-subtitle">Zasady są wspólne dla wszystkich pakietów DialogAI, a wyjątki podajemy przy każdej z nich. Szczegóły zapisujemy w umowie, którą zawierasz ze spółką {{site:legal_name_prose}}. Więcej o pilotażu, zwrocie i awariach: <a href="{{url:faq}}">najczęstsze pytania</a>. O co pytać każdego wykonawcę, podpowiada poradnik <a href="{{url:kb-choose-vendor}}">jak wybrać firmę wdrażającą AI</a>.</p>
+    </header>
+    <div class="split">
+      <div class="prose">
+        <h3>W abonamencie masz</h3>
+        <ul class="checklist">
+          <li>model AI, serwer i telefonię w ramach limitu;</li>
+          <li>naprawę błędów bez dopłat i bez zużywania godzin na zmiany;</li>
+          <li>od 1 do 4 godzin na zmiany miesięcznie, zależnie od pakietu;</li>
+          <li>miesięczny raport, np. z pytaniami, na które zabrakło odpowiedzi;</li>
+          <li>reakcję na awarię do 8 godzin roboczych, a na inne sprawy do 2 dni roboczych (poniedziałek–piątek, 9:00–17:00, bez świąt). To czas do rozpoczęcia pracy nad zgłoszeniem, a nie do usunięcia usterki.</li>
+        </ul>
+        <p>Naprawa jest wtedy, gdy rozwiązanie nie robi tego, co uzgodniliśmy. Zmiana to nowa treść lub nowe zachowanie.</p>
+      </div>
+      <div class="prose">
+        <h3>Abonament nie obejmuje</h3>
+        <ul>
+          <li>opłat Meta za WhatsApp – płacisz je bezpośrednio;</li>
+          <li>licencji Twoich programów, np. CRM, sklepu lub ERP;</li>
+          <li>zmian ponad godziny z pakietu – to {{price:extra.hour}} za godzinę, po Twojej zgodzie;</li>
+          <li>dyżuru całodobowego i instalacji modelu AI na Twoim serwerze.</li>
+        </ul>
+      </div>
+    </div>
+    <ul class="feature-grid">
+      <li class="feature-card"><div class="feature-icon">{{icon:check}}</div><h3>Odbiór po teście</h3><p>Listę pytań lub zadań i próg zaliczenia zapisujemy przed startem, np. 27 z 30 pytań i wszystkie przypadki krytyczne. Uruchamiamy po zaliczeniu, a wynik testu zostaje u Ciebie.</p></li>
+      <li class="feature-card"><div class="feature-icon">{{icon:shield}}</div><h3>Co, jeśli test się nie uda?</h3><p>W pakietach Starter i LeadBot zwracamy pierwszą ratę w ciągu 14 dni, jeśli po 2 rundach poprawek rozwiązanie nie przejdzie uzgodnionego testu. W pozostałych nie płacisz ostatniej raty i możesz zakończyć projekt. Wcześniejszych rat nie zwracamy.</p></li>
+      <li class="feature-card"><div class="feature-icon">{{icon:clock}}</div><h3>Płatność w ratach</h3><p>Do 10 000 PLN: połowa na start, połowa po odbiorze. Powyżej: 40% na start, 30% po wersji próbnej i 30% po odbiorze. Przy wdrożeniu etapami terminy rat zapisujemy w umowie. Abonament liczymy od uruchomienia, a czas wdrożenia od otrzymania materiałów i dostępów.</p></li>
+      <li class="feature-card"><div class="feature-icon">{{icon:chart}}</div><h3>Limit pod kontrolą</h3><p>Przy 80% limitu wysyłamy powiadomienie. Ponad limit płacisz tylko wtedy, gdy to włączysz. Niewykorzystany limit i godziny na zmiany nie przechodzą na kolejny miesiąc.</p></li>
+      <li class="feature-card"><div class="feature-icon">{{icon:refresh}}</div><h3>Przerwa w działaniu</h3><p>Za każde pełne 24 godziny przerwy po naszej stronie lub po stronie naszych dostawców (np. modelu AI, telefonii) obniżamy abonament o 1/30 miesięcznej opłaty. Liczą się też weekendy i święta.</p></li>
+      <li class="feature-card"><div class="feature-icon">{{icon:users}}</div><h3>Szkolenie zespołu</h3><p>Każde wdrożenie obejmuje 2 godziny szkolenia online dla osób, które będą pracować z rozwiązaniem.</p></li>
+    </ul>
+  </div>
+</section>
+<section class="section section--alt" id="szkolenia" aria-labelledby="szkolenia-h">
+  <div class="container">
+    <header class="section-header">
+      <p class="section-eyebrow">Szkolenia</p>
+      <h2 class="section-title" id="szkolenia-h">Ile kosztują szkolenia AI dla firm?</h2>
+      <p class="section-subtitle">Płacisz za grupę, nie za osobę. Na miejscu szkolenie półdniowe w DialogAI kosztuje od {{price:training.bezpieczne-ai-w-firmie}}, jednodniowe – {{price:training.ai-w-codziennej-pracy}}, a dwudniowe – {{price:training.automatyzacja-bez-kodu}}. Online ceny zaczynają się od {{price:training.bezpieczne-ai-w-firmie.online}}. Co zawiera cena, opisuje strona <a href="{{url:service-training}}">szkolenia AI dla firm</a>. Ceny innych firm porównuje poradnik <a href="{{url:kb-training-cost}}">ile kosztuje szkolenie AI dla firmy</a>.</p>
+    </header>
     {{training_table}}
+    <p class="pricing-note">Dojazd do 150 km od Krakowa jest w cenie. Gdy jest dalej, doliczamy {{price:extra.travel}}, a szkolenia trwające 3–3,5 godziny prowadzimy online albo w parze z innym programem. Połowę ceny płacisz po rezerwacji terminu, a połowę po zajęciach.</p>
   </div>
 </section>

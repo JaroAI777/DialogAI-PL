@@ -4,8 +4,8 @@
   "lang": "en",
   "url": "/en/faq/",
   "template": "faq",
-  "title": "FAQ: AI chatbots, voicebots and automation | DialogAI",
-  "description": "Answers to common questions about AI chatbots, voicebots and automation: prices, timelines, integrations, responsibility for data, and AI training.",
+  "title": "FAQ: AI chatbots, voicebots, prices and setup | DialogAI",
+  "description": "What an AI chatbot or voicebot costs, how the test, pilot and refund work, how long a project takes and who is responsible for data. With prices.",
   "h1": "Frequently asked questions about AI chatbots, voicebots and automation",
   "nav_label": "FAQ",
   "related": [
@@ -16,139 +16,167 @@
   "schema": {
     "page_type": "FAQPage"
   },
-  "lead": "DialogAI designs and deploys AI chatbots, AI voicebots and process automation for companies, and runs AI training. A chatbot package costs from {{price:plan.dialogbot-starter.monthly}} per month, with a setup fee from {{price:plan.dialogbot-starter.setup}}; a voicebot package costs from {{price:plan.voiceassist-starter.monthly}} per month, with a setup fee from {{price:plan.voiceassist-starter.setup}}. Implementation times start at 2 weeks for a chatbot and 3 weeks for a voicebot.",
+  "lead": "DialogAI builds AI chatbots, voicebots and automations for small and medium-sized companies in Poland and runs AI training. A chatbot for your website costs from {{price:plan.dialogbot-starter.setup}} to set up and from {{price:plan.dialogbot-starter.monthly}} a month. A voicebot costs from {{price:plan.voiceassist-starter.setup}} to set up and from {{price:plan.voiceassist-starter.monthly}} a month. Below we answer questions about prices, the test, refunds, timing and data.",
   "facts": [
-    "AI chatbots from {{price:plan.dialogbot-starter.monthly}} per month",
-    "AI voicebots from {{price:plan.voiceassist-starter.monthly}} per month",
-    "AI training {{price:service.szkolenia}}",
-    "free first consultation"
+    "30 answers",
+    "first call free",
+    "a test before launch",
+    "no minimum term"
   ],
   "updated": "2026-12-24",
+  "allow_amounts": [
+    10000
+  ],
   "faq": [
     {
       "group": "Prices and packages",
-      "q": "How much does an AI chatbot for business cost?",
-      "a": "<p>In the DialogBot Starter package, an AI chatbot costs {{price:plan.dialogbot-starter.monthly}} per month, plus a one-off setup fee of {{price:plan.dialogbot-starter.setup}}. DialogBot Professional costs {{price:plan.dialogbot-professional.monthly}} per month and {{price:plan.dialogbot-professional.setup}} for setup, while DialogBot Enterprise costs {{price:plan.dialogbot-enterprise.monthly}} per month and {{price:plan.dialogbot-enterprise.setup}} for setup (“from” means the minimum price). You can compare what each package includes in the <a href=\"{{url:pricing#chatboty}}\">AI chatbot price list</a>.</p><p>Ready-made chatbots for specific tasks are offered separately and have their own prices:</p><ul><li>lead qualification chatbot (LeadBot) – {{price:product.leadbot}} · implementation time: 1 week;</li><li>AI assistant for IT and HR departments (HelpDesk AI) – {{price:product.helpdesk-ai}} · implementation time: 1–2 weeks;</li><li>chatbot for online shops (DialogBot Pro) – {{price:product.dialogbot-pro}} · implementation time: 1–2 weeks.</li></ul><p>The prices of the ready-made chatbots do not indicate what fees, if any, apply after launch. If there is a monthly subscription, we state it in the quote after the free consultation.</p>"
+      "q": "How much does an AI chatbot from DialogAI cost?",
+      "a": "<p>A chatbot for a company website (DialogBot Starter) costs {{price:plan.dialogbot-starter.setup}} to set up and {{price:plan.dialogbot-starter.monthly}} a month, including {{included:dialogbot-starter}}. Larger packages and ready-made solutions have their own prices:</p><ul><li>website and 2 channels, e.g. WhatsApp (DialogBot Professional): {{price:plan.dialogbot-professional.setup}} and {{price:plan.dialogbot-professional.monthly}} a month;</li><li>several systems and departments (DialogBot Custom): {{price:plan.dialogbot-indywidualny.setup}} and {{price:plan.dialogbot-indywidualny.monthly}} a month;</li><li>a chatbot that collects enquiries (LeadBot): {{price:plan.leadbot.setup}} and {{price:plan.leadbot.monthly}} a month;</li><li>a chatbot for an online shop (DialogBot Shop): {{price:plan.dialogbot-sklep.setup}} and {{price:plan.dialogbot-sklep.monthly}} a month;</li><li>an assistant for your employees (HelpDesk AI): {{price:plan.helpdesk-ai.setup}} and {{price:plan.helpdesk-ai.monthly}} a month.</li></ul><p>The <a href=\"{{url:pricing#chatboty}}\">AI chatbot price list</a> compares the allowances and the cost of the first year.</p>"
     },
     {
       "group": "Prices and packages",
-      "q": "How do the DialogBot Starter, Professional and Enterprise packages differ?",
-      "a": "<p>The DialogBot packages differ mainly in the number of channels, languages and integrations, the interaction limit, the level of service availability (SLA) and the number of training hours:</p><ul><li><strong>DialogBot Starter</strong> (for small and medium-sized companies): chat widget on your website, Polish and one additional language, one integration (CRM or email), up to 50 interactions, 99.0% SLA, 2 hours of training;</li><li><strong>DialogBot Professional</strong> (multi-channel customer service): website, Messenger, WhatsApp and Instagram, Polish and three additional languages, up to 5 integrations (CRM, ERP, payments), order tracking and complaint handling, up to 200 interactions, 99.5% SLA, 8 hours of training and documentation;</li><li><strong>DialogBot Enterprise</strong> (for large organisations): unlimited interactions and channels, a RAG knowledge base built on your company’s data, a custom API, sentiment analysis and A/B testing, a dedicated instance or on-premise deployment (on your company’s own infrastructure), 99.9% SLA, 16 hours of training and a workshop.</li></ul><p>The prices of all three packages are in the <a href=\"{{url:pricing#chatboty}}\">AI chatbot price list</a>. Do not confuse DialogBot Pro with DialogBot Professional: DialogBot Pro is not one of these packages but a separate, ready-made solution for online shops. For the differences, see <a href=\"{{url:usecase-ecommerce#cena}}\">AI chatbot for online shops</a> (page in Polish). During the free consultation we will explain how interactions are counted and help you choose a package.</p>"
+      "q": "How much does an AI voicebot from DialogAI cost?",
+      "a": "<p>A voicebot for one kind of call, e.g. bookings (VoiceAssist Starter), costs {{price:plan.voiceassist-starter.setup}} to set up and {{price:plan.voiceassist-starter.monthly}} a month, including {{included:voiceassist-starter}}. VoiceAssist Professional costs {{price:plan.voiceassist-professional.setup}} and {{price:plan.voiceassist-professional.monthly}} a month, and VoiceAssist Custom {{price:plan.voiceassist-indywidualny.setup}} and {{price:plan.voiceassist-indywidualny.monthly}} a month. Telephony and the AI model are part of the subscription. The <a href=\"{{url:pricing#voiceboty}}\">AI voicebot price list</a> compares the packages.</p>"
     },
     {
       "group": "Prices and packages",
-      "q": "How much does an AI voicebot cost?",
-      "a": "<p>An AI voicebot costs from {{price:plan.voiceassist-starter.monthly}} per month, with a one-off setup fee from {{price:plan.voiceassist-starter.setup}}, depending on the package:</p><ul><li><strong>VoiceAssist Starter</strong> – {{price:plan.voiceassist-starter.monthly}} per month and {{price:plan.voiceassist-starter.setup}} for setup: up to 20 conversation scenarios, up to 10 concurrent calls, recordings and transcripts;</li><li><strong>VoiceAssist Professional</strong> – {{price:plan.voiceassist-professional.monthly}} per month and {{price:plan.voiceassist-professional.setup}} for setup: up to 100 scenarios, up to 50 concurrent calls, outbound campaigns, choosing options on the phone keypad (DTMF);</li><li><strong>VoiceAssist Enterprise</strong> – {{price:plan.voiceassist-enterprise.monthly}} per month and {{price:plan.voiceassist-enterprise.setup}} for setup: unlimited scenarios, a custom voice or brand voice cloning, a dedicated instance.</li></ul><p>Full details of the packages are in the <a href=\"{{url:pricing#voiceboty}}\">AI voicebot price list</a>.</p>"
+      "q": "How much does it cost to automate documents and processes?",
+      "a": "<p>Automating one process (WorkflowAI Starter) costs {{price:plan.workflowai-starter.setup}}. A care plan for {{price:plan.workflowai-starter.monthly}} a month is optional: without it, the automation runs on your own account. Larger projects cost:</p><ul><li>up to 3 processes (WorkflowAI Professional): {{price:plan.workflowai-professional.setup}} and {{price:plan.workflowai-professional.monthly}} a month;</li><li>up to 6 processes (WorkflowAI Custom): {{price:plan.workflowai-indywidualny.setup}} and {{price:plan.workflowai-indywidualny.monthly}} a month;</li><li>reading data from documents (DocuAI): {{price:plan.docuai.setup}} and {{price:plan.docuai.monthly}} a month, including {{included:docuai}}.</li></ul><p>Examples and limits are on the <a href=\"{{url:service-automation}}\">AI process automation</a> page.</p>"
     },
     {
       "group": "Prices and packages",
-      "q": "How much does document and process automation cost?",
-      "a": "<p>AI process automation at DialogAI starts at {{price:plan.docuai.monthly}} per month, with a setup fee {{price:plan.docuai.setup}}. There are two ready-made solutions to choose from, as well as custom ones:</p><ul><li><strong>document processing (DocuAI)</strong> – {{price:plan.docuai.monthly}} per month and {{price:plan.docuai.setup}} for setup: reading invoices, contracts and orders (OCR) and connecting to ERP systems (Comarch ERP Optima, SAP, Symfonia, enova365);</li><li><strong>workflow automation (WorkflowAI)</strong> – {{price:plan.workflowai.monthly}} per month and {{price:plan.workflowai.setup}} for setup: software robots (RPA) that carry out repetitive tasks in your company’s systems, API connections (REST, SOAP) and a dashboard with performance indicators (KPIs) and alerts;</li><li><strong>custom solution</strong> – priced individually; the analysis and the quote are free.</li></ul><p>You can compare scope and prices in the <a href=\"{{url:pricing#automatyzacja}}\">automation price list</a> and find examples of processes on the <a href=\"{{url:service-automation}}\">AI process automation</a> page.</p>"
+      "q": "Which package should I choose: Starter, Professional or Custom?",
+      "a": "<p>Start with the smallest package that solves your problem. The packages differ mainly in how many tasks and systems they cover:</p><ul><li><strong>Starter</strong> – one repetitive task: a website chatbot in 1 language, a voicebot with 1 scenario or the automation of 1 process;</li><li><strong>Professional</strong> – several tasks and a connection to your programs, e.g. a calendar or a CRM (a program for managing customer contacts);</li><li><strong>Custom</strong> – several departments, a phone system or entries in an ERP (a program for running the company). We implement it in stages and give you a fixed price after a process analysis. If entries in an ERP are all you need, you can add them to a smaller package ({{price:extra.erp}}).</li></ul><p>During the free call we will tell you which package is enough.</p>"
     },
     {
       "group": "Prices and packages",
-      "q": "What SLA and support do the AI chatbot and voicebot packages include?",
-      "a": "<p>The chatbot (DialogBot) and voicebot (VoiceAssist) packages come with a service availability level (SLA) of 99.0% to 99.9%, and the type of support depends on the package:</p><ul><li>Starter packages: 99.0% SLA and email support;</li><li>Professional packages: 99.5% SLA and phone support, plus email support in DialogBot Professional;</li><li>Enterprise packages: 99.9% SLA and a dedicated support contact available around the clock (24/7).</li></ul><p>For custom automation solutions, the SLA is to be agreed. With any service of this kind, it is worth specifying in the contract how availability is measured and what the response times are. You can compare the packages in the <a href=\"{{url:pricing}}\">DialogAI price list</a>.</p>"
+      "q": "How do you count conversations, minutes, documents and runs?",
+      "a": "<p>A conversation is one customer visit to the chat, up to 20 bot answers. A longer visit counts as another conversation. For a voicebot we count minutes on the call with the bot; after a transfer to your staff the allowance is not used. A document is up to 3 pages, and a run is one execution of an automation, e.g. handling one email.</p>"
     },
     {
       "group": "Prices and packages",
-      "q": "Are the consultation and the quote free?",
-      "a": "<p>Yes, the first consultation is free. It is a meeting at which we analyse your needs and the options. For custom automation solutions, the analysis and the quote are free as well. To book a consultation, fill in the <a href=\"#kontakt\">contact form</a>. Sending the form does not mean that you have entered into a contract.</p>"
+      "q": "What is the difference between a fix and a change?",
+      "a": "<p>A fix is needed when the solution does not do what we agreed. Fixes are free throughout the subscription. A change is new content or new behaviour, e.g. adding a service you did not offer before. Changes use the hours in your package. Once these run out, an hour of work costs {{price:extra.hour}}, and we start only after you agree.</p>"
     },
     {
-      "group": "Implementation",
+      "group": "Prices and packages",
+      "q": "When do I pay for the setup, and when for the subscription?",
+      "a": "<p>You pay the setup fee in instalments, and the subscription starts on the day of launch. If the setup fee is up to PLN 10,000, you pay half at the start and half after acceptance. Above that amount you pay 40% at the start, 30% after the trial version and 30% after acceptance.</p>"
+    },
+    {
+      "group": "First step and test",
+      "q": "Are the first call and the quote free?",
+      "a": "<p>Yes. The call takes 30 minutes and costs nothing. After it you receive the scope, price, allowance, delivery date and a list of tasks for the test, all in writing. The first paid step is a detailed process analysis ({{price:extra.analysis}}), and it is optional. We usually need it to give a fixed price for a Custom package. We deduct its price from an implementation ordered within 90 days. To arrange a call, use the <a href=\"#kontakt\">contact form</a> or write to <a href=\"mailto:{{site:email}}\">{{site:email}}</a>.</p>"
+    },
+    {
+      "group": "First step and test",
+      "q": "Can we start with a pilot?",
+      "a": "<p>Yes, before a chatbot, voicebot or document-reading project with a setup fee of {{price:plan.dialogbot-sklep.setup}} or more. A pilot costs {{price:extra.pilot}}. It is a working trial on your materials: a chatbot, a voicebot on a test number or the reading of 100 documents. To pass, it must handle 90% of the agreed list and all critical cases, i.e. those where a mistake would be costly. If it passes, we deduct its price from an implementation ordered within 90 days. If you also paid for a process analysis, we deduct only one of the two fees.</p>"
+    },
+    {
+      "group": "First step and test",
+      "q": "How does the refund work if the solution does not pass the test?",
+      "a": "<p>In DialogBot Starter, LeadBot, VoiceAssist Starter and WorkflowAI Starter we refund the first instalment within 14 days if the test is not passed after 2 rounds of corrections. In the other packages you can end the project and do not pay the last instalment: 30% of the setup fee, or half if the fee is up to PLN 10,000. We do not refund instalments paid earlier. Before a larger project you can therefore order a pilot (for a chatbot, a voicebot or reading documents) or, for an automation, a process analysis. If the pilot fails, we refund its full price within 14 days. The result depends on the list of tasks and the pass mark written down before the start.</p>"
+    },
+    {
+      "group": "First step and test",
+      "q": "What does the test before launch look like?",
+      "a": "<p>Before we start, we write down a list of questions or tasks and the pass mark. The Starter chatbot answers 30 questions, mostly from your customers, the Starter voicebot goes through 30 trial calls, and DocuAI reads 100 of your documents. In the Starter and Professional packages we check an automation on 15 examples per process. We launch after the test is passed, and you keep the result. A test does not rule out every mistake, so a person should decide matters with legal or financial consequences.</p>"
+    },
+    {
+      "group": "First step and test",
+      "q": "When is it better to postpone an AI project?",
+      "a": "<p>When the bot would have nothing to work from, or nobody would look after it. Hold off on your order if:</p><ul><li>your company’s knowledge is not written down or is out of date – the bot will repeat the errors in the documents;</li><li>almost every case is different and needs a person’s judgement;</li><li>nobody in the company will take over difficult cases or tell us when the content changes;</li><li>you expect AI never to make a mistake.</li></ul><p>If you have few enquiries, an <a href=\"{{url:pricing#pierwszy-krok}}\">off-the-shelf tool</a> is usually enough. If your team lacks skills, <a href=\"{{url:service-training}}\">AI training</a> is a better start.</p>"
+    },
+    {
+      "group": "Implementation and care",
       "q": "How long does it take to implement a chatbot, voicebot or automation?",
-      "a": "<p>Implementation times start at 2 weeks for an AI chatbot, 3 weeks for an AI voicebot and 2 weeks for process automation. The timescale depends on the scope of the project and the number of integrations, and the schedule is drawn up at the analysis stage. Some ready-made solutions have their own implementation times: 1 week for the lead qualification chatbot (LeadBot), and 1–2 weeks for the chatbot for online shops (DialogBot Pro), the AI assistant for IT and HR departments (HelpDesk AI) and automated document processing (DocuAI).</p>"
+      "a": "<p>Automating one process is the quickest: {{spec:workflowai-starter.lead_time}}. We count the time from the day we receive your materials and access:</p><ul><li>chatbot: Starter and LeadBot {{spec:dialogbot-starter.lead_time}}, Professional {{spec:dialogbot-professional.lead_time}};</li><li>chatbot for an online shop and assistant for employees: {{spec:dialogbot-sklep.lead_time}};</li><li>voicebot: Starter {{spec:voiceassist-starter.lead_time}}, Professional {{spec:voiceassist-professional.lead_time}};</li><li>WorkflowAI Professional and reading documents (DocuAI): {{spec:docuai.lead_time}};</li><li>Custom packages: {{spec:dialogbot-indywidualny.lead_time}}.</li></ul>"
     },
     {
-      "group": "Implementation",
-      "q": "What does working with DialogAI look like, step by step?",
-      "a": "<p>Working with DialogAI involves six stages, from a free consultation to ongoing support:</p><ol><li><strong>Consultation</strong> – a free meeting to analyse your needs and the options.</li><li><strong>Analysis</strong> – specification, interface design (UX/UI) and schedule.</li><li><strong>Prototype</strong> – an initial version of the solution (proof of concept), tested on data.</li><li><strong>Implementation</strong> – carried out iteratively, with testing and training.</li><li><strong>Testing</strong> – acceptance testing and documentation.</li><li><strong>Support</strong> – ongoing support, monitoring and development of the solution.</li></ol>"
+      "group": "Implementation and care",
+      "q": "What do we need to prepare for the project?",
+      "a": "<p>We need materials, access and one contact person. Materials are, for example, your price list, terms and conditions, and the questions customers ask most often. Access means access to the programs we connect, e.g. your calendar or CRM. The contact person answers our questions and checks the test result with us.</p>"
     },
     {
-      "group": "Implementation",
-      "q": "What types of company are DialogAI’s ready-made solutions designed for?",
-      "a": "<p>DialogAI’s ready-made solutions are designed for online shops, B2B companies, IT and HR departments, healthcare providers and accounting firms, among others:</p><ul><li>chatbot for online shops (DialogBot Pro) – for online marketplaces and shops that handle more than 50 orders a day;</li><li>lead qualification chatbot (LeadBot) – for B2B companies, agencies, and SaaS and service companies that acquire customers through their website;</li><li>AI assistant for IT and HR departments (HelpDesk AI) – for companies with at least 50 employees and companies with distributed teams;</li><li><a href=\"{{url:service-voicebots}}\">voicebot for customer service lines and appointment booking</a> (VoiceAssist) – for clinics, dental practices, car service centres, insurance companies, call centres and debt collection companies, among others;</li><li>automated document processing (DocuAI) – for accounting firms, accounts departments, law firms and logistics companies (the package in the price list covers 500–50,000 documents per month);</li><li><a href=\"{{url:service-training#ai-academy-platforma}}\">e-learning platform with AI courses</a> (AI Academy) – for companies with at least 20 employees; the platform is separate from the five-day “AI Academy – Certificate” training programme.</li></ul>"
+      "group": "Implementation and care",
+      "q": "What if our program has no API?",
+      "a": "<p>Then we look for another way, e.g. an import file, or quote for the connection after a process analysis. An API is how programs exchange data without a person copying them. We can connect, for example, a CRM (HubSpot, Pipedrive, Salesforce) or an online shop (WooCommerce, PrestaShop, Shopify). Polish invoicing programs such as Fakturownia, wFirma or inFakt are also possible. We check every connection before you sign the contract, so please tell us the name and version of your program.</p>"
     },
     {
-      "group": "Implementation",
-      "q": "When is a chatbot, voicebot or automation not worth implementing?",
-      "a": "<p>Implementing AI is usually not worthwhile when the scale is small: with a few questions or phone calls a week, or a few dozen documents a month, the time saved is unlikely to cover the costs. It is also better to wait or choose a simpler solution if:</p><ul><li>your company’s knowledge is not written down or is out of date – the bot will repeat the errors and gaps in the documents;</li><li>most cases have to be assessed individually by a person, for example in negotiations, disputed complaints, and medical or legal advice;</li><li>you expect the system to work without errors and without supervision;</li><li>nobody in the company will take over difficult cases or keep the content up to date.</li></ul><p>If your team mainly lacks skills rather than tools, <a href=\"{{url:service-training}}\">AI training for companies</a> may be a better place to start.</p>"
+      "group": "Implementation and care",
+      "q": "Who runs the project at DialogAI?",
+      "a": "<p>We give you the name of the person responsible and the address for reporting problems before you sign the contract. Your contract is with {{site:legal_name_prose}}, the company behind DialogAI. We are a small company, so we do not promise a separate department to look after you. The data processing agreement (DPA) lists the providers that process your data.</p>"
     },
     {
-      "group": "AI chatbots",
-      "q": "Can a chatbot answer questions using our company’s documents and data?",
-      "a": "<p>Yes. DialogAI chatbots are based on large language models (LLMs) and use RAG technology to draw on your company’s knowledge base: documents, terms and conditions, FAQs and product catalogues. With RAG (retrieval-augmented generation), the chatbot first searches these materials for relevant passages and then uses them to formulate its answer. The DialogBot Enterprise package includes RAG on your company’s data; for the Starter and Professional packages, we agree the scope of the knowledge base during the free consultation. Find out more on the <a href=\"{{url:service-chatbots}}\">AI chatbots for business</a> page.</p>"
+      "group": "Implementation and care",
+      "q": "How quickly do you react to an outage?",
+      "a": "<p>We react to an outage within 8 working hours and to other matters within 2 working days. This is the time until we start work on your report, not until the fault is fixed. We work Monday to Friday, 9:00–17:00, except Polish public holidays, and do not offer round-the-clock support. For every full 24 hours of downtime on our side or on the side of our providers we reduce the subscription by 1/30 of the monthly fee. The same rules apply to every package with a subscription.</p>"
     },
     {
-      "group": "AI chatbots",
-      "q": "Which systems can an AI chatbot be connected to?",
-      "a": "<p>An AI chatbot can be connected to CRM systems, e-commerce platforms, and ERP and payment systems, among others:</p><ul><li>CRM systems: Salesforce, HubSpot, Pipedrive;</li><li>e-commerce platforms: Base (formerly BaseLinker), WooCommerce, Shopify, PrestaShop;</li><li>ERP systems: SAP, Comarch ERP Optima, enova365;</li><li>the Magento platform, payments (PayU, Przelewy24, Stripe, BLIK) and carriers (InPost, DPD, DHL, Poczta Polska) – in the chatbot for online shops (DialogBot Pro).</li></ul><p>The number of integrations depends on the package: one (CRM or email) in DialogBot Starter and up to five (CRM, ERP, payments) in DialogBot Professional, while DialogBot Enterprise includes a custom API. We agree the integrations for a specific project at the analysis stage.</p>"
+      "group": "Implementation and care",
+      "q": "Can a package be extended later?",
+      "a": "<p>Yes, you add only what is missing. These are one-off prices:</p><ul><li>another chatbot channel: {{price:extra.channel}};</li><li>another language: {{price:extra.language}} for a chatbot, {{price:extra.voice-language}} for a voicebot;</li><li>a connection to another system: {{price:extra.integration}};</li><li>another voicebot scenario: {{price:extra.scenario}}.</li></ul><p>The price list has the <a href=\"{{url:pricing#dodatki}}\">full list of extras</a>.</p>"
     },
     {
-      "group": "AI chatbots",
-      "q": "Which channels and languages does an AI chatbot support?",
-      "a": "<p>An AI chatbot works on your website and, in the higher-tier packages, also on Messenger, WhatsApp and Instagram. It can hold conversations in Polish, English, Ukrainian and other languages. The number of channels and languages depends on the package:</p><ul><li><strong>DialogBot Starter</strong>: chat widget on your website, Polish and one additional language;</li><li><strong>DialogBot Professional</strong>: website, Messenger, WhatsApp and Instagram, Polish and three additional languages;</li><li><strong>DialogBot Enterprise</strong>: an unlimited number of channels, for example Telegram.</li></ul><p>The ready-made solutions work in specific channels: the chatbot for online shops (DialogBot Pro) on your website, Messenger, WhatsApp and Instagram; the lead qualification chatbot (LeadBot) only on your website; and the AI assistant for IT and HR departments (HelpDesk AI) in Microsoft Teams, Slack and Google Chat, among others.</p><p>On a website, the chatbot can take the form of a chat widget, a pop-up window or a full-screen assistant. Find out more on the <a href=\"{{url:service-chatbots}}\">AI chatbots for business</a> page.</p>"
+      "group": "Chatbots and voicebots",
+      "q": "Can the chatbot answer from our company’s own documents?",
+      "a": "<p>Yes, that is how an <a href=\"{{url:service-chatbots}}\">AI chatbot</a> from DialogAI works. The bot first finds the relevant passage in your materials and then writes an answer based on it; this method is called RAG. The knowledge base holds {{spec:dialogbot-starter.knowledge}} in the Starter package and {{spec:dialogbot-professional.knowledge}} in Professional. One page is 1,800 characters including spaces.</p>"
     },
     {
-      "group": "AI chatbots",
-      "q": "What happens when the chatbot or voicebot cannot help?",
-      "a": "<p>When the bot cannot help, a person takes over. The chatbot hands a complex case over to a human agent together with the full context of the conversation, and the voicebot transfers the call to a human agent. The AI assistant for IT and HR departments (HelpDesk AI) automatically routes a case to the right person when it is unable to resolve it. Before launch, it is worth deciding which cases always go to a person and what happens to them outside your team’s working hours.</p>"
+      "group": "Chatbots and voicebots",
+      "q": "What happens when the chatbot does not know the answer?",
+      "a": "<p>The chatbot passes the question to a person. In the Starter package it collects contact details and emails them to you. In Professional it hands the conversation to your staff with its full text, and in Custom it routes it to the right department. The monthly report shows you the questions it could not answer, so that we can add them to the knowledge base.</p>"
     },
     {
-      "group": "AI chatbots",
-      "q": "Can an AI chatbot or voicebot make mistakes?",
-      "a": "<p>Yes. A chatbot may give incorrect information that sounds convincing, and a voicebot may also misunderstand the person it is talking to. Mistakes are less frequent when the bot answers on the basis of up-to-date company documents (RAG), has been tested before launch and hands complex cases over to a person, but they cannot be ruled out completely. That is why matters with legal, financial or health consequences should be decided by a person.</p>"
+      "group": "Chatbots and voicebots",
+      "q": "Do the chatbot and voicebot work at night and at weekends?",
+      "a": "<p>Yes, the bot also answers outside your company’s working hours. There is nobody to transfer the conversation to at that time, so it writes down matters that need a person and emails them to you. Our team repairs outages on working days, 9:00–17:00.</p>"
     },
     {
-      "group": "AI voicebots",
-      "q": "What can an AI voicebot be used for?",
-      "a": "<p>An AI voicebot is a voice system that answers and makes phone calls on its own. It can take over repetitive calls, and its tasks include:</p><ul><li>running a customer service line;</li><li>booking and confirming appointments, for example at medical practices;</li><li>taking complaints and service requests;</li><li>providing information on the status of orders and deliveries;</li><li>reminding customers about payments;</li><li>carrying out phone surveys and satisfaction surveys.</li></ul><p>The features, integrations and use cases of the DialogAI voicebot (VoiceAssist) are described on the <a href=\"{{url:service-voicebots}}\">AI voicebots for business</a> page.</p>"
+      "group": "Chatbots and voicebots",
+      "q": "What kinds of calls can an AI voicebot handle?",
+      "a": "<p>An <a href=\"{{url:service-voicebots}}\">AI voicebot</a> answers repetitive calls: it books appointments, answers common questions and takes requests. VoiceAssist Starter handles 1 scenario, e.g. booking a new appointment. VoiceAssist Professional handles up to 3 scenarios and can also move and cancel appointments. For that, your booking system needs an API, i.e. a way to exchange data with other programs. When a person is needed, the voicebot transfers the call to your number.</p>"
     },
     {
-      "group": "AI voicebots",
-      "q": "Which phone systems and software can a voicebot be connected to?",
-      "a": "<p>A voicebot can be connected to PBX phone systems and VoIP providers, among others, as well as to the systems your company uses:</p><ul><li>PBX phone systems: Asterisk, FreePBX, 3CX, Avaya;</li><li>VoIP providers: Twilio, Vonage;</li><li>booking systems: Calendly, Booksy, Moment.pl or your company’s own system;</li><li>CRM systems: Salesforce, HubSpot, Pipedrive (in the price list, CRM integration is part of the VoiceAssist Professional package);</li><li>ticketing systems: Freshdesk, Zendesk;</li><li>SMS gateways: SMSAPI, SMSPlanet.</li></ul><p>We agree the integrations for each implementation at the analysis stage. Find out more on the <a href=\"{{url:service-voicebots}}\">AI voicebots for business</a> page.</p>"
-    },
-    {
-      "group": "Data and security",
-      "q": "Is an AI chatbot or voicebot GDPR-compliant?",
-      "a": "<p>Whether a chatbot or voicebot complies with the GDPR depends on the specific implementation, not just on the technology itself. Before you sign a data processing agreement (DPA) with any provider, check:</p><ul><li>where the servers are located and whether data is transferred outside the European Economic Area;</li><li>who the subcontractors are, including the AI model providers;</li><li>whether the content of conversations may be used to train models;</li><li>how long conversations, recordings and transcripts are stored;</li><li>what happens to the data after the contract ends.</li></ul><p>This is general information, not legal advice.</p>"
+      "group": "Chatbots and voicebots",
+      "q": "Can a voicebot be connected to our phone system?",
+      "a": "<p>Yes, in the VoiceAssist Custom package, e.g. to an Asterisk or 3CX phone system. The Starter and Professional packages do not need one: you forward calls from your own number or we give you a separate Polish number. Ask your phone provider what call forwarding costs.</p>"
     },
     {
       "group": "Data and security",
       "q": "Who is responsible for the data of customers who talk to a chatbot or voicebot?",
-      "a": "<p>As a rule, your company remains the controller of its customers’ data, and a provider that processes the data on its behalf – such as DialogAI – is the processor (Article 28 of the GDPR). How personal data is processed, including the location of servers and the AI model providers, is set out in the data processing agreement (DPA). The Enterprise packages for chatbots and voicebots include a dedicated instance or on-premise deployment (on your company’s own infrastructure).</p>"
+      "a": "<p>Your company is usually the data controller, and DialogAI processes the data on its behalf (Article 28 of the <a href=\"https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02016R0679-20160504\" target=\"_blank\" rel=\"noopener\">GDPR</a>). Before the start we sign a data processing agreement (DPA), which states where the data is stored and lists the providers. When we stop working together, we hand over your data within 14 days and then delete it on our side. This is general information, not legal advice.</p>"
+    },
+    {
+      "group": "Data and security",
+      "q": "Where is the data stored, and does it stay in the European Union?",
+      "a": "<p>It depends on the providers of the AI model, hosting and telephony chosen for your project. We tell you where the data is stored before you sign the contract and write it into the data processing agreement. If the data must stay in the European Union, tell us on the first call: we will check which providers make this possible and what it costs.</p>"
     },
     {
       "group": "Data and security",
       "q": "Are calls with the voicebot recorded?",
-      "a": "<p>Yes. Calls with the DialogAI voicebot are recorded and automatically transcribed, and sentiment analysis (an assessment of the tone of what was said) can be added to the transcripts. The person talking to the voicebot should be told about the recording at the start of the call and be able to find out who is processing their data and for what purpose. It is worth agreeing the wording of this notice with a lawyer or a data protection officer. Find out more on the <a href=\"{{url:service-voicebots}}\">AI voicebots for business</a> page.</p>"
+      "a": "<p>Yes. We record calls on behalf of your company, so that what was said can be checked and mistakes corrected. Your company decides on the purpose and legal basis of recording, and we write them into the data processing agreement. Callers are told about the recording at the start of the call. How long recordings are kept is agreed before the start, in the data processing agreement. It is worth showing the wording of the message to a lawyer or your data protection officer.</p>"
     },
     {
       "group": "Data and security",
-      "q": "Do customers have to be told that they are talking to AI?",
-      "a": "<p>Yes: as a rule, a person who is talking to a chatbot or voicebot should know that they are dealing with an AI system – this is covered by Article 50 of the EU AI Act. The simplest way to tell customers that they are talking to AI is to say so in the chatbot’s first message or in the voicebot’s greeting, and to explain how to contact a person. You will find sample notices and a checklist in our guide to <a href=\"{{url:kb-ai-act}}\">the EU AI Act for chatbots and voicebots</a> (page in Polish). This is general information, not legal advice: the obligations that apply to a specific implementation are worth discussing with a lawyer.</p>"
+      "q": "How will customers know that they are talking to AI?",
+      "a": "<p>A DialogAI bot says at the start that it is AI: a chatbot in its first message, a voicebot in its greeting. Article 50(1) of the <a href=\"https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02024R1689-20260727\" target=\"_blank\" rel=\"noopener\">EU AI Act</a> requires this, unless the use of AI is obvious to a reasonably well-informed and observant person. Sample messages are in our guide to <a href=\"{{url:kb-ai-act}}\">the EU AI Act for chatbots and voicebots</a> (page in Polish).</p>"
     },
     {
-      "group": "AI training",
-      "q": "What AI training does DialogAI offer and how much does it cost?",
-      "a": "<p>DialogAI runs nine AI training programmes for companies, priced from {{price:training.wprowadzenie-do-ai-w-biznesie}} to {{price:training.ai-academy-certyfikat}}:</p><ul><li><strong>Introduction to AI in Business</strong>: 1 day, up to 15 people, {{price:training.wprowadzenie-do-ai-w-biznesie}};</li><li><strong>Prompt Engineering</strong>: 1 day, up to 12 people, {{price:training.prompt-engineering}};</li><li><strong>AI Strategy for Business</strong>: 1 day, up to 8 people, {{price:training.strategia-ai-dla-firmy}};</li><li><strong>AI in Marketing &amp; Sales</strong>: 1 day, up to 12 people, {{price:training.ai-w-marketingu-i-sprzedazy}};</li><li><strong>AI in Customer Service</strong>: 1 day, up to 12 people, {{price:training.ai-w-obsludze-klienta}};</li><li><strong>AI for HR Departments</strong>: 1 day, up to 12 people, {{price:training.ai-dla-dzialow-hr}};</li><li><strong>Building Chatbots – Workshop</strong>: 2 days, up to 10 people, {{price:training.budowanie-chatbotow-warsztat}};</li><li><strong>Process Automation with AI</strong>: 2 days, up to 10 people, {{price:training.automatyzacja-procesow-z-ai}};</li><li><strong>AI Academy – Certificate</strong>: 5 days, up to 12 people, {{price:training.ai-academy-certyfikat}}.</li></ul><p>Online training is 25% cheaper. “AI Academy – Certificate” is a trainer-led programme; the AI Academy e-learning platform is offered separately. Detailed programmes are described on the <a href=\"{{url:service-training}}\">AI training for companies</a> page, and you will also find the prices in the <a href=\"{{url:pricing#szkolenia}}\">AI training price list</a>.</p>"
+      "group": "Training and the company",
+      "q": "Which AI training should we start with?",
+      "a": "<p>If your company has no rules for using AI yet, start with the three-hour “<a href=\"{{url:service-training#bezpieczne-ai-w-firmie}}\">Safe AI at work</a>” ({{price:training.bezpieczne-ai-w-firmie}} per group). The one-day “<a href=\"{{url:service-training#ai-w-codziennej-pracy}}\">AI in everyday work</a>” ({{price:training.ai-w-codziennej-pracy}}) teaches everyday tasks with ChatGPT, Copilot, Gemini or Claude. We run training in Polish as standard; if your team works in English, ask us before you book. All nine programmes are described on the page <a href=\"{{url:service-training}}\">AI training for companies</a>.</p>"
     },
     {
-      "group": "AI training",
-      "q": "How is AI training delivered, and what do participants receive?",
-      "a": "<p>We deliver AI training on site at your company, live online via Zoom or Teams (25% cheaper) or in a hybrid format, with some participants on site and some online. Every training programme includes:</p><ul><li>training materials in digital form (PDF);</li><li>a certificate of completion for every participant;</li><li>access to the training recording for 30 days;</li><li>a one-hour consultation with the trainer after the training;</li><li>templates for the prompts and tools covered in the training.</li></ul><p>To ask about dates and formats, use the <a href=\"#kontakt\" data-service=\"training\">contact form</a>. The programmes are described on the <a href=\"{{url:service-training}}\">AI training for companies</a> page.</p>"
+      "group": "Training and the company",
+      "q": "Can we work with you in English?",
+      "a": "<p>You can write to us in English. In your first message, tell us whether you also need calls, the contract, reports and team training in English. Before you sign the contract, we confirm in writing which of them you will get in English.</p>"
     },
     {
-      "group": "Contact",
-      "q": "Which company is behind the DialogAI brand?",
-      "a": "<p>DialogAI is the brand of {{site:legal_name_prose}}, a company based in Nawojowa Góra near Kraków, Poland, and entered in the Polish National Court Register in 2026. Company details: {{site:address.street}}, {{site:address.postal_code}} {{site:address.city}}, NIP (Polish tax ID) {{site:nip}}, REGON (Polish statistical number) {{site:regon}}, KRS (court register number) {{site:krs}}. You can read more about the company on the <a href=\"{{url:about}}\">About DialogAI</a> page.</p>"
-    },
-    {
-      "group": "Contact",
-      "q": "How do I book a free consultation?",
-      "a": "<p>Fill in the <a href=\"#kontakt\">contact form</a> on this page or write to <a href=\"mailto:{{site:email}}\">{{site:email}}</a>. Briefly describe your company and what you would like to improve – we will reply by email and suggest a date for the consultation. For tips on what to prepare beforehand, see the <a href=\"{{url:contact}}\">Contact</a> page.</p>"
+      "group": "Training and the company",
+      "q": "Who owns the DialogAI brand?",
+      "a": "<p>The DialogAI brand belongs to {{site:legal_name_prose}}, a company from Nawojowa Góra near Kraków, Poland. The company was entered in the Polish National Court Register on 25 August 2026 (KRS {{site:krs}}, tax ID NIP {{site:nip}}). It is a young company and we do not publish references yet. That is why you check the result in a test and, before a larger chatbot, voicebot or document-reading project, in a pilot. More: <a href=\"{{url:about}}\">about DialogAI</a>.</p>"
     }
   ]
 }
@@ -156,7 +184,7 @@
 <section class="section section--alt section--tight" id="wprowadzenie" aria-label="Introduction">
   <div class="container container--narrow">
     <div class="prose">
-      <p>Each DialogAI service is described in more detail on its own page: <a href="{{url:service-chatbots}}">AI chatbots</a>, <a href="{{url:service-voicebots}}">AI voicebots</a>, <a href="{{url:service-automation}}">AI process automation</a> and <a href="{{url:service-training}}">AI training for companies</a>. All packages and prices are in the <a href="{{url:pricing}}">price list</a>. If you do not find the answer to your question here, write to us using the <a href="#kontakt">contact form</a> or at <a href="mailto:{{site:email}}">{{site:email}}</a>.</p>
+      <p>The <a href="{{url:pricing}}">price list</a> explains the billing rules, e.g. what happens when you use up your allowance and how long the contract lasts. If your question is not here, ask it through the <a href="#kontakt">contact form</a> or write to <a href="mailto:{{site:email}}">{{site:email}}</a>.</p>
     </div>
   </div>
 </section>

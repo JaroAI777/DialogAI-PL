@@ -1,317 +1,281 @@
 {
-  "services": [
-    {
-      "id": "chatboty",
-      "category": "chatbots",
-      "title": {
-        "pl": "Chatboty AI",
-        "en": "AI chatbots"
-      },
-      "desc": {
-        "pl": "Inteligentni asystenci konwersacyjni, którzy rozumieją naturalny język i udzielają spersonalizowanych odpowiedzi Twoim klientom przez całą dobę.",
-        "en": "Intelligent conversational assistants that understand natural language and provide personalised responses 24/7."
-      },
-      "features": {
-        "pl": [
-          "Rozumienie języka naturalnego (NLU)",
-          "Obsługa wielu języków",
-          "Integracja z systemami CRM"
-        ],
-        "en": [
-          "Natural language understanding (NLU)",
-          "Multi-language support",
-          "CRM integration"
-        ]
-      },
-      "icon_path": "M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z",
-      "link": {
-        "pl": "service-chatbots",
-        "en": "service-chatbots"
-      }
-    },
-    {
-      "id": "voiceboty",
-      "category": "voicebots",
-      "title": {
-        "pl": "Voiceboty AI",
-        "en": "AI voicebots"
-      },
-      "desc": {
-        "pl": "Zaawansowane voiceboty, które obsługują połączenia telefoniczne z naturalnym głosem i inteligentnym rozumieniem kontekstu.",
-        "en": "Advanced voicebots that handle phone calls with natural voice and intelligent context understanding."
-      },
-      "features": {
-        "pl": [
-          "Naturalna synteza mowy",
-          "Rozpoznawanie intencji",
-          "Integracja z centralami telefonicznymi"
-        ],
-        "en": [
-          "Natural speech synthesis",
-          "Intent recognition",
-          "PBX integration"
-        ]
-      },
-      "icon_path": "M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z",
-      "link": {
-        "pl": "service-voicebots",
-        "en": "service-voicebots"
-      }
-    },
-    {
-      "id": "szkolenia",
-      "category": "trainings",
-      "title": {
-        "pl": "Szkolenia AI",
-        "en": "AI training"
-      },
-      "desc": {
-        "pl": "Kompleksowe programy szkoleniowe dla Twojego zespołu, obejmujące praktyczne wykorzystanie AI w biznesie.",
-        "en": "Comprehensive training programmes for your team on the practical use of AI in business."
-      },
-      "features": {
-        "pl": [
-          "Warsztaty praktyczne",
-          "Certyfikat ukończenia",
-          "Wsparcie po szkoleniu"
-        ],
-        "en": [
-          "Hands-on workshops",
-          "Certificate of completion",
-          "Post-training support"
-        ]
-      },
-      "icon_path": "M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z",
-      "link": {
-        "pl": "service-training",
-        "en": "service-training"
-      }
-    },
-    {
-      "id": "automatyzacja",
-      "category": "automation",
-      "title": {
-        "pl": "Automatyzacja procesów",
-        "en": "Process automation"
-      },
-      "desc": {
-        "pl": "Automatyzacja powtarzalnych procesów z wykorzystaniem AI: odczyt dokumentów, obieg spraw i zapis danych w systemach firmy.",
-        "en": "Automation of repetitive processes with AI: reading documents, routing cases and saving data in your company's systems."
-      },
-      "features": {
-        "pl": [
-          "Automatyzacja dokumentów",
-          "Integracja systemów",
-          "Raportowanie i analityka"
-        ],
-        "en": [
-          "Document automation",
-          "System integration",
-          "Reporting & analytics"
-        ]
-      },
-      "icon_path": "M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15",
-      "link": {
-        "pl": "service-automation",
-        "en": "service-automation"
-      }
-    }
-  ],
-  "products": [
-    {
-      "id": "dialogbot-pro",
-      "title": "DialogBot Pro",
-      "need": {
-        "pl": "Chatbot dla sklepu internetowego",
-        "en": "Chatbot for online shops"
-      },
-      "from_price": 20000,
-      "lead_time": {
-        "pl": "wdrożenie 1–2 tyg.",
-        "en": "implementation in 1–2 weeks"
-      },
-      "desc": {
-        "pl": "Zaawansowany chatbot dla e-commerce z integracją płatności, śledzeniem zamówień i automatyczną obsługą reklamacji.",
-        "en": "Advanced e-commerce chatbot with payment integration, order tracking and automated complaint handling."
-      },
-      "icon_path": "M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z",
-      "link": {
-        "pl": "usecase-ecommerce",
-        "en": "service-chatbots#dialogbot-pro"
-      }
-    },
-    {
-      "id": "leadbot",
-      "title": "LeadBot",
-      "need": {
-        "pl": "Chatbot do kwalifikacji leadów",
-        "en": "Lead qualification chatbot"
-      },
-      "from_price": 12000,
-      "lead_time": {
-        "pl": "wdrożenie 1 tyg.",
-        "en": "implementation in 1 week"
-      },
-      "desc": {
-        "pl": "Chatbot kwalifikujący leady ze strony WWW. Integracja z CRM. Ocena leadów (scoring).",
-        "en": "Website lead qualification chatbot. CRM integration. Lead scoring."
-      },
-      "icon_path": "M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z",
-      "link": {
-        "pl": "usecase-leads",
-        "en": "service-chatbots#leadbot"
-      }
-    },
-    {
-      "id": "helpdesk-ai",
-      "title": "HelpDesk AI",
-      "need": {
-        "pl": "Asystent AI dla działów IT i HR",
-        "en": "AI assistant for IT and HR"
-      },
-      "from_price": 18000,
-      "lead_time": {
-        "pl": "wdrożenie 1–2 tyg.",
-        "en": "implementation in 1–2 weeks"
-      },
-      "desc": {
-        "pl": "Asystent AI dla IT/HR. Zgłoszenia, FAQ, onboarding nowych pracowników.",
-        "en": "AI assistant for IT/HR. Tickets, FAQ, new employee onboarding."
-      },
-      "icon_path": "M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z",
-      "link": {
-        "pl": "usecase-helpdesk",
-        "en": "service-chatbots#helpdesk-ai"
-      }
-    },
-    {
-      "id": "voiceassist",
-      "title": "VoiceAssist",
-      "need": {
-        "pl": "Voicebot do infolinii i umawiania wizyt",
-        "en": "Voicebot for helplines and appointment booking"
-      },
-      "lead_time": {
-        "pl": "wdrożenie od 3 tyg.",
-        "en": "implementation from 3 weeks"
-      },
-      "desc": {
-        "pl": "Inteligentny voicebot do obsługi infolinii, umawiania wizyt i przeprowadzania ankiet telefonicznych.",
-        "en": "Intelligent voicebot for customer service lines, appointment booking and phone surveys."
-      },
-      "icon_path": "M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z",
-      "link": {
-        "pl": "service-voicebots",
-        "en": "service-voicebots"
-      },
-      "plan": "voiceassist-starter"
-    },
-    {
-      "id": "docuai",
-      "title": "DocuAI",
-      "need": {
-        "pl": "Automatyczne przetwarzanie dokumentów",
-        "en": "Automatic document processing"
-      },
-      "lead_time": {
-        "pl": "wdrożenie 1–2 tyg.",
-        "en": "implementation in 1–2 weeks"
-      },
-      "desc": {
-        "pl": "System automatycznego przetwarzania dokumentów z OCR i ekstrakcją danych do Twojego systemu ERP.",
-        "en": "Automatic document processing with OCR and data extraction to your ERP."
-      },
-      "icon_path": "M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z",
-      "link": {
-        "pl": "usecase-documents",
-        "en": "service-automation#docuai"
-      },
-      "plan": "docuai"
-    },
-    {
-      "id": "ai-academy",
-      "title": "AI Academy",
-      "need": {
-        "pl": "Platforma e-learningowa z kursami AI",
-        "en": "E-learning platform with AI courses"
-      },
-      "from_price": 15000,
-      "lead_time": {
-        "pl": "wdrożenie 3–5 dni",
-        "en": "implementation in 3–5 days"
-      },
-      "desc": {
-        "pl": "Platforma e-learningowa z kursami AI dla pracowników, dostosowana do poziomu zaawansowania uczestników.",
-        "en": "E-learning platform with AI courses, adapted to participant skill levels."
-      },
-      "icon_path": "M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253",
-      "link": {
-        "pl": "service-training#ai-academy-platforma",
-        "en": "service-training#ai-academy-platforma"
-      }
-    }
-  ],
-  "process": [
-    {
-      "title": {
-        "pl": "Konsultacja",
-        "en": "Consultation"
-      },
-      "text": {
-        "pl": "Bezpłatne spotkanie, analiza potrzeb i możliwości.",
-        "en": "A free meeting to analyse your needs and the options."
-      }
-    },
-    {
-      "title": {
-        "pl": "Analiza",
-        "en": "Analysis"
-      },
-      "text": {
-        "pl": "Specyfikacja, projekt UX/UI, harmonogram.",
-        "en": "Specification, UX/UI design and schedule."
-      }
-    },
-    {
-      "title": {
-        "pl": "Prototyp",
-        "en": "Prototype"
-      },
-      "text": {
-        "pl": "Proof of Concept z testami na danych.",
-        "en": "Proof of concept tested on data."
-      }
-    },
-    {
-      "title": {
-        "pl": "Wdrożenie",
-        "en": "Implementation"
-      },
-      "text": {
-        "pl": "Iteracyjne wdrożenie z testami i szkoleniem.",
-        "en": "Step-by-step implementation with testing and training."
-      }
-    },
-    {
-      "title": {
-        "pl": "Testy",
-        "en": "Testing"
-      },
-      "text": {
-        "pl": "Testy akceptacyjne i dokumentacja.",
-        "en": "Acceptance testing and documentation."
-      }
-    },
-    {
-      "title": {
-        "pl": "Wsparcie",
-        "en": "Support"
-      },
-      "text": {
-        "pl": "Ciągłe wsparcie, monitoring i rozwój.",
-        "en": "Ongoing support, monitoring and development."
-      }
-    }
-  ],
-  "_comment": "Oferta: karty usług i gotowych rozwiązań na stronie głównej, etapy procesu. Pole need: potrzeba klienta – tytuł karty; title: nazwa rozwiązania pod tytułem. Pole plan: id pakietu z pricing.json, gdy rozwiązanie jest też w cenniku (karta pokazuje wtedy opłatę miesięczną; from_price musi być równe cenie wdrożenia tego pakietu). Pole link: klucz strony (opcjonalnie #kotwica) dla każdego języka."
+ "_comment": "Oferta: karty usług i gotowych rozwiązań, etapy współpracy. Gotowe rozwiązanie (products) ma to samo id co jego pakiet w pricing.json: stamtąd pochodzą nazwa, ceny i czas wdrożenia. Pole need: potrzeba klienta – tytuł karty. Pole link: klucz strony (opcjonalnie #kotwica) dla każdego języka.",
+ "services": [
+  {
+   "id": "chatboty",
+   "category": "chatbots",
+   "title": {
+    "pl": "Chatboty AI",
+    "en": "AI chatbots"
+   },
+   "desc": {
+    "pl": "Chatbot odpowiada klientom na stronie, a w większym pakiecie lub za dopłatą także w WhatsAppie, Messengerze i na Instagramie. Korzysta z Twoich materiałów i podaje link do źródła.",
+    "en": "A chatbot answers customers on your website and, in a larger package or as an extra, on WhatsApp, Messenger and Instagram. It uses your own material and links to the source."
+   },
+   "features": {
+    "pl": [
+     "Odpowiedzi na podstawie Twoich materiałów",
+     "W większych pakietach połączenie ze sklepem, CRM lub kalendarzem",
+     "Zbieranie kontaktu albo przekazanie rozmowy pracownikowi (zależnie od pakietu)"
+    ],
+    "en": [
+     "Answers based on your own material",
+     "In larger packages: connection to your shop, CRM or calendar",
+     "Contact details collected or the conversation handed to your staff (depending on the package)"
+    ]
+   },
+   "icon_path": "M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z",
+   "link": {
+    "pl": "service-chatbots",
+    "en": "service-chatbots"
+   }
+  },
+  {
+   "id": "voiceboty",
+   "category": "voicebots",
+   "title": {
+    "pl": "Voiceboty AI",
+    "en": "AI voicebots"
+   },
+   "desc": {
+    "pl": "Voicebot odbiera telefony, umawia wizyty i przyjmuje sprawy. Gdy rozmówca chce rozmawiać z człowiekiem, łączy z pracownikiem.",
+    "en": "A voicebot answers the phone in Polish, books appointments and takes messages. When callers want a person, it transfers the call to your staff."
+   },
+   "features": {
+    "pl": [
+     "Umawianie wizyt lub przyjmowanie spraw",
+     "SMS z potwierdzeniem terminu",
+     "Połączenie z pracownikiem"
+    ],
+    "en": [
+     "Booking appointments or taking messages",
+     "Text message confirming the appointment",
+     "Transfer to a person"
+    ]
+   },
+   "icon_path": "M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z",
+   "link": {
+    "pl": "service-voicebots",
+    "en": "service-voicebots"
+   }
+  },
+  {
+   "id": "szkolenia",
+   "category": "trainings",
+   "title": {
+    "pl": "Szkolenia AI",
+    "en": "AI training"
+   },
+   "desc": {
+    "pl": "Programy od zasad bezpiecznej pracy z AI po budowanie agentów i automatyzacji. Uczestnicy ćwiczą na zadaniach ze swojej pracy i na przygotowanych przykładach.",
+    "en": "Programmes ranging from using AI safely to building agents and automations, taught in Polish as standard. Participants practise on tasks from their work and on prepared examples."
+   },
+   "features": {
+    "pl": [
+     "Ćwiczenia na zadaniach z pracy",
+     "Test przed szkoleniem i po nim",
+     "Spotkanie sprawdzające po około 30 dniach"
+    ],
+    "en": [
+     "Exercises on tasks from work",
+     "A test before and after the training",
+     "A follow-up session after about 30 days"
+    ]
+   },
+   "icon_path": "M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z",
+   "link": {
+    "pl": "service-training",
+    "en": "service-training"
+   }
+  },
+  {
+   "id": "automatyzacja",
+   "category": "automation",
+   "title": {
+    "pl": "Automatyzacja procesów",
+    "en": "Process automation"
+   },
+   "desc": {
+    "pl": "AI odczytuje dokumenty i wiadomości, przekazuje sprawy właściwym osobom i wpisuje dane do programów Twojej firmy.",
+    "en": "AI reads documents and messages, passes cases to the right people and enters data into your company’s programs."
+   },
+   "features": {
+    "pl": [
+     "Odczyt dokumentów i wiadomości",
+     "Połączenie programów, których używasz",
+     "Zatwierdzanie przez człowieka"
+    ],
+    "en": [
+     "Reading documents and messages",
+     "Connecting the programs you use",
+     "Approval by a person"
+    ]
+   },
+   "icon_path": "M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15",
+   "link": {
+    "pl": "service-automation",
+    "en": "service-automation"
+   }
+  }
+ ],
+ "products": [
+  {
+   "id": "leadbot",
+   "need": {
+    "pl": "Chatbot do zbierania i oceny zapytań (leadów)",
+    "en": "Lead qualification chatbot"
+   },
+   "desc": {
+    "pl": "Zadaje do 8 pytań ustalonych z handlowcem i zapisuje kontakt w CRM albo termin w kalendarzu.",
+    "en": "Asks up to 8 questions agreed with your sales team and saves the contact in your CRM or a meeting in the calendar."
+   },
+   "icon_path": "M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z",
+   "link": {
+    "pl": "usecase-leads",
+    "en": "service-chatbots#leadbot"
+   }
+  },
+  {
+   "id": "dialogbot-sklep",
+   "need": {
+    "pl": "Chatbot dla sklepu internetowego",
+    "en": "Chatbot for online shops"
+   },
+   "desc": {
+    "pl": "Odpowiada na pytania o produkty, dostawę i status zamówienia. Zwrot lub reklamację przekazuje pracownikowi.",
+    "en": "Answers questions about products, delivery and order status. Hands returns and complaints to your staff."
+   },
+   "icon_path": "M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z",
+   "link": {
+    "pl": "usecase-ecommerce",
+    "en": "service-chatbots#dialogbot-sklep"
+   }
+  },
+  {
+   "id": "helpdesk-ai",
+   "need": {
+    "pl": "Asystent AI dla działów IT i HR",
+    "en": "AI assistant for IT and HR"
+   },
+   "desc": {
+    "pl": "Odpowiada pracownikom na podstawie regulaminów i instrukcji. Gdy nie zna odpowiedzi, wysyła zgłoszenie do właściwej osoby.",
+    "en": "Answers employees’ questions using your company’s policies and instructions. When it finds no answer, it sends a ticket."
+   },
+   "icon_path": "M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z",
+   "link": {
+    "pl": "usecase-helpdesk",
+    "en": "service-chatbots#helpdesk-ai"
+   }
+  },
+  {
+   "id": "voiceassist-starter",
+   "need": {
+    "pl": "Voicebot do umawiania wizyt",
+    "en": "Voicebot for booking appointments"
+   },
+   "desc": {
+    "pl": "Odbiera telefon, zapisuje termin w Kalendarzu Google lub Outlook i wysyła SMS z potwierdzeniem.",
+    "en": "Answers the phone, saves the appointment in Google Calendar or Outlook and sends a text message to confirm it."
+   },
+   "icon_path": "M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z",
+   "link": {
+    "pl": "usecase-appointments",
+    "en": "service-voicebots#umawianie-wizyt"
+   }
+  },
+  {
+   "id": "docuai",
+   "need": {
+    "pl": "Automatyczne przetwarzanie dokumentów",
+    "en": "Automatic document processing"
+   },
+   "desc": {
+    "pl": "Odczytuje dane z zamówień, faktur zagranicznych i skanów. Niepewne pozycje zatwierdza pracownik.",
+    "en": "Reads data from orders, foreign invoices and scans. Your staff approve uncertain items."
+   },
+   "icon_path": "M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z",
+   "link": {
+    "pl": "usecase-documents",
+    "en": "service-automation#docuai"
+   }
+  },
+  {
+   "id": "workflowai-starter",
+   "need": {
+    "pl": "Automatyzacja jednego procesu",
+    "en": "Automation of one process"
+   },
+   "desc": {
+    "pl": "Łączy do 3 programów i dodaje krok z AI, np. odczyt treści wiadomości. Dobry sposób na sprawdzenie efektu.",
+    "en": "Connects up to 3 programs and adds an AI step, e.g. reading messages. A good way to see the result first."
+   },
+   "icon_path": "M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15",
+   "link": {
+    "pl": "service-automation",
+    "en": "service-automation"
+   }
+  }
+ ],
+ "process": [
+  {
+   "title": {
+    "pl": "Rozmowa",
+    "en": "Call"
+   },
+   "text": {
+    "pl": "Bezpłatne 30 minut. Mówimy, czy AI ma sens w Twojej sprawie i ile to kosztuje.",
+    "en": "A free 30 minutes. We tell you whether AI makes sense in your case and what it costs."
+   }
+  },
+  {
+   "title": {
+    "pl": "Zakres i cena",
+    "en": "Scope and price"
+   },
+   "text": {
+    "pl": "Sprawdzamy, czy da się połączyć Twoje programy. Dostajesz na piśmie zakres, cenę i wstępną listę zadań do testu.",
+    "en": "We check whether your systems can be connected. You receive the scope, the price and a draft test list in writing."
+   }
+  },
+  {
+   "title": {
+    "pl": "Materiały i dostępy",
+    "en": "Material and access"
+   },
+   "text": {
+    "pl": "Podpisujemy umowę, a potem przekazujesz treści i dostępy. Od tego dnia liczymy czas wdrożenia.",
+    "en": "We sign the contract, and then you provide the content and access. We count the implementation time from that day."
+   }
+  },
+  {
+   "title": {
+    "pl": "Budowa",
+    "en": "Build"
+   },
+   "text": {
+    "pl": "Przygotowujemy rozwiązanie i pokazujemy działającą wersję.",
+    "en": "We build the solution and show you a working version."
+   }
+  },
+  {
+   "title": {
+    "pl": "Test",
+    "en": "Test"
+   },
+   "text": {
+    "pl": "Razem sprawdzamy uzgodnioną listę. Uruchamiamy po zaliczeniu testu.",
+    "en": "We go through the agreed list together. We launch after the test is passed."
+   }
+  },
+  {
+   "title": {
+    "pl": "Uruchomienie i opieka",
+    "en": "Launch and care"
+   },
+   "text": {
+    "pl": "Szkolimy zespół. W abonamencie co miesiąc wysyłamy raport i wprowadzamy zmiany.",
+    "en": "We train your team. With a subscription we send a monthly report and make changes."
+   }
+  }
+ ]
 }

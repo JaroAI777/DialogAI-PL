@@ -1,0 +1,125 @@
+<!--meta
+{
+  "key": "training-automatyzacja-bez-kodu",
+  "lang": "pl",
+  "url": "/szkolenia-ai/automatyzacja-bez-kodu/",
+  "template": "service",
+  "title": "Szkolenie n8n i Make: automatyzacja bez kodu | DialogAI",
+  "description": "Dwudniowe szkolenie z n8n lub Make: własny przepływ z krokiem AI, zatwierdzaniem i obsługą błędów. 12 godzin zajęć, do 8 osób, {{price:training.automatyzacja-bez-kodu}} za grupę.",
+  "h1": "Szkolenie n8n i Make: automatyzacja procesów bez kodu",
+  "kicker": "Szkolenie AI dla firm",
+  "nav_label": "Automatyzacja bez kodu: n8n i Make",
+  "parent": "service-training",
+  "order": 5,
+  "contact_service": "training",
+  "actions": [
+    {
+      "label": "Zapytaj o termin",
+      "href": "#kontakt",
+      "style": "primary"
+    },
+    {
+      "label": "Zobacz program",
+      "href": "#program",
+      "style": "secondary"
+    }
+  ],
+  "related": [
+    "service-automation",
+    "training-asystenci-i-agenci-ai",
+    "kb-ksef"
+  ],
+  "schema": {
+    "type": "Course",
+    "course": "automatyzacja-bez-kodu"
+  },
+  "lead": "Dwudniowe szkolenie DialogAI z n8n lub Make, czyli narzędzi, które łączą programy bez pisania kodu. Każdy uczestnik buduje własny przepływ, czyli ciąg automatycznych kroków: od formularza lub e-maila, przez krok z AI i zatwierdzenie, po obsługę błędów. Między dniami jest zwykle 7–14 dni na zadanie w firmie. Cena za grupę do 8 osób: {{price:training.automatyzacja-bez-kodu}} na miejscu, {{price:training.automatyzacja-bez-kodu.online}} online.",
+  "facts": [
+    "2 dni, 12 godzin zajęć",
+    "do 8 osób",
+    "n8n albo Make"
+  ],
+  "updated": "2026-12-24",
+  "faq_title": "Pytania o szkolenie z n8n i Make",
+  "faq": [
+    {
+      "q": "n8n czy Make – na którym narzędziu uczycie?",
+      "a": "<p>Na jednym, wybranym przed szkoleniem. Zwykle proponujemy n8n: zatwierdzanie przez człowieka jest tam gotową funkcją, a program można też zainstalować na własnym serwerze. Taką instalację powinien zrobić dział IT, bo od wersji 3.0 potrzebny jest do niej Docker. Make wybieramy, gdy Twoja firma już go używa; działa tylko w chmurze dostawcy. W obu narzędziach krok z AI zwykle wysyła treść do dostawcy modelu, więc jego warunki sprawdzamy osobno.</p>"
+    },
+    {
+      "q": "Jakie konto n8n lub Make jest potrzebne na warsztat?",
+      "a": "<p>Make ma plan bezpłatny, który może wystarczyć do ćwiczeń: 1 000 kredytów miesięcznie i 2 aktywne scenariusze (stan na grudzień 2026 r.). Okres próbny n8n w chmurze trwa 14 dni i zwykle kończy się przed drugim spotkaniem, bo konta sprawdzamy jeszcze przed szkoleniem. Dlatego potrzebny jest plan płatny albo n8n na serwerze firmy. W n8n do kroku z AI zwykle trzeba też klucza do modelu, rozliczanego za zużycie. W Make można użyć modelu dostawcy Make, opłacanego kredytami. Konta kupuje Twoja firma, a my podajemy potrzebny plan i jego koszt, zanim zarezerwujesz termin.</p>"
+    },
+    {
+      "q": "Czy po szkoleniu automatyzacja będzie działać w firmie?",
+      "a": "<p>Po szkoleniu masz prototyp sprawdzony na danych testowych. Przed uruchomieniem na prawdziwych danych potrzebujesz zgody IT i testu według naszej listy kontrolnej. Jeśli utkniesz, wrócimy do tego na spotkaniu po około 30 dniach.</p>"
+    },
+    {
+      "q": "Dlaczego warsztat jest podzielony na dwa dni z przerwą?",
+      "a": "<p>Przerwa daje czas na sprawdzenie procesu w firmie i przygotowanie danych. Drugiego dnia uczestnicy budują już własny przepływ, a nie przykład z prezentacji.</p>"
+    },
+    {
+      "q": "Czy warsztat obejmuje faktury z KSeF?",
+      "a": "<p>Tak, jeśli wybierzesz to ćwiczenie. Drugiego dnia łączymy przepływ albo z plikami faktur z KSeF, albo z testowym systemem do obsługi klientów (CRM). Pracujemy na testowych plikach XML, bez logowania do KSeF i bez prawdziwych faktur.</p>"
+    }
+  ]
+}
+-->
+<section class="section" id="dla-kogo" aria-labelledby="dla-kogo-h">
+  <div class="container">
+    <div class="split">
+      <div class="prose">
+        <h2 id="dla-kogo-h">Dla kogo jest szkolenie z n8n i Make?</h2>
+        <p>To warsztat dla osób, które znają proces i chcą go zautomatyzować: kierowników operacji, analityków i administratorów IT. Programowanie nie jest potrzebne, ale trzeba mieć podstawy pracy z AI.</p>
+        <p>Uczestnik przychodzi z opisem jednego procesu i danymi testowymi. Wychodzi z działającym prototypem i listą rzeczy do sprawdzenia przed uruchomieniem.</p>
+        <p>Jeśli wolisz gotowe wdrożenie, zobacz <a href="{{url:service-automation}}">automatyzację procesów z AI</a>. Automatyzacja jednego procesu kosztuje {{price:plan.workflowai-starter.setup}}. Kiedy wystarczy samodzielna praca, a kiedy wykonawca, wyjaśnia poradnik <a href="{{url:kb-automation-cost#samodzielnie}}">o kosztach automatyzacji w n8n i Make</a>.</p>
+      </div>
+      <div>
+        {{program_facts:automatyzacja-bez-kodu}}
+        <a class="btn btn-solid" href="#kontakt" data-service="training" data-msg="Interesuje mnie szkolenie „Automatyzacja bez kodu: n8n i Make”. Proszę o propozycję terminu.">Zapytaj o termin</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" id="efekty" aria-labelledby="efekty-h">
+  <div class="container container--narrow">
+    <div class="prose">
+      <h2 id="efekty-h">Co uczestnik potrafi po szkoleniu z n8n i Make?</h2>
+      <p>Po zajęciach uczestnik umie:</p>
+      {{program_list:automatyzacja-bez-kodu.outcomes}}
+      <h3>Jakie zadania można wziąć na warsztat?</h3>
+      <p>Na pierwszy raz wybierz proces, który powtarza się co najmniej kilka razy w tygodniu. Przykłady:</p>
+      {{program_list:automatyzacja-bez-kodu.tasks}}
+      <div class="callout"><p class="callout-title">Przykładowe ćwiczenie: psujemy przepływ</p><p>Uczestnicy celowo wysyłają do przepływu zły plik, pustą wartość i duplikat. Potem dodają obsługę błędów i powiadomienie. Dzięki temu problem zauważy pracownik, a nie klient.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="program" aria-labelledby="program-h">
+  <div class="container container--narrow">
+    <header class="section-header section-header--left">
+      <h2 class="section-title" id="program-h">Jaki jest program szkolenia z n8n i Make?</h2>
+      <p class="section-subtitle">Pierwszego dnia grupa buduje wspólny przepływ i uczy się go naprawiać. Drugiego dnia każdy pracuje nad własnym procesem. Podajemy czas samych zajęć, a z przerwami zarezerwuj ok. 7,5 godziny każdego dnia.</p>
+    </header>
+    {{program_agenda:automatyzacja-bez-kodu}}
+  </div>
+</section>
+
+<section class="section section--alt" id="materialy" aria-labelledby="materialy-h">
+  <div class="container">
+    <div class="split">
+      <div class="prose">
+        <h2 id="materialy-h">Co zostaje w firmie po szkoleniu?</h2>
+        {{program_list:automatyzacja-bez-kodu.keeps}}
+        <p>W cenie są też rozmowa przed szkoleniem, test przed zajęciami i po nich, zaświadczenia oraz 60-minutowe spotkanie online po około 30 dniach. Szczegóły: <a href="{{url:service-training#co-zawiera-cena}}">co zawiera cena szkolenia</a>.</p>
+      </div>
+      <div class="prose">
+        <h2 id="przygotowanie">Co trzeba przygotować?</h2>
+        {{program_list:automatyzacja-bez-kodu.needs}}
+        <h3>Na czym ćwiczymy?</h3>
+        {{program_list:automatyzacja-bez-kodu.exercises}}
+      </div>
+    </div>
+  </div>
+</section>

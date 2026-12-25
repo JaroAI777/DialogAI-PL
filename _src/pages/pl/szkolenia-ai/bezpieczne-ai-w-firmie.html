@@ -1,0 +1,119 @@
+<!--meta
+{
+  "key": "training-bezpieczne-ai-w-firmie",
+  "lang": "pl",
+  "url": "/szkolenia-ai/bezpieczne-ai-w-firmie/",
+  "template": "service",
+  "title": "Szkolenie: bezpieczne AI w firmie i AI Act | DialogAI",
+  "description": "Trzygodzinne szkolenie dla całego zespołu: co wolno wkleić do AI, jak reagować na deepfake i jakie zasady przyjąć w firmie. Do 15 osób, online do 25.",
+  "h1": "Szkolenie: bezpieczne AI w firmie, dane i zasady",
+  "kicker": "Szkolenie AI dla firm",
+  "nav_label": "Bezpieczne AI w firmie",
+  "parent": "service-training",
+  "order": 1,
+  "contact_service": "training",
+  "actions": [
+    {
+      "label": "Zapytaj o termin",
+      "href": "#kontakt",
+      "style": "primary"
+    },
+    {
+      "label": "Zobacz program",
+      "href": "#program",
+      "style": "secondary"
+    }
+  ],
+  "related": [
+    "kb-ai-literacy",
+    "training-ai-w-codziennej-pracy",
+    "training-ai-dla-zarzadu"
+  ],
+  "schema": {
+    "type": "Course",
+    "course": "bezpieczne-ai-w-firmie"
+  },
+  "lead": "Trzygodzinne szkolenie DialogAI dla całego zespołu o tym, co wolno wkleić do ChatGPT i innych narzędzi AI, a czego nie. Uczestnicy ćwiczą na przykładowych dokumentach i uczą się sprawdzać podejrzany telefon, plik i przepis podany przez AI. Na koniec powstaje projekt zasad firmy na jedną stronę. Cena za grupę: {{price:training.bezpieczne-ai-w-firmie}} na miejscu, {{price:training.bezpieczne-ai-w-firmie.online}} online.",
+  "facts": [
+    "3 godziny",
+    "do 15 osób, online do 25",
+    "projekt zasad na jedną stronę"
+  ],
+  "updated": "2026-12-24",
+  "faq_title": "Pytania o szkolenie z bezpiecznego AI",
+  "faq": [
+    {
+      "q": "Czy AI Act wymaga szkolenia pracowników?",
+      "a": "<p>Art. 4 AI Act nie nakazuje konkretnego szkolenia, egzaminu ani certyfikatu. Wymaga, żeby firma, która używa AI, także mała, podejmowała środki wspierające kompetencje AI personelu. Szkolenie jest jednym z nich. Osobno art. 26 wymaga od 2 grudnia 2027 r. przeszkolenia osób, które nadzorują systemy wysokiego ryzyka, np. do oceny kandydatów. Szczegóły opisuje poradnik <a href=\"{{url:kb-ai-literacy}}\">AI literacy w firmie</a>.</p>"
+    },
+    {
+      "q": "Jakie dokumenty zostają po szkoleniu z bezpieczeństwa AI?",
+      "a": "<p>Dostajesz listę obecności, program i zbiorczy wynik testu do rejestru szkoleń. Zostaje też projekt zasad korzystania z AI i karta trzech koszyków danych. Uczestnicy otrzymują zaświadczenia o ukończeniu.</p>"
+    },
+    {
+      "q": "Czy projekt zasad zastępuje opinię prawnika?",
+      "a": "<p>Nie. Projekt porządkuje codzienne użycie AI: narzędzia, dane, sprawdzanie i zgłaszanie pomyłek. Jeśli firma przetwarza dane wrażliwe albo stosuje AI do oceny ludzi, zasady powinien przejrzeć prawnik lub inspektor ochrony danych.</p>"
+    },
+    {
+      "q": "Czy trzy godziny wystarczą?",
+      "a": "<p>Na zasady, dane i reagowanie na próby oszustwa tak. Podrobionego głosu często nie da się rozpoznać ze słuchu, dlatego ćwiczymy potwierdzanie poleceń innym kanałem. Na naukę pracy z narzędziem potrzeba więcej czasu, dlatego uczy jej osobny program jednodniowy.</p>"
+    }
+  ]
+}
+-->
+<section class="section" id="dla-kogo" aria-labelledby="dla-kogo-h">
+  <div class="container">
+    <div class="split">
+      <div class="prose">
+        <h2 id="dla-kogo-h">Dla kogo jest szkolenie z bezpiecznego AI?</h2>
+        <p>To szkolenie dla wszystkich pracowników, także tych, którzy jeszcze nie używali AI. Dobrze sprawdza się jako pierwszy krok, zanim firma kupi konta dla całego zespołu.</p>
+        <p>Na zajęciach powinna być osoba, która może zatwierdzić zasady: właściciel, dyrektor albo kierownik. Wtedy projekt zasad nie trafi do szuflady.</p>
+        <p>Po ustaleniu zasad zespół może przejść do ćwiczeń z narzędziem: „<a href="{{url:training-ai-w-codziennej-pracy}}">AI w codziennej pracy</a>”.</p>
+      </div>
+      <div>
+        {{program_facts:bezpieczne-ai-w-firmie}}
+        <a class="btn btn-solid" href="#kontakt" data-service="training" data-msg="Interesuje mnie szkolenie „Bezpieczne AI w firmie”. Proszę o propozycję terminu.">Zapytaj o termin</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" id="efekty" aria-labelledby="efekty-h">
+  <div class="container container--narrow">
+    <div class="prose">
+      <h2 id="efekty-h">Co uczestnik potrafi po szkoleniu z bezpiecznego AI?</h2>
+      <p>Po zajęciach uczestnik umie:</p>
+      {{program_list:bezpieczne-ai-w-firmie.outcomes}}
+      <div class="callout"><p class="callout-title">Przykładowe ćwiczenie: trzy koszyki danych</p><p>Uczestnicy dzielą 15 dokumentów na trzy koszyki: wklejam, najpierw anonimizuję, nie wklejam nigdy. Są wśród nich np. cennik, umowa z klientem, lista płac i tekst ze strony internetowej. Najwięcej uwagi wymagają umowy, bo łączą dane jawne i poufne. Usunięcie samego nazwiska często nie wystarcza, jeśli osobę nadal można rozpoznać.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="program" aria-labelledby="program-h">
+  <div class="container container--narrow">
+    <header class="section-header section-header--left">
+      <h2 class="section-title" id="program-h">Jaki jest program szkolenia z bezpiecznego AI?</h2>
+      <p class="section-subtitle">Podajemy czas samych zajęć, a z przerwą zarezerwuj 3 godziny 15 minut. Ponad połowa to ćwiczenia: dokumenty, próby oszustwa i zasady Twojej firmy.</p>
+    </header>
+    {{program_agenda:bezpieczne-ai-w-firmie}}
+  </div>
+</section>
+
+<section class="section section--alt" id="materialy" aria-labelledby="materialy-h">
+  <div class="container">
+    <div class="split">
+      <div class="prose">
+        <h2 id="materialy-h">Co zostaje w firmie po szkoleniu?</h2>
+        {{program_list:bezpieczne-ai-w-firmie.keeps}}
+        <p>W cenie są też rozmowa przed szkoleniem, test przed zajęciami i po nich, zaświadczenia oraz 30-minutowe spotkanie online po około 30 dniach. Szczegóły: <a href="{{url:service-training#co-zawiera-cena}}">co zawiera cena szkolenia</a>.</p>
+      </div>
+      <div class="prose">
+        <h2 id="przygotowanie">Co trzeba przygotować?</h2>
+        {{program_list:bezpieczne-ai-w-firmie.needs}}
+        <p>Uczestnicy nie potrzebują własnych kont w narzędziach AI. Na miejscu wystarczy jeden laptop na dwie osoby, online każdy łączy się ze swojego komputera.</p>
+        <h3>Na czym ćwiczymy?</h3>
+        {{program_list:bezpieczne-ai-w-firmie.exercises}}
+      </div>
+    </div>
+  </div>
+</section>

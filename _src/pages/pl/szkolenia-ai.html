@@ -4,425 +4,182 @@
   "lang": "pl",
   "url": "/szkolenia-ai/",
   "template": "service",
-  "title": "Szkolenia AI dla firm – 9 programów {{price:service.szkolenia}} | DialogAI",
-  "description": "Szkolenia AI dla firm: prompt engineering, AI w marketingu, obsłudze klienta i HR, strategia AI, warsztaty techniczne. Stacjonarnie, online lub hybrydowo.",
+  "title": "Szkolenia AI dla firm – 9 programów z cenami | DialogAI",
+  "description": "Szkolenia AI dla firm: ChatGPT, Copilot, agenci AI, n8n, księgowość z KSeF, HR, sprzedaż. Cena za grupę: {{price:service.szkolenia}} na miejscu, od {{price:training.bezpieczne-ai-w-firmie.online}} online.",
   "h1": "Szkolenia AI dla firm",
   "kicker": "Usługa",
   "nav_label": "Szkolenia AI",
   "contact_service": "training",
   "actions": [
     {"label": "Umów bezpłatną konsultację", "href": "#kontakt", "style": "primary"},
-    {"label": "Zobacz cennik", "href": "key:pricing#szkolenia", "style": "secondary"}
+    {"label": "Zobacz programy i ceny", "href": "#programy", "style": "secondary"}
   ],
-  "related": ["kb-ai-literacy", "service-chatbots", "pricing"],
+  "related": ["kb-training-cost", "kb-ai-literacy", "local-krakow", "pricing"],
   "schema": {
     "type": "Service",
     "service_type": "Szkolenia AI dla firm",
     "courses": true
   },
-  "lead": "DialogAI prowadzi szkolenia AI dla firm w całej Polsce: dziewięć programów dla zarządów, menedżerów oraz zespołów marketingu, sprzedaży, obsługi klienta, HR i IT – od jednodniowego wprowadzenia do AI w biznesie po pięciodniowy program „AI Academy – certyfikat”. Szkolenie trwa od 1 do 5 dni i kosztuje od {{price:training.wprowadzenie-do-ai-w-biznesie}} do {{price:training.ai-academy-certyfikat}}, zależnie od programu. Zajęcia prowadzimy u klienta, online na żywo lub hybrydowo.",
+  "lead": "DialogAI prowadzi szkolenia AI dla firm w całej Polsce: w Twoim biurze albo online. Do wyboru jest 9 programów, od 3 godzin o bezpiecznym używaniu AI po dwudniowy warsztat automatyzacji. Uczestnicy ćwiczą na zadaniach z pracy i na przygotowanych przykładach. Cena dotyczy całej grupy: od {{price:training.bezpieczne-ai-w-firmie}} na miejscu i od {{price:training.bezpieczne-ai-w-firmie.online}} online.",
   "facts": [
-    "9 programów szkoleń",
-    "od 1 do 5 dni",
-    "{{price:service.szkolenia}}",
-    "u klienta, online lub hybrydowo"
+    "9 programów",
+    "od 3 godzin do 2 dni",
+    "cena za grupę, nie za osobę",
+    "u Ciebie w firmie lub online"
   ],
   "updated": "2026-12-24",
   "faq_title": "Najczęstsze pytania o szkolenia AI",
   "faq": [
     {
       "q": "Ile kosztuje szkolenie AI dla firmy?",
-      "a": "<p>Szkolenie AI w DialogAI kosztuje od {{price:training.wprowadzenie-do-ai-w-biznesie}} (jednodniowe „Wprowadzenie do AI w biznesie”) do {{price:training.ai-academy-certyfikat}} (pięciodniowy program „AI Academy – certyfikat”). Cena pozostałych szkoleń jednodniowych to {{price:training.prompt-engineering}} lub {{price:training.strategia-ai-dla-firmy}}, a każdego z dwóch dwudniowych warsztatów – {{price:training.budowanie-chatbotow-warsztat}}. Szkolenia online są o 25% tańsze. Ceny wszystkich programów podaje <a href=\"{{url:pricing#szkolenia}}\">cennik szkoleń AI</a>.</p>"
+      "a": "<p>Szkolenie jednodniowe dla całej grupy kosztuje w DialogAI {{price:training.ai-w-codziennej-pracy}} na miejscu albo {{price:training.ai-w-codziennej-pracy.online}} online. Trzygodzinne szkolenie „Bezpieczne AI w firmie” to {{price:training.bezpieczne-ai-w-firmie}}, program dla zarządu {{price:training.ai-dla-zarzadu}}, a dwudniowy warsztat automatyzacji {{price:training.automatyzacja-bez-kodu}}. Wszystkie ceny pokazuje <a href=\"{{url:pricing#szkolenia}}\">cennik szkoleń</a>.</p>"
     },
     {
       "q": "Ile trwa szkolenie AI i ile osób może w nim uczestniczyć?",
-      "a": "<p>Szkolenie AI trwa od 1 do 5 dni, a maksymalna wielkość grupy to – zależnie od programu – od 8 do 15 osób. Sześć programów to szkolenia jednodniowe (8 h), dwa to dwudniowe warsztaty (16 h), a program „AI Academy – certyfikat” trwa 5 dni (40 h). Największą grupę, do 15 osób, przewiduje „Wprowadzenie do AI w biznesie”, a najmniejszą, do 8 osób – „Strategia AI dla firmy”.</p>"
+      "a": "<p>Od 3 godzin do 2 dni. Szkolenie jednodniowe to 6 godzin zajęć, a z przerwami ok. 7,5 godziny. Grupa liczy najwyżej 8, 10, 12 albo 15 osób, zależnie od programu, żeby każdy zdążył poćwiczyć. Szkolenie „Bezpieczne AI w firmie” online może objąć do 25 osób.</p>"
+    },
+    {
+      "q": "Jak przeszkolić firmę, która ma np. 80 osób?",
+      "a": "<p>Dzielimy uczestników na grupy, a podana cena dotyczy każdej grupy. Przykład: 80 osób na szkoleniu „Bezpieczne AI w firmie” online to cztery grupy po {{price:training.bezpieczne-ai-w-firmie.online}}. Dłuższych programów zwykle nie potrzebują wszyscy. Wybierz do nich osoby, które będą używać AI na co dzień, np. jedną grupę „AI w codziennej pracy” za {{price:training.ai-w-codziennej-pracy}}.</p>"
     },
     {
       "q": "Czy szkolenie AI może odbyć się online?",
-      "a": "<p>Tak. Szkolenia prowadzimy także online – na żywo przez Zoom lub Teams, z pełną interakcją – i w tej formie są o 25% tańsze. Do wyboru jest też szkolenie stacjonarne w siedzibie Twojej firmy oraz forma hybrydowa, w której część uczestników bierze udział na miejscu, a część online.</p>"
+      "a": "<p>Tak, każdy program prowadzimy też online na żywo, w Teams lub Zoomie. Program i ćwiczenia są takie same, a cena jest niższa, np. {{price:training.ai-w-codziennej-pracy.online}} zamiast {{price:training.ai-w-codziennej-pracy}}. Szkolenie jednodniowe można podzielić na dwa spotkania po 3 godziny.</p>"
     },
     {
       "q": "Czy uczestnicy szkolenia AI otrzymują certyfikat?",
-      "a": "<p>Tak. Każdy uczestnik otrzymuje certyfikat ukończenia szkolenia – niezależnie od wybranego programu. Pięciodniowy program „AI Academy – certyfikat” kończy się dodatkowo egzaminem praktycznym i obroną projektu.</p>"
-    },
-    {
-      "q": "Czym różni się program „AI Academy – certyfikat” od platformy AI Academy?",
-      "a": "<p>To dwie różne pozycje w ofercie DialogAI. „AI Academy – certyfikat” to pięciodniowe szkolenie z trenerem: 40 h zajęć, grupa do 12 osób, cena {{price:training.ai-academy-certyfikat}}. Platforma AI Academy to e-learning z kursami AI dla pracowników, przeznaczony dla firm od 20 pracowników ({{price:product.ai-academy}} · wdrożenie 3–5 dni).</p>"
+      "a": "<p>Każda osoba obecna na całym szkoleniu dostaje zaświadczenie o ukończeniu, z programem i liczbą godzin. Wystawia je DialogAI. Nie jest to kwalifikacja państwowa ani potwierdzenie, że firma spełnia wymagania AI Act.</p>"
     },
     {
       "q": "Czy do udziału w szkoleniu AI potrzebna jest wiedza techniczna?",
-      "a": "<p>To zależy od programu. „Wprowadzenie do AI w biznesie” wyjaśnia działanie AI przystępnie, bez technicznego żargonu, a szkolenia dla marketingu, sprzedaży, obsługi klienta i HR są przeznaczone dla osób pracujących w tych działach. Podstawowej znajomości Pythona wymaga szkolenie „Budowanie chatbotów – warsztat”; jego uczestnicy potrzebują też laptopa z dostępem do internetu oraz konta OpenAI lub Anthropic. Warsztat techniczny jest również częścią programu „AI Academy – certyfikat” (dzień 4).</p>"
+      "a": "<p>Nie. Programy „Bezpieczne AI w firmie”, „AI w codziennej pracy”, „AI dla zarządu” i szkolenia dla działów są dla osób bez przygotowania technicznego. Program „Asystenci i agenci AI” jest dla osób, które już regularnie pracują z AI. „Automatyzacja bez kodu” nie wymaga programowania. Potrzebne są podstawy pracy z AI, opis procesu i zgoda działu IT na połączenia.</p>"
+    },
+    {
+      "q": "Kto prowadzi szkolenie?",
+      "a": "<p>Imię, nazwisko i opis doświadczenia trenera podajemy w ofercie, zanim zarezerwujesz termin. Możesz też porozmawiać z trenerem podczas 30-minutowej rozmowy przed szkoleniem.</p>"
+    },
+    {
+      "q": "Czy szkolenie AI można sfinansować z KFS lub BUR?",
+      "a": "<p>Obecnie nie: nasze szkolenia sprzedajemy bez dofinansowania. Od 2026 r. szkolenia finansowane z Krajowego Funduszu Szkoleniowego (KFS) mogą prowadzić tylko firmy wpisane do Bazy Usług Rozwojowych (BUR). Jeśli zależy Ci na dofinansowaniu, napisz do nas, zanim złożysz wniosek.</p>"
+    },
+    {
+      "q": "Co, jeśli trzeba zmienić termin szkolenia?",
+      "a": "<p>Jeśli to my musimy odwołać zajęcia, np. z powodu choroby trenera, wybierasz nowy termin albo zwrot całej wpłaty. Zasady zmiany terminu na Twoją prośbę zapisujemy w umowie, zanim cokolwiek zapłacisz.</p>"
     },
     {
       "q": "Jak zamówić szkolenie AI i ustalić termin?",
-      "a": "<p>Napisz do nas przez <a href=\"#kontakt\">formularz kontaktowy</a> albo na adres <a href=\"mailto:{{site:email}}\">{{site:email}}</a>. Podaj wybrany program, liczbę uczestników i preferowaną formę: stacjonarną, online lub hybrydową. Odpowiemy e-mailem i ustalimy z Tobą termin oraz szczegóły. Wysłanie formularza nie oznacza zawarcia umowy.</p>"
+      "a": "<p>Napisz przez <a href=\"#kontakt\">formularz kontaktowy</a> albo na adres <a href=\"mailto:{{site:email}}\">{{site:email}}</a>. Podaj program, liczbę osób i formę: na miejscu lub online. Odpiszemy z propozycją terminu, a na przygotowanie zajęć potrzebujemy zwykle 2–3 tygodni. Wysłanie formularza nie oznacza zawarcia umowy.</p>"
+    },
+    {
+      "q": "Kiedy płaci się za szkolenie AI?",
+      "a": "<p>Połowę ceny po rezerwacji terminu, a połowę po zajęciach. To samo dotyczy szkoleń online i warsztatu dwudniowego. Terminy płatności i zasady odwołania są w umowie, którą dostajesz przed pierwszą wpłatą.</p>"
     }
   ]
 }
 -->
 <section class="section" id="programy" aria-labelledby="programy-h">
-  <div class="container container--narrow">
-    <div class="callout callout--promo"><p><span class="tag">Szkolenia online</span> 25% taniej – ucz się z dowolnego miejsca</p></div>
+  <div class="container">
     <header class="section-header">
       <p class="section-eyebrow">9 programów</p>
       <h2 class="section-title" id="programy-h">Jakie szkolenia AI prowadzi DialogAI i ile kosztują?</h2>
-      <p class="section-subtitle">Sześć szkoleń jednodniowych, dwa dwudniowe warsztaty i pięciodniowy program „AI Academy – certyfikat”. Uczymy przede wszystkim praktycznego zastosowania AI w codziennej pracy.</p>
+      <p class="section-subtitle">Trzy programy podstawowe, dwa dla osób, które już pracują z AI, i cztery dla działów: sprzedaży i marketingu, obsługi klienta, księgowości i HR. Nie wiesz, co wybrać? Zobacz <a href="#jak-wybrac">tabelę z sytuacjami w firmie</a>.</p>
     </header>
-    {{training_table}}
+    {{training_cards}}
+    <p class="pricing-note">Dojazd do 150 km od Krakowa jest w cenie. Dalej doliczamy {{price:extra.travel}}, a szkolenia trwające 3–3,5 godziny prowadzimy tam online lub w parze z innym programem. Ceny 20 firm i rachunek, od ilu osób opłaca się grupa, są w poradniku <a href="{{url:kb-training-cost}}">ile kosztuje szkolenie AI</a>.</p>
+  </div>
+</section>
+
+<section class="section section--alt" id="jak-wybrac" aria-labelledby="jak-wybrac-h">
+  <div class="container container--narrow">
+    <header class="section-header">
+      <p class="section-eyebrow">Wybór programu</p>
+      <h2 class="section-title" id="jak-wybrac-h">Które szkolenie AI wybrać?</h2>
+      <p class="section-subtitle">Jeśli zespół dopiero zaczyna, najpierw ustal zasady, potem ćwicz codzienną pracę, a na końcu buduj asystentów i automatyzacje.</p>
+    </header>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Które szkolenie AI wybrać w Twojej sytuacji"><table>
+      <caption>Szkolenie dobrane do sytuacji w firmie</caption>
+      <thead><tr><th scope="col">Twoja sytuacja</th><th scope="col">Zacznij od</th><th scope="col">Czas</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Zespół używa AI, ale nie ma zasad i nikt nie wie, co wolno wkleić</th><td><a href="{{url:training-bezpieczne-ai-w-firmie}}">Bezpieczne AI w firmie</a></td><td>3 godziny</td></tr>
+        <tr><th scope="row">Pracownicy biurowi mają na co dzień korzystać z ChatGPT, Copilota, Gemini lub Claude</th><td><a href="{{url:training-ai-w-codziennej-pracy}}">AI w codziennej pracy</a></td><td>1 dzień</td></tr>
+        <tr><th scope="row">Zarząd chce wybrać pierwsze wdrożenie i nie przepłacić</th><td><a href="{{url:training-ai-dla-zarzadu}}">AI dla zarządu</a></td><td>3,5&nbsp;godziny</td></tr>
+        <tr><th scope="row">Zespół zna podstawy i chce powierzać AI zadania wieloetapowe</th><td><a href="{{url:training-asystenci-i-agenci-ai}}">Asystenci i agenci AI</a></td><td>1 dzień</td></tr>
+        <tr><th scope="row">Szkolenie jest dla zakupów, logistyki, planowania produkcji lub działu technicznego</th><td><a href="{{url:training-ai-w-codziennej-pracy}}">AI w codziennej pracy</a>, na zadaniach tego działu</td><td>1 dzień</td></tr>
+        <tr><th scope="row">Dane są przepisywane ręcznie między programami</th><td><a href="{{url:training-automatyzacja-bez-kodu}}">Automatyzacja bez kodu: n8n i Make</a></td><td>2 dni</td></tr>
+        <tr><th scope="row">Szkolenie ma objąć jeden dział</th><td><a href="{{url:training-ai-w-sprzedazy-i-marketingu}}">AI w sprzedaży i marketingu</a>, <a href="{{url:training-ai-w-obsludze-klienta}}">AI w obsłudze klienta</a>, <a href="{{url:training-ai-w-ksiegowosci-i-finansach}}">AI w księgowości i finansach</a> albo <a href="{{url:training-ai-w-hr}}">AI w HR</a></td><td>1 dzień</td></tr>
+      </tbody></table></div>
     <div class="prose">
-      <p>Ceny pozostałych usług – chatbotów, voicebotów i automatyzacji – znajdziesz w <a href="{{url:pricing}}">cenniku DialogAI</a>.</p>
-      <h3 id="jak-wybrac">Które szkolenie AI wybrać?</h3>
-      <p>Wybór zależy od tego, kto ma się szkolić i co ma umieć po zajęciach:</p>
-      <ul>
-        <li><strong>szkolenie AI dla zarządu i menedżerów</strong> – „<a href="#wprowadzenie-do-ai-w-biznesie">Wprowadzenie do AI w biznesie</a>” jako przegląd możliwości AI albo „<a href="#strategia-ai-dla-firmy">Strategia AI dla firmy</a>”, gdy potrzebny jest plan wdrożeń i budżet;</li>
-        <li><strong>szkolenie AI dla pracowników, którzy mają na co dzień korzystać z narzędzi AI</strong> – „<a href="#prompt-engineering">Prompt Engineering</a>” albo program dla konkretnego działu: „<a href="#ai-w-marketingu-i-sprzedazy">AI w marketingu i sprzedaży</a>”, „<a href="#ai-w-obsludze-klienta">AI w obsłudze klienta</a>”, „<a href="#ai-dla-dzialow-hr">AI dla działów HR</a>”;</li>
-        <li><strong>warsztaty AI dla zespołów IT i operacyjnych</strong> – „<a href="#automatyzacja-procesow-z-ai">Automatyzacja procesów z AI</a>” (2 dni); zespoły IT mogą też wybrać „<a href="#budowanie-chatbotow-warsztat">Budowanie chatbotów – warsztat</a>” (2 dni, wymagana podstawowa znajomość Pythona);</li>
-        <li><strong>szkolenie dla zespołu z różnych działów</strong> – pięciodniowy program „<a href="#ai-academy-certyfikat">AI Academy – certyfikat</a>”, czyli pełna ścieżka od podstaw po strategię.</li>
-      </ul>
-      <p>Planujesz szkolenie ze względu na AI Act? Czego wymaga art. 4 tego rozporządzenia i czy szkolenie jest obowiązkowe, wyjaśnia poradnik <a href="{{url:kb-ai-literacy}}">AI literacy w firmie</a>.</p>
+      <p>Szkolenie dla działu nie wymaga wcześniejszego kursu: podstawy zlecania zadań AI i zasady ochrony danych są na początku programu i zajmują 30 minut. Jeśli większość grupy nigdy nie używała AI, zacznij od „AI w codziennej pracy”. Jeśli zamawiasz dwa programy dla tej samej grupy, nie powtarzamy wspólnych części. Ten czas przeznaczamy na kolejne zadanie uczestników.</p>
+      <p>Planujesz szkolenie ze względu na AI Act? Czego wymaga art. 4 i jak udokumentować działania firmy, wyjaśnia poradnik <a href="{{url:kb-ai-literacy}}">AI literacy w firmie</a>.</p>
     </div>
   </div>
 </section>
 
-<section class="section section--tight section--alt" id="wprowadzenie-do-ai-w-biznesie" aria-labelledby="wprowadzenie-do-ai-w-biznesie-h">
-  <div class="container">
-    <div class="split">
-      <div>
-        <p class="section-eyebrow">1 dzień · 8 godzin</p>
-        <div class="prose">
-          <h3 id="wprowadzenie-do-ai-w-biznesie-h">Szkolenie „Wprowadzenie do AI w biznesie”</h3>
-          <p><strong>Dla kogo:</strong> kadra zarządzająca, menedżerowie, dyrektorzy i właściciele firm – osoby, które decydują o inwestycjach w technologię.</p>
-          <p><strong>Czego się nauczysz:</strong></p>
-          <ul>
-            <li>jak działa AI – przystępnie, bez technicznego żargonu;</li>
-            <li>jakie są światowe trendy w rozwoju AI;</li>
-            <li>jakie narzędzia AI są dostępne na rynku (ChatGPT, Claude, Gemini, Copilot) i które wybrać w jakiej sytuacji;</li>
-            <li>jak wskazać obszary firmy o największym potencjale wdrożenia AI;</li>
-            <li>co się sprawdza, a co nie – na przykładach zastosowań AI w biznesie;</li>
-            <li>jak liczyć ROI z inwestycji w AI – wskaźniki i metody;</li>
-            <li>jak przygotować uzasadnienie biznesowe dla zarządu.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="panel">
-        <div class="prose">
-          <p><strong>Efekt:</strong> uczestnicy opracowują wstępną mapę możliwości AI dla swojej organizacji, listę priorytetowych wdrożeń oraz pierwsze szacunki kosztów i korzyści.</p>
-          <p><strong>1 dzień (8 h) · do 15 osób · {{price:training.wprowadzenie-do-ai-w-biznesie}}</strong></p>
-        </div>
-        <a class="btn btn-solid" href="#kontakt" data-service="training" data-msg="Jestem zainteresowany/a szkoleniem: Wprowadzenie do AI w biznesie. Proszę o kontakt.">Zapytaj o termin<span class="sr-only">: Wprowadzenie do AI w biznesie</span></a>
-      </div>
-    </div>
+<section class="section" id="co-zawiera-cena" aria-labelledby="co-zawiera-cena-h">
+  <div class="container container--narrow">
+    <header class="section-header">
+      <p class="section-eyebrow">W cenie każdego programu</p>
+      <h2 class="section-title" id="co-zawiera-cena-h">Co zawiera cena szkolenia AI?</h2>
+      <p class="section-subtitle">Płacisz za przygotowanie, zajęcia i sprawdzenie efektów po około 30 dniach, a nie tylko za dzień na sali.</p>
+    </header>
+    <ol class="steps">
+      <li><h3>Przed szkoleniem</h3><p>Uczestnicy wypełniają krótką ankietę, a my rozmawiamy 30 minut z kierownikiem, jeśli nie zrobiliśmy tego przed ofertą. Przed szkoleniem jednodniowym wybieramy razem 2–3 zadania wykonywane co najmniej raz w tygodniu, a uczestnicy zapisują, ile czasu im dziś zajmują. Dostajesz listę rzeczy do przygotowania i wskazówki, jak usunąć dane osobowe i poufne. Kilka dni przed terminem sprawdzamy konta i dostęp do plików.</p></li>
+      <li><h3>Podczas szkolenia</h3><p>Zaczynamy i kończymy krótkim testem praktycznym. Większość czasu zajmują ćwiczenia: na zadaniach uczestników albo na fikcyjnych dokumentach, gdy prawdziwe zawierają dane osobowe lub poufne. Jedno z nich możesz <a href="{{url:training-ai-w-codziennej-pracy#cwiczenie}}">rozwiązać na próbę</a>.</p></li>
+      <li><h3>Zaraz po szkoleniu</h3><p>Zostają instrukcje i karty sprawdzania odpowiedzi w zwykłych plikach oraz plan na kolejne tygodnie. Każdy uczestnik dostaje zaświadczenie z programem i liczbą godzin.</p></li>
+      <li><h3>Po około 30 dniach</h3><p>Spotykamy się online i sprawdzamy, co działa w codziennej pracy: 30 minut po szkoleniu „Bezpieczne AI w firmie”, 60 minut po każdym innym programie. Do dnia tego spotkania odpowiadamy też na pytania e-mailem. Firma dostaje raport zbiorczy na jedną stronę: wyniki testów, co już działa, co przeszkadza i co zrobić dalej. Po szkoleniu jednodniowym raport podaje też czas wybranych zadań przed szkoleniem i po około 30 dniach.</p></li>
+    </ol>
   </div>
 </section>
 
-<section class="section section--tight" id="prompt-engineering" aria-labelledby="prompt-engineering-h">
+<section class="section section--alt" id="efekt" aria-labelledby="efekt-h">
   <div class="container">
     <div class="split">
-      <div>
-        <p class="section-eyebrow">1 dzień · 8 godzin</p>
-        <div class="prose">
-          <h3 id="prompt-engineering-h">Szkolenie „Prompt Engineering”</h3>
-          <p><strong>Dla kogo:</strong> pracownicy marketingu, sprzedaży i administracji oraz analitycy – wszyscy, którzy chcą skutecznie korzystać z modeli AI w codziennej pracy.</p>
-          <p><strong>Czego się nauczysz:</strong></p>
-          <ul>
-            <li>technik chain-of-thought i tree-of-thought – prowadzenia modelu przez logiczne rozumowanie;</li>
-            <li>technik few-shot i zero-shot learning – pisania poleceń z przykładami i bez przykładów;</li>
-            <li>budowania złożonych, wieloetapowych promptów;</li>
-            <li>tworzenia promptów systemowych dla zespołu – wspólnego standardu jakości;</li>
-            <li>ograniczania halucynacji, czyli odpowiedzi zmyślanych przez model;</li>
-            <li>automatyzacji powtarzalnych zadań za pomocą promptów;</li>
-            <li>integracji z API – automatycznego przetwarzania danych.</li>
-          </ul>
-        </div>
+      <div class="prose">
+        <h2 id="efekt-h">Skąd wiadomo, że szkolenie zadziałało?</h2>
+        <p>Porównujemy ten sam typ zadania przed szkoleniem i po nim. W „AI w codziennej pracy” i w szkoleniach dla działów test daje od 0 do 10 punktów: po 2 za instrukcję, ochronę danych, znalezione błędy, wynik gotowy do użycia i wskazanie, co musi sprawdzić człowiek. W pozostałych programach sprawdza główną umiejętność, np. ocenę oferty dostawcy AI.</p>
+        <p>Firma widzi wynik całej grupy, nie wyniki pojedynczych osób. Gdy wynik dotyczy mniej niż 5 osób, podajemy najwyżej zmianę średniej. Po około 30 dniach sprawdzamy, które zadania zespół robi już inaczej i co mu przeszkadza.</p>
+        <p>Nie obiecujemy z góry procentu zaoszczędzonego czasu. Pokazujemy wynik testu i czas wykonania wybranych zadań, razem z czasem na sprawdzenie odpowiedzi.</p>
+        <p>Jeśli ktoś był na całym szkoleniu jednodniowym, a nie ma żadnej gotowej instrukcji do swojego zadania, zapraszamy na jedno dodatkowe spotkanie online, do 60 minut, bez dopłaty. To wspólne spotkanie dla wszystkich takich osób z grupy.</p>
       </div>
-      <div class="panel">
-        <div class="prose">
-          <p><strong>Efekt:</strong> każdy uczestnik tworzy bibliotekę promptów gotową do użycia we własnej pracy. Warsztaty praktyczne zajmują 70% czasu szkolenia – pracujemy na żywo z aktualnymi modelami GPT i Claude.</p>
-          <p><strong>1 dzień (8 h) · do 12 osób · {{price:training.prompt-engineering}}</strong></p>
-        </div>
-        <a class="btn btn-solid" href="#kontakt" data-service="training" data-msg="Jestem zainteresowany/a szkoleniem: Prompt Engineering. Proszę o kontakt.">Zapytaj o termin<span class="sr-only">: Prompt Engineering</span></a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section section--tight section--alt" id="strategia-ai-dla-firmy" aria-labelledby="strategia-ai-dla-firmy-h">
-  <div class="container">
-    <div class="split">
-      <div>
-        <p class="section-eyebrow">1 dzień · 8 godzin</p>
-        <div class="prose">
-          <h3 id="strategia-ai-dla-firmy-h">Szkolenie „Strategia AI dla firmy”</h3>
-          <p><strong>Dla kogo:</strong> członkowie zarządu, dyrektorzy i kierownicy działów – osoby odpowiedzialne za transformację cyfrową i strategię firmy.</p>
-          <p><strong>Czego się nauczysz:</strong></p>
-          <ul>
-            <li>przeprowadzania audytu dojrzałości AI – oceny, gdzie firma jest dziś i dokąd zmierza;</li>
-            <li>budowania planu wdrożeń AI na 6–18 miesięcy;</li>
-            <li>szacowania budżetu i zasobów – ile naprawdę kosztuje AI;</li>
-            <li>zarządzania zmianą i oporem pracowników wobec AI;</li>
-            <li>budowania zespołu AI – kiedy rozwijać własne kompetencje, a kiedy korzystać z outsourcingu;</li>
-            <li>uwzględniania prawnych i etycznych aspektów AI (RODO, AI Act, odpowiedzialność);</li>
-            <li>określania KPI i mierzenia efektów wdrożeń AI;</li>
-            <li>analizy konkurencji pod kątem wykorzystania AI.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="panel">
-        <div class="prose">
-          <p><strong>Efekt:</strong> uczestnicy opracowują strategię AI dla swojej firmy – plan wdrożeń, budżet, priorytety i plan komunikacji.</p>
-          <p><strong>1 dzień (8 h) · do 8 osób · {{price:training.strategia-ai-dla-firmy}}</strong></p>
-        </div>
-        <a class="btn btn-solid" href="#kontakt" data-service="training" data-msg="Jestem zainteresowany/a szkoleniem: Strategia AI dla firmy. Proszę o kontakt.">Zapytaj o termin<span class="sr-only">: Strategia AI dla firmy</span></a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section section--tight" id="ai-w-marketingu-i-sprzedazy" aria-labelledby="ai-w-marketingu-i-sprzedazy-h">
-  <div class="container">
-    <div class="split">
-      <div>
-        <p class="section-eyebrow">1 dzień · 8 godzin</p>
-        <div class="prose">
-          <h3 id="ai-w-marketingu-i-sprzedazy-h">Szkolenie „AI w marketingu i sprzedaży”</h3>
-          <p><strong>Dla kogo:</strong> specjaliści ds. marketingu, menedżerowie e-commerce, handlowcy, twórcy treści i osoby prowadzące media społecznościowe.</p>
-          <p><strong>Czego się nauczysz:</strong></p>
-          <ul>
-            <li>generowania treści marketingowych: postów, artykułów, opisów produktów i newsletterów;</li>
-            <li>personalizacji komunikacji na dużą skalę – podziału odbiorców na segmenty i dopasowania przekazu;</li>
-            <li>automatyzacji kampanii reklamowych – Google Ads i Meta Ads z AI;</li>
-            <li>analizy sentymentu i monitoringu marki w mediach społecznościowych;</li>
-            <li>tworzenia z pomocą AI person, czyli modelowych profili klientów;</li>
-            <li>optymalizacji lejka sprzedażowego – od budowania świadomości marki do konwersji;</li>
-            <li><a href="{{url:usecase-leads}}">kwalifikacji leadów przez chatbota</a> – z automatyczną oceną punktową (scoringiem).</li>
-          </ul>
-        </div>
-      </div>
-      <div class="panel">
-        <div class="prose">
-          <p><strong>Efekt:</strong> każdy uczestnik tworzy własną kampanię marketingową z użyciem narzędzi AI.</p>
-          <p><strong>1 dzień (8 h) · do 12 osób · {{price:training.ai-w-marketingu-i-sprzedazy}}</strong></p>
-        </div>
-        <a class="btn btn-solid" href="#kontakt" data-service="training" data-msg="Jestem zainteresowany/a szkoleniem: AI w marketingu i sprzedaży. Proszę o kontakt.">Zapytaj o termin<span class="sr-only">: AI w marketingu i sprzedaży</span></a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section section--tight section--alt" id="ai-w-obsludze-klienta" aria-labelledby="ai-w-obsludze-klienta-h">
-  <div class="container">
-    <div class="split">
-      <div>
-        <p class="section-eyebrow">1 dzień · 8 godzin</p>
-        <div class="prose">
-          <h3 id="ai-w-obsludze-klienta-h">Szkolenie „AI w obsłudze klienta”</h3>
-          <p><strong>Dla kogo:</strong> kierownicy obsługi klienta i contact center, specjaliści ds. doświadczeń klienta (CX) oraz osoby kierujące zespołami wsparcia.</p>
-          <p><strong>Czego się nauczysz:</strong></p>
-          <ul>
-            <li>projektowania rozmów <a href="{{url:service-chatbots}}">chatbota AI</a> – przebiegu, tonu wypowiedzi, scenariuszy;</li>
-            <li>budowania bazy wiedzy dla AI: FAQ, regulaminów, procedur, katalogów;</li>
-            <li>automatyzacji odpowiedzi na najczęstsze pytania;</li>
-            <li>analizy sentymentu rozmów w czasie rzeczywistym;</li>
-            <li>integracji chatbota z systemami zgłoszeń (Zendesk, Freshdesk);</li>
-            <li>mierzenia skuteczności AI w obsłudze klienta: satysfakcji klientów (CSAT), odsetka spraw rozwiązanych przy pierwszym kontakcie (FCR) i średniego czasu obsługi (AHT);</li>
-            <li>przekazywania rozmowy konsultantowi – kiedy i jak.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="panel">
-        <div class="prose">
-          <p><strong>Efekt:</strong> uczestnicy projektują pełną ścieżkę obsługi klienta z AI – od pierwszego kontaktu, przez rozwiązanie problemu, aż do kontaktu z klientem po zamknięciu sprawy.</p>
-          <p><strong>1 dzień (8 h) · do 12 osób · {{price:training.ai-w-obsludze-klienta}}</strong></p>
-        </div>
-        <a class="btn btn-solid" href="#kontakt" data-service="training" data-msg="Jestem zainteresowany/a szkoleniem: AI w obsłudze klienta. Proszę o kontakt.">Zapytaj o termin<span class="sr-only">: AI w obsłudze klienta</span></a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section section--tight" id="ai-dla-dzialow-hr" aria-labelledby="ai-dla-dzialow-hr-h">
-  <div class="container">
-    <div class="split">
-      <div>
-        <p class="section-eyebrow">1 dzień · 8 godzin</p>
-        <div class="prose">
-          <h3 id="ai-dla-dzialow-hr-h">Szkolenie „AI dla działów HR”</h3>
-          <p><strong>Dla kogo:</strong> menedżerowie i kierownicy działów HR, rekruterzy, specjaliści ds. rozwoju pracowników oraz HR business partnerzy.</p>
-          <p><strong>Czego się nauczysz:</strong></p>
-          <ul>
-            <li>wykorzystania AI w rekrutacji: wstępnej selekcji CV, chatbota rekrutacyjnego, dopasowywania kandydatów;</li>
-            <li>automatyzacji wdrażania nowych pracowników (onboardingu) – list kontrolnych, materiałów, dostępów;</li>
-            <li>zastosowania <a href="{{url:usecase-helpdesk}}">chatbotów HR</a>, które odpowiadają na pytania pracowników o urlopy, benefity i regulaminy;</li>
-            <li>analizy zaangażowania i przewidywania odejść pracowników;</li>
-            <li>personalizacji ścieżek rozwoju z pomocą AI – indywidualnych planów szkoleń;</li>
-            <li>automatyzacji dokumentacji kadrowej: umów, aneksów, zaświadczeń;</li>
-            <li>uwzględniania prawnych aspektów AI w HR (RODO, dyskryminacja algorytmiczna, przejrzystość).</li>
-          </ul>
-        </div>
-      </div>
-      <div class="panel">
-        <div class="prose">
-          <p><strong>Efekt:</strong> uczestnicy wskazują 3–5 procesów HR, które można zautomatyzować w pierwszej kolejności, i przygotowują plan wdrożenia AI w swoim dziale.</p>
-          <p><strong>1 dzień (8 h) · do 12 osób · {{price:training.ai-dla-dzialow-hr}}</strong></p>
-        </div>
-        <a class="btn btn-solid" href="#kontakt" data-service="training" data-msg="Jestem zainteresowany/a szkoleniem: AI dla działów HR. Proszę o kontakt.">Zapytaj o termin<span class="sr-only">: AI dla działów HR</span></a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section section--tight section--alt" id="budowanie-chatbotow-warsztat" aria-labelledby="budowanie-chatbotow-warsztat-h">
-  <div class="container">
-    <div class="split">
-      <div>
-        <p class="section-eyebrow">2 dni · 16 godzin</p>
-        <div class="prose">
-          <h3 id="budowanie-chatbotow-warsztat-h">Szkolenie „Budowanie chatbotów – warsztat”</h3>
-          <p><strong>Dla kogo:</strong> programiści, analitycy techniczni, inżynierowie DevOps i techniczni kierownicy projektów – osoby z podstawową znajomością Pythona.</p>
-          <p><strong>Czego się nauczysz:</strong></p>
-          <ul>
-            <li>architektury chatbotów opartych na dużych modelach językowych (LLM) – od projektu do wdrożenia;</li>
-            <li>praktycznej pracy z LangChain i LlamaIndex;</li>
-            <li>implementacji RAG (Retrieval-Augmented Generation), dzięki której chatbot odpowiada na podstawie danych Twojej firmy;</li>
-            <li>budowania baz wektorowych (Pinecone, ChromaDB);</li>
-            <li>tworzenia agentów AI z dostępem do narzędzi i API;</li>
-            <li>testowania i oceny chatbotów – z użyciem metryk, benchmarków i przypadków brzegowych;</li>
-            <li>wdrożenia produkcyjnego i monitoringu (Docker, CI/CD);</li>
-            <li>zasad bezpieczeństwa i optymalizacji kosztów API.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="panel">
-        <div class="prose">
-          <p><strong>Efekt:</strong> każdy uczestnik buduje od zera działającego chatbota z RAG i integracjami.</p>
-          <p><strong>Wymagania:</strong> podstawowa znajomość Pythona, laptop z dostępem do internetu oraz konto OpenAI lub Anthropic (klucze API udostępniamy podczas szkolenia).</p>
-          <p><strong>2 dni (16 h) · do 10 osób · {{price:training.budowanie-chatbotow-warsztat}}</strong></p>
-        </div>
-        <a class="btn btn-solid" href="#kontakt" data-service="training" data-msg="Jestem zainteresowany/a szkoleniem: Budowanie chatbotów – warsztat. Proszę o kontakt.">Zapytaj o termin<span class="sr-only">: Budowanie chatbotów – warsztat</span></a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section section--tight" id="automatyzacja-procesow-z-ai" aria-labelledby="automatyzacja-procesow-z-ai-h">
-  <div class="container">
-    <div class="split">
-      <div>
-        <p class="section-eyebrow">2 dni · 16 godzin</p>
-        <div class="prose">
-          <h3 id="automatyzacja-procesow-z-ai-h">Warsztat „Automatyzacja procesów z AI”</h3>
-          <p><strong>Dla kogo:</strong> specjaliści ds. operacji, analitycy procesów, dyrektorzy operacyjni i zespoły IT odpowiedzialne za automatyzację. To praktyczny warsztat łączący RPA (zrobotyzowaną automatyzację procesów) z AI.</p>
-          <p><strong>Czego się nauczysz:</strong></p>
-          <ul>
-            <li>mapowania procesów – wyboru tych, które warto automatyzować;</li>
-            <li>odczytywania tekstu ze skanów (OCR) i wydobywania danych z faktur, umów i formularzy;</li>
-            <li><a href="{{url:usecase-documents}}">automatyzacji przetwarzania faktur i umów</a> – od skanu do systemu ERP;</li>
-            <li>budowania przepływów pracy z decyzjami podejmowanymi przez AI;</li>
-            <li>integracji z systemami ERP (Comarch ERP, SAP, enova365);</li>
-            <li>automatyzacji raportów i paneli analitycznych – Power BI z AI;</li>
-            <li>monitoringu procesów i alertów – wykrywania anomalii;</li>
-            <li>obliczania oszczędności i ROI automatyzacji.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="panel">
-        <div class="prose">
-          <p><strong>Efekt:</strong> uczestnicy pracują na prawdziwym procesie ze swojej firmy – automatyzują go podczas szkolenia, liczą ROI i przygotowują plan wdrożenia.</p>
-          <p><strong>2 dni (16 h) · do 10 osób · {{price:training.automatyzacja-procesow-z-ai}}</strong></p>
-        </div>
-        <a class="btn btn-solid" href="#kontakt" data-service="training" data-msg="Jestem zainteresowany/a szkoleniem: Automatyzacja procesów z AI. Proszę o kontakt.">Zapytaj o termin<span class="sr-only">: Automatyzacja procesów z AI</span></a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section section--tight section--alt" id="ai-academy-certyfikat" aria-labelledby="ai-academy-certyfikat-h">
-  <div class="container">
-    <div class="split">
-      <div>
-        <p class="section-eyebrow">5 dni · 40 godzin</p>
-        <div class="prose">
-          <h3 id="ai-academy-certyfikat-h">Program „AI Academy – certyfikat”</h3>
-          <p>Najdłuższy i najbardziej intensywny program szkoleniowy DialogAI: pięć dni zajęć łączy kluczowe kompetencje AI – od podstaw, przez prompt engineering, budowanie chatbotów i automatyzację, po strategię. To nie to samo co <a href="#ai-academy-platforma">platforma e-learningowa AI Academy</a>.</p>
-          <p><strong>Dla kogo:</strong> firmy, które chcą kompleksowo zbudować kompetencje AI, i zespoły złożone z osób z różnych działów – zwłaszcza organizacje na początku wdrażania AI.</p>
-          <p><strong>Program dzień po dniu:</strong></p>
-          <ul>
-            <li><strong>dzień 1:</strong> podstawy AI i analiza potencjału – wprowadzenie, narzędzia, przykłady zastosowań;</li>
-            <li><strong>dzień 2:</strong> zaawansowany prompt engineering – techniki, automatyzacja, API;</li>
-            <li><strong>dzień 3:</strong> AI w praktyce biznesowej – marketing, sprzedaż, obsługa klienta, HR;</li>
-            <li><strong>dzień 4:</strong> budowanie chatbotów i automatyzacja – warsztat techniczny;</li>
-            <li><strong>dzień 5:</strong> strategia i egzamin – plan wdrożeń AI, obrona projektu, certyfikat.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="panel">
-        <div class="prose">
-          <p><strong>Efekt:</strong> uczestnicy przygotowują plan wdrożenia AI w swojej organizacji. Program kończy się egzaminem praktycznym i obroną projektu.</p>
-          <p><strong>Absolwenci otrzymują:</strong> certyfikat ukończenia, 3 miesiące wsparcia mentorskiego, nagrania wszystkich sesji i materiały cyfrowe oraz indywidualną informację zwrotną od trenera.</p>
-          <p><strong>5 dni (40 h) · do 12 osób · {{price:training.ai-academy-certyfikat}}</strong></p>
-        </div>
-        <a class="btn btn-solid" href="#kontakt" data-service="training" data-msg="Jestem zainteresowany/a programem AI Academy – certyfikat. Proszę o kontakt.">Zapytaj o termin<span class="sr-only">: AI Academy – certyfikat</span></a>
+      <div class="prose">
+        <h2 id="narzedzia">Na jakich narzędziach uczymy?</h2>
+        <p>Pracujemy na narzędziu, z którego korzysta Twoja firma: ChatGPT, Microsoft Copilot, Gemini albo Claude. W warsztacie automatyzacji używamy n8n lub Make. Nazwy narzędzi należą do ich producentów, a szkolenia prowadzimy niezależnie od nich.</p>
+        <p>Jeśli firma nie wybrała jeszcze narzędzia, ustalimy to podczas rozmowy przed szkoleniem.</p>
+        <p>Na szkolenie jednodniowe i na warsztat automatyzacji każdy uczestnik przynosi laptop. Potrzebuje też konta w wybranym narzędziu, najlepiej firmowego. Zwykle jest to plan płatny i kupuje go Twoja firma, bo cena szkolenia nie obejmuje kont. Potrzebny plan i jego orientacyjny koszt podajemy, zanim zarezerwujesz termin. Na „Bezpieczne AI w firmie” i „AI dla zarządu” konta nie są potrzebne.</p>
+        <p>Instrukcje zapisujemy w zwykłych plikach, żeby dało się ich użyć także w innym narzędziu.</p>
       </div>
     </div>
   </div>
 </section>
 
 <section class="section" id="forma" aria-labelledby="forma-h">
-  <div class="container">
-    <div class="split">
-      <div class="prose">
-        <h2 id="forma-h">W jakiej formie odbywają się szkolenia AI?</h2>
-        <p>Szkolenia AI prowadzimy w trzech formach:</p>
-        <ul>
-          <li><strong>stacjonarnie</strong> – w siedzibie Twojej firmy;</li>
-          <li><strong>online</strong> – na żywo przez Zoom lub Teams, z pełną interakcją; w tej formie szkolenia są o 25% tańsze;</li>
-          <li><strong>hybrydowo</strong> – część uczestników bierze udział na miejscu, a część online.</li>
-        </ul>
-        <p>Firmom z regionu poświęcamy osobną stronę: <a href="{{url:local-krakow}}">wdrożenia i szkolenia AI w Krakowie i Małopolsce</a>.</p>
-      </div>
-      <div class="prose">
-        <h2 id="uczestnicy">Co otrzymują uczestnicy szkolenia AI?</h2>
-        <p>Każde szkolenie DialogAI obejmuje:</p>
-        <ul class="checklist">
-          <li>materiały szkoleniowe w wersji cyfrowej (PDF);</li>
-          <li>certyfikat ukończenia dla każdego uczestnika;</li>
-          <li>dostęp do nagrania szkolenia przez 30 dni;</li>
-          <li>godzinną konsultację z trenerem po szkoleniu;</li>
-          <li>szablony promptów i narzędzi omówionych na zajęciach.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section section--alt" id="ai-academy-platforma" aria-labelledby="ai-academy-platforma-h">
   <div class="container container--narrow">
     <div class="prose">
-      <h2 id="ai-academy-platforma-h">Czym jest AI Academy – platforma e-learningowa?</h2>
-      <p>AI Academy to platforma e-learningowa z kursami AI dla firm, które chcą systematycznie budować kompetencje AI w zespole. Platforma dostosowuje poziom trudności do uczestnika – od początkujących po zaawansowanych – i oferuje ścieżki rozwoju dopasowane do ról: marketing, HR, IT, sprzedaż, zarząd. To inny produkt niż pięciodniowe szkolenie z trenerem „<a href="#ai-academy-certyfikat">AI Academy – certyfikat</a>”.</p>
-      <p><strong>Dla kogo:</strong> firmy od 20 pracowników – w tym korporacje z programami rozwoju pracowników i firmy przechodzące transformację cyfrową.</p>
-      <p><strong>{{price:product.ai-academy}} · wdrożenie 3–5 dni</strong></p>
+      <h2 id="forma-h">Gdzie i w jakiej formie odbywają się szkolenia AI?</h2>
+      <ul>
+        <li><strong>Na miejscu</strong> – w siedzibie Twojej firmy. Ponad 150 km od Krakowa doliczamy {{price:extra.travel}}, a programy półdniowe prowadzimy tam online lub w parze z innym. Wystarczy sala z rzutnikiem i internetem.</li>
+        <li><strong>Online na żywo</strong> – w Teams lub Zoomie, taniej niż na miejscu. Dzień zajęć można podzielić na dwa spotkania po 3 godziny.</li>
+        <li><strong>Hybrydowo</strong> – część osób na miejscu, część online, w cenie i z limitem osób jak na miejscu. Tak prowadzimy tylko „Bezpieczne AI w firmie” i „AI dla zarządu”, bo w pozostałych programach trener pomaga każdemu przy komputerze.</li>
+      </ul>
+      <p>Firmom z regionu poświęcamy osobną stronę: <a href="{{url:local-krakow}}">wdrożenia i szkolenia AI w Krakowie i Małopolsce</a>.</p>
     </div>
-    <a class="btn btn-solid" href="#kontakt" data-service="training" data-msg="Jestem zainteresowany/a platformą e-learningową AI Academy. Proszę o kontakt.">Zapytaj o platformę AI Academy</a>
   </div>
 </section>
 
-<section class="section" id="kiedy-nie" aria-labelledby="kiedy-nie-h">
+<section class="section section--alt" id="kiedy-nie" aria-labelledby="kiedy-nie-h">
   <div class="container container--narrow">
     <div class="prose">
       <h2 id="kiedy-nie-h">Kiedy szkolenie AI nie jest dobrym rozwiązaniem?</h2>
-      <p>Szkolenie uczy ludzi pracy z AI, ale nie rozwiąże każdego problemu. Rozważ inne rozwiązanie albo inną kolejność działań, gdy:</p>
+      <p>Szkolenie uczy ludzi pracy z AI, ale nie rozwiąże każdego problemu. Rozważ inną kolejność działań, gdy:</p>
       <ul>
-        <li><strong>potrzebujesz działającego systemu, a nie nowych umiejętności</strong> – wtedy lepszym wyborem jest wdrożenie <a href="{{url:service-chatbots}}">chatbota AI</a>, <a href="{{url:service-voicebots}}">voicebota AI</a> lub <a href="{{url:service-automation}}">automatyzacji procesów</a>;</li>
-        <li><strong>firma nie ustaliła zasad korzystania z AI</strong> – bez jasności, z jakich narzędzi wolno korzystać i jakich danych nie można do nich wprowadzać, trudno stosować w pracy to, czego uczy szkolenie;</li>
-        <li><strong>chcesz przeszkolić jednocześnie więcej osób, niż mieści grupa</strong> – limit wynosi od 8 do 15 osób, zależnie od programu; rozważ podział na grupy albo <a href="#ai-academy-platforma">platformę e-learningową AI Academy</a>;</li>
-        <li><strong>zespół nie będzie miał czasu na ćwiczenia po zajęciach</strong> – bez regularnego używania w codziennej pracy nowe umiejętności łatwo zanikają;</li>
-        <li><strong>jednodniowe szkolenie ma objąć osoby o zupełnie różnych potrzebach</strong> – zarząd oczekuje czego innego niż programiści; lepiej wybrać osobne programy, a dla zespołu z różnych działów – pięciodniowy program „<a href="#ai-academy-certyfikat">AI Academy – certyfikat</a>”;</li>
-        <li><strong>na warsztat techniczny mają trafić osoby, które nie programują</strong> – szkolenie „Budowanie chatbotów – warsztat” wymaga podstawowej znajomości Pythona;</li>
-        <li><strong>szukasz opinii prawnej</strong> – część programów obejmuje aspekty prawne AI (m.in. RODO i AI Act), ale szkolenie to nie porada prawna.</li>
+        <li><strong>potrzebujesz działającego systemu, a nie umiejętności</strong> – wtedy lepszy będzie <a href="{{url:service-chatbots}}">chatbot AI</a>, <a href="{{url:service-voicebots}}">voicebot AI</a> albo <a href="{{url:service-automation}}">automatyzacja procesów</a>;</li>
+        <li><strong>zespół potrzebuje tylko podstaw</strong> – dostawcy narzędzi, np. OpenAI i Anthropic, publikują bezpłatne kursy; zacznij od nich i zamów szkolenie na własnych zadaniach;</li>
+        <li><strong>nikt nie będzie miał czasu na ćwiczenia po zajęciach</strong> – bez używania w codziennej pracy nowe umiejętności szybko zanikają;</li>
+        <li><strong>firma nie zgadza się na żadne narzędzie AI</strong> – najpierw ustal zasady i narzędzie, choćby na szkoleniu „<a href="{{url:training-bezpieczne-ai-w-firmie}}">Bezpieczne AI w firmie</a>”;</li>
+        <li><strong>szukasz miejsca dla jednej osoby</strong> – szkolimy grupy z jednej firmy i nie prowadzimy szkoleń otwartych (<a href="{{url:kb-training-cost#szkolenie-otwarte}}">przykładowe ceny takich miejsc w innych firmach</a>);</li>
+        <li><strong>szukasz opinii prawnej</strong> – mówimy o RODO i AI Act w praktyce, ale szkolenie nie jest poradą prawną.</li>
       </ul>
-      <p>Nie masz pewności, co wybrać? Opisz swoją sytuację w <a href="#kontakt">formularzu kontaktowym</a> – pierwsza konsultacja jest bezpłatna.</p>
+      <p>Nie masz pewności, co wybrać? Opisz swoją sytuację w <a href="#kontakt">formularzu kontaktowym</a>. Pierwsza rozmowa jest bezpłatna, a jeśli szkolenie nie ma sensu, powiemy o tym wprost.</p>
     </div>
   </div>
 </section>

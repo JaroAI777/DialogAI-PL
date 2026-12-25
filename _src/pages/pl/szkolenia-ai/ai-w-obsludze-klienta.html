@@ -1,0 +1,121 @@
+<!--meta
+{
+  "key": "training-ai-w-obsludze-klienta",
+  "lang": "pl",
+  "url": "/szkolenia-ai/ai-w-obsludze-klienta/",
+  "template": "service",
+  "title": "Szkolenie AI dla działu obsługi klienta | DialogAI",
+  "description": "Szkolenie AI dla obsługi klienta: odpowiedzi z bazy wiedzy, sprawy dla człowieka, artykuły pomocy i test chatbota 20 pytaniami. 1 dzień, do 10 osób.",
+  "h1": "Szkolenie AI dla działu obsługi klienta",
+  "kicker": "Szkolenie AI dla firm",
+  "nav_label": "AI w obsłudze klienta",
+  "parent": "service-training",
+  "order": 7,
+  "contact_service": "training",
+  "actions": [
+    {
+      "label": "Zapytaj o termin",
+      "href": "#kontakt",
+      "style": "primary"
+    },
+    {
+      "label": "Zobacz program",
+      "href": "#program",
+      "style": "secondary"
+    }
+  ],
+  "related": [
+    "service-chatbots",
+    "kb-chatbot-vs-voicebot",
+    "training-ai-w-codziennej-pracy"
+  ],
+  "schema": {
+    "type": "Course",
+    "course": "ai-w-obsludze-klienta"
+  },
+  "lead": "Jednodniowe szkolenie DialogAI dla pracowników i kierowników obsługi klienta. Uczestnicy przygotowują z AI odpowiedzi oparte na bazie wiedzy, wyznaczają sprawy, które zawsze rozstrzyga człowiek, i uczą się sprawdzać chatbota. Cena za grupę do 10 osób: {{price:training.ai-w-obsludze-klienta}} na miejscu, {{price:training.ai-w-obsludze-klienta.online}} online.",
+  "facts": [
+    "1 dzień, 6 godzin zajęć",
+    "do 10 osób",
+    "20 pytań do testu chatbota"
+  ],
+  "updated": "2026-12-24",
+  "faq_title": "Pytania o szkolenie AI dla obsługi klienta",
+  "faq": [
+    {
+      "q": "Czy po szkoleniu AI będzie samo odpowiadać klientom?",
+      "a": "<p>Nie. Pracownicy uczą się przygotowywać odpowiedzi z AI i je sprawdzać. Samodzielne odpowiedzi na stronie lub przez telefon wymagają wdrożenia <a href=\"{{url:service-chatbots}}\">chatbota</a> albo <a href=\"{{url:service-voicebots}}\">voicebota</a>.</p>"
+    },
+    {
+      "q": "Czy szkolenie pomoże ocenić chatbota lub voicebota przed zakupem?",
+      "a": "<p>Tak. Uczestnicy dostają 20 pytań testowych i kartę oceny. Możesz nimi sprawdzić bota każdego dostawcy, także naszego. Karta obejmuje też pytanie, czy bot informuje, że jest systemem AI. Wymaga tego art. 50 AI Act, chyba że jest to oczywiste.</p>"
+    },
+    {
+      "q": "Czy możemy ćwiczyć na prawdziwych zgłoszeniach klientów?",
+      "a": "<p>Tak, po usunięciu danych osobowych i poufnych. Przed szkoleniem wysyłamy krótką instrukcję, jak przygotować takie zgłoszenia.</p>"
+    },
+    {
+      "q": "Co, jeśli nie mamy bazy wiedzy?",
+      "a": "<p>Wystarczy lista częstych pytań albo kilkanaście zgłoszeń. Jednym z ćwiczeń jest zamiana powtarzających się pytań na artykuł bazy wiedzy.</p>"
+    }
+  ]
+}
+-->
+<section class="section" id="dla-kogo" aria-labelledby="dla-kogo-h">
+  <div class="container">
+    <div class="split">
+      <div class="prose">
+        <h2 id="dla-kogo-h">Kto skorzysta ze szkolenia AI dla obsługi klienta?</h2>
+        <p>To szkolenie dla osób, które odpowiadają klientom e-mailem, na czacie lub przez telefon, oraz dla ich kierowników. Pracujemy na zgłoszeniach z Twojej firmy, pozbawionych danych osobowych.</p>
+        <p>Celem jest krótsza droga do dobrej odpowiedzi, a nie zastąpienie pracowników. Dlatego dużo czasu poświęcamy sprawom, których AI nie może rozstrzygać.</p>
+        <p>Szkolenie przydaje się też przed wdrożeniem <a href="{{url:service-chatbots}}">chatbota AI</a>: zespół przygotowuje bazę wiedzy i pytania testowe.</p>
+      </div>
+      <div>
+        {{program_facts:ai-w-obsludze-klienta}}
+        <a class="btn btn-solid" href="#kontakt" data-service="training" data-msg="Interesuje mnie szkolenie „AI w obsłudze klienta”. Proszę o propozycję terminu.">Zapytaj o termin</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" id="efekty" aria-labelledby="efekty-h">
+  <div class="container container--narrow">
+    <div class="prose">
+      <h2 id="efekty-h">Co uczestnik potrafi po szkoleniu AI dla obsługi klienta?</h2>
+      <p>Po zajęciach uczestnik umie:</p>
+      {{program_list:ai-w-obsludze-klienta.outcomes}}
+      <h3>Jakie zadania można wziąć na warsztat?</h3>
+      <p>Na zajęciach pracujesz na zgłoszeniach z Twojej firmy, bez danych osobowych. Przykłady:</p>
+      {{program_list:ai-w-obsludze-klienta.tasks}}
+      <div class="callout"><p class="callout-title">Przykładowe ćwiczenie: czerwone linie, czyli sprawy tylko dla człowieka</p><p>Dziesięć zanonimizowanych zgłoszeń trzeba podzielić na dwie grupy. W pierwszej AI przygotowuje odpowiedź, a pracownik ją sprawdza. W drugiej decyduje wyłącznie człowiek: reklamacja, spór, prośba o wyjątek albo dane wrażliwe. AI może tu najwyżej zebrać fakty i daty, np. termin odpowiedzi na reklamację konsumenta: 14 dni.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="program" aria-labelledby="program-h">
+  <div class="container container--narrow">
+    <header class="section-header section-header--left">
+      <h2 class="section-title" id="program-h">Jaki jest program szkolenia AI dla obsługi klienta?</h2>
+      <p class="section-subtitle">Najpierw uczymy odpowiadać z bazy wiedzy, potem ją rozbudowujemy, a na koniec sprawdzamy chatbota i voicebota. Podajemy czas samych zajęć, a z przerwami zarezerwuj ok. 7,5 godziny.</p>
+    </header>
+    {{program_agenda:ai-w-obsludze-klienta}}
+  </div>
+</section>
+
+<section class="section section--alt" id="materialy" aria-labelledby="materialy-h">
+  <div class="container">
+    <div class="split">
+      <div class="prose">
+        <h2 id="materialy-h">Co zostaje w firmie po szkoleniu?</h2>
+        {{program_list:ai-w-obsludze-klienta.keeps}}
+        <p>W cenie są też rozmowa przed szkoleniem, test przed zajęciami i po nich, zaświadczenia oraz 60-minutowe spotkanie online po około 30 dniach. Szczegóły: <a href="{{url:service-training#co-zawiera-cena}}">co zawiera cena szkolenia</a>.</p>
+      </div>
+      <div class="prose">
+        <h2 id="przygotowanie">Co trzeba przygotować?</h2>
+        {{program_list:ai-w-obsludze-klienta.needs}}
+        <h3>Na czym ćwiczymy?</h3>
+        {{program_list:ai-w-obsludze-klienta.exercises}}
+      </div>
+    </div>
+  </div>
+</section>

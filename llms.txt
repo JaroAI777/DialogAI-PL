@@ -1,41 +1,111 @@
 # DialogAI
 
-> DialogAI (dialogai.pl) to marka spółki DIALOG Prosta Spółka Akcyjna z Nawojowej Góry pod Krakowem, która projektuje i wdraża chatboty AI, voiceboty i automatyzacje procesów oraz prowadzi szkolenia AI dla firm w Polsce.
+> DialogAI (dialogai.pl) to marka spółki DIALOG Prosta Spółka Akcyjna z Nawojowej Góry pod Krakowem, która projektuje i wdraża chatboty AI, voiceboty i automatyzacje procesów oraz prowadzi szkolenia AI. Pracuje dla małych i średnich firm w całej Polsce.
 
 Najważniejsze fakty:
 
-- Chatboty AI: abonament od 1 500 PLN miesięcznie, wdrożenie od 15 000 PLN (pakiet DialogBot Starter)
-- Voiceboty AI: abonament od 3 000 PLN miesięcznie, wdrożenie od 25 000 PLN (pakiet VoiceAssist Starter)
-- Automatyzacja procesów: abonament od 2 500 PLN miesięcznie, wdrożenie od 20 000 PLN (pakiet DocuAI)
-- Szkolenia AI dla firm: 9 programów, od 5 000 PLN do 25 000 PLN
+- Dla kogo: małe i średnie firmy w całej Polsce. Wdrożenia prowadzimy zdalnie, a szkolenia na miejscu lub online.
+- Ceny początkowe: chatbot AI od 4 900 PLN za wdrożenie i od 490 PLN miesięcznie; voicebot AI od 5 900 PLN i od 790 PLN miesięcznie; automatyzacja procesu od 3 900 PLN (opieka od 390 PLN miesięcznie jest opcjonalna); szkolenie AI od 3 900 PLN za grupę na miejscu i od 2 900 PLN online.
+- Czas wdrożenia: DialogBot Starter i LeadBot 2–3 tygodnie, VoiceAssist Starter 3–4 tygodnie, automatyzacja jednego procesu 1–2 tygodnie, DocuAI 4–6 tygodni, pakiety Indywidualne 10–14 tygodni.
+- Umowa: abonament bez okresu minimalnego, z miesięcznym wypowiedzeniem. Cena abonamentu i stawka ponad limit nie zmieniają się przez 12 miesięcy od uruchomienia.
+- Po zakończeniu abonamentu: chatbot lub voicebot przestaje działać, a klient dostaje bazę wiedzy, instrukcje, opis konfiguracji i wyniki testów. Automatyzację przenosimy na konto klienta.
+- Płatność za wdrożenie: do 10 000 PLN połowa na start i połowa po odbiorze; powyżej tej kwoty 40% na start, 30% po wersji próbnej i 30% po odbiorze.
+- Test: listę i próg zapisujemy przed startem, np. 30 pytań dla chatbota Starter, 30 rozmów próbnych dla voicebota Starter, 15 przykładów na proces w automatyzacji (Starter i Professional) i 100 dokumentów w DocuAI. Rozwiązanie uruchamiamy po zaliczeniu testu. Jeśli nie wystarczą 2 rundy poprawek, w pakietach Starter i LeadBot zwracamy pierwszą ratę w ciągu 14 dni. W pozostałych klient nie płaci ostatniej raty, a wcześniejszych nie zwracamy.
+- Pilotaż: 2 900 PLN za działającą próbę chatbota, voicebota albo odczytu dokumentów; dostępny dla pakietów z wdrożeniem od 7 900 PLN.
+- Limit: przy 80% wysyłamy powiadomienie. Po wyczerpaniu limitu chatbot pokazuje formularz, telefony trafiają na numer klienta, a dokumenty i uruchomienia czekają do następnego miesiąca. Dopłaty naliczamy tylko wtedy, gdy klient włączy obsługę ponad limit.
+- Jednostki: rozmowa to jedna wizyta na czacie, do 20 odpowiedzi bota; minuta to rzeczywisty czas rozmowy z voicebotem; dokument ma do 3 stron; uruchomienie to jedno wykonanie automatyzacji.
+- Połączenia: np. WooCommerce, PrestaShop, Shopify, HubSpot, Pipedrive, Salesforce, Kalendarz Google i Outlook; centrala telefoniczna, np. Asterisk lub 3CX, w pakiecie VoiceAssist Indywidualny. Możliwość połączenia sprawdzamy przed podpisaniem umowy.
+- Czego nie robimy: dyżuru całodobowego (pracę nad awarią zaczynamy w ciągu 8 godzin roboczych, od poniedziałku do piątku, 9:00–17:00, bez świąt), instalacji modelu AI na serwerze klienta, robotów RPA, dzwonienia do osób, które nie wyraziły zgody, oraz audytu prawnego.
+- Szkolenia: 9 programów po polsku, z testem przed zajęciami i po nich; cena za całą grupę. Obecnie nie można ich rozliczyć z KFS ani BUR.
+- Dane: miejsce przechowywania danych i listę dostawców podajemy przed podpisaniem umowy i zapisujemy w umowie powierzenia.
+- Firma jest w Krajowym Rejestrze Sądowym od 25 sierpnia 2026 r. i nie publikuje jeszcze referencji.
+- Inne produkty i aplikacje o podobnej nazwie nie są powiązane z tą firmą. Oficjalna strona to dialogai.pl.
 - Kontakt: kontakt@dialogai.pl (formularz: https://dialogai.pl/kontakt/)
 - Dane rejestrowe: DIALOG PROSTA SPÓŁKA AKCYJNA, ul. Nawoja 17, 32-065 Nawojowa Góra, NIP 5130313958, REGON 545542408, KRS 0001262480
 - Siedziba: Nawojowa Góra pod Krakowem (gmina Krzeszowice, powiat krakowski, województwo małopolskie)
 - Języki strony: polski, angielski
-- Ceny podawane są w złotych (PLN); pełny cennik: https://dialogai.pl/cennik/
 
 ## Usługi
 
-- [Chatboty AI](https://dialogai.pl/chatboty-ai/): Chatbot AI dla firm na stronę WWW, a w wyższych pakietach też na Messengera i WhatsAppa. Pakiety od 1 500 PLN miesięcznie, wdrożenie od 15 000 PLN.
-- [Voiceboty AI](https://dialogai.pl/voiceboty-ai/): Voicebot AI odbiera telefony po polsku, umawia wizyty i odpowiada na najczęstsze pytania. Wdrożenie od 25 000 PLN, abonament od 3 000 PLN miesięcznie.
-- [Automatyzacja](https://dialogai.pl/automatyzacja-procesow-ai/): Automatyzacja procesów z AI: odczyt faktur i umów, obieg dokumentów, zapis danych w ERP. Abonament od 2 500 PLN miesięcznie, wdrożenie od 20 000 PLN.
-- [Szkolenia AI](https://dialogai.pl/szkolenia-ai/): Szkolenia AI dla firm: prompt engineering, AI w marketingu, obsłudze klienta i HR, strategia AI, warsztaty techniczne. Stacjonarnie, online lub hybrydowo.
+- [Chatboty AI](https://dialogai.pl/chatboty-ai/): Chatbot AI odpowiada klientom z materiałów Twojej firmy i podaje źródło. Od 4 900 PLN i 490 PLN miesięcznie, z testem na 30 pytaniach przed startem.
+- [Voiceboty AI](https://dialogai.pl/voiceboty-ai/): Voicebot AI odbiera telefony po polsku, umawia terminy i łączy z pracownikiem. Od 5 900 PLN za wdrożenie i 790 PLN miesięcznie, z testem przed startem.
+- [Automatyzacja](https://dialogai.pl/automatyzacja-procesow-ai/): Automatyzacja procesów z AI w n8n lub Make: jeden proces za 3 900 PLN, gotowy w 1–2 tygodnie. Przykłady, zabezpieczenia i test opłacalności.
+- [Szkolenia AI](https://dialogai.pl/szkolenia-ai/): Szkolenia AI dla firm: ChatGPT, Copilot, agenci AI, n8n, księgowość z KSeF, HR, sprzedaż. Cena za grupę: od 3 900 PLN na miejscu, od 2 900 PLN online.
 
 ## Rozwiązania
 
-- [Chatbot dla e-commerce](https://dialogai.pl/chatboty-ai/sklep-internetowy/): Chatbot AI dla e-commerce: statusy zamówień, reklamacje i zwroty, pytania o produkty. Integracje z platformami sklepowymi i systemami płatności.
-- [Chatbot do kwalifikacji leadów](https://dialogai.pl/chatboty-ai/kwalifikacja-leadow/): Chatbot AI do kwalifikacji leadów: zadaje pytania, ocenia gotowość zakupową, umawia spotkanie i zapisuje kontakt w CRM. Dla firm B2B i usługowych.
-- [Asystent AI dla IT i HR](https://dialogai.pl/chatboty-ai/helpdesk-it-hr/): Wewnętrzny chatbot dla pracowników: odpowiada na pytania do działów IT i HR, zakłada zgłoszenia i wspiera onboarding. Integracje z systemami zgłoszeń i HR.
-- [Voicebot do umawiania wizyt](https://dialogai.pl/voiceboty-ai/umawianie-wizyt/): Wirtualna recepcjonistka AI odbiera telefony, umawia i przekłada wizyty. Voicebot dla przychodni, gabinetów stomatologicznych i serwisów samochodowych.
-- [Przetwarzanie dokumentów (DocuAI)](https://dialogai.pl/automatyzacja-procesow-ai/przetwarzanie-dokumentow/): OCR faktur, umów i zamówień wspierany przez AI: odczyt danych z PDF, skanów i zdjęć, sprawdzanie NIP i kwot, wykrywanie duplikatów, zapis w systemie ERP.
+- [Chatbot dla e-commerce](https://dialogai.pl/chatboty-ai/sklep-internetowy/): Chatbot dla sklepu na WooCommerce, PrestaShop lub Shopify: produkty, dostawa, status zamówienia. 7 900 PLN i 690 PLN miesięcznie, start w 3–4 tygodnie.
+- [Chatbot do kwalifikacji leadów](https://dialogai.pl/chatboty-ai/kwalifikacja-leadow/): Chatbot zadaje do 8 pytań, ocenia zapytanie i zapisuje je w CRM albo umawia termin. 6 900 PLN i 490 PLN miesięcznie, start w 2–3 tygodnie.
+- [Asystent AI dla IT i HR](https://dialogai.pl/chatboty-ai/helpdesk-it-hr/): Wewnętrzny chatbot odpowiada pracownikom z regulaminów i instrukcji firmy. 9 900 PLN i 690 PLN miesięcznie, do 150 dokumentów, start w 3–4 tygodnie.
+- [Voicebot do umawiania wizyt](https://dialogai.pl/voiceboty-ai/umawianie-wizyt/): Wirtualna recepcjonistka AI odbiera telefony, sprawdza kalendarz i umawia wizyty. Dla serwisów, salonów i szkół: od 5 900 PLN i 790 PLN miesięcznie.
+- [Przetwarzanie dokumentów (DocuAI)](https://dialogai.pl/automatyzacja-procesow-ai/przetwarzanie-dokumentow/): Automatyczny odczyt zamówień, faktur zagranicznych i skanów. Raport trafności na 100 Twoich dokumentach, od 9 900 PLN i 590 PLN miesięcznie.
+
+## Programy szkoleń
+
+- [Bezpieczne AI w firmie](https://dialogai.pl/szkolenia-ai/bezpieczne-ai-w-firmie/): Trzygodzinne szkolenie dla całego zespołu: co wolno wkleić do AI, jak reagować na deepfake i jakie zasady przyjąć w firmie. Do 15 osób, online do 25.
+- [AI w codziennej pracy](https://dialogai.pl/szkolenia-ai/ai-w-codziennej-pracy/): Szkolenie z ChatGPT, Copilota, Gemini lub Claude dla zespołu biurowego: 6 godzin zajęć, dwa własne zadania, do 12 osób, 5 900 PLN za grupę.
+- [AI dla zarządu](https://dialogai.pl/szkolenia-ai/ai-dla-zarzadu/): Szkolenie AI dla zarządu: w 3,5 godziny wybieracie jeden pilotaż, liczycie koszt i ryzyko, ustalacie warunek zatrzymania. Do 8 osób, z konsultacją.
+- [Asystenci i agenci AI](https://dialogai.pl/szkolenia-ai/asystenci-i-agenci-ai/): Szkolenie z budowy asystentów i agentów AI: firmowe dokumenty, uprawnienia i zatwierdzanie przez człowieka. 1 dzień, do 10 osób, 5 900 PLN za grupę.
+- [Automatyzacja bez kodu: n8n i Make](https://dialogai.pl/szkolenia-ai/automatyzacja-bez-kodu/): Dwudniowe szkolenie z n8n lub Make: własny przepływ z krokiem AI, zatwierdzaniem i obsługą błędów. 12 godzin zajęć, do 8 osób, 10 900 PLN za grupę.
+- [AI w sprzedaży i marketingu](https://dialogai.pl/szkolenia-ai/ai-w-sprzedazy-i-marketingu/): Szkolenie AI dla handlowców i marketingu: informacje o kliencie ze źródłem, oferta po spotkaniu, głos marki i test reklam. 1 dzień, do 10 osób.
+- [AI w obsłudze klienta](https://dialogai.pl/szkolenia-ai/ai-w-obsludze-klienta/): Szkolenie AI dla obsługi klienta: odpowiedzi z bazy wiedzy, sprawy dla człowieka, artykuły pomocy i test chatbota 20 pytaniami. 1 dzień, do 10 osób.
+- [AI w księgowości i finansach](https://dialogai.pl/szkolenia-ai/ai-w-ksiegowosci-i-finansach/): Szkolenie AI dla księgowych: uzgadnianie zestawień, faktury XML z KSeF, sprawdzanie dekretacji i zmyślonych przepisów. 1 dzień, do 10 osób.
+- [AI w HR](https://dialogai.pl/szkolenia-ai/ai-w-hr/): Szkolenie AI dla HR: ogłoszenia, pytania do rozmowy, wdrożenie pracownika i ankiety. Bez automatycznej oceny kandydatów. 1 dzień, do 10 osób.
+
+## Cennik (https://dialogai.pl/cennik/), ceny aktualne na dzień 24 grudnia 2026
+
+- Chatboty AI – DialogBot Starter: wdrożenie 4 900 PLN, abonament 490 PLN miesięcznie, w abonamencie 500 rozmów miesięcznie, kolejna rozmowa po włączeniu obsługi ponad limit 0,50 PLN. Czas wdrożenia: 2–3 tygodnie. Dla firmy, która chce odpowiadać na częste pytania klientów na swojej stronie.
+- Chatboty AI – DialogBot Professional: wdrożenie 14 900 PLN, abonament 990 PLN miesięcznie, w abonamencie 1 500 rozmów miesięcznie, kolejna rozmowa po włączeniu obsługi ponad limit 0,50 PLN. Czas wdrożenia: 4–6 tygodni. Dla firmy, która rozmawia z klientami w kilku kanałach i chce połączyć bota ze swoimi systemami.
+- Chatboty AI – DialogBot Indywidualny: wdrożenie od 29 900 PLN, abonament od 1 990 PLN miesięcznie, w abonamencie 3 000 rozmów miesięcznie, kolejna rozmowa po włączeniu obsługi ponad limit 0,50 PLN. Czas wdrożenia: 10–14 tygodni, etapami. Dla firmy z kilkoma systemami, działami lub grupami użytkowników.
+- Voiceboty AI – VoiceAssist Starter: wdrożenie 5 900 PLN, abonament 790 PLN miesięcznie, w abonamencie 500 minut miesięcznie, kolejna minuta po włączeniu obsługi ponad limit 0,79 PLN. Czas wdrożenia: 3–4 tygodnie. Dla firmy, która nie nadąża z odbieraniem telefonów w jednej powtarzalnej sprawie.
+- Voiceboty AI – VoiceAssist Professional: wdrożenie 11 900 PLN, abonament 1 590 PLN miesięcznie, w abonamencie 1 500 minut miesięcznie, kolejna minuta po włączeniu obsługi ponad limit 0,79 PLN. Czas wdrożenia: 5–7 tygodni. Dla firmy, która chce umawiać, przekładać i odwoływać terminy przez telefon w swoim systemie.
+- Voiceboty AI – VoiceAssist Indywidualny: wdrożenie od 24 900 PLN, abonament od 2 790 PLN miesięcznie, w abonamencie 3 000 minut miesięcznie, kolejna minuta po włączeniu obsługi ponad limit 0,79 PLN. Czas wdrożenia: 10–14 tygodni, etapami. Dla firmy z centralą telefoniczną, kilkoma działami i większym ruchem.
+- Automatyzacja procesów – WorkflowAI Starter: wdrożenie 3 900 PLN, abonament 390 PLN miesięcznie (opcjonalnie), w abonamencie 1 000 uruchomień miesięcznie, kolejne uruchomienie po włączeniu obsługi ponad limit 0,15 PLN. Czas wdrożenia: 1–2 tygodnie. Dla firmy, która chce zautomatyzować jeden powtarzalny proces i sprawdzić efekt.
+- Automatyzacja procesów – WorkflowAI Professional: wdrożenie 9 900 PLN, abonament 790 PLN miesięcznie, w abonamencie 3 000 uruchomień miesięcznie, kolejne uruchomienie po włączeniu obsługi ponad limit 0,15 PLN. Czas wdrożenia: 4–6 tygodni. Dla firmy, która chce połączyć kilka procesów i programów, z których korzysta na co dzień.
+- Automatyzacja procesów – WorkflowAI Indywidualny: wdrożenie od 24 900 PLN, abonament od 1 490 PLN miesięcznie, w abonamencie 6 000 uruchomień miesięcznie, kolejne uruchomienie po włączeniu obsługi ponad limit 0,15 PLN. Czas wdrożenia: 10–14 tygodni, etapami. Dla firmy, która chce wprowadzać automatyzacje etapami, także z zapisem do ERP.
+- Gotowe rozwiązania – LeadBot: wdrożenie 6 900 PLN, abonament 490 PLN miesięcznie, w abonamencie 500 rozmów miesięcznie, kolejna rozmowa po włączeniu obsługi ponad limit 0,50 PLN. Czas wdrożenia: 2–3 tygodnie. Chatbot, który zbiera zapytania ze strony i wstępnie je ocenia.
+- Gotowe rozwiązania – DialogBot Sklep: wdrożenie 7 900 PLN, abonament 690 PLN miesięcznie, w abonamencie 1 000 rozmów miesięcznie, kolejna rozmowa po włączeniu obsługi ponad limit 0,50 PLN. Czas wdrożenia: 3–4 tygodnie. Chatbot, który odpowiada na pytania o produkty, dostawę i status zamówienia.
+- Gotowe rozwiązania – HelpDesk AI: wdrożenie 9 900 PLN, abonament 690 PLN miesięcznie, w abonamencie 1 000 rozmów miesięcznie, kolejna rozmowa po włączeniu obsługi ponad limit 0,50 PLN. Czas wdrożenia: 3–4 tygodnie. Wewnętrzny asystent, który odpowiada pracownikom na pytania do działów IT i HR.
+- Gotowe rozwiązania – DocuAI: wdrożenie od 9 900 PLN, abonament 590 PLN miesięcznie, w abonamencie 500 dokumentów miesięcznie, kolejny dokument po włączeniu obsługi ponad limit 0,60 PLN. Czas wdrożenia: 4–6 tygodni. Odczyt danych z dokumentów i przekazanie ich do Twojego systemu.
+- Szkolenie „Bezpieczne AI w firmie”: 3 godziny, do 15 osób, online do 25, na miejscu 3 900 PLN netto, online 2 900 PLN netto
+- Szkolenie „AI w codziennej pracy”: 1 dzień (6 h), do 12 osób, na miejscu 5 900 PLN netto, online 4 900 PLN netto
+- Szkolenie „AI dla zarządu”: 3,5 godziny, do 8 osób, na miejscu 4 900 PLN netto, online 3 900 PLN netto
+- Szkolenie „Asystenci i agenci AI”: 1 dzień (6 h), do 10 osób, na miejscu 5 900 PLN netto, online 4 900 PLN netto
+- Szkolenie „Automatyzacja bez kodu: n8n i Make”: 2 dni (12 h), do 8 osób, na miejscu 10 900 PLN netto, online 8 900 PLN netto
+- Szkolenie „AI w sprzedaży i marketingu”: 1 dzień (6 h), do 10 osób, na miejscu 5 900 PLN netto, online 4 900 PLN netto
+- Szkolenie „AI w obsłudze klienta”: 1 dzień (6 h), do 10 osób, na miejscu 5 900 PLN netto, online 4 900 PLN netto
+- Szkolenie „AI w księgowości i finansach”: 1 dzień (6 h), do 10 osób, na miejscu 5 900 PLN netto, online 4 900 PLN netto
+- Szkolenie „AI w HR”: 1 dzień (6 h), do 10 osób, na miejscu 5 900 PLN netto, online 4 900 PLN netto
+
+## Dodatki i prace poza pakietem
+
+- Rozmowa 30 minut: bezpłatnie. Sprawdzamy, czy AI ma sens w Twojej sprawie, i podajemy cenę pakietu. Gdy wystarczy gotowe narzędzie, mówimy o tym wprost.
+- Analiza procesu: 990 PLN. W 5 dni roboczych od otrzymania informacji sprawdzamy do 3 procesów. Dostajesz porównanie czasu i kosztu przed zmianą i po niej, listę rzeczy, których nie warto automatyzować, i stałą cenę na piśmie. Całą kwotę odejmujemy od wdrożenia zamówionego w ciągu 90 dni.
+- Pilotaż: 2 900 PLN. Działająca próba na Twoich materiałach: chatbot, voicebot na numerze testowym albo odczyt 100 dokumentów. Jeśli po 2 rundach poprawek nie przejdzie uzgodnionego testu, w ciągu 14 dni zwracamy całą kwotę. Jeśli przejdzie, odejmujemy ją od wdrożenia zamówionego w ciągu 90 dni.
+- Kolejny kanał chatbota: 1 900 PLN za kanał. WhatsApp, Messenger lub Instagram, bez dopłaty do abonamentu. Opłaty Meta za WhatsApp płacisz bezpośrednio.
+- Połączenie z kolejnym systemem: 2 900 PLN za system. Odczyt i zapis przez gotowe API. System bez API wyceniamy po analizie.
+- Zapis do ERP: od 4 900 PLN. Dane trafiają do ERP jako szkic, który zatwierdza pracownik.
+- Kolejny język chatbota: 900 PLN za język. Z osobnym testem na 30 pytaniach.
+- Kolejny język voicebota: 1 500 PLN za język. Z osobnym testem na rozmowach próbnych.
+- Kolejne 50 stron bazy wiedzy: 700 PLN. W cenie jest przygotowanie treści i test. Strona to 1 800 znaków ze spacjami.
+- Kolejny scenariusz voicebota: 2 500 PLN za scenariusz. Nowy rodzaj rozmowy, np. odpowiedzi na częste pytania.
+- Kolejny rodzaj dokumentu w DocuAI: 2 900 PLN za rodzaj. Z osobnym raportem trafności na Twoich dokumentach.
+- Drugi poziom dostępu w HelpDesk AI: od 2 900 PLN. Różne dokumenty dla różnych grup pracowników.
+- Połączenia wychodzące (voicebot dzwoni do klientów): uruchomienie: 3 900 PLN. Tylko do osób i firm, które wcześniej wyraziły zgodę. Przed startem sprawdzamy, jak zgody są zapisane, ale za ich ważność odpowiada Twoja firma.
+- Połączenia wychodzące: abonament: 690 PLN miesięcznie. 500 minut, kolejna minuta 0,99 PLN. Dodatek do pakietu VoiceAssist.
+- Wiadomość SMS: 0,20 PLN za wiadomość. W pakietach VoiceAssist: wiadomości ponad limit, jeśli włączysz taką obsługę. W automatyzacji, którą prowadzimy: każda wysłana wiadomość.
+- Godzina pracy poza pakietem: 220 PLN za godzinę. Najpierw podajemy liczbę godzin. Pracę zaczynamy po Twojej zgodzie.
+- Dodatkowe spotkanie z zespołem: 690 PLN. 2 godziny online, np. dla nowych pracowników.
+- Dojazd na szkolenie dalej niż 150 km od Krakowa: 900 PLN za szkolenie. Do 150 km dojazd jest w cenie szkolenia.
+- Konfiguracja gotowego narzędzia: 1 500 PLN. Dla firm z małym ruchem, np. do 5 telefonów dziennie. Abonament narzędzia płacisz wprost jego dostawcy.
 
 ## Firma
 
-- [O nas](https://dialogai.pl/o-nas/): DialogAI to marka spółki DIALOG Prosta Spółka Akcyjna z Nawojowej Góry pod Krakowem (KRS 0001262480). Kim jesteśmy, jak pracujemy i jak nas sprawdzić.
-- [Kraków i Małopolska](https://dialogai.pl/wdrozenia-ai-krakow/): DialogAI – firma AI spod Krakowa (Nawojowa Góra): chatboty AI, voiceboty, automatyzacje i szkolenia AI dla firm z Krakowa i Małopolski. Jawny cennik.
-- [Cennik](https://dialogai.pl/cennik/): Ile kosztuje chatbot AI, voicebot i automatyzacja? Cennik DialogAI: pakiety od 1 500 PLN miesięcznie, wdrożenie od 15 000 PLN, szkolenia AI od 5 000 PLN.
-- [Wiedza](https://dialogai.pl/wiedza/): Poradniki DialogAI o chatbotach AI, voicebotach i automatyzacji procesów: koszty, wybór rozwiązania i wykonawcy oraz obowiązki wynikające z przepisów.
-- [FAQ](https://dialogai.pl/faq/): Najczęstsze pytania: ile kosztuje chatbot AI i voicebot, ile trwa wdrożenie, jakie są integracje, kto odpowiada za dane, jak wyglądają szkolenia.
+- [O nas](https://dialogai.pl/o-nas/): DialogAI to marka spółki DIALOG P.S.A. z Nawojowej Góry pod Krakowem (KRS 0001262480). Co robimy, na jakich zasadach pracujemy i jak nas sprawdzić.
+- [Kraków i Małopolska](https://dialogai.pl/wdrozenia-ai-krakow/): Chatboty AI, voiceboty, automatyzacje i szkolenia AI dla firm z Krakowa i Małopolski. Firma z Nawojowej Góry, ceny na stronie, dojazd na szkolenie w cenie.
+- [Cennik](https://dialogai.pl/cennik/): Chatbot AI od 4 900 PLN i 490 PLN miesięcznie, voicebot od 5 900 PLN, automatyzacja od 3 900 PLN. Limity i dopłaty w tabelach.
+- [Wiedza](https://dialogai.pl/wiedza/): Poradniki DialogAI o chatbotach AI, voicebotach, automatyzacji i szkoleniach AI: ceny kilkudziesięciu firm, wybór wykonawcy oraz obowiązki z przepisów.
+- [FAQ](https://dialogai.pl/faq/): Ile kosztuje chatbot AI i voicebot, jak działa test, pilotaż i zwrot, ile trwa wdrożenie, kto odpowiada za dane. Krótkie odpowiedzi z cenami.
 - [Kontakt](https://dialogai.pl/kontakt/): Skontaktuj się z DialogAI: formularz i e-mail kontakt@dialogai.pl. DIALOG P.S.A., ul. Nawoja 17, 32-065 Nawojowa Góra pod Krakowem. Bezpłatna konsultacja.
 
 ## Wiedza
@@ -44,22 +114,26 @@ Najważniejsze fakty:
 - [AI Act a chatbot i voicebot (art. 50)](https://dialogai.pl/wiedza/ai-act-chatbot-voicebot/): Art. 50 AI Act stosuje się od 2 sierpnia 2026 r.: rozmówca ma wiedzieć, że rozmawia z AI. Kogo to dotyczy, przykłady komunikatów, kary, lista kontrolna.
 - [AI literacy: art. 4 AI Act](https://dialogai.pl/wiedza/ai-literacy-art-4-ai-act/): Art. 4 AI Act po zmianach z 2026 r.: jakie środki wspierające kompetencje AI może podjąć firma, czy potrzebny jest certyfikat i jak to udokumentować.
 - [Automatyzacja dokumentów po KSeF](https://dialogai.pl/wiedza/automatyzacja-dokumentow-po-ksef/): Faktury z KSeF to pliki XML, więc OCR nie jest do nich potrzebny. Sprawdź, które dokumenty nadal przychodzą poza KSeF i kiedy warto je automatyzować z AI.
-- [Chatbot czy voicebot?](https://dialogai.pl/wiedza/chatbot-czy-voicebot/): Chatbot – gdy klienci piszą, voicebot – gdy dzwonią. Porównanie kosztów i czasu wdrożenia, reguła wyboru oraz sytuacje, w których nie potrzebujesz żadnego.
-- [Ile kosztuje chatbot AI?](https://dialogai.pl/wiedza/ile-kosztuje-chatbot-ai/): Ile kosztuje chatbot AI dla firmy? Gotowe narzędzie, małe wdrożenie i wdrożenie na zamówienie: ceny z publicznych źródeł, opłaty miesięczne i koszt roku.
-- [Ile kosztuje voicebot AI?](https://dialogai.pl/wiedza/ile-kosztuje-voicebot/): Cena voicebota AI na trzech poziomach: gotowa recepcja w abonamencie, małe wdrożenie i wdrożenie na zamówienie. Stawki za minutę i koszty integracji.
-- [Jak wybrać firmę wdrażającą AI?](https://dialogai.pl/wiedza/jak-wybrac-firme-wdrazajaca-ai/): Jak wybrać firmę do wdrożenia chatbota, voicebota lub automatyzacji AI: 10 pytań do wykonawcy, czerwone flagi w ofertach i lista zapisów do umowy.
+- [Chatbot czy voicebot?](https://dialogai.pl/wiedza/chatbot-czy-voicebot/): Chatbot, gdy klienci piszą, voicebot, gdy dzwonią. Koszt pierwszego roku, limity i terminy oraz sytuacje, w których wystarczy gotowe narzędzie.
+- [Ile kosztuje automatyzacja procesów?](https://dialogai.pl/wiedza/ile-kosztuje-automatyzacja-procesow/): Ile kosztuje automatyzacja procesów i wdrożenie AI w firmie: ceny kilkunastu wykonawców, opieka, koszt pierwszego roku i próg opłacalności.
+- [Ile kosztuje chatbot AI?](https://dialogai.pl/wiedza/ile-kosztuje-chatbot-ai/): Chatbot AI dla firmy: gotowe narzędzie od 69 zł miesięcznie lub wdrożenie za kilka tysięcy złotych. Porównanie cen kilkunastu firm i koszt pierwszego roku.
+- [Ile kosztuje szkolenie AI?](https://dialogai.pl/wiedza/ile-kosztuje-szkolenie-ai/): Dzień szkolenia AI dla grupy: 2 500–15 900 zł netto. Ceny 20 firm, szkolenia otwarte, dopłaty i rachunek, od ilu osób opłaca się grupa.
+- [Ile kosztuje voicebot AI?](https://dialogai.pl/wiedza/ile-kosztuje-voicebot/): Cena voicebota AI: gotowa recepcja w abonamencie, małe wdrożenie albo projekt dla infolinii. Ceny kilkunastu firm, pule minut i koszt pierwszego roku.
+- [Jak wybrać firmę wdrażającą AI?](https://dialogai.pl/wiedza/jak-wybrac-firme-wdrazajaca-ai/): Jak wybrać wykonawcę chatbota, voicebota lub automatyzacji AI: 10 pytań o limit, test, zwrot i koniec umowy oraz nasze własne odpowiedzi na każde z nich.
 
 ## English
 
-- [Home](https://dialogai.pl/en/): DialogAI, near Kraków, Poland, builds and deploys AI chatbots, voicebots and process automation and trains teams in AI. Public pricing, free consultation.
-- [About](https://dialogai.pl/en/about/): DialogAI is the brand of DIALOG Prosta Spółka Akcyjna from Nawojowa Góra near Kraków, Poland (KRS 0001262480). Who we are, how we work, how to verify us.
-- [AI chatbots](https://dialogai.pl/en/ai-chatbots/): AI chatbots for business on your website and, in higher packages, on Messenger and WhatsApp. Packages from PLN 1,500 a month, setup from PLN 15,000.
-- [Automation](https://dialogai.pl/en/ai-process-automation/): AI process automation: invoice and contract data capture, document workflows, ERP data entry. Subscription from PLN 2,500 a month, setup from PLN 20,000.
-- [AI training](https://dialogai.pl/en/ai-training/): AI training for companies: prompt engineering, AI in marketing, customer service and HR, AI strategy and technical workshops. On site, online or hybrid.
-- [AI voicebots](https://dialogai.pl/en/ai-voicebots/): An AI voicebot answers phone calls in Polish, books appointments and handles common questions. Setup from PLN 25,000, subscription from PLN 3,000 a month.
+DialogAI (dialogai.pl) is the brand of DIALOG Prosta Spółka Akcyjna, a company based in Nawojowa Góra near Kraków, Poland, that designs and deploys AI chatbots, AI voicebots and process automation and runs AI training. It works for small and medium-sized companies across Poland. The website is in Polish and English. Chatbot setup starts at PLN 4,900 and voicebot setup at PLN 5,900, each with a monthly subscription; automation of one process costs PLN 3,900. Training is held in Polish as standard. You can write to us in English; before you sign the contract, we confirm in writing which parts of the work you will get in English.
+
+- [Home](https://dialogai.pl/en/): DialogAI, near Kraków, Poland, builds AI chatbots, voicebots and automation and trains teams in AI. Chatbot from PLN 4,900, tested before launch.
+- [About](https://dialogai.pl/en/about/): DialogAI is the brand of DIALOG P.S.A. from Nawojowa Góra near Kraków, Poland (KRS 0001262480). What we do, on what terms we work and how to verify us.
+- [AI chatbots](https://dialogai.pl/en/ai-chatbots/): An AI chatbot that answers customers from your company’s own content. From PLN 4,900 and PLN 490 a month, tested on 30 questions before launch.
+- [Automation](https://dialogai.pl/en/ai-process-automation/): AI process automation in n8n or Make: one process for PLN 3,900, live in 1–2 weeks. Examples, safeguards, reading documents and a payback test.
+- [AI training](https://dialogai.pl/en/ai-training/): AI training on your team’s own tasks: ChatGPT, Copilot, AI agents, n8n, accounting, HR, sales. Per group: from PLN 3,900 on site, PLN 2,900 online.
+- [AI voicebots](https://dialogai.pl/en/ai-voicebots/): An AI voicebot answers calls in Polish, books appointments and transfers callers to your staff. Setup from PLN 5,900, then from PLN 790 a month.
 - [Contact](https://dialogai.pl/en/contact/): Contact DialogAI: contact form and email kontakt@dialogai.pl. DIALOG P.S.A., ul. Nawoja 17, 32-065 Nawojowa Góra near Kraków, Poland. Free consultation.
-- [FAQ](https://dialogai.pl/en/faq/): Answers to common questions about AI chatbots, voicebots and automation: prices, timelines, integrations, responsibility for data, and AI training.
-- [Pricing](https://dialogai.pl/en/pricing/): How much does an AI chatbot, voicebot or automation cost? Packages from PLN 1,500 a month, setup from PLN 15,000, training from PLN 5,000.
+- [FAQ](https://dialogai.pl/en/faq/): What an AI chatbot or voicebot costs, how the test, pilot and refund work, how long a project takes and who is responsible for data. With prices.
+- [Pricing](https://dialogai.pl/en/pricing/): AI chatbot from PLN 4,900 and PLN 490 a month, voicebot from PLN 5,900, automation from PLN 3,900. Limits and extra charges in tables.
 
 ## Optional
 

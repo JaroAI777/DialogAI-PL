@@ -11,13 +11,13 @@
   "nav_label": "Automatyzacja dokumentów po KSeF",
   "kicker": "Poradnik",
   "card_kicker": "Wybór rozwiązania",
-  "lead": "Do faktur, które pobierasz z KSeF (Krajowego Systemu e-Faktur), OCR nie jest potrzebny, bo są to pliki XML z uporządkowanymi danymi. OCR i AI nadal mają sens tam, gdzie dokumenty przychodzą jako PDF, skan lub papier: przy fakturach od zagranicznych dostawców, paragonach, umowach, zamówieniach i protokołach – o ile masz ich dużo. Zanim kupisz takie rozwiązanie, policz dokumenty z jednego miesiąca i sprawdź, co już potrafi Twój program księgowy.",
+  "lead": "Faktury z KSeF (Krajowego Systemu e-Faktur) to pliki XML z uporządkowanymi danymi, więc nie potrzebują OCR, czyli rozpoznawania tekstu z obrazu. OCR i AI nadal przydają się przy dokumentach w PDF, na skanach i na papierze: fakturach zagranicznych, zamówieniach, umowach i protokołach. Opłaca się to dopiero wtedy, gdy masz ich dużo. Zanim kupisz takie rozwiązanie, policz dokumenty z jednego miesiąca i sprawdź, co już potrafi Twój program księgowy.",
   "published": "2026-12-24",
   "updated": "2026-12-24",
   "contact_service": "automation",
   "related": ["usecase-documents", "service-automation", "pricing"],
-  "allow_amounts": [200000000, 10000, 450, 60, 900, 3333, 7500, 4167],
-  "calculated_from": {"plan.docuai.setup": 20000, "plan.docuai.monthly": 2500},
+  "allow_amounts": [200000000, 10000, 450, 60, 720, 1003, 1603, 4397, 6000],
+  "calculated_from": {"plan.docuai.setup": 9900, "plan.docuai.monthly": 590, "plan.docuai.overage": 0.6},
   "faq": [
     {
       "q": "Jak zautomatyzować pobieranie faktur z KSeF?",
@@ -37,7 +37,7 @@
     },
     {
       "q": "Czy KSeF zastąpi archiwum dokumentów w firmie?",
-      "a": "<p>Nie, bo w KSeF są tylko faktury przesłane do tego systemu. Pozostają w nim przez 10 lat, licząc od końca roku, w którym zostały wystawione (art. 112aa ust. 1 ustawy o VAT). Umowy, zamówienia, protokoły i faktury, których nie ma w KSeF, archiwizujesz osobno.</p>"
+      "a": "<p>Nie, bo w KSeF są tylko faktury przesłane do tego systemu. Pozostają w nim przez 10 lat od końca roku, w którym je wystawiono (art. 112aa ust. 1 ustawy o VAT). Jeśli termin przedawnienia podatku jest dłuższy, po tym czasie przechowujesz je we własnym archiwum (ust. 2). Umowy, zamówienia i faktury spoza KSeF archiwizujesz osobno.</p>"
     }
   ],
   "schema": {"type": "Article", "section": "Wybór rozwiązania"}
@@ -49,20 +49,30 @@
     <li><strong>Faktury z KSeF (Krajowego Systemu e-Faktur) nie wymagają OCR.</strong> Krajowe firmy z NIP co do zasady odbierają je tam od 1 lutego 2026 r. jako pliki XML, które program księgowy może wczytać bez rozpoznawania obrazu.</li>
     <li><strong>Poza KSeF zostają</strong> umowy, zamówienia, listy przewozowe, protokoły odbioru i korespondencja oraz faktury zagranicznych dostawców, którzy z niego nie korzystają. Tu OCR z AI nadal może pomóc.</li>
     <li><strong>KSeF nie zastąpi kontroli faktury.</strong> Przyjmie fakturę z błędem rachunkowym albo wystawioną na NIP innej firmy.</li>
-    <li><strong>O opłacalności decyduje liczba dokumentów spoza KSeF.</strong> W naszym przykładzie poglądowym (5 minut na dokument, 60 PLN za godzinę pracy, koszt rozłożony na 24 miesiące) rozwiązanie DialogAI (DocuAI) opłaca się najwcześniej przy 667 takich dokumentach miesięcznie.</li>
+    <li><strong>O opłacalności decyduje liczba dokumentów spoza KSeF.</strong> W naszym przykładzie odczyt dokumentów (DocuAI) zwraca się w 24 miesiące dopiero przy około 250 dokumentach jednego rodzaju miesięcznie. Założenia i rachunek podajemy <a href="#oplacalnosc">niżej</a>.</li>
     <li><strong>Zakup narzędzia OCR nie ma sensu</strong>, gdy prawie wszystko przychodzi przez KSeF, a Twój program księgowy już pobiera stamtąd faktury.</li>
   </ul>
 </div>
 
 <h2 id="co-zmienia-ksef">Co KSeF zmienia w firmie, która otrzymuje faktury?</h2>
-<p>KSeF (Krajowy System e-Faktur) zmienia format faktury i miejsce, z którego ją odbierasz. Fakturą krajowego dostawcy jest teraz co do zasady plik XML w systemie, a nie PDF z e-maila ani wydruk [1]. Dla kupującego oznacza to pięć rzeczy:</p>
+<p>KSeF (Krajowy System e-Faktur) zmienia format faktury i miejsce, z którego ją odbierasz. Fakturą krajowego dostawcy jest teraz co do zasady plik XML w systemie, a nie PDF z e-maila ani wydruk [1]. Dla kupującego oznacza to sześć rzeczy:</p>
 <ul>
   <li><strong>Dane są uporządkowane.</strong> Faktura ustrukturyzowana musi być zgodna z urzędowym wzorem (art. 106gb ust. 1 ustawy o VAT), więc kwoty, daty i pozycje są w stałych polach, które systemy księgowe mogą odczytać automatycznie [1][2].</li>
   <li><strong>Fakturę trzeba pobrać.</strong> KSeF nie wysyła powiadomień, więc program księgowy lub aplikacja musi regularnie sprawdzać, czy są nowe faktury [1].</li>
   <li><strong>Faktura jest otrzymana w dniu nadania jej numeru KSeF</strong> (art. 106na ust. 3 ustawy o VAT) [2]. Nie odrzucisz jej w systemie – zastrzeżenia wyjaśniasz ze sprzedawcą poza nim [3].</li>
   <li><strong>PDF jest wizualizacją.</strong> Dostawca może go dosłać e-mailem, ale taka kopia ma charakter pomocniczy [1] i musi mieć kod QR (art. 106gb ust. 5 ustawy o VAT) [2].</li>
-  <li><strong>Numer KSeF będzie potrzebny przy płatności.</strong> Od 1 stycznia 2027 r. podatnik VAT czynny, który płaci innemu podatnikowi VAT czynnemu za fakturę z KSeF przelewem lub innym instrumentem z tytułem płatności, musi podać jej numer KSeF albo identyfikator zbiorczy (art. 108g ustawy o VAT) [2][4]. Dotyczy to też faktur z 2026 r., ale nie faktur wystawionych w czasie ogłoszonej awarii KSeF [1].</li>
+  <li><strong>Numer KSeF będzie potrzebny przy płatności.</strong> Obowiązek zaczyna się 1 stycznia 2027 r. i dotyczy płatności między czynnymi podatnikami VAT. Szczegóły są <a href="#platnosci">w następnej części</a>.</li>
+  <li><strong>KSeF przechowuje fakturę przez 10 lat</strong> od końca roku, w którym ją wystawiono (art. 112aa ust. 1 ustawy o VAT) [2]. Jeśli zobowiązanie podatkowe przedawnia się później, po tym czasie przechowujesz fakturę poza KSeF aż do przedawnienia (ust. 2) [2]. Może tak być przy majątku, który amortyzujesz dłużej niż 10 lat [1].</li>
 </ul>
+
+<h2 id="platnosci">Kiedy trzeba podać numer KSeF przy płatności?</h2>
+<p>Numer KSeF podajesz, gdy od 1 stycznia 2027 r. płacisz za fakturę z KSeF, a Ty i sprzedawca jesteście czynnymi podatnikami VAT (art. 108g ust. 1 ustawy o VAT) [2][4]. Liczy się data płatności, więc dotyczy to też faktur z 2026 r. [1]. Zasady zależą od sposobu zapłaty:</p>
+<ul>
+  <li><strong>Zwykły przelew</strong> lub inna płatność z tytułem – wpisujesz numer KSeF. Gdy płacisz za kilka faktur jednego sprzedawcy, możesz podać identyfikator zbiorczy [1][2].</li>
+  <li><strong>Mechanizm podzielonej płatności</strong> – numer KSeF wpisujesz w komunikacie przelewu tam, gdzie dotąd był numer faktury (art. 108a ust. 3 pkt 3) [2]. Przy jednym przelewie za kilka faktur podajesz identyfikator zbiorczy (ust. 3c pkt 2) [2].</li>
+  <li><strong>Polecenie zapłaty</strong>, czyli gdy sprzedawca sam pobiera pieniądze z Twojego konta – numer podaje wystawca faktury, a nie Ty (art. 108g ust. 2) [2].</li>
+</ul>
+<p>Obowiązek z art. 108g nie obejmuje faktur wystawionych w czasie ogłoszonej awarii KSeF [1]. Dla automatyzacji wniosek jest prosty: program, który przygotowuje przelewy, musi przechowywać numer KSeF razem z fakturą.</p>
 
 <h2 id="terminy">Kto musi korzystać z KSeF i od kiedy?</h2>
 <p>Krajowe firmy z NIP odbierają faktury przez KSeF od 1 lutego 2026 r., nawet jeśli same jeszcze ich tam nie wystawiają (art. 106gb ust. 1 ustawy o VAT; wyjątki: ust. 4) [2][3]. Obowiązek wystawiania faktur w KSeF (art. 106ga ust. 1) jest wprowadzany etapami i od 1 stycznia 2027 r. obejmie także najmniejszych podatników [2][6].</p>
@@ -75,7 +85,7 @@
     <tbody>
       <tr><th scope="row">1 lutego 2026 r.</th><td>krajowi nabywcy z NIP</td><td>otrzymują faktury przez KSeF (art. 106gb ust. 1) [1][2][3]</td></tr>
       <tr><th scope="row">1 lutego 2026 r.</th><td>podatnicy, których sprzedaż z podatkiem przekroczyła w 2024 r. 200&nbsp;mln&nbsp;zł</td><td>wystawiają faktury w KSeF (art. 106ga i 145l) [2][5]</td></tr>
-      <tr><th scope="row">1 kwietnia 2026 r.</th><td>pozostali podatnicy</td><td>wystawiają faktury w KSeF (art. 106ga i 145l); do końca 2026 r. mogą fakturować poza nim, dopóki suma takich faktur w miesiącu nie przekroczy 10 000 zł (z podatkiem) – potem tracą to prawo na stałe (art. 145m) [2][5][9]</td></tr>
+      <tr><th scope="row">1 kwietnia 2026 r.</th><td>pozostali podatnicy</td><td>wystawiają faktury w KSeF (art. 106ga i 145l); do końca 2026 r. mogą fakturować poza nim, dopóki suma faktur spoza systemu w miesiącu nie przekroczy 10 000 zł (z podatkiem); po przekroczeniu tracą to prawo (art. 145m) [2][5][9]</td></tr>
       <tr><th scope="row">1 stycznia 2027 r.</th><td>podatnicy korzystający dotąd z limitu 10 000 zł i sprzedawcy wystawiający faktury z kas rejestrujących</td><td>wystawiają faktury w KSeF, bo kończą się wyjątki z art. 145m i 145n; paragon z NIP nabywcy do 450 zł przestaje być fakturą [2][5][6]</td></tr>
       <tr><th scope="row">1 stycznia 2028 r.</th><td>podatnicy, którzy naruszą obowiązki związane z wystawianiem faktur w KSeF</td><td>zaczynają obowiązywać kary pieniężne z art. 106ni [7]</td></tr>
     </tbody>
@@ -116,7 +126,7 @@
   </table>
 </div>
 <p>W praktyce powstają więc dwa tory. Faktury z KSeF może automatycznie pobierać program księgowy, jeśli jego dostawca przygotował taką integrację [1]. Pozostałe dokumenty odczytuje narzędzie z OCR i AI albo wpisuje pracownik.</p>
-<p>Uważaj na podwójne księgowanie: PDF z e-maila i plik z KSeF mogą być tą samą fakturą. Ustal, że fakturę z KSeF księgujesz tylko z pliku XML, a PDF traktujesz jako podgląd.</p>
+<p>Uważaj na podwójne księgowanie: PDF z e-maila i plik z KSeF mogą być tą samą fakturą. Jeśli ta sama faktura jest w KSeF, księguj ją tylko z pliku XML, a PDF traktuj jako podgląd.</p>
 
 <h2 id="poza-odczytem">Co AI może zrobić z fakturami i dokumentami po KSeF oprócz ich odczytania?</h2>
 <p>AI może też pomagać w sprawdzaniu i opisywaniu dokumentów. KSeF odrzuca m.in. pliki niezgodne ze wzorem i ponownie przesłane te same faktury [3], ale przyjmie fakturę z błędem rachunkowym albo wystawioną na niewłaściwą firmę [1]. Cztery przykłady zadań dla AI w automatyzacji procesów księgowych:</p>
@@ -126,15 +136,15 @@
   <li><strong>Wykrywanie duplikatów i odchyleń</strong> – np. tej samej faktury z e-maila i z KSeF albo kwoty wyraźnie innej niż zwykle u tego dostawcy.</li>
   <li><strong>Propozycja dekretacji (księgowania)</strong> – podpowiedź konta lub miejsca powstawania kosztów, którą zatwierdza człowiek.</li>
 </ul>
-<p>To ogólne możliwości takich narzędzi – funkcje rozwiązania DialogAI (DocuAI) podajemy <a href="#oferta-dialogai">w części o naszej ofercie</a>. Nie wszystko wymaga AI: numer NIP, numer faktury i kwotę porówna prosta reguła. Narzędzie, które samo dobiera i wykonuje kolejne kroki w systemach firmy, to agent AI – zobacz poradnik <a href="{{url:kb-agent-vs-chatbot}}">Agent AI a chatbot</a>.</p>
+<p>To ogólne możliwości takich narzędzi. Zakres naszego rozwiązania podajemy <a href="#oferta-dialogai">w części o ofercie DialogAI</a>. Nie wszystko wymaga AI: numer NIP, numer faktury i kwotę porówna prosta reguła. Narzędzie, które samo dobiera i wykonuje kolejne kroki w systemach firmy, to agent AI – zobacz poradnik <a href="{{url:kb-agent-vs-chatbot}}">Agent AI a chatbot</a>.</p>
 
 <h2 id="oplacalnosc">Jak policzyć, czy automatyzacja dokumentów po KSeF się opłaca?</h2>
-<p>Policz tylko dokumenty, które ktoś nadal przepisuje ręcznie. Wystarczy jeden typowy miesiąc (zobacz też ogólny <a href="{{url:service-automation}}">test opłacalności automatyzacji procesów</a>):</p>
+<p>Policz tylko dokumenty, które ktoś nadal przepisuje ręcznie. Wystarczy jeden typowy miesiąc:</p>
 <ol>
-  <li>Podziel dokumenty według rodzaju i zaznacz, które przyszły przez KSeF.</li>
-  <li>Zmierz, ile trwa przepisanie jednego dokumentu spoza KSeF.</li>
-  <li>Pomnóż liczbę dokumentów przez ten czas (w godzinach) i przez koszt godziny pracy. To górna granica oszczędności, bo kontrola i poprawki nadal zajmują czas.</li>
-  <li>Porównaj ją z miesięcznym kosztem rozwiązania: abonamentem i opłatą wdrożeniową podzieloną przez planowaną liczbę miesięcy.</li>
+  <li>Podziel dokumenty według rodzaju i odłóż faktury z KSeF.</li>
+  <li>Zmierz, ile trwa przepisanie jednego dokumentu, i odejmij czas na sprawdzenie wyniku po automatyzacji.</li>
+  <li>Pomnóż liczbę dokumentów przez zaoszczędzony czas i koszt godziny pracy.</li>
+  <li>Porównaj wynik z miesięcznym kosztem rozwiązania: abonamentem, dopłatą ponad limit i ceną wdrożenia podzieloną przez liczbę miesięcy, w których ma się zwrócić.</li>
 </ol>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Przykład poglądowy opłacalności automatyzacji dokumentów">
   <table>
@@ -145,41 +155,47 @@
     <tbody>
       <tr><th scope="row">Wszystkie dokumenty</th><td class="num">600</td><td class="num">3 000</td></tr>
       <tr><th scope="row">W tym faktury z KSeF</th><td class="num">420</td><td class="num">1 500</td></tr>
-      <tr><th scope="row">Dokumenty do przepisania</th><td class="num">180</td><td class="num">1 500</td></tr>
-      <tr><th scope="row">Czas przepisywania (5 minut na dokument)</th><td class="num">15 godzin</td><td class="num">125 godzin</td></tr>
-      <tr><th scope="row">Górna granica oszczędności (60 PLN za godzinę)</th><td class="num">900 PLN</td><td class="num">7 500 PLN</td></tr>
-      <tr><th scope="row">Koszt rozwiązania DialogAI (DocuAI), rozłożony na 24 miesiące</th><td class="num">co najmniej 3 333 PLN</td><td class="num">co najmniej 3 333 PLN</td></tr>
-      <tr><th scope="row">Wniosek</th><td class="num">nie opłaca się</td><td class="num">może się opłacić</td></tr>
+      <tr><th scope="row">Dokumenty do przepisania (jeden rodzaj)</th><td class="num">180 faktur zagranicznych</td><td class="num">1 500 zamówień</td></tr>
+      <tr><th scope="row">Przepisywanie dziś (5 minut na dokument)</th><td class="num">15 godzin</td><td class="num">125 godzin</td></tr>
+      <tr><th scope="row">Sprawdzanie po automatyzacji (średnio 1 minuta)</th><td class="num">3 godziny</td><td class="num">25 godzin</td></tr>
+      <tr><th scope="row">Oszczędność (60 PLN za godzinę)</th><td class="num">720 PLN</td><td class="num">6 000 PLN</td></tr>
+      <tr><th scope="row">Koszt DocuAI przy zwrocie w 24 miesiące</th><td class="num">co najmniej 1 003 PLN</td><td class="num">co najmniej 1 603 PLN</td></tr>
+      <tr><th scope="row">Wniosek</th><td class="num">nie opłaca się</td><td class="num">opłaca się, zostaje do 4 397 PLN</td></tr>
     </tbody>
   </table>
 </div>
-<p>Koszt DocuAI policzyliśmy z cennika: ({{price:plan.docuai.setup}} + 24 × {{price:plan.docuai.monthly}}) ÷ 24. W firmie A zakup się nie opłaca, a pakiet w cenniku i tak zaczyna się od 500 dokumentów miesięcznie. W firmie B zostaje najwyżej 4 167 PLN miesięcznie, z czego trzeba jeszcze pokryć kontrolę i poprawki.</p>
-<p>Koszt i oszczędność zrównałyby się najwcześniej przy 667 dokumentach spoza KSeF miesięcznie; próg spada, gdy przepisanie dokumentu trwa dłużej lub godzina pracy kosztuje więcej. Liczba dokumentów, 5 minut, 60 PLN i 24 miesiące to nasze założenia, nie dane rynkowe – podstaw własne.</p>
+<p>Koszt DocuAI policzyliśmy z cennika. Wdrożenie ({{price:plan.docuai.setup}}) dzielimy przez 24 i dodajemy abonament ({{price:plan.docuai.monthly}}). Firma B dopłaca też za 1 000 dokumentów ponad limit, po {{price:plan.docuai.overage}}. Kwoty zaokrągliliśmy do pełnych złotych. Firmie A wystarczy ręczne wpisywanie albo odczyt w gotowym narzędziu, np. w programie księgowym.</p>
+<p>Przy tych założeniach koszt i oszczędność zrównują się przy około 250 dokumentach miesięcznie. Próg spada, gdy przepisanie trwa dłużej, a rośnie, gdy skany są słabe i wymagają wielu poprawek. Dokumenty kilku rodzajów też podnoszą próg, bo każdy kolejny rodzaj kosztuje {{price:extra.document-type}}.</p>
+<p>Liczba dokumentów, czas, stawka i 24 miesiące to nasze założenia, a nie dane rynkowe. Podstaw własne. Ogólny <a href="{{url:service-automation}}">test opłacalności automatyzacji</a> pomoże policzyć inne procesy. Ceny odczytu dokumentów i zapisu do ERP w innych firmach zawiera poradnik <a href="{{url:kb-automation-cost#poziomy}}">o kosztach automatyzacji procesów</a>.</p>
 
 <h2 id="kiedy-nie-warto">Kiedy nie warto kupować OCR i AI do dokumentów?</h2>
 <p>Po KSeF nie warto kupować narzędzia do odczytu dokumentów, jeśli:</p>
 <ul>
-  <li><strong>prawie wszystko przychodzi przez KSeF</strong>, a ręczne wpisywanie reszty kosztuje mniej niż abonament;</li>
+  <li><strong>prawie wszystko przychodzi przez KSeF</strong>, a ręczne wpisywanie reszty kosztuje mniej niż abonament i wdrożenie;</li>
   <li><strong>chcesz tylko pobierać faktury z KSeF</strong> – może to robić program księgowy; zapytaj dostawcę, czy Twój to potrafi [1];</li>
+  <li><strong>Twój program księgowy ma już własny OCR</strong> – przetestuj go najpierw na trudniejszych dokumentach;</li>
   <li><strong>wystarczą Ci bezpłatne narzędzia</strong> Ministerstwa Finansów, np. Aplikacja Podatnika KSeF, w której wystawisz i odbierzesz faktury [10];</li>
   <li><strong>problemem jest akceptacja faktur, a nie ich przepisywanie.</strong> Wtedy potrzebujesz <a href="{{url:service-automation}}">automatyzacji obiegu dokumentów</a>, a nie OCR.</li>
 </ul>
 
 <h2 id="oferta-dialogai">Jakie rozwiązanie do dokumentów spoza KSeF oferuje DialogAI?</h2>
-<p>DialogAI wdraża DocuAI – rozwiązanie, które odczytuje faktury, umowy, zamówienia, formularze i korespondencję z plików PDF, skanów i zdjęć. Rozpoznaje rodzaj dokumentu, sprawdza numery NIP i kwoty, wykrywa duplikaty i zapisuje dane w systemie ERP, np. Comarch ERP Optima, enova365, SAP Business One lub Symfonia. Możliwość połączenia z innym programem zależy m.in. od tego, czy udostępnia on API lub import danych. Pełny opis znajdziesz na stronie o <a href="{{url:usecase-documents}}">przetwarzaniu dokumentów z AI</a>.</p>
+<p>DialogAI wdraża DocuAI, czyli gotowe rozwiązanie do odczytu dokumentów spoza KSeF, np. zamówień lub faktur zagranicznych. Odczytuje dane z plików PDF, skanów, Excela i treści e-maili. Sprawdza sumy, numery i brakujące pola, a niepewne pozycje pokazuje pracownikowi do zatwierdzenia. Pełny opis jest na stronie <a href="{{url:usecase-documents}}">automatyczny odczyt zamówień i faktur spoza KSeF</a>.</p>
 <ul>
-  <li><strong>Cena:</strong> {{price:plan.docuai.monthly}} miesięcznie i jednorazowo {{price:plan.docuai.setup}} za wdrożenie (<a href="{{url:pricing#automatyzacja}}">cennik automatyzacji</a>).</li>
-  <li><strong>Skala w cenniku:</strong> 500–50 000 dokumentów miesięcznie. Przy mniejszej liczbie zapytaj, czy pakiet będzie odpowiedni.</li>
-  <li><strong>Czas wdrożenia:</strong> 1–2 tygodnie. Przed wdrożeniem testujemy prototyp na danych. O możliwość i cenę pilotażu na jednym rodzaju dokumentu zapytaj podczas bezpłatnej konsultacji.</li>
-  <li><strong>Akceptacje i obieg dokumentów</strong> to osobny pakiet (WorkflowAI): {{price:plan.workflowai.monthly}} miesięcznie i {{price:plan.workflowai.setup}} za wdrożenie.</li>
+  <li><strong>Cena:</strong> wdrożenie {{price:plan.docuai.setup}} i {{price:plan.docuai.monthly}} miesięcznie (<a href="{{url:pricing#gotowe-rozwiazania}}">cennik gotowych rozwiązań</a>). Pierwszy rok w limicie kosztuje {{price:plan.docuai.first_year}}.</li>
+  <li><strong>Zakres przy cenie „od”:</strong> jeden rodzaj dokumentu i przekazanie danych do jednego systemu przez API (sposób wymiany danych z innymi programami) lub plik importu. Zapis wprost do ERP, czyli programu do zarządzania firmą, to dodatek: {{price:extra.erp}}.</li>
+  <li><strong>Limit:</strong> {{included:docuai}} miesięcznie, każdy do 3 stron (dłuższy liczymy jako kilka). Kolejny kosztuje {{price:plan.docuai.overage}}, jeśli włączysz obsługę ponad limit.</li>
+  <li><strong>Test:</strong> przed uruchomieniem sprawdzamy 100 Twoich dokumentów i podajemy w raporcie, ile danych odczytaliśmy poprawnie.</li>
+  <li><strong>Czas wdrożenia:</strong> {{spec:docuai.lead_time}}.</li>
 </ul>
-<p>Czy i jak połączyć takie rozwiązanie z KSeF, sprawdzamy podczas <a href="#kontakt">bezpłatnej konsultacji</a>. Wdrażamy takie rozwiązania, więc mamy w tym interes – dlatego podajemy źródła i kryteria, które sprawdzisz samodzielnie.</p>
+<p>Jeśli Twój zespół chce sam zamieniać pliki XML z KSeF w zestawienia, uczymy tego na <a href="{{url:training-ai-w-ksiegowosci-i-finansach}}">szkoleniu AI dla księgowości i finansów</a>.</p>
+<p>Pobieranie faktur z KSeF zostaw programowi księgowemu. Obieg z akceptacją przez kilka osób to osobna <a href="{{url:service-automation}}">automatyzacja procesów</a> (WorkflowAI) z własnym <a href="{{url:pricing#automatyzacja}}">cennikiem</a>.</p>
+<p>Sprzedajemy takie wdrożenia, więc mamy w tym interes. Dlatego podajemy źródła i rachunek, który sprawdzisz samodzielnie. Gdy wystarczy program, który już masz, powiemy to podczas <a href="#kontakt">bezpłatnej rozmowy</a>.</p>
 <h3>O co zapytać każdego dostawcę, także nas?</h3>
 <ul class="checklist">
-  <li>Czy narzędzie wczytuje faktury XML z KSeF bez OCR i zapisuje ich numery?</li>
+  <li>Czy narzędzie wczytuje faktury XML z KSeF bez OCR i zapisuje numery KSeF potrzebne do płatności?</li>
   <li>Czy rozpozna, że PDF z e-maila i plik z KSeF to ta sama faktura?</li>
   <li>Od czego zależy opłata i czy wliczają się do niej faktury z KSeF?</li>
-  <li>Czy przed umową można przetestować narzędzie na własnych dokumentach?</li>
+  <li>Czy przed zakupem można przetestować narzędzie na własnych dokumentach i kto płaci, gdy test się nie uda?</li>
 </ul>
 <p>Więcej pytań do dostawcy zebraliśmy w poradniku <a href="{{url:kb-choose-vendor}}">Jak wybrać firmę wdrażającą AI</a>.</p>
 

@@ -20,10 +20,12 @@ Wystarczy Python 3.8 lub nowszy, bez żadnych dodatkowych bibliotek. Do repozyto
 
 | Co chcesz zmienić | Plik |
 |---|---|
-| ceny, pakiety, szkolenia | `_src/data/pricing.json` |
+| ceny, limity i zakres pakietów, dodatki, szkolenia | `_src/data/pricing.json` |
+| program szkoleń: bloki zajęć, efekty, ćwiczenia, materiały | `_src/data/programs.json` |
 | opisy usług i gotowych rozwiązań, etapy współpracy | `_src/data/offer.json` |
 | dane firmy, e-mail, ustawienia (np. widoczność telefonu) | `_src/data/site.json` |
 | menu i stopka | `_src/data/nav.json` |
+| najważniejsze fakty dla asystentów AI (początek pliku `llms.txt`) | `_src/data/llms.json` |
 | napisy na przyciskach i w formularzu | `_src/data/i18n.json` |
 | treść stron | `_src/pages/pl/…` i `_src/pages/en/…` |
 | wygląd | `_src/styles/` |
@@ -31,11 +33,13 @@ Wystarczy Python 3.8 lub nowszy, bez żadnych dodatkowych bibliotek. Do repozyto
 
 Jak pisać strony (format pliku, znaczniki, gotowe klocki, zasady treści): [`_src/AUTHORING.md`](_src/AUTHORING.md).
 
-Ceny pakietów i szkoleń wpisuje się tylko w `_src/data/pricing.json`. Ceny „od” rozwiązań, których nie ma w cenniku
-(DialogBot Pro, LeadBot, HelpDesk AI, AI Academy), stoją w `_src/data/offer.json` w polu `from_price`. Wszystkie strony,
-tabele, dane strukturalne i pliki `llms.txt` biorą ceny stamtąd, więc cena zmieniona w jednym miejscu zmienia się wszędzie.
-Wyjątek: sumy policzone z naszych cen w poradnikach (np. koszt pierwszego roku) są wpisane ręcznie. Po zmianie ceny
-budowanie zatrzyma się i wskaże poradniki do przeliczenia (pole `calculated_from` w nagłówku pliku).
+Wszystkie ceny – pakietów, gotowych rozwiązań, dodatków i szkoleń – wpisuje się tylko w `_src/data/pricing.json`. Strony,
+tabele, dane strukturalne i pliki `llms.txt` biorą je stamtąd, więc cena zmieniona w jednym miejscu zmienia się wszędzie.
+Koszt pierwszych 12 miesięcy i rachunek przy różnym ruchu liczy generator. Wyjątek: obliczenia w poradnikach są wpisane
+ręcznie. Po zmianie ceny budowanie zatrzyma się i wskaże poradniki do przeliczenia (pole `calculated_from` w nagłówku pliku).
+
+Zmieniając cenę albo zakres pakietu, sprawdź też opis na stronie usługi i w FAQ: liczby wstawiają się same, ale zdania
+o tym, co pakiet zawiera, pisze człowiek.
 
 ## Co generator robi sam
 

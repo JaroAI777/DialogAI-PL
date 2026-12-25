@@ -4,8 +4,8 @@
   "lang": "pl",
   "url": "/chatboty-ai/kwalifikacja-leadow/",
   "template": "service",
-  "title": "Chatbot do pozyskiwania i kwalifikacji leadów | DialogAI",
-  "description": "Chatbot AI do kwalifikacji leadów: zadaje pytania, ocenia gotowość zakupową, umawia spotkanie i zapisuje kontakt w CRM. Dla firm B2B i usługowych.",
+  "title": "Chatbot do kwalifikacji leadów (LeadBot) | DialogAI",
+  "description": "Chatbot zadaje do 8 pytań, ocenia zapytanie i zapisuje je w CRM albo umawia termin. {{price:plan.leadbot.setup}} i {{price:plan.leadbot.monthly}} miesięcznie, start w {{spec:leadbot.lead_time}}.",
   "h1": "Chatbot AI do pozyskiwania i kwalifikacji leadów",
   "kicker": "Chatboty AI · sprzedaż",
   "nav_label": "Chatbot do kwalifikacji leadów",
@@ -21,43 +21,35 @@
     "type": "Service",
     "service_type": "Chatbot AI do kwalifikacji leadów"
   },
-  "lead": "Chatbot AI do kwalifikacji leadów (LeadBot) to rozwiązanie DialogAI, które rozmawia z odwiedzającymi stronę WWW, zadaje pytania kwalifikujące, ocenia gotowość zakupową i zapisuje kontakt w systemie CRM razem z kontekstem rozmowy. Jest przeznaczone dla firm B2B, agencji, firm SaaS i firm usługowych, dla których strona internetowa jest kluczowym kanałem sprzedaży. Cena: {{price:product.leadbot}}, wdrożenie: 1 tydzień.",
+  "lead": "Chatbot do kwalifikacji leadów (LeadBot) zbiera na Twojej stronie zapytania od nowych klientów, czyli leady, i wstępnie je ocenia. Zadaje do 8 pytań ustalonych z handlowcem, zapisuje kontakt w CRM (programie do obsługi kontaktów z klientami) albo termin w kalendarzu i wysyła podsumowanie e-mailem. To rozwiązanie DialogAI dla firm, które wyceniają pracę po rozmowie z klientem. Kosztuje {{price:plan.leadbot.setup}} za wdrożenie i {{price:plan.leadbot.monthly}} miesięcznie, w tym {{included:leadbot}}. Uruchamiamy go w {{spec:leadbot.lead_time}}.",
   "facts": [
-    "{{price:product.leadbot}}",
-    "wdrożenie: 1 tydzień",
-    "integracja z CRM",
-    "scoring leadów"
+    "{{price:plan.leadbot.setup}} + {{price:plan.leadbot.monthly}} miesięcznie",
+    "{{included:leadbot}} miesięcznie w cenie",
+    "uruchomienie w {{spec:leadbot.lead_time}}",
+    "1 CRM albo 1 kalendarz"
   ],
   "updated": "2026-12-24",
   "faq_title": "Najczęstsze pytania o chatbota do kwalifikacji leadów",
   "faq": [
     {
       "q": "Ile kosztuje chatbot do kwalifikacji leadów?",
-      "a": "<p>W DialogAI chatbot do kwalifikacji leadów ze strony WWW (LeadBot) kosztuje {{price:product.leadbot}}, a jego wdrożenie trwa 1 tydzień. Podana kwota to cena minimalna – wycenę dla Twojej firmy przygotowujemy po bezpłatnej konsultacji. Pakiety DialogBot, przeznaczone do szerszej obsługi klienta, mają osobne ceny – pokazuje je <a href=\"{{url:pricing#chatboty}}\">cennik chatbotów AI</a>.</p>"
+      "a": "<p>LeadBot kosztuje {{price:plan.leadbot.setup}} za wdrożenie i {{price:plan.leadbot.monthly}} miesięcznie. W abonamencie jest {{included:leadbot}}. Pierwszy rok to {{price:plan.leadbot.first_year}}, jeśli mieścisz się w limicie i nie zamawiasz dodatków.</p>"
     },
     {
-      "q": "Na czym polega scoring leadów w chatbocie?",
-      "a": "<p>Scoring leadów to ocena, na ile dany kontakt jest gotowy do zakupu. LeadBot wystawia ją automatycznie na podstawie odpowiedzi i zachowania odwiedzającego: lead może być gorący, ciepły lub zimny (hot/warm/cold). Taka ocena podpowiada handlowcom, którymi kontaktami zająć się w pierwszej kolejności.</p>"
-    },
-    {
-      "q": "Czy chatbot do leadów (LeadBot) zapisuje kontakty bezpośrednio w CRM?",
-      "a": "<p>Tak. LeadBot automatycznie tworzy w systemie CRM kontakt z pełnym kontekstem rozmowy, więc handlowiec widzi, o co pytał zainteresowany. Łączymy go m.in. z systemami Salesforce, HubSpot, Pipedrive i Zoho. Zakres integracji w Twojej firmie ustalamy przed wdrożeniem.</p>"
+      "q": "Czy LeadBot zapisze kontakt w CRM i umówi spotkanie?",
+      "a": "<p>Tak, ale w cenie jest jedno z dwojga: zapis kontaktu w 1 CRM albo termin w 1 kalendarzu. Jeśli potrzebujesz obu, drugie połączenie kosztuje {{price:extra.integration}}. CRM to program do obsługi kontaktów z klientami.</p>"
     },
     {
       "q": "Czym chatbot do leadów różni się od formularza kontaktowego?",
-      "a": "<p>Formularz czeka, aż odwiedzający sam go wypełni, i zwykle każdemu zadaje te same pytania. Chatbot do leadów może sam zaproponować rozmowę, dopytać o potrzeby i od razu ocenić gotowość zakupową. Formularza nie trzeba przy tym usuwać – oba kanały mogą działać na stronie równolegle.</p>"
+      "a": "<p>Formularz tylko zbiera dane, a chatbot najpierw odpowiada na pytania o ofertę i dopytuje o szczegóły. Handlowiec dostaje więc opis potrzeby, a nie sam numer telefonu. Formularz może zostać na stronie obok chatbota.</p>"
     },
     {
-      "q": "W jakich kanałach działa chatbot do leadów (LeadBot)?",
-      "a": "<p>LeadBot działa na stronie WWW – jest zaprojektowany wyłącznie do pozyskiwania i kwalifikacji leadów z tego kanału. Jeśli chcesz rozmawiać z klientami także w Messengerze, na WhatsAppie i na Instagramie, sprawdź pakiet DialogBot Professional w <a href=\"{{url:pricing#chatboty}}\">cenniku chatbotów AI</a>.</p>"
+      "q": "Czy LeadBot działa w Messengerze i na WhatsAppie?",
+      "a": "<p>Tak, za dopłatą. W cenie jest jedna strona internetowa, a WhatsApp, Messenger lub Instagram możesz dodać za {{price:extra.channel}} za kanał. Jeśli od razu potrzebujesz kilku kanałów, porównaj koszt z pakietem DialogBot Professional.</p>"
     },
     {
       "q": "Kto odpowiada za dane osobowe zebrane przez chatbota?",
-      "a": "<p>Administratorem danych osób, które rozmawiają z chatbotem na Twojej stronie, jest co do zasady Twoja firma, a firma wdrażająca chatbota działa jako podmiot przetwarzający (art. 28 RODO). Zasady przetwarzania danych, w tym lokalizację serwerów i dostawców modeli AI, określa umowa powierzenia przetwarzania danych. Marketing bezpośredni kierowany do tych osób e-mailem, SMS-em lub telefonicznie wymaga ich uprzedniej zgody (Prawo komunikacji elektronicznej).</p>"
-    },
-    {
-      "q": "Czy chatbot musi informować, że jest sztuczną inteligencją?",
-      "a": "<p>Co do zasady tak. Unijny akt w sprawie sztucznej inteligencji (AI Act, art. 50) wymaga, aby osoba rozmawiająca z chatbotem została poinformowana, że ma do czynienia z systemem AI. Dlatego chatbot powinien przedstawić się jako asystent AI już na początku rozmowy. Szczegóły i przykładowe komunikaty zawiera poradnik <a href=\"{{url:kb-ai-act}}\">AI Act a chatbot i voicebot</a>.</p>"
+      "a": "<p>Administratorem danych osób, które rozmawiają z chatbotem na Twojej stronie, jest zwykle Twoja firma. DialogAI przetwarza je w jej imieniu na podstawie umowy powierzenia (art. 28 RODO). Miejsce przechowywania danych i listę dostawców podajemy przed podpisaniem tej umowy.</p>"
     }
   ]
 }
@@ -66,100 +58,90 @@
   <div class="container container--narrow">
     <div class="prose">
       <h2 id="jak-dziala-h">Na czym polega kwalifikacja leadów przez chatbota AI?</h2>
-      <p><strong>Kwalifikacja leadów</strong> to sprawdzenie, które leady, czyli kontakty do potencjalnych klientów, pasują do oferty firmy. W tym celu trzeba ustalić, czego dana osoba potrzebuje, jaka jest skala projektu i kiedy planuje zakup. Chatbot AI robi to w rozmowie na stronie internetowej, zanim kontaktem zajmie się handlowiec. W ofercie DialogAI tę rolę pełni <strong>LeadBot</strong> – chatbot zaprojektowany wyłącznie do pozyskiwania i kwalifikacji leadów ze strony WWW.</p>
-      <p>LeadBot, tak jak inne <a href="{{url:service-chatbots}}">chatboty AI wdrażane przez DialogAI</a>, korzysta z dużego modelu językowego (LLM), a nie z prostego drzewka decyzyjnego. Odwiedzający może więc odpowiadać na pytania kwalifikujące własnymi słowami, także potocznie i z literówkami.</p>
-      <p>Typowa rozmowa przebiega w czterech krokach:</p>
+      <p><strong>Lead</strong> to kontakt do osoby, która może zostać klientem. <strong>Kwalifikacja leadów</strong> to sprawdzenie, czy jej potrzeba pasuje do Twojej oferty: czego szuka, w jakiej skali i na kiedy. LeadBot robi to w rozmowie na stronie, zanim zadzwoni handlowiec:</p>
+      <ol>
+        <li><strong>Odpowiada na pytania o ofertę.</strong> Odwiedzający otwiera czat i pyta własnymi słowami. LeadBot przedstawia się jako asystent AI i odpowiada z Twoich materiałów.</li>
+        <li><strong>Dopytuje o szczegóły.</strong> Zadaje do 8 pytań ustalonych z Twoim handlowcem. Pomija te, na które klient już odpowiedział.</li>
+        <li><strong>Prosi o kontakt i zgodę.</strong> Zgodę na kontakt zapisuje razem z danymi.</li>
+        <li><strong>Przekazuje zapytanie.</strong> Zapisuje kontakt w CRM albo termin w kalendarzu. Handlowiec dostaje e-mail z podsumowaniem i wstępną oceną według Twoich zasad.</li>
+      </ol>
+      <h2 id="pytania-h">Jakie pytania zadaje chatbot kwalifikujący leady?</h2>
+      <p>Takie, jakie Twój handlowiec zadaje na początku rozmowy. Ustalamy je razem, najwyżej 8, i zapisujemy, które odpowiedzi oznaczają dobre zapytanie. Zwykle dotyczą tych spraw:</p>
+      <ul>
+        <li><strong>potrzeba</strong> – co klient chce zrobić lub kupić;</li>
+        <li><strong>skala</strong> – powierzchnia, liczba osób, liczba sztuk;</li>
+        <li><strong>miejsce</strong> – czy działasz w tej okolicy;</li>
+        <li><strong>termin</strong> – kiedy usługa ma się zacząć;</li>
+        <li><strong>budżet</strong> – tylko jeśli handlowiec naprawdę o niego pyta.</li>
+      </ul>
+      <p>Im mniej pytań, tym łatwiej klientowi dokończyć rozmowę. Zostaw tylko te, od których zależy dalszy krok.</p>
+      <div class="callout">
+        <p class="callout-title">Zgoda na kontakt w sprawie zapytania to nie zgoda na reklamę</p>
+        <p>Jeśli chcesz później wysyłać tym osobom oferty e-mailem lub SMS-em albo dzwonić z ofertą, potrzebujesz ich uprzedniej zgody, także w firmach (<a href="https://api.sejm.gov.pl/eli/acts/DU/2024/1221/text/U/D20241221Lj.pdf" target="_blank" rel="noopener">Prawo komunikacji elektronicznej</a>, art. 398). Treść zgody ustal z prawnikiem – LeadBot pokaże ją w rozmowie i zapisze odpowiedź.</p>
+      </div>
     </div>
-    <ol class="steps">
-      <li><h3>Rozpoczęcie rozmowy</h3><p>Odwiedzający otwiera okno czatu albo LeadBot sam proponuje rozmowę.</p></li>
-      <li><h3>Pytania kwalifikujące</h3><p>LeadBot zadaje pytania dopasowane do branży i do podstrony, na której toczy się rozmowa.</p></li>
-      <li><h3>Ocena gotowości zakupowej</h3><p>LeadBot ocenia lead jako gorący, ciepły lub zimny (hot/warm/cold).</p></li>
-      <li><h3>Przekazanie kontaktu handlowcom</h3><p>Kontakt trafia automatycznie do CRM, a zainteresowany może od razu wybrać termin spotkania.</p></li>
-    </ol>
   </div>
 </section>
 
-<section class="section section--alt" id="funkcje" aria-labelledby="funkcje-h">
-  <div class="container">
-    <header class="section-header">
-      <p class="section-eyebrow">Funkcje</p>
-      <h2 class="section-title" id="funkcje-h">Jakie funkcje ma chatbot sprzedażowy LeadBot?</h2>
-      <p class="section-subtitle">LeadBot to gotowe rozwiązanie DialogAI, które dopasowujemy do Twojej strony, branży i systemu CRM.</p>
-    </header>
-    <ul class="feature-grid">
-      <li class="feature-card"><div class="feature-icon">{{icon:search}}</div><h3>Kwalifikacja i&nbsp;scoring leadów</h3><p>Pytania dopasowane do branży i automatyczna ocena gotowości zakupowej na podstawie odpowiedzi oraz zachowania odwiedzającego.</p></li>
-      <li class="feature-card"><div class="feature-icon">{{icon:link}}</div><h3>Integracja z&nbsp;CRM</h3><p>Automatyczne tworzenie kontaktów w systemie CRM (m.in. Salesforce, HubSpot, Pipedrive) z pełnym kontekstem rozmowy.</p></li>
-      <li class="feature-card"><div class="feature-icon">{{icon:puzzle}}</div><h3>Scenariusze dla różnych podstron</h3><p>Inny scenariusz rozmowy na stronie cennika, inny na stronie usług, a jeszcze inny na blogu.</p></li>
-      <li class="feature-card"><div class="feature-icon">{{icon:chat}}</div><h3>Proaktywne rozpoczynanie rozmowy</h3><p>LeadBot sam inicjuje rozmowę po określonym czasie od wejścia na stronę albo wtedy, gdy odwiedzający zamierza z niej wyjść.</p></li>
-      <li class="feature-card"><div class="feature-icon">{{icon:clock}}</div><h3>Umawianie spotkań</h3><p>Dzięki integracji z Calendly lub Google Calendar zainteresowany wybiera termin spotkania bez opuszczania czatu.</p></li>
-      <li class="feature-card"><div class="feature-icon">{{icon:chart}}</div><h3>Raporty i&nbsp;analityka</h3><p>Konwersje, źródła leadów, najczęstsze pytania i mapa cieplna zachowań.</p></li>
-    </ul>
-  </div>
-</section>
-
-<section class="section" id="przyklad" aria-labelledby="przyklad-h">
+<section class="section section--alt" id="przyklad" aria-labelledby="przyklad-h">
   <div class="container container--narrow">
     <header class="section-header">
       <p class="section-eyebrow">Przykład</p>
-      <h2 class="section-title" id="przyklad-h">Jak wygląda rozmowa z&nbsp;chatbotem kwalifikującym leady?</h2>
-      <p class="section-subtitle">Scenariusz poglądowy: fikcyjna firma sprzedaje oprogramowanie magazynowe, odwiedzający przegląda jej cennik, a rozmowę zaczyna chatbot.</p>
+      <h2 class="section-title" id="przyklad-h">Jak wygląda rozmowa z&nbsp;chatbotem i co dostaje handlowiec?</h2>
+      <p class="section-subtitle">Wymyślony przykład: firma sprzątająca biura, LeadBot połączony z CRM.</p>
     </header>
     <figure class="chat-demo">
       <figcaption>Przykładowa rozmowa (scenariusz poglądowy)</figcaption>
-      <p class="msg msg--bot"><span class="sr-only">Chatbot: </span>Dzień dobry! Jestem asystentem AI. Czy mogę pomóc w wyborze wariantu z cennika?</p>
-      <p class="msg msg--user"><span class="sr-only">Odwiedzający: </span>Tak. Szukamy systemu magazynowego dla hurtowni, na razie pracujemy w arkuszach.</p>
-      <p class="msg msg--bot"><span class="sr-only">Chatbot: </span>Rozumiem. Ile osób będzie korzystać z systemu i kiedy ma zacząć działać?</p>
-      <p class="msg msg--user"><span class="sr-only">Odwiedzający: </span>Około 20 osób, jeszcze w tym kwartale.</p>
-      <p class="msg msg--bot"><span class="sr-only">Chatbot: </span>Dziękuję. Przy takiej skali warto porozmawiać z doradcą. Podaj służbowy adres e-mail, a pokażę wolne terminy rozmowy.</p>
-      <p class="msg msg--user"><span class="sr-only">Odwiedzający: </span><em>(podaje służbowy adres e-mail)</em></p>
-      <p class="msg msg--bot"><span class="sr-only">Chatbot: </span>Wolne terminy to wtorek o 10:00 i środa o 14:00. Który termin wybierasz?</p>
-      <p class="msg msg--user"><span class="sr-only">Odwiedzający: </span>Wtorek o 10:00.</p>
-      <p class="msg msg--bot"><span class="sr-only">Chatbot: </span>Zarezerwowane: wtorek, 10:00. Doradca zobaczy treść tej rozmowy, więc nie trzeba będzie niczego powtarzać.</p>
+      <p class="msg msg--bot"><span class="sr-only">Chatbot: </span>Dzień dobry, jestem asystentem AI. Odpowiem na pytania o sprzątanie biur i zbiorę dane do wyceny.</p>
+      <p class="msg msg--user"><span class="sr-only">Odwiedzający: </span>Ile kosztuje sprzątanie biura w Krakowie, jakieś 200 metrów?</p>
+      <p class="msg msg--bot"><span class="sr-only">Chatbot: </span>Cena zależy od częstotliwości i zakresu prac, dlatego podaje ją doradca. Ile razy w tygodniu mamy sprzątać i od kiedy?</p>
+      <p class="msg msg--user"><span class="sr-only">Odwiedzający: </span>Trzy razy, od lutego. Najlepiej po 17:00.</p>
+      <p class="msg msg--bot"><span class="sr-only">Chatbot: </span>Dziękuję. Czy w zakresie ma być też mycie okien?</p>
+      <p class="msg msg--user"><span class="sr-only">Odwiedzający: </span>Tak, raz na kwartał.</p>
+      <p class="msg msg--bot"><span class="sr-only">Chatbot: </span>Podaj, proszę, imię i numer telefonu. Informacje o przetwarzaniu danych są w naszej polityce prywatności. Czy zgadzasz się, żeby doradca zadzwonił w sprawie wyceny?</p>
+      <p class="msg msg--user"><span class="sr-only">Odwiedzający: </span>Tak, zgadzam się. <em>(podaje imię i numer)</em></p>
+      <p class="msg msg--bot"><span class="sr-only">Chatbot: </span>Zapisane. Doradca dostanie podsumowanie, więc nie trzeba będzie niczego powtarzać.</p>
     </figure>
-    <div class="prose">
-      <p>W takim scenariuszu LeadBot:</p>
-      <ul class="checklist">
-        <li>ocenia lead jako gorący (konkretna potrzeba, znana skala, bliski termin);</li>
-        <li>tworzy kontakt w systemie CRM;</li>
-        <li>rezerwuje termin spotkania przez integrację z kalendarzem.</li>
-      </ul>
-    </div>
+    <dl class="data-list fact-box">
+      <dt>E-mail do handlowca</dt>
+      <dd>Nowe zapytanie: sprzątanie biura, Kraków.</dd>
+      <dt>Potrzeba</dt>
+      <dd>Około 200 m², 3 razy w tygodniu po 17:00, okna raz na kwartał, start w lutym.</dd>
+      <dt>Wstępna ocena</dt>
+      <dd>Pasuje: miasto z obszaru działania, powierzchnia powyżej ustalonego minimum.</dd>
+      <dt>Zgoda</dt>
+      <dd>Telefon w sprawie wyceny – zapisana razem z danymi.</dd>
+    </dl>
   </div>
 </section>
 
-<section class="section section--alt" id="integracje" aria-labelledby="integracje-h">
+<section class="section" id="zakres" aria-labelledby="zakres-h">
   <div class="container">
     <div class="split">
       <div class="prose">
-        <h2 id="integracje-h">Z jakimi systemami łączymy chatbota do leadów?</h2>
-        <p>LeadBota łączymy m.in. z systemami CRM, kalendarzami oraz narzędziami marketingowymi i analitycznymi.</p>
-        <p>Listę integracji potrzebnych w Twojej firmie ustalamy na etapie analizy. Korzystasz z innego systemu? <a href="#kontakt">Napisz do nas</a> – sprawdzimy możliwość połączenia.</p>
+        <h2 id="zakres-h">Co jest w cenie LeadBota?</h2>
+        <ul class="checklist">
+          <li>chatbot na jednej stronie internetowej, w jednym języku;</li>
+          <li>odpowiedzi z Twoich materiałów (do 40 stron tekstu) z linkiem do źródła;</li>
+          <li>do 8 pytań kwalifikujących i zasady wstępnej oceny ustalone z handlowcem;</li>
+          <li>zapis kontaktu w 1 CRM albo termin w 1 kalendarzu;</li>
+          <li>e-mail do handlowca z podsumowaniem rozmowy;</li>
+          <li>zgoda na kontakt zapisana razem z danymi;</li>
+          <li>test na 30 pytaniach i 2 rundy poprawek;</li>
+          <li>2 godziny szkolenia zespołu online, a po starcie co miesiąc raport i 1 godzina na zmiany.</li>
+        </ul>
       </div>
-      <div class="panel">
-        <h3>Możliwe integracje</h3>
-        <div class="chip-groups">
-          <div><p class="chip-group-title">Systemy CRM</p><ul class="chips"><li>Salesforce</li><li>HubSpot</li><li>Pipedrive</li><li>Zoho</li></ul></div>
-          <div><p class="chip-group-title">Kalendarze</p><ul class="chips"><li>Calendly</li><li>Google Calendar</li><li>Outlook</li></ul></div>
-          <div><p class="chip-group-title">Marketing</p><ul class="chips"><li>Mailchimp</li><li>ActiveCampaign</li><li>GetResponse</li></ul></div>
-          <div><p class="chip-group-title">Analityka</p><ul class="chips"><li>Google Analytics</li><li>Hotjar</li></ul></div>
-        </div>
+      <div class="prose">
+        <h2 id="czego-nie-robi">Czego LeadBot nie robi?</h2>
+        <ul>
+          <li>Nie śledzi zachowania na stronie. Ocenia tylko to, co klient sam napisze.</li>
+          <li>Nie podejmuje decyzji. Ocena tylko podpowiada kolejność, a handlowiec dostaje każde zapytanie z kontaktem.</li>
+          <li>Nie negocjuje i nie podaje cen, których nie ma w Twoich materiałach.</li>
+          <li>Nie wysyła ofert ani kampanii do zebranych kontaktów.</li>
+        </ul>
+        <h3>Z jakim CRM lub kalendarzem można go połączyć?</h3>
+        <p>Możemy połączyć go np. z HubSpot, Pipedrive, Salesforce, Kalendarzem Google lub Outlookiem. Połączenie sprawdzamy przed podpisaniem umowy, bo zależy od Twojej wersji programu.</p>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="dla-kogo" aria-labelledby="dla-kogo-h">
-  <div class="container container--narrow">
-    <div class="prose">
-      <h2 id="dla-kogo-h">Dla jakich firm jest przeznaczony chatbot do generowania leadów?</h2>
-      <p>LeadBot to chatbot dla firm B2B, agencji, firm SaaS i firm usługowych, dla których strona WWW jest kluczowym kanałem pozyskiwania klientów.</p>
-      <p>Chatbota do generowania leadów warto rozważyć zwłaszcza wtedy, gdy:</p>
-      <ul class="checklist">
-        <li>konwersja strony, czyli odsetek odwiedzających, którzy zostawiają kontakt, jest niższa niż 2%;</li>
-        <li>formularz kontaktowy przynosi mniej niż 10 leadów tygodniowo, choć strona ma regularny ruch;</li>
-        <li>handlowcy poświęcają czas na zapytania, które nie pasują do oferty;</li>
-        <li>sprzedaż wymaga rozmowy, bo oferta zależy od potrzeb klienta.</li>
-      </ul>
     </div>
   </div>
 </section>
@@ -168,30 +150,63 @@
   <div class="container container--narrow">
     <header class="section-header">
       <p class="section-eyebrow">Cena i termin</p>
-      <h2 class="section-title" id="cena-h">Ile kosztuje chatbot do kwalifikacji leadów (LeadBot) i&nbsp;ile trwa wdrożenie?</h2>
-      <p class="section-subtitle">Chatbot do kwalifikacji leadów (LeadBot) kosztuje w&nbsp;DialogAI {{price:product.leadbot}}, a&nbsp;jego wdrożenie trwa 1&nbsp;tydzień.</p>
+      <h2 class="section-title" id="cena-h">Ile kosztuje LeadBot i&nbsp;ile trwa wdrożenie?</h2>
+      <p class="section-subtitle">LeadBot kosztuje {{price:plan.leadbot.setup}} jednorazowo i {{price:plan.leadbot.monthly}} miesięcznie. Uruchamiamy go w {{spec:leadbot.lead_time}} od otrzymania materiałów i dostępów.</p>
     </header>
     <dl class="data-list fact-box">
-      <dt>Cena i termin</dt>
-      <dd>{{price:product.leadbot}} · wdrożenie 1&nbsp;tydz.</dd>
-      <dt>Wycena</dt>
-      <dd>Podana kwota to cena minimalna. Wycenę dla Twojej firmy przygotowujemy po bezpłatnej konsultacji.</dd>
-      <dt>Opłaty miesięczne</dt>
-      <dd>Podana kwota nie określa opłat po uruchomieniu. Informację o ewentualnym abonamencie podajemy w wycenie po bezpłatnej konsultacji.</dd>
-      <dt>Harmonogram</dt>
-      <dd>Podany termin dotyczy gotowego rozwiązania LeadBot. Dokładny harmonogram zależy od zakresu projektu i liczby integracji – ustalamy go na etapie analizy.</dd>
-      <dt>Jak pracujemy</dt>
-      <dd>Konsultacja, analiza, prototyp, wdrożenie, testy i wsparcie.</dd>
+      <dt>Wdrożenie</dt>
+      <dd>{{price:plan.leadbot.setup}}: połowa na start, połowa po odbiorze.</dd>
+      <dt>Abonament</dt>
+      <dd>{{price:plan.leadbot.monthly}} miesięcznie od dnia uruchomienia. Obejmuje model AI, serwer, naprawy, raport i godzinę na zmiany.</dd>
+      <dt>Limit</dt>
+      <dd>{{included:leadbot}} miesięcznie. Rozmowa to jedna wizyta klienta na czacie, do 20 odpowiedzi bota.</dd>
+      <dt>Powyżej limitu</dt>
+      <dd>Domyślnie nic nie dopłacasz: chatbot pokazuje formularz kontaktowy. Możesz włączyć dalszą obsługę za {{price:plan.leadbot.overage}} za rozmowę.</dd>
+      <dt>Pierwszy rok</dt>
+      <dd>{{price:plan.leadbot.first_year}} (wdrożenie i 12 miesięcy abonamentu), jeśli mieścisz się w limicie.</dd>
+      <dt>Rezygnacja</dt>
+      <dd>Bez okresu minimalnego, z miesięcznym wyprzedzeniem. LeadBot przestaje wtedy działać, a baza wiedzy, instrukcje, opis konfiguracji i wyniki testów zostają u Ciebie.</dd>
       <dt>Co przygotować</dt>
-      <dd>Kryteria dobrego klienta (np. branża, wielkość firmy, budżet, termin zakupu), pytania, które handlowcy zadają na początku rozmowy, oraz dostęp do CRM i kalendarza.</dd>
-      <dt>Jak zacząć</dt>
-      <dd>Od bezpłatnej konsultacji – wypełnij <a href="#kontakt">formularz kontaktowy</a> lub napisz na adres <a href="mailto:{{site:email}}">{{site:email}}</a>.</dd>
+      <dd>Opis usług, pytania, które handlowcy zadają na początku rozmowy, cechy dobrego klienta, link do informacji o przetwarzaniu danych, który chatbot pokaże przed prośbą o kontakt, oraz dostęp do CRM albo kalendarza.</dd>
     </dl>
-    <div class="callout">
-      <p class="callout-title">Czym LeadBot różni się od pakietów DialogBot?</p>
-      <p>LeadBot to osobne rozwiązanie z własną ceną – służy wyłącznie do pozyskiwania leadów ze strony WWW. Jeśli chatbot ma też obsługiwać klientów, na przykład w Messengerze lub na WhatsAppie, zobacz pakiety DialogBot w <a href="{{url:pricing#chatboty}}">cenniku chatbotów AI</a>.</p>
+    <p class="section-more"><a class="btn btn-solid" href="#kontakt" data-service="chatbot" data-msg="Interesuje mnie LeadBot (chatbot do kwalifikacji leadów). Czym zajmuje się firma: … Liczba zapytań miesięcznie: … CRM lub kalendarz: …">Umów bezpłatną konsultację</a></p>
+  </div>
+</section>
+
+<section class="section" id="test" aria-labelledby="test-h">
+  <div class="container container--narrow">
+    <div class="prose">
+      <h2 id="test-h">Jak sprawdzamy LeadBota przed uruchomieniem?</h2>
+      <p>Przed startem prac zapisujemy z Tobą listę 30 pytań i próg zaliczenia. Sprawdzamy między innymi, czy bot:</p>
+      <ul>
+        <li>poprawnie odpowiada na pytania o ofertę i nie wymyśla cen;</li>
+        <li>zadaje właściwe pytania i nie pyta drugi raz o to samo;</li>
+        <li>dobrze ocenia zapytanie, które pasuje, i takie, które nie pasuje;</li>
+        <li>zapisuje pełne dane wraz ze zgodą, a bez zgody klienta nie przekazuje prośby o telefon.</li>
+      </ul>
+      <p>W cenie są 2 rundy poprawek, a wynik dostajesz na piśmie. <strong>Jeśli po nich LeadBot nie przejdzie testu, w ciągu 14 dni zwracamy pierwszą ratę.</strong> Szczegóły: <a href="{{url:service-chatbots#test}}">jak sprawdzamy chatboty przed uruchomieniem</a>.</p>
     </div>
-    <p class="section-more"><a class="btn btn-solid" href="#kontakt" data-service="chatbot" data-msg="Jestem zainteresowany/a rozwiązaniem LeadBot (chatbot do kwalifikacji leadów). Proszę o kontakt.">Zapytaj o wycenę LeadBota</a></p>
+  </div>
+</section>
+
+<section class="section section--alt" id="dla-kogo" aria-labelledby="dla-kogo-h">
+  <div class="container container--narrow">
+    <div class="prose">
+      <h2 id="dla-kogo-h">Kiedy wybrać LeadBota, a kiedy zwykły pakiet DialogBot?</h2>
+      <p>Wybierz LeadBota, jeśli wyceniasz pracę po rozmowie, a handlowcy tracą czas na dopytywanie lub na zapytania spoza oferty. Pasuje np. do firm remontowych, sprzątających i transportowych, agencji oraz szkół językowych.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="LeadBot a pakiety DialogBot">
+        <table class="sm-3">
+          <caption>Chatbot dobrany do głównego zadania</caption>
+          <thead><tr><th scope="col">Główne zadanie</th><th scope="col">Rozwiązanie</th><th scope="col">Wdrożenie i abonament</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Odpowiadać na pytania i zebrać kontakt, gdy brakuje odpowiedzi</th><td>DialogBot Starter</td><td>{{price:plan.dialogbot-starter.setup}} + {{price:plan.dialogbot-starter.monthly}} miesięcznie</td></tr>
+            <tr><th scope="row">Dopytać klienta, ocenić zapytanie i zapisać je w CRM albo kalendarzu</th><td>LeadBot</td><td>{{price:plan.leadbot.setup}} + {{price:plan.leadbot.monthly}} miesięcznie</td></tr>
+            <tr><th scope="row">Rozmawiać w kilku kanałach, w 2 językach i z 2 systemami</th><td>DialogBot Professional</td><td>{{price:plan.dialogbot-professional.setup}} + {{price:plan.dialogbot-professional.monthly}} miesięcznie</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Pełny zakres pakietów porównuje <a href="{{url:pricing#chatboty}}">cennik chatbotów AI</a>.</p>
+    </div>
   </div>
 </section>
 
@@ -199,18 +214,16 @@
   <div class="container container--narrow">
     <div class="prose">
       <h2 id="kiedy-nie-h">Kiedy chatbot do leadów nie jest dobrym rozwiązaniem?</h2>
-      <p>Od chatbota kwalifikującego leady zwykle nie warto zaczynać, gdy:</p>
+      <p>Od LeadBota zwykle nie warto zaczynać, gdy:</p>
       <ul>
-        <li><strong>strona ma mały ruch</strong> – chatbot rozmawia tylko z osobami, które już na nią trafiły, więc najpierw warto zadbać o liczbę odwiedzin;</li>
-        <li><strong>sprzedajesz proste produkty kupowane od ręki</strong> – rozmowa kwalifikująca tylko wydłuża drogę do zakupu; sklepom bardziej przyda się <a href="{{url:usecase-ecommerce}}">chatbot dla sklepu internetowego</a>;</li>
-        <li><strong>nikt nie zajmie się kontaktami</strong> – bez szybkiej odpowiedzi handlowca nawet dobrze opisane leady pozostaną niewykorzystane;</li>
-        <li><strong>nie masz kryteriów dobrego klienta</strong> – bez nich ocena „gorący, ciepły, zimny” może być przypadkowa;</li>
-        <li><strong>klienci kontaktują się głównie telefonicznie</strong> – wtedy lepszym punktem wyjścia może być <a href="{{url:service-voicebots}}">voicebot AI</a>.</li>
+        <li><strong>strona ma mały ruch</strong> – chatbot rozmawia tylko z osobami, które już na nią trafiły, więc najpierw zadbaj o liczbę odwiedzin;</li>
+        <li><strong>dostajesz kilka zapytań w miesiącu</strong> – wystarczy formularz z 3–4 pytaniami;</li>
+        <li><strong>sprzedajesz proste produkty od ręki</strong> – dodatkowe pytania wydłużą zakup; sklepom bardziej przyda się <a href="{{url:usecase-ecommerce}}">chatbot dla sklepu internetowego</a>;</li>
+        <li><strong>nikt szybko nie oddzwoni</strong> – nawet dobrze opisane zapytanie przepadnie bez odpowiedzi handlowca;</li>
+        <li><strong>nie wiesz, które zapytania są dobre</strong> – najpierw ustal to z handlowcami, bo bez zasad ocena będzie przypadkowa;</li>
+        <li><strong>klienci głównie dzwonią</strong> – wtedy lepszy może być <a href="{{url:service-voicebots}}">voicebot AI</a>.</li>
       </ul>
-    </div>
-    <div class="callout">
-      <p class="callout-title">Warto wiedzieć</p>
-      <p>Chatbot sprzedażowy nie zastępuje handlowca: porządkuje kontakty i przygotowuje rozmowę, którą prowadzi już człowiek. Jak każdy system oparty na modelu językowym może się też pomylić. Proces wdrożenia w DialogAI obejmuje testy akceptacyjne, a po uruchomieniu zapewniamy wsparcie i monitoring.</p>
+      <p>LeadBot nie zastępuje handlowca. Porządkuje zapytania i przygotowuje rozmowę, którą prowadzi człowiek. Jak z pomocą AI przygotować ofertę po takiej rozmowie, uczymy na <a href="{{url:training-ai-w-sprzedazy-i-marketingu}}">szkoleniu AI dla handlowców i marketingu</a>.</p>
     </div>
   </div>
 </section>

@@ -49,8 +49,8 @@
   "en": "Talk to our AI voice assistant"
  },
  "voice_note": {
-  "pl": "<span>Asystent głosowy to AI, nie człowiek.</span> <span>Technologia: ElevenLabs.</span>",
-  "en": "<span>The voice assistant is AI, not a person.</span> <span>Technology: ElevenLabs.</span>"
+  "pl": "<span>Asystent głosowy to AI, nie człowiek.</span> <span>Rozmowa może być nagrywana.</span> <span>Technologia: ElevenLabs.</span>",
+  "en": "<span>The voice assistant is AI, not a person.</span> <span>The conversation may be recorded.</span> <span>Its greeting is in Polish.</span> <span>Technology: ElevenLabs.</span>"
  },
  "more": {
   "pl": "Dowiedz się więcej",
@@ -78,7 +78,7 @@
  },
  "net": {
   "pl": "netto",
-  "en": "net"
+  "en": "excl. VAT"
  },
  "plan": {
   "pl": "Pakiet",
@@ -93,12 +93,120 @@
   "en": "Setup (one-off)"
  },
  "plans_compared": {
-  "pl": "porównanie pakietów",
-  "en": "packages compared"
+  "pl": "porównanie pakietów i ceny DialogAI",
+  "en": "DialogAI packages and prices compared"
  },
  "programs_prices": {
-  "pl": "programy i ceny",
-  "en": "programmes and prices"
+  "pl": "programy i ceny DialogAI za grupę",
+  "en": "DialogAI programmes and prices per group"
+ },
+ "scope": {
+  "pl": "Zakres",
+  "en": "Scope"
+ },
+ "allowance": {
+  "pl": "W abonamencie {count} {units} miesięcznie; {next} (po włączeniu): {price}",
+  "en": "{count} {units} a month included; {next} (if you switch it on): {price}"
+ },
+ "in_monthly_fee": {
+  "pl": "W abonamencie co miesiąc",
+  "en": "Included every month"
+ },
+ "next_unit": {
+  "pl": "Powyżej limitu",
+  "en": "Above the allowance"
+ },
+ "first_year": {
+  "pl": "Koszt pierwszych 12 miesięcy",
+  "en": "Cost of the first 12 months"
+ },
+ "optional": {
+  "pl": "opcjonalnie",
+  "en": "optional"
+ },
+ "with_subscription": {
+  "pl": "z opieką",
+  "en": "with the care plan"
+ },
+ "implementation": {
+  "pl": "czas wdrożenia",
+  "en": "implementation time"
+ },
+ "individual": {
+  "pl": "ustalamy w umowie",
+  "en": "agreed in the contract"
+ },
+ "usage_caption": {
+  "pl": "{what} – miesięczny rachunek w DialogAI przy włączonej obsłudze ponad limit",
+  "en": "{what} – the monthly bill at DialogAI with service above the allowance switched on"
+ },
+ "usage_volume": {
+  "pl": "Ruch w miesiącu",
+  "en": "Monthly volume"
+ },
+ "bill_caption": {
+  "pl": "{what} – rachunek w DialogAI przy różnym ruchu i włączonej obsłudze ponad limit",
+  "en": "{what} – the bill at DialogAI at different volumes, with service above the allowance switched on"
+ },
+ "bill_month": {
+  "pl": "Rachunek miesięczny",
+  "en": "Monthly bill"
+ },
+ "bill_year": {
+  "pl": "Pierwsze 12 miesięcy razem z wdrożeniem",
+  "en": "First 12 months including setup"
+ },
+ "bill_year_extra": {
+  "pl": "To samo z dodatkiem „{extra}”",
+  "en": "The same with the “{extra}” extra"
+ },
+ "service_item": {
+  "pl": "Usługa",
+  "en": "Service"
+ },
+ "notes": {
+  "pl": "Co obejmuje",
+  "en": "What it covers"
+ },
+ "price_onsite": {
+  "pl": "Na miejscu",
+  "en": "On site"
+ },
+ "price_online": {
+  "pl": "Online",
+  "en": "Online"
+ },
+ "travel_far": {
+  "pl": "Dojazd dalej niż 150 km od Krakowa",
+  "en": "More than 150 km from Kraków"
+ },
+ "travel_far_short": {
+  "pl": "online albo w parze z innym programem",
+  "en": "online or combined with another programme"
+ },
+ "agenda_caption": {
+  "pl": "Program szkolenia „{title}” – {duration}",
+  "en": "Agenda of the “{title}” course – {duration}"
+ },
+ "agenda_time": {
+  "pl": "Czas",
+  "en": "Time"
+ },
+ "agenda_block": {
+  "pl": "Co robimy",
+  "en": "What we do"
+ },
+ "after_training": {
+  "pl": "Po szkoleniu uczestnik potrafi:",
+  "en": "After the training participants can:"
+ },
+ "see_program": {
+  "pl": "Zobacz program",
+  "en": "See the programme"
+ },
+ "ask_date": {
+  "pl": "Zapytaj o termin",
+  "en": "Ask about dates"
  },
  "pricing_updated": {
   "pl": "Aktualizacja cennika",
@@ -173,28 +281,28 @@
   "en": "min read"
  },
  "contact_heading": {
-  "pl": "Gotowy na AI<br>w Twojej firmie?",
-  "en": "Ready for AI<br>in your business?"
+  "pl": "Porozmawiajmy o AI<br>w Twojej firmie",
+  "en": "Let’s talk about&nbsp;AI<br>in your business"
  },
  "contact_heading_chatbot": {
   "pl": "Porozmawiajmy o chatbocie AI<br>dla Twojej firmy",
-  "en": "Let's talk about an AI chatbot<br>for your company"
+  "en": "Let’s talk about an&nbsp;AI chatbot<br>for your company"
  },
  "contact_heading_voicebot": {
   "pl": "Porozmawiajmy o voicebocie AI<br>dla Twojej firmy",
-  "en": "Let's talk about an AI voicebot<br>for your company"
+  "en": "Let’s talk about an&nbsp;AI voicebot<br>for your company"
  },
  "contact_heading_automation": {
   "pl": "Porozmawiajmy o automatyzacji<br>w Twojej firmie",
-  "en": "Let's talk about automation<br>in your company"
+  "en": "Let’s talk about automation<br>in your company"
  },
  "contact_heading_training": {
   "pl": "Porozmawiajmy o szkoleniu AI<br>dla Twojego zespołu",
-  "en": "Let's talk about AI training<br>for your team"
+  "en": "Let’s talk about AI&nbsp;training<br>for your team"
  },
  "contact_desc": {
-  "pl": "Bezpłatna konsultacja – sprawdź, jak AI może usprawnić obsługę klienta i codzienną pracę Twojej firmy.",
-  "en": "Free consultation – find out how AI can improve customer service and everyday work in your company."
+  "pl": "Rozmowa trwa 30 minut i jest bezpłatna. Powiemy, czy AI ma sens w Twojej sprawie, ile to kosztuje i czy nie wystarczy gotowe narzędzie.",
+  "en": "The call takes 30 minutes and is free. We will tell you whether AI makes sense in your case, what it costs and whether an off-the-shelf tool would be enough."
  },
  "f_name": {
   "pl": "Imię i nazwisko",
@@ -225,8 +333,8 @@
   "en": "Message"
  },
  "f_message_ph": {
-  "pl": "Opisz swój projekt lub zadaj pytanie…",
-  "en": "Describe your project or ask a question…"
+  "pl": "Np. 40 telefonów dziennie, nie nadążamy odbierać, wizyty w Kalendarzu Google…",
+  "en": "E.g. we get 40 calls a day and cannot answer them all; bookings are in Google Calendar…"
  },
  "f_source": {
   "pl": "Skąd o nas wiesz?",
@@ -289,12 +397,12 @@
   "en": "Other"
  },
  "f_sending": {
-  "pl": "Wysyłanie...",
-  "en": "Sending..."
+  "pl": "Wysyłanie…",
+  "en": "Sending…"
  },
  "f_ok": {
-  "pl": "Dziękujemy! Skontaktujemy się wkrótce.",
-  "en": "Thank you! We will get back to you shortly."
+  "pl": "Dziękujemy! Wiadomość dotarła. Odpowiemy e-mailem w ciągu 2 dni roboczych i zaproponujemy termin rozmowy.",
+  "en": "Thank you! Your message has arrived. We will reply by email within 2 working days and suggest a time for a call."
  },
  "f_err": {
   "pl": "Nie udało się wysłać wiadomości. Spróbuj ponownie lub napisz na kontakt@dialogai.pl.",
@@ -309,12 +417,16 @@
   "en": "Enquiry from dialogai.pl"
  },
  "f_note": {
-  "pl": "Administratorem danych jest {legal_name} (DialogAI). Dane z formularza wykorzystamy, aby odpowiedzieć na Twoje zapytanie. Szczegóły: <a href=\"{privacy_url}\">Polityka prywatności</a>.",
-  "en": "The data controller is {legal_name} (DialogAI). We will use the data from this form to respond to your enquiry. Details: <a href=\"{privacy_url}\">Privacy Policy</a>."
+  "pl": "Administratorem danych jest {legal_name} (DialogAI). Dane z formularza wykorzystamy, aby odpowiedzieć na Twoje zapytanie i sprawdzić, jak trafiają do nas klienci. Szczegóły: <a href=\"{privacy_url}\">Polityka prywatności</a>.",
+  "en": "The data controller is {legal_name} (DialogAI). We will use the data from this form to respond to your enquiry and to see how customers find us. Details: <a href=\"{privacy_url}\">Privacy Policy</a>."
+ },
+ "f_next": {
+  "pl": "Wyślij wiadomość – termin zaproponujemy e-mailem.",
+  "en": "Send the message and we will suggest a time by email."
  },
  "footer_tagline": {
-  "pl": "Tworzymy rozwiązania oparte na sztucznej inteligencji, które pomagają polskim firmom automatyzować procesy i budować lepsze relacje z klientami.",
-  "en": "We create AI-powered solutions that help businesses automate processes and build better customer relationships."
+  "pl": "Chatboty i voiceboty AI, automatyzacja procesów i szkolenia AI dla firm w Polsce.",
+  "en": "AI chatbots, AI voicebots, process automation and AI training for companies in Poland."
  },
  "footer_rights": {
   "pl": "Wszelkie prawa zastrzeżone.",
@@ -338,7 +450,7 @@
  },
  "voice_loading": {
   "pl": "Łączenie z asystentem… Wczytujemy widżet dostawcy (ElevenLabs).",
-  "en": "Connecting to the assistant… Loading the provider's widget (ElevenLabs)."
+  "en": "Connecting to the assistant… Loading the provider’s widget (ElevenLabs)."
  },
  "more_solution": {
   "pl": "Zobacz rozwiązanie",
@@ -358,7 +470,7 @@
  },
  "voice_hint": {
   "pl": "Rozmawiasz z asystentem AI, nie z człowiekiem. Po kliknięciu wczytamy widżet dostawcy (ElevenLabs).",
-  "en": "You will talk to an AI assistant, not a person. Clicking loads the provider's widget (ElevenLabs)."
+  "en": "You will talk to an AI assistant, not a person. Clicking loads the provider’s widget (ElevenLabs)."
  },
  "voice_error": {
   "pl": "Asystent głosowy jest chwilowo niedostępny. Napisz do nas: {email}",
@@ -395,5 +507,17 @@
  "provider_line": {
   "pl": "{brand} – marka spółki {legal_name}, {city} pod Krakowem",
   "en": "{brand} – a brand of {legal_name}, {city} near Kraków, Poland"
+ },
+ "free": {
+  "pl": "bezpłatnie",
+  "en": "free"
+ },
+ "group_price": {
+  "pl": "Cena za całą grupę ({group})",
+  "en": "Price for the whole group ({group})"
+ },
+ "for_group": {
+  "pl": "za grupę",
+  "en": "per group"
  }
 }

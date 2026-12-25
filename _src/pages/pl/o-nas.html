@@ -4,21 +4,22 @@
   "lang": "pl",
   "url": "/o-nas/",
   "template": "about",
-  "title": "O DialogAI – firma AI spod Krakowa | DIALOG P.S.A.",
-  "description": "DialogAI to marka spółki DIALOG Prosta Spółka Akcyjna z Nawojowej Góry pod Krakowem (KRS 0001262480). Kim jesteśmy, jak pracujemy i jak nas sprawdzić.",
+  "title": "O nas – firma AI spod Krakowa | DialogAI",
+  "description": "DialogAI to marka spółki DIALOG P.S.A. z Nawojowej Góry pod Krakowem (KRS 0001262480). Co robimy, na jakich zasadach pracujemy i jak nas sprawdzić.",
   "h1": "O DialogAI",
   "nav_label": "O nas",
-  "lead": "DialogAI (dialogai.pl) to marka spółki DIALOG Prosta Spółka Akcyjna z Nawojowej Góry pod Krakowem. Projektujemy i wdrażamy chatboty AI, voiceboty i automatyzacje procesów oraz prowadzimy szkolenia AI dla firm.",
+  "lead": "DialogAI (dialogai.pl) to marka spółki DIALOG Prosta Spółka Akcyjna z Nawojowej Góry pod Krakowem. Projektujemy i wdrażamy chatboty AI, voiceboty i automatyzacje procesów oraz prowadzimy szkolenia AI dla firm. Jesteśmy małą firmą, zarejestrowaną w 2026 r.",
   "updated": "2026-12-24",
-  "related": ["pricing", "kb-choose-vendor", "knowledge"]
+  "related": ["pricing", "kb-choose-vendor", "faq"]
 }
 -->
 <section class="section" id="kim-jestesmy" aria-labelledby="kim-jestesmy-h">
   <div class="container container--narrow">
     <div class="prose">
       <h2 id="kim-jestesmy-h">Kim jesteśmy?</h2>
-      <p>DialogAI to marka spółki {{site:legal_name_prose}} z siedzibą w Nawojowej Górze (gmina Krzeszowice, powiat krakowski, województwo małopolskie). Spółka została wpisana do Krajowego Rejestru Sądowego 25 sierpnia 2026 r. pod numerem KRS {{site:krs}}.</p>
-      <p>Nasza oferta jest skierowana do firm w całej Polsce; osobna strona opisuje <a href="{{url:local-krakow}}">wdrożenia AI dla firm z Krakowa i Małopolski</a>. Zajmujemy się czterema obszarami: <a href="{{url:service-chatbots}}">chatbotami AI</a>, <a href="{{url:service-voicebots}}">voicebotami AI</a>, <a href="{{url:service-automation}}">automatyzacją procesów biznesowych</a> i <a href="{{url:service-training}}">szkoleniami AI</a>. Strona jest dostępna po polsku i po angielsku.</p>
+      <p>DialogAI prowadzi spółka {{site:legal_name_prose}} z siedzibą w Nawojowej Górze (gmina Krzeszowice, powiat krakowski). Do Krajowego Rejestru Sądowego została wpisana 25 sierpnia 2026 r. pod numerem {{site:krs}}. To z tą spółką podpisujesz umowę.</p>
+      <p>Jesteśmy małą, młodą firmą i nie publikujemy jeszcze referencji. Możesz nas jednak sprawdzić: przed startem dostajesz zakres i cenę na piśmie, a przed uruchomieniem wynik testu na Twoich materiałach.</p>
+      <p>Ofertę kierujemy do małych i średnich firm w całej Polsce. Firmom z regionu poświęcamy stronę <a href="{{url:local-krakow}}">wdrożenia AI w Krakowie i Małopolsce</a>.</p>
     </div>
   </div>
 </section>
@@ -27,10 +28,44 @@
   <div class="container">
     <header class="section-header">
       <p class="section-eyebrow">Oferta</p>
-      <h2 class="section-title" id="czym-sie-zajmujemy-h">Czym się zajmujemy?</h2>
-      <p class="section-subtitle">Każda usługa ma własną stronę z opisem, integracjami i cenami pakietów.</p>
+      <h2 class="section-title" id="czym-sie-zajmujemy-h">Co robimy?</h2>
+      <p class="section-subtitle">Chatboty odpowiadają klientom na stronie i w komunikatorach, voiceboty odbierają telefony, a automatyzacje przejmują przepisywanie danych. Uczymy też zespoły pracy z AI. Ceny wszystkich pakietów są w <a href="{{url:pricing}}">cenniku</a>.</p>
     </header>
     {{links:service-chatbots,service-voicebots,service-automation,service-training}}
+  </div>
+</section>
+
+<section class="section" id="zasady" aria-labelledby="zasady-h">
+  <div class="container">
+    <header class="section-header">
+      <p class="section-eyebrow">Zasady</p>
+      <h2 class="section-title" id="zasady-h">Do czego się zobowiązujemy?</h2>
+      <p class="section-subtitle">Te zasady obowiązują w każdym pakiecie, chyba że opis mówi inaczej. Zapisujemy je w umowie.</p>
+    </header>
+    <ul class="feature-grid">
+      <li class="feature-card"><div class="feature-icon">{{icon:clipboard}}</div><h3>Zakres i cena na piśmie</h3><p>Po bezpłatnej rozmowie dostajesz zakres, cenę, limit, termin i listę zadań do testu. Przy pakiecie Indywidualnym stałą cenę podajemy zwykle po płatnej analizie procesu ({{price:extra.analysis}}). Dopiero wtedy decydujesz.</p></li>
+      <li class="feature-card"><div class="feature-icon">{{icon:check}}</div><h3>Start po zaliczonym teście</h3><p>Próg zaliczenia ustalamy przed rozpoczęciem pracy. Rozwiązanie uruchamiamy, gdy go osiągnie, a wynik testu dostajesz do ręki.</p></li>
+      <li class="feature-card"><div class="feature-icon">{{icon:shield}}</div><h3>Co, jeśli test się nie uda?</h3><p>W pakietach Starter i LeadBot oddajemy pierwszą ratę w ciągu 14 dni, jeśli 2 rundy poprawek nie wystarczą do zaliczenia testu. W pozostałych nie płacisz ostatniej raty, ale wcześniejszych nie zwracamy. Za nieudany <a href="{{url:pricing#pierwszy-krok}}">pilotaż</a> oddajemy całą kwotę w ciągu 14 dni.</p></li>
+      <li class="feature-card"><div class="feature-icon">{{icon:chart}}</div><h3>Dopłaty tylko za Twoją zgodą</h3><p>Uprzedzamy, gdy zużyjesz 80% miesięcznego limitu. Za obsługę ponad limit płacisz tylko wtedy, gdy ją włączysz.</p></li>
+      <li class="feature-card"><div class="feature-icon">{{icon:clock}}</div><h3>Znany czas reakcji</h3><p>Na awarię reagujemy do 8 godzin roboczych, na inne sprawy do 2 dni roboczych. To czas do rozpoczęcia pracy nad zgłoszeniem. Każde pełne 24 godziny przerwy po naszej stronie lub po stronie naszych dostawców obniżają abonament o 1/30.</p></li>
+      <li class="feature-card"><div class="feature-icon">{{icon:refresh}}</div><h3>Bez okresu minimalnego</h3><p>Umowę wypowiadasz z miesięcznym wyprzedzeniem. Chatbot lub voicebot przestaje wtedy działać, a Ty dostajesz bazę wiedzy, instrukcje, opis konfiguracji i wyniki testów. Automatyzację przenosimy na Twoje konto.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--alt" id="czego-nie-obiecujemy" aria-labelledby="czego-nie-obiecujemy-h">
+  <div class="container container--narrow">
+    <div class="prose">
+      <h2 id="czego-nie-obiecujemy-h">Czego nie obiecujemy?</h2>
+      <ul>
+        <li><strong>Bezbłędnej AI.</strong> Każdy model czasem się myli, dlatego testujemy odpowiedzi i ustalamy, które sprawy przejmuje człowiek.</li>
+        <li><strong>Dyżuru całodobowego.</strong> Pracujemy od poniedziałku do piątku, 9:00–17:00, bez świąt.</li>
+        <li><strong>Procentu oszczędności z góry.</strong> Zależy on od Twoich zadań. Czas i koszt przed zmianą i po niej liczymy w <a href="{{url:pricing#pierwszy-krok}}">analizie procesu</a>.</li>
+        <li><strong>Połączenia z każdym programem.</strong> Sprawdzamy je przed podpisaniem umowy, bo nie każdy system pozwala na wymianę danych.</li>
+        <li><strong>Porady prawnej.</strong> W umowie powierzenia podajemy miejsce przechowywania danych i listę dostawców. Ocena, jakie obowiązki ma Twoja firma, należy do prawnika.</li>
+      </ul>
+      <p>Mówimy też, kiedy nasze wdrożenie nie jest potrzebne. Przy małym ruchu często wystarczy gotowe narzędzie, które możemy skonfigurować za {{price:extra.ready-tool}}.</p>
+    </div>
   </div>
 </section>
 
@@ -39,28 +74,13 @@
     <header class="section-header">
       <p class="section-eyebrow">Współpraca</p>
       <h2 class="section-title" id="jak-pracujemy-h">Jak pracujemy?</h2>
-      <p class="section-subtitle">Każdy projekt prowadzimy w sześciu etapach – od bezpłatnej konsultacji po stałe wsparcie.</p>
+      <p class="section-subtitle">Projekt ma sześć etapów. Pierwszy to bezpłatna rozmowa, a ostatni to opieka po uruchomieniu.</p>
     </header>
     {{process_steps}}
   </div>
 </section>
 
-<section class="section section--alt" id="zasady" aria-labelledby="zasady-h">
-  <div class="container">
-    <header class="section-header">
-      <p class="section-eyebrow">Zasady</p>
-      <h2 class="section-title" id="zasady-h">Na czym opieramy współpracę?</h2>
-    </header>
-    <ul class="feature-grid feature-grid--2">
-      <li class="feature-card"><div class="feature-icon">{{icon:currency}}</div><h3>Jawny cennik</h3><p>Ceny pakietów chatbotów, voicebotów, automatyzacji i szkoleń publikujemy w <a href="{{url:pricing}}">cenniku</a> – znasz rząd wielkości kosztów, zanim do nas napiszesz.</p></li>
-      <li class="feature-card"><div class="feature-icon">{{icon:chats}}</div><h3>Bezpłatna konsultacja</h3><p>Zaczynamy od rozmowy o potrzebach i możliwościach. Wysłanie formularza kontaktowego służy nawiązaniu kontaktu i nie oznacza zawarcia umowy.</p></li>
-      <li class="feature-card"><div class="feature-icon">{{icon:clipboard}}</div><h3>Zakres i SLA w umowie</h3><p>Zakres prac, terminy i parametry SLA określa indywidualna umowa. Pakiety chatbotów i voicebotów przewidują dostępność usługi od 99,0% do 99,9% – szczegóły w <a href="{{url:pricing}}">cenniku</a>.</p></li>
-      <li class="feature-card"><div class="feature-icon">{{icon:shield}}</div><h3>Jasne zasady dotyczące danych</h3><p>W projektach dla klientów zasady przetwarzania danych, w tym lokalizację serwerów i dostawców modeli AI, określa umowa powierzenia przetwarzania danych.</p></li>
-    </ul>
-  </div>
-</section>
-
-<section class="section" id="dane-spolki" aria-labelledby="dane-spolki-h">
+<section class="section section--alt" id="dane-spolki" aria-labelledby="dane-spolki-h">
   <div class="container container--narrow">
     <header class="section-header section-header--left">
       <p class="section-eyebrow">Dane rejestrowe</p>
@@ -68,7 +88,7 @@
     </header>
     {{company_data}}
     <div class="prose">
-      <p>Dane spółki możesz samodzielnie sprawdzić w publicznej <a href="https://prs.ms.gov.pl/krs" target="_blank" rel="noopener">wyszukiwarce Krajowego Rejestru Sądowego</a>, wpisując numer KRS {{site:krs}}.</p>
+      <p>Dane sprawdzisz w publicznej <a href="https://prs.ms.gov.pl/krs" target="_blank" rel="noopener">wyszukiwarce Krajowego Rejestru Sądowego</a>, wpisując numer KRS {{site:krs}}. W rejestrze widnieje nazwa spółki, a nie marka DialogAI.</p>
       <p>W internecie działają też inne, niepowiązane z nami produkty i aplikacje o podobnej nazwie. Oficjalna strona DialogAI to dialogai.pl, a jedyny adres kontaktowy to <a href="mailto:{{site:email}}">{{site:email}}</a>.</p>
     </div>
   </div>

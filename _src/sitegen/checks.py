@@ -8,6 +8,7 @@ import re
 from html.parser import HTMLParser
 
 from .model import DRAFT_MARKERS as MODEL_DRAFT_MARKERS
+from .components import usage_amounts
 from .util import ROOT, image_size, shows_amount, strip_tags, visible_text
 
 TITLE_MAX = 60
@@ -16,7 +17,11 @@ AMOUNT_RE = re.compile(r"(?:(\d{1,3}(?:[ \u00a0.,]\d{3})+|\d{3,})[ \u00a0]?(?:PL
 VAT_RE = re.compile(r"\bVAT[ (]{0,2}23\s*%|\b23\s*%\s*VAT\b")
 DRAFT_MARKERS = MODEL_DRAFT_MARKERS + ("TODO", "Lorem ipsum")
 # Statements that may appear only when there is a document or data to back them up (see AUTHORING.md, section 4).
-PROOF_NEEDED_RE = re.compile(r"\b98 ?%|\b(?:powyżej|above|over) 98\b|\bPCI[ -]?DSS\b|\b50\+|\bwiodąc\w*|\bleading (?:provider|company|AI)\b|\bbez ukrytych kosztów|\bno hidden (?:costs?|fees)", re.I)
+PROOF_NEEDED_RE = re.compile(r"\b98 ?%|\b(?:powyżej|above|over) 98\b|\bPCI[ -]?DSS\b|\b50\+|\bwiodąc\w*|\bleading (?:provider|company|AI)\b"
+                             r"|\blider\w* (?:rynku|branży|wśród|w Polsce|wdrożeń|AI)\b|\bmarket leaders?\b|\bnr 1 (?:w|na|wśród)\b|\b(?:number one|no\. 1) (?:in|for|among)\b"
+                             r"|\bnajleps\w+ (?:firm|chatbot|voicebot|szkole|ofert|cen|rozwiąza|produkt|usług|na rynku|w Polsce)"
+                             r"|\bthe best (?:AI|chatbots?|voicebots?|training|company|offer|prices?|solutions?)\b|"
+                             r"\bbez ukrytych kosztów|\bno hidden (?:costs?|fees)", re.I)
 PRICE_CHECK_DAYS = 120      # after that many days the prices of other companies should be checked again
 TEMPLATES = {"home", "page", "service", "pricing", "article", "hub", "faq", "about", "contact", "legal", "notfound", "redirect"}
 # Pola nagłówka strony ze zwykłym tekstem, których nie widać w treści strony (kwoty w nich też muszą się zgadzać z cennikiem).
@@ -133,16 +138,42 @@ def _check_questions(site, errors):
             seen[key] = page.rel
 
 
+def _typed_prices(text, amounts, allowed=()):
+    """Amounts of the text that equal one of our prices, e.g. "4 900 PLN"."""
+    for match in AMOUNT_RE.finditer(text.replace("&nbsp;", " ")):
+        value = int(re.sub(r"[^\d]", "", match.group(1) or match.group(2)))
+        if "PLN" in match.group(0) and value in amounts and value not in allowed:
+            yield match.group(0)
+
+
+def _market_amounts(text):
+    """{amount: as written} of the amounts in „zł”: prices of other firms, because ours are always in PLN."""
+    found = {}
+    for match in AMOUNT_RE.finditer(text.replace("&nbsp;", " ")):
+        if "PLN" not in match.group(0):
+            found[int(re.sub(r"[^\d]", "", match.group(1)))] = match.group(0)
+    return found
+
+
 def _check_typed_prices(site, amounts, errors):
-    """Our own prices are written as {{price:…}}: an amount typed by hand would stay when the price changes."""
+    """Our own prices are written as {{price:…}}: an amount typed by hand would stay when the price changes.
+    A price of another firm that happens to equal ours has to be on the page's list too, or a new price of ours stops the build of that page."""
     for page in site.pages:
         texts = [("treść", page.body_src)] + [(f"pole {f}", str(page.source_meta.get(f) or "")) for f in ("title", "description", "og_title", "card_text", "lead", "facts")]
         texts += [("odpowiedź FAQ", qa["a"]) for qa in page.source_meta.get("faq") or []]
+        allow = set(page.get("allow_amounts") or [])
+        market = _market_amounts("\n".join(text for _, text in texts)) if page.template != "legal" else {}
+        for value, raw in sorted(market.items()):
+            if value >= 100 and value in amounts and value not in allow:
+                errors.append(f"{page.rel}: kwota „{raw}” jest ceną innej firmy, a dziś równa się też naszej cenie – dopisz {value} do 'allow_amounts', "
+                              "inaczej zmiana naszego cennika zatrzyma budowanie tej strony")
         for source, text in texts if page.template != "legal" else []:
-            for match in AMOUNT_RE.finditer(text.replace("&nbsp;", " ")):
-                value = int(re.sub(r"[^\d]", "", match.group(1) or match.group(2)))
-                if "PLN" in match.group(0) and value in amounts and value not in (page.get("allow_amounts") or []):
-                    errors.append(f"{page.rel}: {source}: cena „{match.group(0)}” wpisana ręcznie – użyj znacznika {{{{price:…}}}} (lista w AUTHORING.md)")
+            for typed in _typed_prices(text, amounts, allow - set(market)):
+                errors.append(f"{page.rel}: {source}: cena „{typed}” wpisana ręcznie – użyj znacznika {{{{price:…}}}} (lista w AUTHORING.md)")
+    for lang, facts in site.llms["facts"].items():
+        for fact in facts:
+            for typed in _typed_prices(fact, amounts):
+                errors.append(f"data/llms.json: {lang}: cena „{typed}” wpisana ręcznie – użyj znacznika {{{{price:…}}}}")
 
 
 def _check_calculations(site, errors):
@@ -169,17 +200,10 @@ def reminders(site):
 
 
 def allowed_amounts(site):
-    amounts = set()
-    for cat in site.pricing["categories"].values():
-        for plan in cat["plans"]:
-            for field in ("monthly", "setup"):
-                if plan.get(field):
-                    amounts.add(int(plan[field]))
-    for tr in site.pricing["trainings"]["items"]:
-        amounts.add(int(tr["price"]))
-    for group in ("services", "products"):
-        for item in site.offer[group]:
-            amounts.add(int(item["from_price"]))
+    plans = [plan for cat in site.pricing["categories"].values() for plan in cat["plans"]]
+    items = plans + site.pricing["trainings"]["items"] + site.pricing["extras"]["items"] + site.offer["services"]
+    amounts = {int(item[field]) for item in items for field in ("setup", "monthly", "first_year", "price", "price_online", "from_price") if item.get(field)}
+    amounts |= usage_amounts(site)
     if site.cfg["flags"].get("show_court_capital"):      # "1 000,00 zł" in the footer is not a price
         amounts.add(int(re.sub(r"[^\d]", "", site.cfg["share_capital"]["pl"].split(",")[0])))
     return amounts
@@ -194,6 +218,16 @@ def _nodes(value):
     elif isinstance(value, list):
         for child in value:
             yield from _nodes(child)
+
+
+def _comparable(node):
+    """What has to be the same on every page that describes this offer or course: a page without the card of a package leaves out
+    its contents, its monthly allowance and the price above the allowance."""
+    slim = {k: v["@id"] if isinstance(v, dict) and "@id" in v else v for k, v in node.items() if k != "description"}
+    if "priceSpecification" in slim:
+        slim["priceSpecification"] = [{k: v for k, v in spec.items() if k != "eligibleQuantity"} for spec in slim["priceSpecification"]
+                                      if "unitText" not in spec.get("referenceQuantity", {})]
+    return json.dumps(slim, sort_keys=True)
 
 
 def _check_structured_data(site, outputs, graphs, errors):
@@ -217,9 +251,8 @@ def _check_structured_data(site, outputs, graphs, errors):
             if "Service" in types and "availableLanguage" in node:
                 errors.append(f"{page.rel}: schema.org nie zna właściwości availableLanguage dla typu Service (użyj availableChannel)")
             if ident and ("Offer" in types or "Course" in types):      # nested nodes count as references to their @id
-                # (an offer lists what the plan includes only where the page shows it)
-                slim = {k: v["@id"] if isinstance(v, dict) and "@id" in v else v for k, v in node.items() if k != "description"}
-                variants.setdefault((ident, page.lang), {}).setdefault(json.dumps(slim, sort_keys=True), page.rel)
+                short = " (skrót)" if "Course" in types and "offers" not in node else ""      # a page that only sells the course
+                variants.setdefault((ident + short, page.lang), {}).setdefault(_comparable(node), page.rel)
     for ident, rel in sorted(referenced.items()):
         if ident not in defined:
             errors.append(f"{rel}: dane strukturalne wskazują @id, którego nie opisuje żadna strona: {ident}")

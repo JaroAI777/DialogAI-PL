@@ -4,11 +4,11 @@
   "lang": "en",
   "url": "/en/about/",
   "template": "about",
-  "title": "About DialogAI – AI company near Kraków | DIALOG P.S.A.",
-  "description": "DialogAI is the brand of DIALOG Prosta Spółka Akcyjna from Nawojowa Góra near Kraków, Poland (KRS 0001262480). Who we are, how we work, how to verify us.",
+  "title": "About us – AI company near Kraków, Poland | DialogAI",
+  "description": "DialogAI is the brand of DIALOG P.S.A. from Nawojowa Góra near Kraków, Poland (KRS 0001262480). What we do, on what terms we work and how to verify us.",
   "h1": "About DialogAI",
   "nav_label": "About",
-  "lead": "DialogAI (dialogai.pl) is the brand of DIALOG Prosta Spółka Akcyjna, a company based in Nawojowa Góra near Kraków, Poland. We design and deploy AI chatbots, voicebots and process automation, and run AI training for companies.",
+  "lead": "DialogAI (dialogai.pl) is the brand of DIALOG Prosta Spółka Akcyjna, a company from Nawojowa Góra near Kraków, Poland. We design and deploy AI chatbots, voicebots and process automation, and run AI training for companies. We are a small company, registered in 2026.",
   "updated": "2026-12-24",
   "related": ["pricing", "faq", "contact"]
 }
@@ -17,8 +17,9 @@
   <div class="container container--narrow">
     <div class="prose">
       <h2 id="kim-jestesmy-h">Who are we?</h2>
-      <p>DialogAI is the brand of {{site:legal_name_prose}}, a simple joint-stock company (prosta spółka akcyjna) with its registered office in Nawojowa Góra (municipality of Krzeszowice, Kraków county, Małopolskie province, Poland). The company was entered in the Polish National Court Register on 25 August 2026 under the number KRS {{site:krs}}.</p>
-      <p>We work for companies in Poland in four areas: <a href="{{url:service-chatbots}}">AI chatbots</a>, <a href="{{url:service-voicebots}}">AI voicebots</a>, <a href="{{url:service-automation}}">business process automation</a> and <a href="{{url:service-training}}">AI training</a>. The website is available in Polish and in English.</p>
+      <p>DialogAI is run by {{site:legal_name_prose}}, a simple joint-stock company under Polish law. Its registered office is in Nawojowa Góra (municipality of Krzeszowice, Kraków county). It was entered in the Polish National Court Register on 25 August 2026 under the number KRS {{site:krs}}. This is the company you sign the contract with.</p>
+      <p>We are a small, young company and do not publish references yet. You can still see what you are buying. Before we start, you receive the scope and price in writing. Before launch, you receive the result of a test on your own materials.</p>
+      <p>We work for small and medium-sized companies across Poland. Companies in our region have their own page: <a href="{{url:local-krakow}}">AI implementation in Kraków and Małopolska</a> (page in Polish).</p>
     </div>
   </div>
 </section>
@@ -28,39 +29,58 @@
     <header class="section-header">
       <p class="section-eyebrow">Services</p>
       <h2 class="section-title" id="czym-sie-zajmujemy-h">What do we do?</h2>
-      <p class="section-subtitle">Each service has its own page with a description, integrations and package prices.</p>
+      <p class="section-subtitle">Chatbots answer customers on your website and in messaging apps, voicebots answer the phone, and automations take over copying data. We also teach teams to work with AI. The prices of all packages are in the <a href="{{url:pricing}}">price list</a>.</p>
     </header>
     {{links:service-chatbots,service-voicebots,service-automation,service-training}}
+  </div>
+</section>
+
+<section class="section" id="zasady" aria-labelledby="zasady-h">
+  <div class="container">
+    <header class="section-header">
+      <p class="section-eyebrow">Terms</p>
+      <h2 class="section-title" id="zasady-h">What do we commit to?</h2>
+      <p class="section-subtitle">These terms apply to every package unless its description says otherwise. We write them into the contract.</p>
+    </header>
+    <ul class="feature-grid">
+      <li class="feature-card"><div class="feature-icon">{{icon:clipboard}}</div><h3>Scope and price in writing</h3><p>After a free call you receive the scope, price, allowance, delivery date and a list of tasks for the test. For a Custom package we usually give the fixed price after a paid process analysis ({{price:extra.analysis}}). Only then do you decide.</p></li>
+      <li class="feature-card"><div class="feature-icon">{{icon:check}}</div><h3>Launch only after the test is passed</h3><p>We agree the pass mark before work starts. We launch the solution once it reaches that mark, and you receive the test result.</p></li>
+      <li class="feature-card"><div class="feature-icon">{{icon:shield}}</div><h3>What if the test fails?</h3><p>In the Starter and LeadBot packages we refund the first instalment within 14 days if 2 rounds of corrections are not enough to pass the test. In the other packages you do not pay the last instalment, but we do not refund earlier ones. If a <a href="{{url:pricing#pierwszy-krok}}">pilot</a> fails, we refund its full price within 14 days.</p></li>
+      <li class="feature-card"><div class="feature-icon">{{icon:chart}}</div><h3>Extra charges only if you agree</h3><p>We alert you when you have used 80% of the monthly allowance. You pay for service above the allowance only if you switch it on.</p></li>
+      <li class="feature-card"><div class="feature-icon">{{icon:clock}}</div><h3>A known reaction time</h3><p>We react to an outage within 8 working hours and to other matters within 2 working days. This is the time until we start work on your report. Every full 24 hours of downtime on our side or on the side of our providers reduces the subscription by 1/30.</p></li>
+      <li class="feature-card"><div class="feature-icon">{{icon:refresh}}</div><h3>No minimum term</h3><p>You can end the contract with one month’s notice. The chatbot or voicebot then stops working, and you receive the knowledge base, instructions, configuration description and test results. We move an automation to your own account.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--alt" id="czego-nie-obiecujemy" aria-labelledby="czego-nie-obiecujemy-h">
+  <div class="container container--narrow">
+    <div class="prose">
+      <h2 id="czego-nie-obiecujemy-h">What do we not promise?</h2>
+      <ul>
+        <li><strong>AI that never makes mistakes.</strong> Every model is sometimes wrong, so we test the answers and agree which cases go to a person.</li>
+        <li><strong>Round-the-clock support.</strong> We work Monday to Friday, 9:00–17:00, except Polish public holidays.</li>
+        <li><strong>A percentage of savings in advance.</strong> It depends on your tasks. We calculate the time and cost before and after the change in a <a href="{{url:pricing#pierwszy-krok}}">process analysis</a>.</li>
+        <li><strong>A connection to every program.</strong> We check it before you sign the contract, because not every system can exchange data.</li>
+        <li><strong>Legal advice.</strong> The data processing agreement (DPA) states where the data is stored and lists the providers. Which obligations apply to your company is a question for a lawyer.</li>
+      </ul>
+      <p>We also tell you when you do not need a project from us. If you have few enquiries, an off-the-shelf tool is often enough, and we can configure one for {{price:extra.ready-tool}}.</p>
+    </div>
   </div>
 </section>
 
 <section class="section process" id="jak-pracujemy" aria-labelledby="jak-pracujemy-h">
   <div class="section-container">
     <header class="section-header">
-      <p class="section-eyebrow">Cooperation</p>
+      <p class="section-eyebrow">Working together</p>
       <h2 class="section-title" id="jak-pracujemy-h">How do we work?</h2>
-      <p class="section-subtitle">Every project runs in six stages – from a free consultation to ongoing support.</p>
+      <p class="section-subtitle">A project has six stages. The first is a free call and the last is care after launch.</p>
     </header>
     {{process_steps}}
   </div>
 </section>
 
-<section class="section section--alt" id="zasady" aria-labelledby="zasady-h">
-  <div class="container">
-    <header class="section-header">
-      <p class="section-eyebrow">Principles</p>
-      <h2 class="section-title" id="zasady-h">What is our cooperation based on?</h2>
-    </header>
-    <ul class="feature-grid feature-grid--2">
-      <li class="feature-card"><div class="feature-icon">{{icon:currency}}</div><h3>Public price list</h3><p>We publish the prices of chatbot, voicebot, automation and training packages in the <a href="{{url:pricing}}">price list</a> – so you have a rough idea of the costs before you write to us.</p></li>
-      <li class="feature-card"><div class="feature-icon">{{icon:chats}}</div><h3>Free consultation</h3><p>We start with a conversation about your needs and the options. Sending the contact form is simply a way to get in touch; it does not create a contract.</p></li>
-      <li class="feature-card"><div class="feature-icon">{{icon:clipboard}}</div><h3>Scope and SLA in the contract</h3><p>The scope of work, deadlines and SLA parameters are set out in an individual contract. The chatbot and voicebot packages provide for service availability from 99.0% to 99.9% – see the <a href="{{url:pricing}}">price list</a>.</p></li>
-      <li class="feature-card"><div class="feature-icon">{{icon:shield}}</div><h3>Clear rules on data</h3><p>In client projects, the rules for processing data, including the location of servers and the AI model providers, are set out in the data processing agreement (DPA).</p></li>
-    </ul>
-  </div>
-</section>
-
-<section class="section" id="dane-spolki" aria-labelledby="dane-spolki-h">
+<section class="section section--alt" id="dane-spolki" aria-labelledby="dane-spolki-h">
   <div class="container container--narrow">
     <header class="section-header section-header--left">
       <p class="section-eyebrow">Registry data</p>
@@ -68,8 +88,8 @@
     </header>
     {{company_data}}
     <div class="prose">
-      <p>You can check the company yourself in the public <a href="https://prs.ms.gov.pl/krs" target="_blank" rel="noopener">search engine of the National Court Register</a> by entering the KRS number {{site:krs}}.</p>
-      <p>There are other, unrelated products and apps with a similar name on the internet. The official DialogAI website is dialogai.pl, and the only contact address is <a href="mailto:{{site:email}}">{{site:email}}</a>.</p>
+      <p>You can check the details in the public <a href="https://prs.ms.gov.pl/krs" target="_blank" rel="noopener">search engine of the National Court Register</a> by entering the KRS number {{site:krs}}. The register shows the name of the company, not the DialogAI brand.</p>
+      <p>There are other products and apps with a similar name on the internet that have nothing to do with us. The official DialogAI website is dialogai.pl, and the only contact address is <a href="mailto:{{site:email}}">{{site:email}}</a>.</p>
     </div>
   </div>
 </section>

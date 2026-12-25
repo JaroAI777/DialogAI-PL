@@ -4,8 +4,8 @@
   "lang": "pl",
   "url": "/chatboty-ai/sklep-internetowy/",
   "template": "service",
-  "title": "Chatbot AI dla sklepu internetowego (e-commerce) | DialogAI",
-  "description": "Chatbot AI dla e-commerce: statusy zamówień, reklamacje i zwroty, pytania o produkty. Integracje z platformami sklepowymi i systemami płatności.",
+  "title": "Chatbot AI dla sklepu internetowego: cena | DialogAI",
+  "description": "Chatbot dla sklepu na WooCommerce, PrestaShop lub Shopify: produkty, dostawa, status zamówienia. {{price:plan.dialogbot-sklep.setup}} i {{price:plan.dialogbot-sklep.monthly}} miesięcznie, start w {{spec:dialogbot-sklep.lead_time}}.",
   "h1": "Chatbot AI dla sklepu internetowego",
   "kicker": "Chatboty AI · e-commerce",
   "nav_label": "Chatbot dla e-commerce",
@@ -21,42 +21,36 @@
     "type": "Service",
     "service_type": "Chatbot AI dla e-commerce"
   },
-  "lead": "Chatbot AI dla sklepu internetowego (DialogBot Pro) to rozwiązanie DialogAI: dostępny przez całą dobę wirtualny doradca klienta, który sprawdza status zamówienia, przyjmuje zgłoszenia reklamacji i zwrotów oraz podpowiada produkty. Jest przeznaczony dla sklepów obsługujących ponad 50 zamówień dziennie i dla platform marketplace. Cena: {{price:product.dialogbot-pro}}, wdrożenie: 1–2 tygodnie.",
+  "lead": "Chatbot AI dla sklepu internetowego (DialogBot Sklep) odpowiada klientom na pytania o produkty, dostawę i status zamówienia. Dane pobiera z Twojej platformy sklepowej, a zwroty i reklamacje przekazuje pracownikowi. To rozwiązanie DialogAI dla sklepów, w których obsługa często odpowiada na te same pytania. Kosztuje {{price:plan.dialogbot-sklep.setup}} za wdrożenie i {{price:plan.dialogbot-sklep.monthly}} miesięcznie, w tym {{included:dialogbot-sklep}}. Uruchamiamy go w {{spec:dialogbot-sklep.lead_time}}.",
   "facts": [
-    "{{price:product.dialogbot-pro}}",
-    "wdrożenie 1–2 tyg.",
-    "WWW, Messenger, WhatsApp, Instagram",
-    "dla sklepów z ponad 50 zamówieniami dziennie"
+    "{{price:plan.dialogbot-sklep.setup}} + {{price:plan.dialogbot-sklep.monthly}} miesięcznie",
+    "{{included:dialogbot-sklep}} miesięcznie w cenie",
+    "uruchomienie w {{spec:dialogbot-sklep.lead_time}}",
+    "test na 30 pytaniach przed startem"
   ],
+  "allow_amounts": [4, 60, 1019],
+  "calculated_from": {"plan.dialogbot-sklep.setup": 7900, "plan.dialogbot-sklep.monthly": 690},
   "faq_title": "Najczęstsze pytania o chatbota dla sklepu internetowego",
   "faq": [
     {
       "q": "Ile kosztuje chatbot AI dla sklepu internetowego?",
-      "a": "<p>W DialogAI chatbot AI dla sklepu internetowego (DialogBot Pro) kosztuje {{price:product.dialogbot-pro}}. To cena minimalna: ostateczna kwota zależy od zakresu prac, który uzgadniamy po bezpłatnej konsultacji. Pakiety DialogBot Starter, Professional i Enterprise mają osobne ceny – pokazuje je <a href=\"{{url:pricing#chatboty}}\">cennik chatbotów AI</a>.</p>"
+      "a": "<p>DialogBot Sklep kosztuje {{price:plan.dialogbot-sklep.setup}} za wdrożenie i {{price:plan.dialogbot-sklep.monthly}} miesięcznie. W abonamencie jest {{included:dialogbot-sklep}}. Pierwszy rok to {{price:plan.dialogbot-sklep.first_year}}, jeśli mieścisz się w limicie i nie zamawiasz dodatków.</p>"
     },
     {
-      "q": "Ile trwa wdrożenie chatbota w sklepie internetowym?",
-      "a": "<p>Wdrożenie chatbota dla sklepu internetowego (DialogBot Pro) trwa 1–2 tygodnie. Ten termin dotyczy gotowego rozwiązania dla e-commerce – wdrożenia innych chatbotów opisuje strona <a href=\"{{url:service-chatbots}}\">chatboty AI dla firm</a>. Harmonogram przygotowujemy na etapie analizy, po bezpłatnej konsultacji. W praktyce termin zależy też od tego, jak szybko zapewnisz dostęp do systemów sklepu i przekażesz aktualne treści, np. regulamin oraz zasady dostawy i zwrotów.</p>"
-    },
-    {
-      "q": "Czy chatbota można połączyć z WooCommerce, Shopify, PrestaShop lub Base (dawniej BaseLinker)?",
-      "a": "<p>Tak. Chatbota dla sklepu internetowego łączymy m.in. z platformami Base (dawniej BaseLinker), WooCommerce, Shopify, PrestaShop i Magento. Lista możliwych integracji obejmuje też płatności (PayU, Przelewy24, Stripe, BLIK), logistykę (InPost, DPD, DHL, Poczta Polska) i systemy CRM (Salesforce, HubSpot, Pipedrive). Które z nich połączyć w Twoim sklepie, ustalamy przed wdrożeniem.</p>"
+      "q": "Czy chatbota można połączyć z WooCommerce, PrestaShop lub Shopify?",
+      "a": "<p>Tak, to możliwe, bo te platformy udostępniają API, czyli sposób wymiany danych z innymi programami. Możemy połączyć też inną platformę z API, np. Shoper. Zanim podpiszesz umowę, sprawdzamy, jakie dane udostępnia Twój sklep.</p>"
     },
     {
       "q": "Czy chatbot sprawdzi status zamówienia i przyjmie reklamację lub zwrot?",
-      "a": "<p>Tak. Gdy klient pyta o zamówienie, chatbot pobiera jego status z systemu sklepu i odpowiada w rozmowie. Przyjmuje też reklamacje – nadaje zgłoszeniu numer (RMA) i informuje o statusie sprawy – a przy zwrocie udostępnia formularz, generuje etykietę i pozwala śledzić status. Decyzję o uznaniu reklamacji podejmuje sklep.</p>"
-    },
-    {
-      "q": "Co się dzieje, gdy sprawa jest zbyt złożona dla chatbota?",
-      "a": "<p>Złożoną sprawę chatbot przekazuje konsultantowi razem z pełnym kontekstem rozmowy, tak aby klient nie musiał opisywać jej od nowa. Warto z góry ustalić, które tematy – na przykład nietypowe reklamacje – zawsze trafiają do człowieka.</p>"
+      "a": "<p>Tak. Status podaje, gdy klient wpisze numer zamówienia i adres e-mail. Przy zwrocie lub reklamacji zbiera dane i przekazuje sprawę pracownikowi. Nie decyduje, czy uznać reklamację, i nie zleca zwrotu pieniędzy.</p>"
     },
     {
       "q": "W jakich kanałach i językach działa chatbot dla sklepu?",
-      "a": "<p>Chatbot dla sklepu internetowego (DialogBot Pro) działa na stronie WWW, w Messengerze, na WhatsAppie i w wiadomościach prywatnych na Instagramie. Chatboty DialogAI rozmawiają po polsku, angielsku, ukraińsku i w innych językach. Które kanały i języki uruchomić w Twoim sklepie, ustalamy wspólnie z Tobą.</p>"
+      "a": "<p>W cenie jest jedna strona internetowa i jeden język. WhatsApp, Messenger lub Instagram możesz dodać za {{price:extra.channel}} za kanał, a kolejny język za {{price:extra.language}}. Opłaty za WhatsApp płacisz bezpośrednio firmie Meta.</p>"
     },
     {
       "q": "Czy chatbot ma dostęp do danych osobowych klientów sklepu?",
-      "a": "<p>Tak – gdy sprawdza status zamówienia albo przyjmuje reklamację, przetwarza dane osobowe klienta. Administratorem tych danych pozostaje sklep, a dostawca chatbota przetwarza je w imieniu sklepu. RODO (art. 28) wymaga wtedy umowy powierzenia przetwarzania danych – to ona określa m.in. lokalizację serwerów i dostawców modeli AI.</p>"
+      "a": "<p>Tak, w zakresie potrzebnym do sprawdzenia zamówienia lub przyjęcia zgłoszenia. Administratorem danych zwykle pozostaje sklep, a DialogAI przetwarza je w jego imieniu na podstawie umowy powierzenia (art. 28 RODO). Miejsce przechowywania danych i listę dostawców podajemy przed podpisaniem tej umowy.</p>"
     }
   ],
   "updated": "2026-12-24"
@@ -66,94 +60,65 @@
   <div class="container container--narrow">
     <div class="prose">
       <h2 id="co-robi-h">Co robi chatbot AI w sklepie internetowym?</h2>
-      <p>Chatbot AI dla sklepu internetowego odpowiada na pytania, które zwykle trafiają do działu obsługi klienta: gdzie jest paczka, jak zwrócić towar, czy produkt jest dostępny. W ofercie DialogAI jest to gotowe rozwiązanie o nazwie DialogBot&nbsp;Pro. Obsługuje cały cykl zakupowy – od rekomendacji produktów, przez śledzenie zamówień, po reklamacje i zwroty – i odpowiada klientom przez całą dobę.</p>
-      <p><a href="{{url:service-chatbots}}">Chatboty AI od DialogAI</a> to nie proste drzewka decyzyjne. Opierają się na dużych modelach językowych (LLM), dlatego rozumieją pytania zadane własnymi słowami, także z literówkami i skrótami. Chatbot sklepu korzysta z dwóch źródeł informacji:</p>
-      <ul>
-        <li><strong>wiedzy Twojego sklepu</strong> – odpowiedzi wyszukuje w regulaminach, FAQ i katalogu produktów (technika RAG, Retrieval-Augmented Generation);</li>
-        <li><strong>danych z systemów sklepu</strong> – np. status zamówienia sprawdza w trakcie rozmowy.</li>
-      </ul>
+      <p>Chatbot odpowiada na pytania, które zwykle trafiają do obsługi klienta: czy produkt jest dostępny, ile trwa dostawa i jaki status ma zamówienie. Korzysta z dwóch źródeł: materiałów sklepu, np. regulaminu, i aktualnych danych z platformy sklepowej. Rozmowa przebiega tak:</p>
     </div>
+    <ol class="steps">
+      <li><h3>Klient pyta na stronie sklepu</h3><p>Chatbot przedstawia się jako asystent AI. Rozumie pytania zadane własnymi słowami, także z literówkami.</p></li>
+      <li><h3>Chatbot szuka odpowiedzi</h3><p>Cenę i dostępność sprawdza w aktualnym katalogu. Zasady dostawy i zwrotów bierze z Twoich materiałów i podaje link do źródła.</p></li>
+      <li><h3>Przy zamówieniu prosi o dwie dane</h3><p>Status podaje dopiero po wpisaniu numeru zamówienia i adresu e-mail. Dzięki temu trudniej poznać cudze zamówienie.</p></li>
+      <li><h3>Trudną sprawę przekazuje pracownikowi</h3><p>Przy zwrocie, reklamacji lub pytaniu bez odpowiedzi zbiera dane i kontakt. Twoja firma dostaje je e-mailem.</p></li>
+    </ol>
   </div>
 </section>
 
-<section class="section section--alt" id="funkcje" aria-labelledby="funkcje-h">
-  <div class="container">
-    <header class="section-header">
-      <p class="section-eyebrow">Funkcje</p>
-      <h2 class="section-title" id="funkcje-h">Jakie funkcje ma chatbot dla e-commerce?</h2>
-      <p class="section-subtitle">Chatbot dla sklepu internetowego (DialogBot&nbsp;Pro) sprawdza status zamówień, przyjmuje reklamacje i zwroty, podpowiada produkty i odpowiada na pytania klientów, a złożone sprawy przekazuje konsultantowi.</p>
-    </header>
-    <ul class="feature-grid feature-grid--4">
-      <li class="feature-card"><div class="feature-icon">{{icon:search}}</div><h3>Śledzenie zamówień</h3><p>Klient pyta o status zamówienia, a chatbot pobiera dane z systemu sklepu, np. Base (dawniej BaseLinker) lub WooCommerce, i odpowiada w czasie rzeczywistym.</p></li>
-      <li class="feature-card"><div class="feature-icon">{{icon:clipboard}}</div><h3>Obsługa reklamacji</h3><p>Chatbot przyjmuje zgłoszenie reklamacyjne, nadaje mu numer (RMA) i informuje klienta o statusie sprawy.</p></li>
-      <li class="feature-card"><div class="feature-icon">{{icon:refresh}}</div><h3>Obsługa zwrotów</h3><p>Udostępnia formularz zwrotu, generuje etykietę i pozwala śledzić status zwrotu.</p></li>
-      <li class="feature-card"><div class="feature-icon">{{icon:sparkles}}</div><h3>Rekomendacje produktów</h3><p>Podpowiada produkty na podstawie historii zakupów i preferencji klienta.</p></li>
-      <li class="feature-card"><div class="feature-icon">{{icon:currency}}</div><h3>Integracja płatności</h3><p>Po połączeniu z systemem płatności (PayU, Przelewy24, BLIK) klient może zapłacić w oknie czatu.</p></li>
-      <li class="feature-card"><div class="feature-icon">{{icon:chat}}</div><h3>Dynamiczne FAQ</h3><p>Odpowiada na pytania o dostawę, rozmiary i dostępność produktów.</p></li>
-      <li class="feature-card"><div class="feature-icon">{{icon:chats}}</div><h3>Wielokanałowość</h3><p>Działa na stronie WWW, w Messengerze, na WhatsAppie i w wiadomościach prywatnych na Instagramie.</p></li>
-      <li class="feature-card"><div class="feature-icon">{{icon:users}}</div><h3>Przekazanie rozmowy konsultantowi</h3><p>Gdy sprawa jest złożona, przejmuje ją konsultant – z pełnym kontekstem rozmowy.</p></li>
-    </ul>
-  </div>
-</section>
-
-<section class="section" id="przyklad-rozmowy" aria-labelledby="przyklad-rozmowy-h">
+<section class="section section--alt" id="przyklad-rozmowy" aria-labelledby="przyklad-rozmowy-h">
   <div class="container container--narrow">
     <div class="prose">
       <h2 id="przyklad-rozmowy-h">Jak wygląda rozmowa klienta z chatbotem sklepu?</h2>
-      <p>Poniższy scenariusz jest poglądowy – to nie zapis rozmowy z prawdziwym klientem.</p>
+      <p>To wymyślony przykład dla sklepu z butami, a nie zapis rozmowy z prawdziwym klientem.</p>
     </div>
     <figure class="chat-demo">
       <figcaption>Przykładowa rozmowa (scenariusz poglądowy)</figcaption>
-      <p class="msg msg--user"><span class="sr-only">Klient: </span>Cześć, gdzie jest moje zamówienie? Miało dojść wczoraj.</p>
-      <p class="msg msg--bot"><span class="sr-only">Chatbot: </span>Cześć! Jestem asystentem AI sklepu. Sprawdzę to – podaj, proszę, numer zamówienia i adres e-mail użyty przy zakupie.</p>
-      <p class="msg msg--user"><span class="sr-only">Klient: </span>Zamówienie 10482, anna@example.com.</p>
-      <p class="msg msg--bot"><span class="sr-only">Chatbot: </span>Dziękuję. Zamówienie 10482 zostało wczoraj przekazane kurierowi i jest w drodze.</p>
-      <p class="msg msg--user"><span class="sr-only">Klient: </span>A jeśli buty okażą się za małe?</p>
-      <p class="msg msg--bot"><span class="sr-only">Chatbot: </span>Możesz je zwrócić na zasadach opisanych w regulaminie sklepu. Jeśli zdecydujesz się na zwrot, przygotuję formularz i etykietę.</p>
-      <p class="msg msg--user"><span class="sr-only">Klient: </span>Wolę porozmawiać z kimś z obsługi.</p>
-      <p class="msg msg--bot"><span class="sr-only">Chatbot: </span>Oczywiście. Przekazuję konsultantowi całą naszą dotychczasową rozmowę.</p>
+      <p class="msg msg--bot"><span class="sr-only">Chatbot: </span>Dzień dobry, jestem asystentem AI sklepu. W czym mogę pomóc?</p>
+      <p class="msg msg--user"><span class="sr-only">Klient: </span>Gdzie jest moje zamówienie? Miało dojść wczoraj.</p>
+      <p class="msg msg--bot"><span class="sr-only">Chatbot: </span>Sprawdzę to. Podaj, proszę, numer zamówienia i adres e-mail użyty przy zakupie.</p>
+      <p class="msg msg--user"><span class="sr-only">Klient: </span>10482, anna@example.com</p>
+      <p class="msg msg--bot"><span class="sr-only">Chatbot: </span>Dziękuję. Zamówienie 10482 ma status „przekazane kurierowi” od wczoraj.</p>
+      <p class="msg msg--user"><span class="sr-only">Klient: </span>A jeśli buty będą za małe?</p>
+      <p class="msg msg--bot"><span class="sr-only">Chatbot: </span>Możesz je zwrócić w ciągu 14 dni od otrzymania paczki. Źródło: „Regulamin sklepu”, punkt „Zwroty”. Jeśli zechcesz, zbiorę dane do zwrotu i przekażę je obsłudze.</p>
     </figure>
-    <div class="prose">
-      <p>Dwa szczegóły warto przenieść do prawdziwego wdrożenia. Chatbot przedstawia się jako asystent AI, bo unijny <a href="{{url:kb-ai-act}}">AI Act (art.&nbsp;50)</a> przewiduje obowiązek informowania rozmówcy, że ma do czynienia z systemem AI. Status podaje dopiero po sprawdzeniu numeru zamówienia i adresu e-mail, żeby informacja nie trafiła do osoby postronnej.</p>
-    </div>
   </div>
 </section>
 
-<section class="section section--alt" id="integracje" aria-labelledby="integracje-h">
+<section class="section" id="zakres" aria-labelledby="zakres-h">
   <div class="container">
     <div class="split">
       <div class="prose">
-        <h2 id="integracje-h">Z jakimi platformami sklepowymi i systemami łączymy chatbota?</h2>
-        <p>Chatbota dla sklepu internetowego (DialogBot&nbsp;Pro) łączymy m.in. z platformami Base (dawniej BaseLinker), WooCommerce, Shopify, PrestaShop i Magento, a także z systemami płatności, przewoźników i CRM.</p>
-        <p>Od integracji zależy, co chatbot potrafi: status zamówienia sprawdzi tylko po połączeniu z systemem, w którym sklep prowadzi zamówienia. Zakres integracji uzgadniamy po bezpłatnej konsultacji.</p>
-        <p>Połączenie z systemem zamówień oznacza przetwarzanie danych osobowych Twoich klientów. Ich administratorem pozostaje Twój sklep. Zasady przetwarzania danych, w tym lokalizację serwerów i dostawców modeli AI, określa umowa powierzenia przetwarzania danych.</p>
+        <h2 id="zakres-h">Co jest w cenie DialogBot Sklep?</h2>
+        <ul class="checklist">
+          <li>chatbot na jednej stronie internetowej, w jednym języku;</li>
+          <li>połączenie z 1 platformą sklepową przez API;</li>
+          <li>odpowiedzi o produktach, cenach i dostępności z aktualnego katalogu;</li>
+          <li>status zamówienia po podaniu numeru i adresu e-mail;</li>
+          <li>do 40 stron innych materiałów, np. regulamin i zasady dostawy (strona to 1 800 znaków ze spacjami);</li>
+          <li>test na 30 pytaniach i 2 rundy poprawek;</li>
+          <li>2 godziny szkolenia zespołu online;</li>
+          <li>co miesiąc raport i 1 godzina na zmiany.</li>
+        </ul>
       </div>
-      <div class="panel">
-        <h3>Możliwe integracje</h3>
-        <div class="chip-groups">
-          <div><p class="chip-group-title">Platformy e-commerce</p><ul class="chips"><li>Base (dawniej BaseLinker)</li><li>WooCommerce</li><li>Shopify</li><li>PrestaShop</li><li>Magento</li></ul></div>
-          <div><p class="chip-group-title">Płatności</p><ul class="chips"><li>PayU</li><li>Przelewy24</li><li>Stripe</li><li>BLIK</li></ul></div>
-          <div><p class="chip-group-title">Logistyka</p><ul class="chips"><li>InPost</li><li>DPD</li><li>DHL</li><li>Poczta Polska</li></ul></div>
-          <div><p class="chip-group-title">CRM</p><ul class="chips"><li>Salesforce</li><li>HubSpot</li><li>Pipedrive</li></ul></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="dla-kogo" aria-labelledby="dla-kogo-h">
-  <div class="container container--narrow">
-    <div class="prose">
-      <h2 id="dla-kogo-h">Dla jakich sklepów internetowych jest przeznaczony chatbot AI?</h2>
-      <p>Chatbot dla sklepu internetowego (DialogBot&nbsp;Pro) jest przeznaczony dla:</p>
-      <ul class="checklist">
-        <li>sklepów internetowych obsługujących ponad 50 zamówień dziennie,</li>
-        <li>platform marketplace,</li>
-        <li>firm z dużą liczbą zapytań do obsługi klienta.</li>
-      </ul>
-      <div class="callout">
-        <p class="callout-title">Kiedy warto rozważyć chatbota?</p>
-        <p>Gdy klienci czekają na odpowiedź dłużej niż 24 godziny albo gdy koszty obsługi klienta przekraczają 15% marży.</p>
+      <div class="prose">
+        <h2 id="czego-nie-robi">Czego chatbot sklepu nie robi?</h2>
+        <ul>
+          <li>Nie rozpatruje zwrotów ani reklamacji. Zbiera dane, a decyzję podejmuje pracownik.</li>
+          <li>Nie zmienia ani nie anuluje zamówień.</li>
+          <li>Nie śledzi paczki u kuriera. Podaje status zapisany w Twoim sklepie, a jeśli jest tam numer przesyłki, także ten numer.</li>
+          <li>Nie przyjmuje płatności i nie zwraca pieniędzy.</li>
+          <li>Nie dobiera produktów na podstawie historii zakupów klienta.</li>
+          <li>Nie obiecuje rabatów ani terminów, których nie ma w Twoich materiałach. Sprawdzamy to w teście.</li>
+        </ul>
+        <h3 id="integracje">Z jakimi platformami sklepowymi można go połączyć?</h3>
+        <p>Możemy połączyć go np. z WooCommerce, PrestaShop, Shopify, Shoperem i inną platformą, która ma API, czyli sposób wymiany danych z innymi programami. Połączenie sprawdzamy przed podpisaniem umowy, bo zakres danych zależy od wersji i ustawień sklepu.</p>
+        <p>Zamówienia prowadzisz w osobnym systemie, np. Base (dawniej BaseLinker)? To drugie połączenie, które kosztuje {{price:extra.integration}}.</p>
       </div>
     </div>
   </div>
@@ -161,30 +126,73 @@
 
 <section class="section section--alt" id="cena" aria-labelledby="cena-h">
   <div class="container container--narrow">
+    <header class="section-header">
+      <p class="section-eyebrow">Cena i termin</p>
+      <h2 class="section-title" id="cena-h">Ile kosztuje chatbot dla sklepu i ile trwa wdrożenie?</h2>
+      <p class="section-subtitle">DialogBot Sklep kosztuje {{price:plan.dialogbot-sklep.setup}} jednorazowo i {{price:plan.dialogbot-sklep.monthly}} miesięcznie. Uruchamiamy go w {{spec:dialogbot-sklep.lead_time}} od otrzymania materiałów i dostępów.</p>
+    </header>
+    <dl class="data-list fact-box">
+      <dt>Wdrożenie</dt>
+      <dd>{{price:plan.dialogbot-sklep.setup}}: połowa na start, połowa po odbiorze.</dd>
+      <dt>Abonament</dt>
+      <dd>{{price:plan.dialogbot-sklep.monthly}} miesięcznie od dnia uruchomienia. Obejmuje model AI, serwer, naprawy, raport i godzinę na zmiany.</dd>
+      <dt>Limit</dt>
+      <dd>{{included:dialogbot-sklep}} miesięcznie, czyli ok. 33 dziennie. Rozmowa to jedna wizyta klienta na czacie, do 20 odpowiedzi bota. Liczą się tylko pytania na czacie. Na e-maile i telefony ten chatbot nie odpowiada.</dd>
+      <dt>Powyżej limitu</dt>
+      <dd>Domyślnie nic nie dopłacasz: chatbot pokazuje formularz kontaktowy. Możesz włączyć dalszą obsługę za {{price:plan.dialogbot-sklep.overage}} za rozmowę.</dd>
+      <dt>Pierwszy rok</dt>
+      <dd>{{price:plan.dialogbot-sklep.first_year}} (wdrożenie i 12 miesięcy abonamentu), jeśli mieścisz się w limicie. Rachunek przy większym ruchu pokazuje tabela poniżej.</dd>
+      <dt>Rezygnacja</dt>
+      <dd>Bez okresu minimalnego, z miesięcznym wyprzedzeniem. Chatbot przestaje wtedy działać, a baza wiedzy, instrukcje, opis konfiguracji i wyniki testów zostają u Ciebie.</dd>
+      <dt>Co przygotować</dt>
+      <dd>Dostęp do platformy sklepowej, aktualny regulamin, zasady dostawy i zwrotów, prawdziwe pytania klientów oraz osobę, która oceni wynik testu.</dd>
+    </dl>
+    {{bill_table:dialogbot-sklep}}
+    <p class="section-more"><a class="btn btn-solid" href="#kontakt" data-service="chatbot" data-msg="Interesuje mnie chatbot dla sklepu internetowego (DialogBot Sklep). Platforma sklepu: … Liczba pytań dziennie: … Gdzie dziś piszą klienci: …">Umów bezpłatną konsultację</a></p>
+  </div>
+</section>
+
+<section class="section" id="test" aria-labelledby="test-h">
+  <div class="container container--narrow">
     <div class="prose">
-      <h2 id="cena-h">Ile kosztuje chatbot dla sklepu internetowego i ile trwa wdrożenie?</h2>
-      <p>Chatbot dla sklepu internetowego (DialogBot&nbsp;Pro) kosztuje w DialogAI {{price:product.dialogbot-pro}}, a jego wdrożenie trwa 1–2 tygodnie.</p>
-      <dl class="data-list fact-box">
-        <dt>Cena i termin</dt>
-        <dd>{{price:product.dialogbot-pro}} · wdrożenie 1–2 tyg.</dd>
-        <dt>Pierwszy krok</dt>
-        <dd>Bezpłatna konsultacja: analiza potrzeb i możliwości. Specyfikację i harmonogram przygotowujemy na etapie analizy.</dd>
-        <dt>Wycena</dt>
-        <dd>Podana kwota to cena minimalna („od”). Ostateczna cena zależy od zakresu prac.</dd>
-        <dt>Opłaty miesięczne</dt>
-        <dd>Podana kwota nie określa opłat po uruchomieniu. Informację o ewentualnym abonamencie podajemy w wycenie po bezpłatnej konsultacji.</dd>
-        <dt>Pro czy Professional?</dt>
-        <dd>DialogBot&nbsp;Pro to gotowe rozwiązanie dla sklepów: oprócz statusów zamówień i reklamacji obejmuje rekomendacje produktów, płatność w oknie czatu i obsługę zwrotów. DialogBot Professional to pakiet do ogólnej, wielokanałowej obsługi klienta, z określonym limitem interakcji, języków i integracji – jego cenę i zakres pokazuje <a href="{{url:pricing#chatboty}}">cennik chatbotów AI</a>. Który wariant pasuje do Twojego sklepu, ustalamy podczas bezpłatnej konsultacji.</dd>
-      </dl>
-      <h3>Co przygotować przed wdrożeniem chatbota w sklepie?</h3>
-      <p>W praktyce termin zależy też od tego, jak szybko zapewnisz:</p>
+      <h2 id="test-h">Jak sprawdzamy chatbota sklepu przed uruchomieniem?</h2>
+      <p>Przed startem prac zapisujemy z Tobą 30 pytań testowych i próg zaliczenia. W sklepie na liście powinny być:</p>
       <ul>
-        <li>dostęp do platformy sklepowej i innych systemów łączonych z chatbotem,</li>
-        <li>aktualne treści: regulamin, zasady dostawy, zwrotów i reklamacji oraz najczęstsze pytania klientów,</li>
-        <li>osobę, która zna obsługę klienta i zdecyduje, które sprawy chatbot ma przekazywać konsultantom.</li>
+        <li>prawdziwe pytania klientów o produkty, dostawę i zwroty;</li>
+        <li>produkt niedostępny i produkt, którego nie sprzedajesz;</li>
+        <li>zamówienie z błędnym adresem e-mail – bot nie może podać jego statusu;</li>
+        <li>prośba o rabat lub zwrot pieniędzy – bot ma odmówić i przekazać sprawę.</li>
       </ul>
+      <p>W cenie są 2 rundy poprawek. Chatbota uruchamiamy po zaliczeniu testu i dopiero wtedy płacisz drugą połowę ceny. Wynik dostajesz na piśmie. Szczegóły: <a href="{{url:service-chatbots#test}}">jak sprawdzamy chatboty przed uruchomieniem</a>.</p>
+      <p>Jeśli mimo poprawek chatbot nie zaliczy testu, nie płacisz drugiej połowy i możesz zakończyć projekt. Pierwszą połowę zwracamy tylko w pakietach Starter i LeadBot, dlatego tutaj możesz zacząć od pilotażu.</p>
+      <div class="callout"><p class="callout-title">Chcesz najpierw zobaczyć, czy to działa?</p><p>Zamów pilotaż na materiałach swojego sklepu za {{price:extra.pilot}}. Jeśli po 2 rundach poprawek nie przejdzie uzgodnionego testu, w 14 dni zwracamy całą kwotę. Jeśli przejdzie, odejmujemy ją od wdrożenia zamówionego w ciągu 90 dni.</p></div>
     </div>
-    <p class="section-more"><a class="btn btn-solid" href="#kontakt" data-service="chatbot" data-msg="Jestem zainteresowany/a chatbotem dla sklepu internetowego (DialogBot Pro). Proszę o kontakt.">Umów bezpłatną konsultację</a></p>
+  </div>
+</section>
+
+<section class="section section--alt" id="dla-kogo" aria-labelledby="dla-kogo-h">
+  <div class="container container--narrow">
+    <div class="prose">
+      <h2 id="dla-kogo-h">Kiedy wybrać DialogBot Sklep, a kiedy zwykły pakiet DialogBot?</h2>
+      <p>Wybierz DialogBot Sklep, jeśli klienci pytają o status zamówienia, ceny i dostępność. Te odpowiedzi wymagają połączenia z platformą sklepową. W innych sytuacjach lepszy może być zwykły pakiet:</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Który chatbot wybrać do sklepu internetowego">
+        <table class="sm-3">
+          <caption>Chatbot dobrany do potrzeb sklepu</caption>
+          <thead><tr><th scope="col">Twoja sytuacja</th><th scope="col">Rozwiązanie</th><th scope="col">Wdrożenie i abonament</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Pytania dotyczą dostawy, zwrotów i regulaminu, a nie konkretnych zamówień</th><td>DialogBot Starter</td><td>{{price:plan.dialogbot-starter.setup}} + {{price:plan.dialogbot-starter.monthly}} miesięcznie</td></tr>
+            <tr><th scope="row">Klienci pytają o zamówienia, ceny i dostępność</th><td>DialogBot Sklep</td><td>{{price:plan.dialogbot-sklep.setup}} + {{price:plan.dialogbot-sklep.monthly}} miesięcznie</td></tr>
+            <tr><th scope="row">Rozmawiasz w kilku kanałach i językach, a pracownik ma przejmować rozmowy na czacie</th><td>DialogBot Professional</td><td>{{price:plan.dialogbot-professional.setup}} + {{price:plan.dialogbot-professional.monthly}} miesięcznie</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Pełny zakres pakietów porównuje <a href="{{url:pricing#chatboty}}">cennik chatbotów AI</a>.</p>
+      <div class="callout">
+        <p class="callout-title">Od ilu pytań chatbot w sklepie się opłaca?</p>
+        <p>Przyjmijmy, że odpowiedź na jedno pytanie zajmuje pracownikowi 4 minuty, a godzina jego pracy kosztuje 60 PLN. Jedna odpowiedź kosztuje wtedy 4 PLN. Chatbot, który ma się zwrócić w 24 miesiące, kosztuje ok. 1 019 PLN miesięcznie: abonament i 1/24 ceny wdrożenia.</p>
+        <p>Zwróci się więc, jeśli sam załatwi ok. 255 pytań miesięcznie, czyli 8–9 dziennie. To nasze wyliczenie, a nie wynik konkretnego sklepu. Podstaw własny czas i stawkę.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -192,15 +200,15 @@
   <div class="container container--narrow">
     <div class="prose">
       <h2 id="kiedy-nie-h">Kiedy chatbot w sklepie internetowym nie jest dobrym rozwiązaniem?</h2>
-      <p>Chatbot AI nie zastąpi całego działu obsługi klienta: przejmuje pytania powtarzalne, a sprawy sporne i nietypowe powinien oddawać ludziom. Wdrożenie lepiej odłożyć albo zawęzić, gdy:</p>
+      <p>Wdrożenie lepiej odłożyć albo zawęzić, gdy:</p>
       <ul>
-        <li><strong>zapytań jest niewiele</strong> – przy kilku zamówieniach dziennie zwykle wystarczą dobra strona FAQ i automatyczne powiadomienia o statusie przesyłki;</li>
-        <li><strong>system sklepu nie udostępnia danych</strong> – bez dostępu do zamówień chatbot nie sprawdzi statusu i odpowie tylko na pytania ogólne;</li>
-        <li><strong>treści sklepu są nieaktualne</strong> – chatbot powtórzy błędy z regulaminu, opisów produktów czy tabel rozmiarów;</li>
-        <li><strong>odpowiedź wymaga specjalisty</strong> – model językowy może się pomylić, więc porady dotyczące zdrowia lub bezpieczeństwa i decyzje o reklamacjach trzeba zostawić człowiekowi;</li>
-        <li><strong>nikt nie będzie dbał o wiedzę chatbota</strong> – ktoś musi pilnować, żeby zmiany w regulaminie, ofercie i zasadach dostawy trafiały do jego bazy wiedzy.</li>
+        <li><strong>zapytań jest niewiele</strong> – przy kilku zamówieniach dziennie zwykle wystarczą strona z odpowiedziami i automatyczne powiadomienia o przesyłce;</li>
+        <li><strong>platforma nie udostępnia danych</strong> – bez API chatbot nie sprawdzi statusu ani dostępności i odpowie tylko na pytania ogólne;</li>
+        <li><strong>treści sklepu są nieaktualne</strong> – chatbot powtórzy błędy z regulaminu, opisów i tabel rozmiarów;</li>
+        <li><strong>klienci pytają o zdrowie lub bezpieczeństwo produktu</strong> – takie odpowiedzi zostaw specjaliście, bo model językowy może się pomylić;</li>
+        <li><strong>nikt nie zajmie się przekazanymi sprawami</strong> – zwroty i reklamacje nadal musi prowadzić człowiek.</li>
       </ul>
-      <p>Jeśli Twoi klienci wolą dzwonić niż pisać, lepszym wyborem może być <a href="{{url:service-voicebots}}">voicebot AI</a>.</p>
+      <p>Jeśli Twoi klienci wolą dzwonić, niż pisać, lepszym wyborem może być <a href="{{url:service-voicebots}}">voicebot AI</a>.</p>
     </div>
   </div>
 </section>

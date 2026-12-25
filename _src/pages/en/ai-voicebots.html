@@ -4,15 +4,15 @@
   "lang": "en",
   "url": "/en/ai-voicebots/",
   "template": "service",
-  "title": "AI Voicebots for Business in Poland | DialogAI",
-  "description": "An AI voicebot answers phone calls in Polish, books appointments and handles common questions. Setup from {{price:plan.voiceassist-starter.setup}}, subscription from {{price:plan.voiceassist-starter.monthly}} a month.",
+  "title": "AI voicebot: phone assistant for firms in Poland | DialogAI",
+  "description": "An AI voicebot answers calls in Polish, books appointments and transfers callers to your staff. Setup from {{price:plan.voiceassist-starter.setup}}, then from {{price:plan.voiceassist-starter.monthly}} a month.",
   "h1": "AI voicebots for business",
   "kicker": "Service",
   "nav_label": "AI voicebots",
   "contact_service": "voicebot",
   "actions": [
     {"label": "Book a free consultation", "href": "#kontakt", "style": "primary"},
-    {"label": "See pricing", "href": "key:pricing#voiceboty", "style": "secondary"}
+    {"label": "See packages and prices", "href": "#cennik", "style": "secondary"}
   ],
   "related": [
     "service-chatbots",
@@ -22,34 +22,44 @@
     "type": "Service",
     "service_type": "AI voicebot implementation"
   },
-  "lead": "An AI voicebot from DialogAI is a voice system that answers and makes phone calls in Polish: it handles calls to a customer service line, books and confirms appointments, carries out surveys and reminds customers about payments. DialogAI designs and deploys voicebots for companies in Poland whose customers call often, such as clinics, dental practices, car service centres and call centres. Prices start at {{price:plan.voiceassist-starter.monthly}} per month plus a one-off setup fee of {{price:plan.voiceassist-starter.setup}} (the VoiceAssist Starter package: appointment booking, answers to common questions and call routing), and implementation takes at least 3 weeks.",
+  "lead": "An AI voicebot is a program that answers your company’s phone, talks to callers in Polish and deals with routine calls, such as booking appointments. When a person is needed, it transfers the call to your staff. It suits small and medium-sized companies in Poland that cannot keep up with their calls. At DialogAI it costs from {{price:plan.voiceassist-starter.setup}} to set up and from {{price:plan.voiceassist-starter.monthly}} a month, including {{included:voiceassist-starter}}. The smallest package goes live in {{spec:voiceassist-starter.lead_time}}.",
   "facts": [
-    "subscription from {{price:plan.voiceassist-starter.monthly}} per month",
-    "setup fee from {{price:plan.voiceassist-starter.setup}}",
-    "implementation from 3 weeks",
-    "inbound and outbound calls"
+    "setup from {{price:plan.voiceassist-starter.setup}}",
+    "from {{price:plan.voiceassist-starter.monthly}} a month, including {{included:voiceassist-starter}}",
+    "telephony and AI model in the subscription",
+    "tested before launch"
   ],
+  "allow_amounts": [1282, 1720, 1730],
+  "calculated_from": {"plan.voiceassist-starter.setup": 5900, "plan.voiceassist-starter.monthly": 790, "plan.voiceassist-starter.overage": 0.79, "plan.voiceassist-professional.monthly": 1590},
   "faq_title": "Frequently asked questions about AI voicebots",
   "faq": [
     {
       "q": "How long does it take to implement an AI voicebot?",
-      "a": "<p>Implementing an AI voicebot with DialogAI takes at least 3 weeks. The timescale depends on the scope of the project and the number of integrations, for example with your phone system, calendar or CRM. We agree the schedule at the analysis stage, after a free consultation.</p>"
+      "a": "<p>The VoiceAssist Starter voicebot goes live in {{spec:voiceassist-starter.lead_time}}, and the Professional one in {{spec:voiceassist-professional.lead_time}}. We implement the Custom package in stages over 10–14 weeks. We count the time from the day we receive your materials and access, e.g. to your calendar.</p>"
+    },
+    {
+      "q": "Can the voicebot speak English as well as Polish?",
+      "a": "<p>Yes, as an extra. The voicebot speaks Polish, and adding another language, e.g. English, costs {{price:extra.voice-language}}. We test each added language separately on trial calls. If you need a voicebot in English only, tell us before we prepare the quote.</p>"
+    },
+    {
+      "q": "Can I keep my phone number?",
+      "a": "<p>Yes. In the Starter and Professional packages you forward calls from your number to the voicebot, or we give you a separate Polish number. In the Custom package we connect the voicebot to your phone system. Ask your phone provider whether call forwarding costs extra on your plan.</p>"
     },
     {
       "q": "How does an AI voicebot differ from an IVR phone menu?",
-      "a": "<p>An AI voicebot understands free-form speech, whereas a traditional IVR system takes callers through a menu operated with the phone keypad (“press 1 to…”). Callers tell the voicebot in their own words why they are calling, and the system recognises their intent and conducts the conversation according to a scenario. In addition to speaking, callers can choose options on the phone keypad (DTMF) – in the price list, this feature is part of the VoiceAssist Professional package.</p>"
+      "a": "<p>An AI voicebot understands ordinary speech, while an IVR line takes callers through a keypad menu (“press 1 to…”). Callers tell the voicebot in their own words why they are calling. The voicebot asks for the details and deals with the request, or transfers the call to your staff.</p>"
     },
     {
       "q": "Can a voicebot call customers on its own?",
-      "a": "<p>Yes, the voicebot handles both inbound and outbound calls. It can call before an appointment to confirm or reschedule it, remind customers about payments and carry out phone surveys. In the price list, outbound campaigns are part of the VoiceAssist Professional package, so before preparing a quote, we confirm which package covers the calls you need. Marketing calls require the recipient’s prior consent (Polish Electronic Communications Law).</p>"
+      "a": "<p>Yes, but only people and companies that have given prior consent. Outbound calls are a separate extra to a VoiceAssist package. They cost {{price:extra.outbound}} to set up and {{price:extra.outbound-monthly}} a month, including 500 minutes. Before launch we check how the consents are recorded, but your company is responsible for their validity.</p>"
     },
     {
       "q": "What happens when the voicebot cannot help the caller?",
-      "a": "<p>If the case is too complex, the voicebot transfers the caller to a human agent. The handover rules – which cases are transferred, to whom and at what times – are written into the call scenario. It is also worth deciding in advance what the voicebot should do when no agents are available.</p>"
+      "a": "<p>It transfers the call to a number you choose, or to the right department in the Custom package. From that moment your minutes are no longer used. Callers can also ask for a person themselves. Before launch we agree what the voicebot does when nobody picks up, e.g. it takes a message and emails it to you.</p>"
     },
     {
       "q": "Which phone systems and other tools do you connect the voicebot to?",
-      "a": "<p>We connect the voicebot to PBX phone systems such as Asterisk, FreePBX, 3CX and Avaya, and to VoIP providers such as Twilio and Vonage. It can also work with booking systems (Calendly, Booksy, Moment.pl or your company’s own system), CRM systems (Salesforce, HubSpot, Pipedrive), ticketing systems (Freshdesk, Zendesk) and SMS gateways (SMSAPI, SMSPlanet). In the price list, CRM integration is part of the VoiceAssist Professional package, and the scope of integrations is agreed for each implementation at the analysis stage.</p>"
+      "a": "<p>It depends on the package. Starter enters appointments in Google Calendar or Outlook. Professional connects to one system with an API, a way for programs to exchange data. Custom covers a phone system, e.g. Asterisk or 3CX, and one system with an API, e.g. a calendar or a CRM, the program where you keep customer contacts. We check every connection before you sign the contract.</p>"
     }
   ],
   "updated": "2026-12-24"
@@ -59,14 +69,14 @@
   <div class="container container--narrow">
     <div class="prose">
       <h2 id="co-to-jest-h">What is an AI voicebot and how does it work?</h2>
-      <p>An AI voicebot – also called an AI voice agent or an AI phone assistant – is software that conducts phone conversations on its own: it answers inbound calls and makes outbound ones. DialogAI voicebots use speech recognition (ASR) and speech synthesis (TTS) adapted to the Polish language.</p>
-      <p>In simplified terms, each exchange in such a conversation has three steps:</p>
+      <p>An AI voicebot is a program that holds a phone conversation on its own. It is also called an AI voice agent, an AI phone assistant or a virtual receptionist. Customers call as usual and speak in their own words, without choosing options from a menu.</p>
+      <p>Each exchange has three steps:</p>
       <ol>
-        <li><strong>Speech recognition (ASR)</strong> – the system converts what the caller says into text.</li>
-        <li><strong>Intent recognition</strong> – the system works out the reason for the call and chooses the next step: an answer, a follow-up question, an action in another system (e.g. booking an appointment) or handover to a human agent.</li>
-        <li><strong>Speech synthesis (TTS)</strong> – the system speaks the answer in a natural-sounding voice.</li>
+        <li><strong>Listening</strong> – the program turns what the caller says into text (speech recognition, ASR).</li>
+        <li><strong>Deciding</strong> – the AI model works out what the caller needs and chooses the next step: an answer, a question, a calendar entry or a transfer to your staff.</li>
+        <li><strong>Speaking</strong> – the program says the answer aloud (speech synthesis, TTS).</li>
       </ol>
-      <p>Unlike a traditional IVR phone menu (“press 1 to…”), an AI voicebot lets callers use their own words instead of working through one menu level after another. The conversation follows a scenario that sets its goal and the next steps, while the AI interprets free-form speech and generates the answers.</p>
+      <p>The conversation follows a scenario. A scenario describes one type of call: what the voicebot asks, what it may do and when it hands the call to a person.</p>
     </div>
   </div>
 </section>
@@ -74,17 +84,17 @@
 <section class="section section--alt" id="funkcje" aria-labelledby="funkcje-h">
   <div class="container">
     <header class="section-header">
-      <p class="section-eyebrow">Capabilities</p>
-      <h2 class="section-title" id="funkcje-h">What can an AI voicebot do?</h2>
-      <p class="section-subtitle">These are the main features of DialogAI voicebots. The features included depend on the package: VoiceAssist Starter, Professional or Enterprise.</p>
+      <p class="section-eyebrow">What it does</p>
+      <h2 class="section-title" id="funkcje-h">What does the voicebot do when a customer calls?</h2>
+      <p class="section-subtitle">The DialogAI voicebot (VoiceAssist) answers the phone, says that it is an AI assistant and deals with the types of call we have agreed on. The scope depends on the package: Starter, Professional or Custom.</p>
     </header>
     <ul class="feature-grid">
-      <li class="feature-card"><div class="feature-icon">{{icon:mic}}</div><h3>Natural-sounding voice</h3><p>The voicebot speaks fluent, natural-sounding Polish (speech synthesis, TTS). The VoiceAssist Enterprise package includes a custom voice or brand voice cloning.</p></li>
-      <li class="feature-card"><div class="feature-icon">{{icon:chats}}</div><h3>Understanding free-form speech</h3><p>The voicebot recognises the caller’s intent, handles conversations that cover several topics and chooses the next step based on the context.</p></li>
-      <li class="feature-card"><div class="feature-icon">{{icon:clipboard}}</div><h3>Call scenarios</h3><p>Conversations follow flexible scenarios with AI-generated answers. The VoiceAssist Professional package also lets callers choose options on the phone keypad (DTMF).</p></li>
-      <li class="feature-card"><div class="feature-icon">{{icon:users}}</div><h3>Handover to a human agent</h3><p>The voicebot transfers callers with complex cases to a human agent. The call scenario defines when a call is transferred and to whom.</p></li>
-      <li class="feature-card"><div class="feature-icon">{{icon:phone}}</div><h3>Many calls at the same time</h3><p>The VoiceAssist Starter package handles up to 10 concurrent calls, and VoiceAssist Professional up to 50.</p></li>
-      <li class="feature-card"><div class="feature-icon">{{icon:document}}</div><h3>Recordings and transcripts</h3><p>Every call is recorded and automatically transcribed. Sentiment analysis, which assesses the tone of what the caller says, can be added to the transcripts.</p></li>
+      <li class="feature-card"><div class="feature-icon">{{icon:phone}}</div><h3>Answers several calls at once</h3><p>It handles {{spec:voiceassist-starter.calls}}, {{spec:voiceassist-professional.calls}} or {{spec:voiceassist-indywidualny.calls}} simultaneous calls, depending on the package. As long as no more people call at once, nobody waits for the previous call to end. It also answers in the evening and at weekends.</p></li>
+      <li class="feature-card"><div class="feature-icon">{{icon:clipboard}}</div><h3>Handles the agreed types of call</h3><p>Starter covers 1 scenario, Professional up to 3 and Custom up to 5. A scenario is, for example, a booking, common questions or taking a message.</p></li>
+      <li class="feature-card"><div class="feature-icon">{{icon:clock}}</div><h3>Books appointments</h3><p>Starter enters new bookings in your calendar. Professional and Custom also move and cancel appointments.</p></li>
+      <li class="feature-card"><div class="feature-icon">{{icon:mail}}</div><h3>Sends a text message after the call</h3><p>For example, it confirms the date of an appointment. The subscription includes 100, 300 or 600 text messages a month, depending on the package.</p></li>
+      <li class="feature-card"><div class="feature-icon">{{icon:users}}</div><h3>Transfers callers to a person</h3><p>If the caller asks for it, or the request is more difficult, it transfers the call to your number. In the Custom package it chooses the right department.</p></li>
+      <li class="feature-card"><div class="feature-icon">{{icon:shield}}</div><h3>Tells callers about AI and recording</h3><p>Callers hear this at the start, before they explain why they are calling. This is the same in every package.</p></li>
     </ul>
   </div>
 </section>
@@ -92,27 +102,114 @@
 <section class="section" id="zastosowania" aria-labelledby="zastosowania-h">
   <div class="container container--narrow">
     <div class="prose">
-      <h2 id="zastosowania-h">What do companies use AI voicebots for?</h2>
-      <p>Companies use AI voicebots to automate their phone lines: a voicebot takes over repetitive calls that a scenario can cover. A DialogAI voicebot can carry out tasks such as those listed below. Not all of these tasks are covered by the cheapest package – check <a href="#cennik">what the VoiceAssist packages include</a>.</p>
+      <h2 id="zastosowania-h">Which companies and calls is an AI voicebot useful for?</h2>
+      <p>A voicebot is useful where customers often call about the same thing and your staff cannot always answer. Outside your working hours there is nobody to transfer the call to, so before launch we agree what the voicebot does then, e.g. takes a message and emails it to you. Each additional scenario costs {{price:extra.scenario}}. Examples of scenarios:</p>
       <dl class="data-list fact-box">
-        <dt>Voicebot on a customer service line</dt>
-        <dd>Answers common questions and transfers complex cases to a human agent.</dd>
-        <dt>Appointment booking</dt>
-        <dd>Checks availability in the calendar, books a time slot and sends a confirmation by SMS.</dd>
-        <dt>Appointment confirmation</dt>
-        <dd>Calls before an appointment to confirm it and lets the customer reschedule.</dd>
-        <dt>Complaints, service requests and orders</dt>
-        <dd>Handles calls about complaints, service requests, orders and delivery status.</dd>
-        <dt>Payment reminders</dt>
-        <dd>Calls customers to remind them about a payment (this is known as soft debt collection).</dd>
-        <dt>Phone surveys</dt>
-        <dd>Runs satisfaction and NPS surveys (NPS measures how willing customers are to recommend a company) and collects feedback after an appointment or a purchase.</dd>
-        <dt>Outbound campaigns</dt>
-        <dd>Automatically calls customers in your database who have consented to such contact, with a personalised message (VoiceAssist Professional package).</dd>
+        <dt>Booking an appointment</dt>
+        <dd>A car service centre, a hair or beauty salon. The voicebot offers free times and books the customer in. See the <a href="#umawianie-wizyt">example call</a> below.</dd>
+        <dt>Common questions</dt>
+        <dd>A language school, a hotel, a rental company. The voicebot answers questions about opening hours, directions or booking rules.</dd>
+        <dt>Taking a message</dt>
+        <dd>A service company, an accounting firm. The voicebot asks who is calling and what they need, and your staff receive the full details.</dd>
+        <dt>Routing calls</dt>
+        <dd>A company with a phone system and several departments. The voicebot finds out the subject and transfers the call to the right department (Custom package).</dd>
       </dl>
-      <h3 id="dla-kogo">Which companies are AI voicebots suitable for?</h3>
-      <p>The DialogAI voicebot for customer service lines, appointment booking and phone surveys (VoiceAssist) is intended for medical clinics, dental practices, car service centres, insurance companies, call centres and debt collection companies, among others. A voicebot is especially worth considering if more than 30% of calls go unanswered or callers wait on the line for more than 2 minutes. This is our own rule of thumb, not a market standard.</p>
-      <p>See an example phone call and the booking process step by step: <a href="{{url:usecase-appointments}}">voicebot for booking and confirming appointments</a> (page in Polish).</p>
+      <h3 id="polaczenia-wychodzace">Can the voicebot make outbound calls too?</h3>
+      <p>VoiceAssist packages are for answering calls. Outbound calls are a separate, paid extra. We launch them only for companies that have prior consents on record from the people they want to call. The price is in the <a href="{{url:pricing#dodatki}}">table of extras in the price list</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" id="umawianie-wizyt" aria-labelledby="umawianie-wizyt-h">
+  <div class="container">
+    <header class="section-header">
+      <p class="section-eyebrow">Example</p>
+      <h2 class="section-title" id="umawianie-wizyt-h">How does the voicebot book an appointment by phone?</h2>
+      <p class="section-subtitle">The customer calls and says what they need. During the call the voicebot checks your calendar, offers free times and books the appointment.</p>
+    </header>
+    <div class="split split--center">
+      <div class="prose">
+        <h3>What can each package do with appointments?</h3>
+        <ul>
+          <li><strong>VoiceAssist Starter</strong> only books new appointments, in Google Calendar or Outlook. Your staff handle changes and cancellations.</li>
+          <li><strong>VoiceAssist Professional</strong> and <strong>VoiceAssist Custom</strong> book, move and cancel appointments in one system with an API, e.g. your booking system.</li>
+        </ul>
+        <p>In every package the voicebot repeats the details, asks the caller to confirm them and sends a text message with the confirmation.</p>
+        <h3>What does the voicebot need?</h3>
+        <p>All your appointments must be in one up-to-date calendar, including those made in person. Otherwise the voicebot may offer a time that is already taken. Together we also agree how long each type of appointment takes and when it can be booked.</p>
+        <h3>Can customers get a reminder the day before?</h3>
+        <p>Yes, but it is not part of VoiceAssist.</p>
+        <p>We can add a text reminder as a separate <a href="{{url:service-automation}}">automation</a> (WorkflowAI Starter) for {{price:plan.workflowai-starter.setup}}. A care plan for {{price:plan.workflowai-starter.monthly}} a month is optional. With it each text message costs {{price:extra.sms}}; without it you pay the text message provider directly.</p>
+      </div>
+      <figure class="chat-demo">
+        <figcaption>Example call in the Starter package (illustrative scenario, translated from Polish)</figcaption>
+        <p class="msg msg--bot"><span class="sr-only">Voicebot: </span>Good morning, you’ve reached the car service centre. I am an AI assistant and this call is being recorded. How can I help?</p>
+        <p class="msg msg--user"><span class="sr-only">Customer: </span>I’d like to book my car in for a check-up next week, preferably in the morning.</p>
+        <p class="msg msg--bot"><span class="sr-only">Voicebot: </span>In the morning I have Tuesday at 8:30 or Thursday at 9:00. Which would you prefer?</p>
+        <p class="msg msg--user"><span class="sr-only">Customer: </span>Tuesday. Actually, no, make it Thursday.</p>
+        <p class="msg msg--bot"><span class="sr-only">Voicebot: </span>Thursday at 9:00, then. What name should I put it under, and what model is the car?</p>
+        <p class="msg msg--user"><span class="sr-only">Customer: </span><em>(gives her name and the model)</em></p>
+        <p class="msg msg--bot"><span class="sr-only">Voicebot: </span><em>(repeats the details)</em> Is that all correct?</p>
+        <p class="msg msg--user"><span class="sr-only">Customer: </span>Yes. I’d also like to move my husband’s appointment.</p>
+        <p class="msg msg--bot"><span class="sr-only">Voicebot: </span>Your appointment is booked, and I will send you a text message to confirm it. Our staff handle changes to appointments. I’m putting you through now.</p>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="testy" aria-labelledby="testy-h">
+  <div class="container container--narrow">
+    <header class="section-header">
+      <p class="section-eyebrow">Acceptance after a test</p>
+      <h2 class="section-title" id="testy-h">How do we test the voicebot before launch?</h2>
+      <p class="section-subtitle">Before the voicebot takes a call from a customer, it goes through agreed trial calls: 30 in Starter and 60 in Professional. In the Custom package every stage ends with its own test.</p>
+    </header>
+    <ol class="steps">
+      <li><h3>List of calls and pass mark</h3><p>Before we start, we write down which calls we will make and how many of them must succeed. We mark the critical cases separately, e.g. a request to speak to a person.</p></li>
+      <li><h3>Trial calls</h3><p>We also test difficult situations: background noise, Polish surnames, a caller who changes their mind, a request for a person and a question outside the scope.</p></li>
+      <li><h3>Corrections</h3><p>The package includes 2 rounds of corrections. After each one we go through the whole list again, because correcting one answer can break another.</p></li>
+      <li><h3>Result in writing</h3><p>You receive the list of calls with the result of each one. The voicebot goes live only after it passes the test.</p></li>
+    </ol>
+    <div class="callout">
+      <h3 class="callout-title">What if the voicebot does not pass the test?</h3>
+      <p>In every package you pay the last instalment only after acceptance: half of the setup fee in Starter, 30% in Professional and Custom. If the voicebot still fails after 2 rounds of corrections, you do not pay that instalment and you can end the project. In the Starter package we also refund the first instalment within 14 days.</p>
+      <p>In Professional and Custom we do not refund instalments paid earlier, so you can start with a <a href="{{url:pricing#pierwszy-krok}}">pilot</a> for {{price:extra.pilot}}. It is a trial on a test number. It passes when the voicebot handles 90% of the agreed calls and all critical cases correctly. Critical cases are those where a mistake would be costly.</p>
+      <p>If the pilot fails after 2 rounds of corrections, we refund the whole fee within 14 days. If it passes, we deduct the fee from an implementation ordered within 90 days. We deduct only one fee: the pilot or the process analysis. The analysis costs {{price:extra.analysis}} and usually comes before the fixed price of the Custom package.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" id="cennik" aria-labelledby="cennik-h">
+  <div class="container">
+    <header class="section-header">
+      <p class="section-eyebrow">Pricing</p>
+      <h2 class="section-title" id="cennik-h">How much does an AI voicebot from DialogAI cost?</h2>
+      <p class="section-subtitle">You pay once for the setup and then monthly for operation within an agreed allowance of minutes. The AI model, hosting, telephony and fixes are part of the subscription.</p>
+    </header>
+    {{pricing_cards:voicebots}}
+    <p class="pricing-note">We send an alert at 80% of the allowance. Once it is used up, calls go to your own number, unless you switch on service above the allowance: {{price:plan.voiceassist-starter.overage}} a minute.</p>
+    <p class="pricing-note">The subscription price stays the same for 12 months from launch. There is no minimum term: one month’s notice is enough. The voicebot then stops working, and you keep the knowledge base, the instructions, a description of the configuration and the test results.</p>
+    <p class="pricing-note">The <a href="{{url:pricing#voiceboty}}">AI voicebot price list</a> compares the packages and shows the bill at different volumes. What other companies charge is covered in our guide to <a href="{{url:kb-voicebot-cost}}">AI voicebot costs</a> (page in Polish).</p>
+  </div>
+</section>
+
+<section class="section" id="oplacalnosc" aria-labelledby="oplacalnosc-h">
+  <div class="container container--narrow">
+    <header class="section-header">
+      <p class="section-eyebrow">The calculation</p>
+      <h2 class="section-title" id="oplacalnosc-h">How can you work out whether a voicebot pays off?</h2>
+      <p class="section-subtitle">You need three numbers: how many calls you get, how long a call lasts and what an hour of your employee’s time costs. Below is an example. Put in your own figures, e.g. from your phone bill.</p>
+    </header>
+    <ol class="steps">
+      <li><h3>Count the minutes</h3><p>Multiply calls per day by working days and call length. Example: 10 calls × 21 days × 2 minutes = 420 minutes a month. That fits within the Starter allowance ({{included:voiceassist-starter}}). Text messages have their own allowance: {{spec:voiceassist-starter.sms}}, and each further one costs {{price:extra.sms}} if you switch on service above the allowance.</p></li>
+      <li><h3>Count the cost of the voicebot</h3><p>The first year of the Starter package, including setup, costs {{price:plan.voiceassist-starter.first_year}}, or about PLN 1,282 a month. After that you pay only the subscription.</p></li>
+      <li><h3>Count what you gain</h3><p>420 minutes is 7 hours of work. Multiply it by what an hour of your employee’s time costs. Add the profit on orders you lose today because nobody answered the phone.</p></li>
+    </ol>
+    <div class="callout">
+      <h3 class="callout-title">What does this calculation show?</h3>
+      <p>In this example the time saved will probably not cover the cost on its own. The deciding factor is the calls that nobody answers today.</p>
+      <p>If you get up to about 5 calls a day, an off-the-shelf tool is usually enough. We can configure one for {{price:extra.ready-tool}}, and you pay its subscription directly to the provider.</p>
+      <p>If you get more calls, check the allowance too. 40 calls a day are already 1,680 minutes a month, and the Starter allowance is then used up after about 6 working days. With service above the allowance you would pay about PLN 1,720 a month, and in Professional about PLN 1,730. More examples are in the <a href="{{url:pricing#voiceboty}}">voicebot price list</a>.</p>
     </div>
   </div>
 </section>
@@ -121,20 +218,18 @@
   <div class="container">
     <div class="split">
       <div class="prose">
-        <h2 id="integracje-h">Which phone and business systems does DialogAI connect AI voicebots to?</h2>
-        <p>To answer calls, an AI voicebot has to be connected to your company’s phone system (PBX) or to a VoIP provider. To handle a caller’s request from start to finish, the voicebot also needs access to your company’s systems, such as the calendar, CRM or ticketing system.</p>
-        <p>DialogAI connects the voicebot to PBX phone systems, VoIP providers, booking and CRM systems, ticketing systems and SMS gateways, among others. The systems listed here are possible integrations – the scope of a specific implementation is agreed at the analysis stage.</p>
-        <p>Do you use a different phone system or another tool? During a free consultation, we will check whether it can be connected.</p>
+        <h2 id="integracje-h">What can we connect an AI voicebot to?</h2>
+        <p>We can connect a voicebot to a calendar, a booking system, a CRM (the program where you keep customer contacts) and a phone system. We check every connection before you sign the contract.</p>
+        <p>A booking system must have an API, a way for programs to exchange data without a person copying them. Not every popular system offers one. Without an API the voicebot cannot see free times or save a booking.</p>
+        <p>A connection to another system, beyond the scope of the package, costs {{price:extra.integration}}.</p>
       </div>
       <div class="panel">
-        <h3>Systems that an AI voicebot can be connected to</h3>
+        <h3>Possible connections by package</h3>
         <div class="chip-groups">
-          <div><p class="chip-group-title">Phone systems (PBX)</p><ul class="chips"><li>Asterisk</li><li>FreePBX</li><li>3CX</li><li>Avaya</li></ul></div>
-          <div><p class="chip-group-title">VoIP providers</p><ul class="chips"><li>Twilio</li><li>Vonage</li></ul></div>
-          <div><p class="chip-group-title">Booking systems</p><ul class="chips"><li>Calendly</li><li>Booksy</li><li>Moment.pl</li><li>your company’s own system</li></ul></div>
-          <div><p class="chip-group-title">CRM systems</p><ul class="chips"><li>Salesforce</li><li>HubSpot</li><li>Pipedrive</li></ul></div>
-          <div><p class="chip-group-title">Ticketing systems</p><ul class="chips"><li>Freshdesk</li><li>Zendesk</li></ul></div>
-          <div><p class="chip-group-title">SMS gateways</p><ul class="chips"><li>SMSAPI</li><li>SMSPlanet</li></ul></div>
+          <div><p class="chip-group-title">Starter: one of these</p><ul class="chips"><li>Google Calendar</li><li>Outlook</li></ul></div>
+          <div><p class="chip-group-title">Professional</p><ul class="chips"><li>1 system with an API, e.g. for bookings</li></ul></div>
+          <div><p class="chip-group-title">Custom: phone system</p><ul class="chips"><li>e.g. Asterisk</li><li>e.g. 3CX</li></ul></div>
+          <div><p class="chip-group-title">Custom: 1 system with an API</p><ul class="chips"><li>CRM, e.g. HubSpot</li><li>CRM, e.g. Pipedrive</li><li>calendar</li></ul></div>
         </div>
       </div>
     </div>
@@ -146,32 +241,9 @@
     <div class="cta-band">
       <div>
         <h2 id="asystent-glosowy-h">Talk to the voice assistant on this page</h2>
-        <p>The voice assistant on this page is a working example of voice AI: you talk to it in your browser instead of over the phone. Click the button and ask a question aloud; your browser may ask for access to the microphone. Please note that the assistant’s greeting is currently in Polish.</p>
+        <p>This is an example of a spoken conversation with AI, held in your browser instead of over the phone. Click the button and ask a question aloud. Your browser will ask for access to the microphone.</p>
       </div>
       {{voice_cta}}
-    </div>
-  </div>
-</section>
-
-<section class="section section--alt" id="cennik" aria-labelledby="cennik-h">
-  <div class="container">
-    <header class="section-header">
-      <p class="section-eyebrow">Pricing</p>
-      <h2 class="section-title" id="cennik-h">How much does an AI voicebot cost?</h2>
-      <p class="section-subtitle">In the DialogAI price list, the price of each of the three AI voicebot packages (VoiceAssist) consists of a one-off setup fee (from {{price:plan.voiceassist-starter.setup}}) and a monthly subscription (from {{price:plan.voiceassist-starter.monthly}} per month).</p>
-    </header>
-    {{pricing_cards:voicebots}}
-    <p class="pricing-note">For a full comparison of the packages, including limits and SLA levels, see the <a href="{{url:pricing#voiceboty}}">AI voicebot price list</a>. Ask about included minutes and call costs during the free consultation. What affects the price is explained in our guide to <a href="{{url:kb-voicebot-cost}}">how much an AI voicebot costs</a> (page in Polish).</p>
-  </div>
-  <div class="container container--narrow">
-    <div class="callout">
-      <h3 class="callout-title">What do the VoiceAssist packages include?</h3>
-      <ul class="checklist">
-        <li><strong>VoiceAssist Starter</strong> – appointment booking, answers to common questions and call routing.</li>
-        <li><strong>VoiceAssist Professional</strong> – customer service line, CRM integration and outbound campaigns, as well as choosing options on the phone keypad (DTMF) and A/B performance testing.</li>
-        <li><strong>VoiceAssist Enterprise</strong> – brand voice cloning, plus a dedicated instance or an on-premise deployment, i.e. one that runs on your company’s own infrastructure.</li>
-      </ul>
-      <p>If you want the voicebot to call customers itself (appointment confirmations, payment reminders, surveys), we confirm which package covers these calls before we prepare a quote.</p>
     </div>
   </div>
 </section>
@@ -180,8 +252,8 @@
   <div class="container">
     <header class="section-header">
       <p class="section-eyebrow">Implementation</p>
-      <h2 class="section-title" id="wdrozenie-h">How is an AI voicebot implemented and how long does it take?</h2>
-      <p class="section-subtitle">At DialogAI, implementing an AI voicebot takes at least 3 weeks. The timescale depends on the scope of the project and the number of integrations, and the schedule is drawn up at the analysis stage. We run every project in six stages – from a free consultation to ongoing support.</p>
+      <h2 class="section-title" id="wdrozenie-h">How does an AI voicebot implementation work?</h2>
+      <p class="section-subtitle">We start with a free call and finish with a test, training for your team and the launch. You get the scope, price, allowance and delivery date in writing before we start.</p>
     </header>
     {{process_steps}}
   </div>
@@ -189,11 +261,11 @@
     <div class="callout">
       <h3 class="callout-title">What should you prepare before a voicebot implementation?</h3>
       <ul class="checklist">
-        <li>A list of the most common reasons why your customers call – this is the starting point for the call scenarios.</li>
-        <li>The name of the phone system (PBX) or VoIP provider you use.</li>
-        <li>Access to the calendar, CRM or ticketing system that the voicebot will work with.</li>
-        <li>Rules for handing calls over to human agents: in which situations, to whom and at what times.</li>
-        <li>The wording of the greeting, which tells callers that they are talking to an AI system and that the call is being recorded.</li>
+        <li>The most common reasons customers call, and the answers they get today.</li>
+        <li>The number of calls and their average length, e.g. from your phone bill.</li>
+        <li>The name of your phone provider or phone system.</li>
+        <li>Access to the calendar or system that the voicebot will use.</li>
+        <li>The number to which the voicebot should transfer callers, and the hours when someone answers it.</li>
       </ul>
     </div>
   </div>
@@ -202,17 +274,17 @@
 <section class="section section--alt" id="dane-i-rodo" aria-labelledby="dane-i-rodo-h">
   <div class="container container--narrow">
     <div class="prose">
-      <h2 id="dane-i-rodo-h">AI voicebots, the GDPR and the EU AI Act: what are the rules on recording calls and informing callers?</h2>
-      <p>An AI voicebot processes callers’ voices and data, so it is worth agreeing the rules before the first call.</p>
+      <h2 id="dane-i-rodo-h">What about the GDPR, call recording and telling callers about AI?</h2>
+      <p>A voicebot processes callers’ voices and personal data, so we agree the rules before the first call.</p>
       <ul>
-        <li><strong>Information about AI.</strong> Article 50 of the <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02024R1689-20260727" target="_blank" rel="noopener">EU AI Act</a> lays down an obligation to inform callers that they are dealing with an AI system. The voicebot should therefore introduce itself as an AI assistant at the start of the call. It is also worth telling callers straight away how to reach a human agent.</li>
-        <li><strong>Voice cloning and sentiment analysis.</strong> These may involve additional obligations under Article 50(2)–(4) of the EU AI Act – discuss them with a lawyer before launch.</li>
-        <li><strong>Recording.</strong> Conversations with the voicebot are recorded and transcribed. Callers must be informed of this at the start of the call. They should also be able to find out who processes their data and for what purpose.</li>
-        <li><strong>Roles under the GDPR.</strong> As a rule, your company is the controller of the callers’ data, and the company that implements the voicebot and processes this data on your company’s behalf is the processor (<a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02016R0679-20160504" target="_blank" rel="noopener">Article 28 of the GDPR</a>). How personal data is processed, including the location of servers and the AI model providers, is set out in the data processing agreement (DPA).</li>
-        <li><strong>Outbound calls.</strong> Marketing calls require the prior consent of the recipient, i.e. the subscriber or end user (Article 398 of the <a href="https://eli.gov.pl/eli/DU/2024/1221/ogl/pol" target="_blank" rel="noopener">Polish Electronic Communications Law</a>, text in Polish).</li>
-        <li><strong>Health data.</strong> Callers to medical facilities may mention their state of health, and health data has special protection under the GDPR. The voicebot should therefore ask only the questions that are necessary to handle the caller’s request.</li>
+        <li><strong>Information about AI.</strong> Callers must know that they are talking to AI, unless it is obvious. This rule comes from Article 50 of the <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02024R1689-20260727" target="_blank" rel="noopener">EU AI Act</a> and has applied since 2 August 2026. Our voicebot always says so at the start of the call. Sample messages are in our guide to <a href="{{url:kb-ai-act}}">the EU AI Act for chatbots and voicebots</a> (page in Polish).</li>
+        <li><strong>Recording.</strong> Calls are recorded, and the voicebot says so at the start. Your company needs a legal basis for recording and should tell callers where they can read about their data.</li>
+        <li><strong>Roles under the GDPR.</strong> Your company is usually the controller of the data, and DialogAI processes it on your behalf (<a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02016R0679-20160504" target="_blank" rel="noopener">Article 28 of the GDPR</a>). Before you sign the contract, we tell you where the data is stored and which providers we use, and we write it into the data processing agreement (DPA).</li>
+        <li><strong>Health data.</strong> In medical facilities a call may reveal health data, so we start such a project by checking the legal requirements.</li>
+        <li><strong>Consent to sales calls.</strong> Marketing by phone requires the recipient’s prior consent (Article 398 of the <a href="https://api.sejm.gov.pl/eli/acts/DU/2024/1221/text/U/D20241221Lj.pdf" target="_blank" rel="noopener">Polish Electronic Communications Law</a>, in Polish). The law makes no exception for company numbers.</li>
+        <li><strong>What counts as marketing.</strong> A call made only to arrange a sales meeting is marketing too. The President of UOKiK, the Polish consumer protection authority, <a href="https://uokik.gov.pl/en/pulling-tricks-like-these-doesnt-pay-off-president-of-uokik-imposes-fines-for-telemarketing-without-consumers-consent" target="_blank" rel="noopener">took this view</a> in a decision that is not yet final. It concerned calls to consumers. A reminder or survey that includes an offer is also marketing.</li>
       </ul>
-      <p>This is general information, not legal advice – it is worth consulting a lawyer or a data protection officer about the wording of documents and of notices to callers.</p>
+      <p>This is general information, not legal advice. Discuss the wording of notices and consents with a lawyer or a data protection officer.</p>
     </div>
   </div>
 </section>
@@ -221,19 +293,17 @@
   <div class="container container--narrow">
     <div class="prose">
       <h2 id="kiedy-nie-h">When is an AI voicebot not a good solution?</h2>
-      <p>An AI voicebot works well for repetitive calls that a scenario can cover. It is not a good choice if:</p>
+      <p>A voicebot works well for repetitive calls. Consider another solution if:</p>
       <ul>
-        <li><strong>few people call you</strong> – if your team answers calls as they come in, the setup fee and the subscription may not pay for themselves;</li>
-        <li><strong>every conversation is different</strong> – negotiations, difficult complaints and cases that require empathy are better handled by a person;</li>
-        <li><strong>you expect it to be error-free</strong> – noise, a weak signal or an uncommon surname can confuse speech recognition, and an AI-generated answer may be untrue;</li>
-        <li><strong>there is nothing to base the conversation on</strong> – without an up-to-date calendar in your system, agreed answers and clear procedures, the voicebot will not be able to handle the caller’s request;</li>
-        <li><strong>your systems cannot be connected</strong> – if the calendar has no integration interface (API), the voicebot will not be able to check free slots or book an appointment;</li>
-        <li><strong>emergencies are involved</strong> – calls about a threat to health or life should go straight to a person;</li>
-        <li><strong>you want to make sales calls without the recipients’ consent</strong> – marketing calls require prior consent regardless of whether a person or a voicebot is calling.</li>
+        <li><strong>few people call you</strong> – if your team answers calls as they come in, a voicebot may not be worth the cost;</li>
+        <li><strong>every call is different</strong> – negotiations and difficult complaints are better handled by a person;</li>
+        <li><strong>a mistake is unacceptable</strong> – noise, a weak signal or a rare surname can mislead the voicebot, even though it repeats key details and asks for confirmation;</li>
+        <li><strong>your calendar is out of date or on paper</strong> – the voicebot will then offer a time that is taken, or book nothing at all;</li>
+        <li><strong>people call you in emergencies</strong> – calls about a threat to health or life should go straight to a person;</li>
+        <li><strong>you want to make sales calls without the recipients’ consent</strong> – consent is needed whether a person or a voicebot is calling.</li>
       </ul>
-      <p>Voicebot mistakes cannot be ruled out completely, but their effects can be limited. The voicebot should repeat key details and ask the caller to confirm them, and the caller should have the option of speaking to a person.</p>
-      <p>If your customers prefer writing to calling, an <a href="{{url:service-chatbots}}">AI chatbot</a> may be a better place to start. Not sure whether a voicebot is right for your company? During a free consultation, DialogAI will analyse your needs and the options.</p>
+      <p>If your customers prefer to write, an <a href="{{url:service-chatbots}}">AI chatbot</a> may be a better place to start. In a free 30-minute call we will tell you whether a voicebot makes sense in your company and what it would cost.</p>
     </div>
-    <p class="section-more"><a class="btn btn-solid" href="#kontakt" data-service="voicebot" data-msg="I would like to discuss whether an AI voicebot would work for my company. Please contact me.">Book a free consultation{{icon:arrow-right}}</a></p>
+    <p class="section-more"><a class="btn btn-solid" href="#kontakt" data-service="voicebot" data-msg="I would like to discuss whether an AI voicebot would work for my company. Number of calls a day: … Most common reason for calling: …">Book a free consultation{{icon:arrow-right}}</a></p>
   </div>
 </section>

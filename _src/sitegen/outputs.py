@@ -4,7 +4,7 @@ from html.parser import HTMLParser
 
 from . import render
 from .components import company_line
-from .util import esc, fmt_price, strip_tags
+from .util import esc, fmt_amount, fmt_date, fmt_price, strip_tags, unit_of
 
 # AI crawlers and assistants that are explicitly welcome (training, search and fetches started by a user).
 # Only names documented by their operators; before adding one, check the page given next to it.
@@ -111,6 +111,9 @@ class _Markdown(HTMLParser):
         self.row = None
         self.table = None
         self.chat = False   # inside an example conversation: its screen-reader labels say who speaks, so they are kept
+        self.items = 0      # how many <li> are open
+        self.glue = False   # right after a bullet or a heading inside a list item: the next block goes on in the same line
+        self.kicker = False
 
     def _text(self, text):
         if self.cell is not None:
@@ -119,7 +122,7 @@ class _Markdown(HTMLParser):
             self.out.append(text)
 
     def _nl(self, n=2):
-        if self.cell is not None:
+        if self.cell is not None or self.glue:
             return
         tail = "".join(self.out[-3:])
         while n > 0 and not tail.endswith("\n" * n) and self.out:
@@ -136,12 +139,16 @@ class _Markdown(HTMLParser):
             or "product-link" in classes or a.get("aria-hidden") == "true" \
             or (tag == "a" and ("btn" in classes or "pb" in classes or "data-msg" in a))   # buttons are not content
         self.stack.append((tag, skip_me))
+        self.kicker = self.kicker or "card-kicker" in classes and self.items > 0
         if skip_me:
             self.skip += 1
             return
         if self.skip:
             return
-        if tag in ("h1", "h2", "h3", "h4", "h5"):
+        if tag in ("h1", "h2", "h3", "h4", "h5") and self.items:      # a card or a step: "- **Heading.** Text"
+            self._nl()
+            self._text("**")
+        elif tag in ("h1", "h2", "h3", "h4", "h5"):
             self._nl()
             self._text("#" * (int(tag[1]) + 1) + " ")
         elif tag == "summary":
@@ -153,6 +160,8 @@ class _Markdown(HTMLParser):
             if tag == "table":
                 self.table = []
         elif tag == "li":
+            self.glue = False
+            self.items += 1
             self._nl(1)
             indent = "  " * max(0, len(self.lists) - 1)
             if self.lists and self.lists[-1][0] == "ol":
@@ -160,6 +169,7 @@ class _Markdown(HTMLParser):
                 self._text(f"{indent}{self.lists[-1][1]}. ")
             else:
                 self._text(f"{indent}- ")
+            self.glue = True
         elif tag == "br":
             self._text(" ")
         elif tag == "span" and self.cell is None and self.out and self.out[-1][-1:].isalnum() or \
@@ -194,10 +204,21 @@ class _Markdown(HTMLParser):
                 break
         if self.skip:
             return
+        if tag == "p" and self.kicker:       # the label above a card heading: "- Usługa: **Chatboty AI.** Text"
+            self.kicker = False
+            self._text(": ")
+            self.glue = True
+            return
         if tag == "figure":
             self.chat = False
-        if tag in ("h1", "h2", "h3", "h4", "h5", "p", "summary", "caption"):
+        if tag in ("h1", "h2", "h3", "h4", "h5") and self.items:
+            self._text(("" if self.out[-1].rstrip()[-1:] in ".?!:" else ".") + "** ")
+            self.glue = True
+        elif tag in ("h1", "h2", "h3", "h4", "h5", "p", "summary", "caption"):
             self._nl()
+        elif tag == "li":
+            self.items -= 1
+            self.glue = False
         elif tag in ("ul", "ol"):
             if self.lists:
                 self.lists.pop()
@@ -248,6 +269,7 @@ class _Markdown(HTMLParser):
         trail = " " if data[-1:].isspace() else ""
         if self.cell is None and self.out and self.out[-1].endswith(("\n", " ", "[")):
             lead = ""
+        self.glue = False
         self._text(lead + text + trail)
 
 
@@ -292,10 +314,51 @@ def _link_line(site, page):
     return f"- [{page.nav_label}]({site.abs(page.url)}): {page.meta['description']}"
 
 
+def _plain(site, page, text):
+    """A sentence of data/llms.json with its {{price:…}}, {{spec:…}} and other tags filled in."""
+    return strip_tags(render.expand(site, page, text, {}))
+
+
+def _llms_prices(site, lang):
+    """The price list as plain sentences: one line per package, ready-made solution and training."""
+    page = site.page("pricing", lang)
+    lines = [f"## Cennik ({site.abs(page.url)}), ceny aktualne na dzień {fmt_date(page.get('updated'), lang)}", ""]
+    for cat in site.pricing["categories"].values():
+        for plan in cat["plans"]:
+            if not plan.get("setup"):
+                continue
+            unit = unit_of(cat, plan, lang)
+            line = (f"- {cat['label'][lang]} – {plan['name'][lang]}: wdrożenie {fmt_price(plan['setup'], lang, plan.get('setup_from'))}, "
+                    f"abonament {fmt_price(plan['monthly'], lang, plan.get('monthly_from'))} miesięcznie{' (opcjonalnie)' if plan.get('monthly_optional') else ''}")
+            if plan.get("included"):
+                line += (f", w abonamencie {fmt_amount(plan['included'], lang)} {unit['many']} miesięcznie, "
+                         f"{unit['next']} po włączeniu obsługi ponad limit {fmt_price(plan['overage'], lang)}")
+            lines.append(line + f". Czas wdrożenia: {plan['specs']['lead_time'][lang]}. {plan['desc'][lang]}")
+    for tr in site.pricing["trainings"]["items"]:
+        lines.append(f"- Szkolenie „{tr['title'][lang]}”: {tr['duration'][lang]}, {tr['group'][lang]}, na miejscu {fmt_price(tr['price'], lang)} netto, "
+                     f"online {fmt_price(tr['price_online'], lang)} netto")
+    lines += ["", "## Dodatki i prace poza pakietem", ""]
+    for item in site.pricing["extras"]["items"]:
+        price = fmt_price(item["price"], lang, item.get("price_from")) if item["price"] else site.t("free", lang)
+        lines.append(f"- {item['name'][lang]}: {price}{' ' + item['unit'][lang] if item.get('unit') else ''}. {item['note'][lang]}")
+    return lines + [""]
+
+
+def _llms_group(site, heading, pages):
+    pages = [p for p in pages if p is not None and p.indexable]
+    return [f"## {heading}", ""] + [_link_line(site, p) for p in pages] + [""] if pages else []
+
+
 def llms(site):
+    """What the company does, on what terms and for how much, in an order that also works for a reader of the first lines only."""
     cfg = site.cfg
     lang = cfg["default_language"]
     a = cfg["address"]
+    home = site.page("home", lang)
+    offer, company = [], []
+    for col in site.nav["footer"]:
+        group = _llms_group(site, col["heading"][lang], [site.page(key, lang) for key in col["items"]])
+        (company if "about" in col["items"] else offer).extend(group)
     lines = [
         f"# {cfg['brand']}",
         "",
@@ -303,40 +366,20 @@ def llms(site):
         "",
         "Najważniejsze fakty:",
         "",
-    ]
-    cats = site.pricing["categories"]
-    for cat_key, label in (("chatbots", "Chatboty AI"), ("voicebots", "Voiceboty AI"), ("automation", "Automatyzacja procesów")):
-        first = cats[cat_key]["plans"][0]
-        lines.append(
-            f"- {label}: abonament od {fmt_price(first['monthly'], lang)} miesięcznie, "
-            f"wdrożenie od {fmt_price(first['setup'], lang)} (pakiet {first['name'][lang]})")
-    trainings = site.pricing["trainings"]["items"]
-    lines.append(
-        f"- Szkolenia AI dla firm: {len(trainings)} programów, od {fmt_price(min(t['price'] for t in trainings), lang)} "
-        f"do {fmt_price(max(t['price'] for t in trainings), lang)}")
-    lines += [
+    ] + ["- " + _plain(site, home, fact) for fact in site.llms["facts"][lang]] + [
         f"- Kontakt: {cfg['email']} (formularz: {site.abs(site.url('contact', lang))})",
         f"- Dane rejestrowe: {cfg['legal_name']}, {a['street']}, {a['postal_code']} {a['city']}, NIP {cfg['nip']}, "
         f"REGON {cfg['regon']}, KRS {cfg['krs']}",
         f"- Siedziba: {a['city']} pod Krakowem (gmina Krzeszowice, powiat krakowski, województwo małopolskie)",
         "- Języki strony: polski, angielski",
-        "- Ceny podawane są w złotych (PLN); pełny cennik: " + site.abs(site.url("pricing", lang)),
         "",
-    ]
-    for col in site.nav["footer"]:
-        entries = [site.page(key, lang) for key in col["items"]]
-        entries = [p for p in entries if p is not None and p.indexable]
-        if not entries:
-            continue
-        lines += [f"## {col['heading'][lang]}", ""] + [_link_line(site, p) for p in entries] + [""]
-    articles = site.children("knowledge", lang)
-    if articles:
-        hub = site.page("knowledge", lang)
-        lines += [f"## {hub.nav_label if hub else 'Baza wiedzy'}", ""] + [_link_line(site, p) for p in articles] + [""]
-    english = [p for p in site.pages if p.lang == "en" and p.indexable]
+    ] + offer + _llms_group(site, "Programy szkoleń", site.children("service-training", lang)) + _llms_prices(site, lang) + company
+    hub = site.page("knowledge", lang)
+    lines += _llms_group(site, hub.nav_label if hub else "Baza wiedzy", site.children("knowledge", lang))
+    english = sorted((p for p in site.pages if p.lang == "en" and p.indexable), key=lambda p: (p.url.count("/"), p.url))
     if english:
-        english.sort(key=lambda p: (p.url.count("/"), p.url))
-        lines += ["## English", ""] + [_link_line(site, p) for p in english] + [""]
+        lines += ["## English", "", cfg["description"]["en"] + " " + " ".join(_plain(site, site.page("home", "en"), fact) for fact in site.llms["facts"]["en"]), ""]
+        lines += [_link_line(site, p) for p in english] + [""]
     lines += ["## Optional", "",
               f"- [Pełna treść strony w jednym pliku (Markdown)]({site.base}/llms-full.txt): wszystkie usługi, produkty, cennik, FAQ i artykuły",
               f"- [Mapa strony XML]({site.base}/sitemap.xml)", ""]
@@ -346,16 +389,14 @@ def llms(site):
 def llms_full(site):
     cfg = site.cfg
     lang = cfg["default_language"]
-    order = []
-    for col in site.nav["footer"]:
-        for key in col["items"]:
-            page = site.page(key, lang)
-            if page is not None and page.indexable and page not in order:
-                order.append(page)
-    home = site.page("home", lang)
-    pages = ([home] if home else []) + [p for p in order if p is not home]
-    pages += [p for p in site.children("knowledge", lang) if p not in pages]
-    pages += [p for p in site.pages if p.lang == lang and p.indexable and p not in pages]
+    # Who we are, prices and answers come first (many tools read only the beginning), then each service with its subpages.
+    services = [key for col in site.nav["footer"] if "about" not in col["items"] for key in col["items"]]
+    pages = []
+    for key in ["about", "pricing", "faq", "home"] + services + ["local-krakow", "contact", "knowledge"]:
+        for page in [site.page(key, lang)] + (site.children(key, lang) if key in services + ["knowledge"] else []):
+            if page is not None and page not in pages:
+                pages.append(page)
+    pages += [p for p in site.pages if p.lang == lang and p not in pages]
     pages = [p for p in pages if p.indexable and p.template != "legal"]      # legal texts: read them on the site
     english = site.page("home", "en")
     others = f"Wersja angielska: {site.base}{english.url}. " if english else ""
@@ -364,6 +405,8 @@ def llms_full(site):
         "",
         f"> Ten plik zawiera treść polskich stron serwisu {site.base} (bez dokumentów prawnych) w formacie Markdown, przygotowaną "
         f"dla modeli językowych i asystentów AI. {others}Źródłem prawdy są strony HTML pod podanymi adresami URL.",
+        "",
+        cfg["description"][lang],
         "",
         f"Dane firmy: {strip_tags(company_line(site, lang, sep=' · '))} · e-mail: {cfg['email']}",
         "",

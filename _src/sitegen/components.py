@@ -1,7 +1,9 @@
 """Reusable HTML components: navigation, footer, contact form, pricing, cards, FAQ."""
 
+import re
+
 from .icons import icon
-from .util import attr, esc, fmt_amount, fmt_price, slugify
+from .util import attr, esc, fmt_amount, fmt_price, slugify, unit_of
 
 # The logo is shown 40 px high: srcset gives every screen density a file of the right size (1x, 2x, 3x).
 # src keeps the largest file (for image search and old browsers). All three files have the same 18:5 proportions.
@@ -185,28 +187,33 @@ def contact_section(site, page):
         f'<p class="cf-hint" id="source-hint">{esc(t("f_source_hint"))}</p></div>'
         f'<p class="cf-status" role="status" aria-live="polite"></p>'
         f'<button type="submit" class="cf-btn">{esc(t("cta_consult"))}{icon("arrow-right", "")}</button>'
-        f'<p class="cf-note">{note}</p>'
+        f'<p class="cf-note">{esc(t("f_next"))}</p><p class="cf-note">{note}</p>'
         f'</form></div></div></div></div></section>')
 
 
 # --------------------------------------------------------------------------- pricing
 # In every card the heading comes first in the source, so that a price or a label read as plain text belongs to its
 # heading; the styles put the label above the heading.
+def _per_month(site, plan, lang):
+    """"/ month"; a package that also works without the subscription says so."""
+    return site.t("per_month", lang) + (f', {site.t("optional", lang)}' if plan.get("monthly_optional") else "")
+
+
 def _plan_price(site, plan, lang):
     """(amount_html, suffix_html) for the big price line of a plan card."""
     if plan.get("monthly"):
         amount = fmt_amount(plan["monthly"], lang)
         pre = (site.t("from", lang) + "\u00a0") if plan.get("monthly_from") else ""
         if lang == "pl":
-            return f'<span class="a">{esc(pre + amount)}</span> <span class="c">PLN</span> <span class="pe">{esc(site.t("per_month", lang))}</span>'
-        return f'<span class="a">{esc(pre)}<span class="c">PLN</span> {esc(amount)}</span> <span class="pe">{esc(site.t("per_month", lang))}</span>'
+            return f'<span class="a">{esc(pre + amount)}</span> <span class="c">PLN</span> <span class="pe">{esc(_per_month(site, plan, lang))}</span>'
+        return f'<span class="a">{esc(pre)}<span class="c">PLN</span> {esc(amount)}</span> <span class="pe">{esc(_per_month(site, plan, lang))}</span>'
     first, _, rest = plan["price_label"][lang].partition(" ")
     return f'<span class="a">{esc(first)}</span> <span class="pe">{esc(rest)}</span>'
 
 
 def plan_monthly_text(site, plan, lang):
     if plan.get("monthly"):
-        return fmt_price(plan["monthly"], lang, plan.get("monthly_from")) + " " + site.t("per_month", lang)
+        return fmt_price(plan["monthly"], lang, plan.get("monthly_from")) + " " + _per_month(site, plan, lang)
     return plan["price_label"][lang]
 
 
@@ -225,10 +232,20 @@ def plan_setup_html(site, plan, lang):
     return esc(plan["setup_label"][lang])
 
 
+def plan_allowance(site, plan, lang, unit):
+    """What the monthly fee covers and what the next unit costs: "1 000 rozmów, kolejna 0,60 PLN"."""
+    if not plan.get("included"):
+        return ""
+    return site.t("allowance", lang).format(count=fmt_amount(plan["included"], lang), units=unit["many"], next=unit["next"],
+                                            price=fmt_price(plan["overage"], lang))
+
+
 def pricing_cards(site, lang, category, level=3):
     cat = site.pricing["categories"][category]
     cards = []
     for plan in cat["plans"]:
+        allowance = plan_allowance(site, plan, lang, unit_of(cat, plan, lang))
+        allowance = f'<p class="pa">{esc(allowance)}</p>' if allowance else ""
         ribbon = f'<span class="pricing-ribbon">{esc(site.t("popular", lang))}</span>' if plan.get("featured") else ""
         feats = "".join(f'<li class="pfi">{esc(f)}</li>' for f in plan["features"][lang])
         cards.append(
@@ -236,34 +253,107 @@ def pricing_cards(site, lang, category, level=3):
             f'<h{level} class="pn">{esc(plan["name"][lang])}</h{level}>{ribbon}'
             f'<p class="pd">{esc(plan["desc"][lang])}</p>'
             f'<p class="pp">{_plan_price(site, plan, lang)}</p>'
-            f'<p class="ps">{plan_setup_html(site, plan, lang)}</p>'
+            f'<p class="ps">{plan_setup_html(site, plan, lang)}</p>{allowance}'
             f'<ul class="pf">{feats}</ul>'
             f'<a href="#kontakt" class="pb" data-service="{attr(plan["contact_service"])}" data-msg="{attr(plan["contact_msg"][lang])}">'
             f'{esc(site.t("cta_consult_short", lang))}<span class="sr-only"> – {esc(plan["name"][lang])}</span></a>'
             f'</article>')
-    return f'<div class="pricing-grid">{"".join(cards)}</div>'
+    return f'<div class="pricing-grid{" pricing-grid--2" if len(cards) in (2, 4) else ""}">{"".join(cards)}</div>'
+
+
+def _table(caption, heads, rows, cls):
+    """rows: (label, [cells], row class or "")."""
+    body = "".join(f'<tr{f" class={chr(34)}{cls_row}{chr(34)}" if cls_row else ""}><th scope="row">{esc(label)}</th>'
+                   + "".join(f"<td>{esc(cell)}</td>" for cell in cells) + "</tr>" for label, cells, cls_row in rows)
+    return (f'<div class="table-wrap" tabindex="0" role="region" aria-label="{attr(caption)}"><table class="{cls}">'
+            f'<caption>{esc(caption)}</caption><thead><tr>{"".join(f"<th scope={chr(34)}col{chr(34)}>{esc(h)}</th>" for h in heads)}</tr></thead>'
+            f'<tbody>{body}</tbody></table></div>')
 
 
 def pricing_table(site, lang, category):
+    """Comparison of the packages: one row per parameter, one column per package. Prices, the monthly allowance and the cost of the
+    first year come from the prices; the other rows are "compare" and "specs" in pricing.json."""
     cat = site.pricing["categories"][category]
     t = lambda k: site.t(k, lang)
+    plans, own = cat["plans"], t("individual")
+    units = [unit_of(cat, p, lang) for p in plans]
+    rows = [(t("setup_fee"), [plan_setup_text(site, p, lang, with_label=False) for p in plans], "price"),
+            (t("monthly_fee"), [plan_monthly_text(site, p, lang) for p in plans], "price"),
+            (t("in_monthly_fee"), [f'{fmt_amount(p["included"], lang)} {u["many"]}' if p.get("included") else own for p, u in zip(plans, units)], ""),
+            (t("next_unit"), [f'{fmt_price(p["overage"], lang)} {u["per"]}' if p.get("included") else own for p, u in zip(plans, units)], "")]
+    rows += [(line["label"][lang], [p["specs"][line["key"]][lang] for p in plans], "") for line in cat["compare"]]
+    rows.append((t("first_year"), [fmt_price(p["first_year"], lang, p["first_year_from"]) + (f' {t("with_subscription")}' if p.get("monthly_optional") else "")
+                                   if p.get("first_year") else own for p in plans], "price"))
+    return _table(f'{cat["label"][lang]} – {t("plans_compared")}', [t("scope")] + [p["name"][lang] for p in plans], rows, "compare")
+
+
+def _bill(plan, volume):
+    """The monthly bill for this volume with service above the allowance switched on."""
+    return round(plan["monthly"] + max(0, volume - plan["included"]) * plan["overage"])
+
+
+def usage_table(site, lang, category):
+    """The monthly bill of every package for typical volumes, worked out from the fee, the allowance and the price above it."""
+    cat = site.pricing["categories"][category]
+    unit, plans = cat["unit"][lang], [p for p in cat["plans"] if p.get("included")]
     rows = []
-    for plan in cat["plans"]:
-        feats = "; ".join(plan["features"][lang])
-        rows.append(
-            f'<tr><th scope="row">{esc(plan["name"][lang])}</th>'
-            f'<td class="num">{esc(plan_monthly_text(site, plan, lang))}</td>'
-            f'<td class="num">{esc(plan_setup_text(site, plan, lang, with_label=False))}</td>'
-            f'<td class="wide-only">{esc(plan["desc"][lang])}</td><td class="wide-only">{esc(feats)}</td></tr>')
-    caption = f'{cat["label"][lang]} – {t("plans_compared")}'
-    # On phones only the three price columns are shown (the cards above carry the descriptions).
-    return (
-        f'<div class="table-wrap" tabindex="0" role="region" aria-label="{attr(caption)}"><table class="sm-3">'
-        f'<caption>{esc(caption)}</caption>'
-        f'<thead><tr><th scope="col">{esc(t("plan"))}</th><th scope="col" class="num">{esc(t("monthly_fee"))}</th>'
-        f'<th scope="col" class="num">{esc(t("setup_fee"))}</th><th scope="col" class="wide-only">{esc(t("for_whom"))}</th>'
-        f'<th scope="col" class="wide-only">{esc(t("includes"))}</th></tr></thead>'
-        f'<tbody>{"".join(rows)}</tbody></table></div>')
+    for volume in cat["usage"]:
+        rows.append((f'{fmt_amount(volume, lang)} {unit["many"]}', [fmt_price(_bill(p, volume), lang, p.get("monthly_from")) for p in plans], ""))
+    caption = site.t("usage_caption", lang).format(what=cat["label"][lang])
+    return _table(caption, [site.t("usage_volume", lang)] + [p["name"][lang] for p in plans], rows, "compare compare--sums")
+
+
+def _usage_extra(site, plan):
+    return next((item for item in site.pricing["extras"]["items"] if item["id"] == plan.get("usage_extra")), None)
+
+
+def _bill_sums(site, plan, volume):
+    """(monthly bill, first year with the set-up fee[, the same year with the extra service named in "usage_extra"])"""
+    bill, extra = _bill(plan, volume), _usage_extra(site, plan)
+    year = plan["setup"] + 12 * bill
+    return (bill, year) + ((year + extra["price"],) if extra else ())
+
+
+def bill_table(site, lang, category, plan):
+    """What one ready-made solution costs at typical volumes ("usage" of the package in pricing.json)."""
+    t = lambda k: site.t(k, lang)
+    unit, extra = unit_of(site.pricing["categories"][category], plan, lang)["many"], _usage_extra(site, plan)
+    heads = [t("usage_volume"), t("bill_month"), t("bill_year")] + ([t("bill_year_extra").format(extra=extra["name"][lang])] if extra else [])
+    rows = []
+    for volume in plan["usage"]:
+        bill, *years = _bill_sums(site, plan, volume)
+        rows.append((f'{fmt_amount(volume, lang)} {unit}', [fmt_price(bill, lang, plan.get("monthly_from"))] + [fmt_price(y, lang, plan["first_year_from"]) for y in years], ""))
+    return _table(t("bill_caption").format(what=plan["name"][lang]), heads, rows, "compare compare--sums")
+
+
+def usage_amounts(site):
+    """Every sum that the bill tables show (they are not prices of the price list, so the amount check has to know them)."""
+    sums = set()
+    for cat in site.pricing["categories"].values():
+        sums |= {_bill(plan, volume) for plan in cat["plans"] if plan.get("included") for volume in cat.get("usage") or []}
+        sums |= {amount for plan in cat["plans"] for volume in plan.get("usage") or [] for amount in _bill_sums(site, plan, volume)}
+    return sums
+
+
+def extras_table(site, lang, only):
+    """Services sold next to the packages: one whole table (only = ["options"]) or chosen services (only = their ids, in this order)."""
+    t = lambda k: site.t(k, lang)
+    extras = site.pricing["extras"]
+    if len(only) == 1 and only[0] in extras["groups"]:
+        items = [item for item in extras["items"] if item["group"] == only[0]]
+    else:
+        items = [next(item for item in extras["items"] if item["id"] == name) for name in only]
+    price = lambda item: fmt_price(item["price"], lang, item.get("price_from")) if item["price"] else t("free")
+    rows = [(item["name"][lang], [price(item) + (f' {item["unit"][lang]}' if item.get("unit") else ""),
+                                  item["note"][lang]], "") for item in items]
+    return _table(extras["groups"][items[0]["group"]][lang], [t("service_item"), t("price"), t("notes")], rows, "cols-3 extras")
+
+
+def training_link(site, tr, lang):
+    """Title of a training, linked to its own page when there is one."""
+    target = site.training_page(tr, lang)
+    title = esc(tr["title"][lang])
+    return f'<a href="{attr(target.url)}">{title}</a>' if target else title
 
 
 def training_cards(site, lang, level=3, only=None):
@@ -271,14 +361,18 @@ def training_cards(site, lang, level=3, only=None):
     for tr in site.pricing["trainings"]["items"]:
         if only and tr["id"] not in only:
             continue
+        target, name = site.training_page(tr, lang), f'<span class="sr-only"> – {esc(tr["title"][lang])}</span>'
+        ask = (f'<a href="#kontakt" class="{"tc-ask" if target else "tc-btn"}" data-service="{attr(tr["contact_service"])}" '
+               f'data-msg="{attr(tr["contact_msg"][lang])}">{esc(site.t("ask_date", lang))}{name}</a>')
+        if target:
+            ask = f'<a href="{attr(target.url)}" class="tc-btn">{esc(site.t("see_program", lang))}{name}</a>' + ask
         cards.append(
             f'<article class="tc animate-on-scroll" id="{attr(tr["id"])}">'
             f'<h{level} class="tt">{esc(tr["title"][lang])}</h{level}><p class="tb">{esc(tr["duration"][lang])}</p>'
             f'<p class="ttar">{esc(tr["target"][lang])}</p><p class="tdesc">{esc(tr["desc"][lang])}</p>'
             f'<div class="tf"><p class="tpr">{esc(fmt_price(tr["price"], lang))} <span>{esc(site.t("net", lang))}</span></p>'
             f'<p class="tgr">{esc(tr["group"][lang])}</p></div>'
-            f'<a href="#kontakt" class="tc-btn" data-service="{attr(tr["contact_service"])}" data-msg="{attr(tr["contact_msg"][lang])}">'
-            f'{esc(site.t("cta_consult_short", lang))}<span class="sr-only"> – {esc(tr["title"][lang])}</span></a></article>')
+            f'<p class="ton">{esc(site.t("price_online", lang))}: {esc(fmt_price(tr["price_online"], lang))} {esc(site.t("net", lang))}</p>{ask}</article>')
     return f'<div class="training-grid">{"".join(cards)}</div>'
 
 
@@ -287,17 +381,60 @@ def training_table(site, lang):
     rows = []
     for tr in site.pricing["trainings"]["items"]:
         rows.append(
-            f'<tr><th scope="row">{esc(tr["title"][lang])}</th><td>{esc(tr["duration"][lang])}</td>'
+            f'<tr><th scope="row">{training_link(site, tr, lang)}</th><td class="wide-only">{esc(tr["duration"][lang])}</td>'
             f'<td class="wide-only">{esc(tr["target"][lang])}</td><td class="wide-only">{esc(tr["group"][lang])}</td>'
-            f'<td class="num">{esc(fmt_price(tr["price"], lang))} {esc(t("net"))}</td></tr>')
+            f'<td class="num">{esc(fmt_price(tr["price"], lang))} {esc(t("net"))}</td>'
+            f'<td class="num">{esc(fmt_price(tr["price_online"], lang))} {esc(t("net"))}</td></tr>')
     caption = f'{site.pricing["trainings"]["label"][lang]} – {t("programs_prices")}'
     return (
         f'<div class="table-wrap" tabindex="0" role="region" aria-label="{attr(caption)}"><table class="sm-3">'
         f'<caption>{esc(caption)}</caption>'
-        f'<thead><tr><th scope="col">{esc(t("training"))}</th><th scope="col">{esc(t("duration"))}</th>'
+        f'<thead><tr><th scope="col">{esc(t("training"))}</th><th scope="col" class="wide-only">{esc(t("duration"))}</th>'
         f'<th scope="col" class="wide-only">{esc(t("audience"))}</th>'
-        f'<th scope="col" class="wide-only">{esc(t("group"))}</th><th scope="col" class="num">{esc(t("price"))}</th></tr></thead>'
+        f'<th scope="col" class="wide-only">{esc(t("group"))}</th><th scope="col" class="num">{esc(t("price_onsite"))}</th>'
+        f'<th scope="col" class="num">{esc(t("price_online"))}</th></tr></thead>'
         f'<tbody>{"".join(rows)}</tbody></table></div>')
+
+
+def program_facts(site, lang, tr):
+    """Audience, length, group and prices of one training."""
+    t = lambda k: site.t(k, lang)
+    rows = [(t("for_whom"), tr["target"][lang]), (t("duration"), tr["duration"][lang]), (t("group"), tr["group"][lang]),
+            (t("price_onsite"), f'{fmt_price(tr["price"], lang)} {t("net")}'), (t("price_online"), f'{fmt_price(tr["price_online"], lang)} {t("net")}')]
+    travel = next(x for x in site.pricing["extras"]["items"] if x["id"] == "travel")
+    rows.append((t("travel_far"), t("travel_far_short") if tr["hours"] < 6 else f'+ {fmt_price(travel["price"], lang)} {t("net")}'))   # short trainings are not held far away on their own
+    return '<dl class="data-list fact-box">' + "".join(f"<dt>{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in rows) + "</dl>"
+
+
+def program_list(site, lang, tr, field):
+    items = site.programs[tr["id"]][field]
+    return ('<ul class="checklist">' if field in ("outcomes", "keeps") else "<ul>") + "".join(f"<li>{esc(i)}</li>" for i in (items[lang] if isinstance(items, dict) else items)) + "</ul>"
+
+
+def program_agenda(site, lang, tr):
+    """The agenda block by block. A block may open a new part ("part": "Dzień 2")."""
+    t = lambda k: site.t(k, lang)
+    groups = [[None, ""]]
+    for block in site.programs[tr["id"]]["agenda"]:
+        if block.get("part"):
+            groups.append([block["part"], ""])
+        groups[-1][1] += f'<tr><th scope="row">{block["min"]} min</th><td>{esc(block["text"])}</td></tr>'
+    body = "".join("<tbody>" + (f'<tr class="part"><th colspan="2" scope="rowgroup">{esc(part)}</th></tr>' if part else "") + rows + "</tbody>"
+                   for part, rows in groups if rows)
+    caption = t("agenda_caption").format(title=tr["title"][lang], duration=tr["duration"][lang])
+    return (f'<div class="table-wrap" tabindex="0" role="region" aria-label="{attr(caption)}"><table class="cols-2 agenda"><caption>{esc(caption)}</caption>'
+            f'<thead><tr><th scope="col">{esc(t("agenda_time"))}</th><th scope="col">{esc(t("agenda_block"))}</th></tr></thead>{body}</table></div>')
+
+
+def programs(site, lang, level=3):
+    """All trainings one under another: facts and outcomes (for a language without separate training pages)."""
+    out = []
+    for tr in site.pricing["trainings"]["items"]:
+        out.append(f'<section class="program" id="{attr(tr["id"])}"><div class="prose"><h{level}>{esc(tr["title"][lang])}</h{level}><p>{esc(tr["desc"][lang])}</p>'
+                   f'<p><strong>{esc(site.t("after_training", lang))}</strong></p>{program_list(site, lang, tr, "outcomes")}</div>'
+                   f'<div>{program_facts(site, lang, tr)}<a class="btn btn-outline" href="#kontakt" data-service="{attr(tr["contact_service"])}" '
+                   f'data-msg="{attr(tr["contact_msg"][lang])}">{esc(site.t("ask_date", lang))}<span class="sr-only"> – {esc(tr["title"][lang])}</span></a></div></section>')
+    return "".join(out)
 
 
 def pricing_tabs(site, lang):
@@ -330,6 +467,15 @@ def _offer_href(site, lang, item):
     return target.url + (("#" + frag) if frag else "")
 
 
+def _service_price(site, svc, lang):
+    """Two lines of a service card: the lowest set-up fee and subscription, or the lowest price of a training on site and online."""
+    price = fmt_price(svc["from_price"], lang, True)
+    if svc["category"] == "trainings":
+        return f'{price} {site.t("for_group", lang)}', f'{site.t("price_online", lang).lower()} {fmt_price(svc["from_online"], lang, True)}'
+    plan = svc["from_plan"]
+    return f'{site.t("setup", lang).lower()} {price}', f'+ {fmt_price(plan["monthly"], lang, True)}{_per_month(site, plan, lang).replace("/ ", "/")}'
+
+
 def services_grid(site, lang, level=3):
     cards = []
     for svc in site.offer["services"]:
@@ -342,7 +488,7 @@ def services_grid(site, lang, level=3):
         cards.append(
             f'<article class="service-card animate-on-scroll"><div class="service-icon">{icon(None, "", svc["icon_path"])}</div>'
             f'<h{level} class="service-title">{title}</h{level}>'
-            f'<p class="price-badge">{esc(fmt_price(svc["from_price"], lang, True))}</p>'
+            f'<p class="price-badge">{"<br>".join(esc(line) for line in _service_price(site, svc, lang))}</p>'
             f'<p class="service-description">{esc(svc["desc"][lang])}</p>'
             f'<ul class="service-features">{feats}</ul>{more}</article>')
     return f'<div class="services-grid">{"".join(cards)}</div>'
@@ -358,14 +504,14 @@ def products_grid(site, lang, level=3, only=None):
         if href:
             title = f'<a class="stretched" href="{attr(href)}">{title}</a>'
         more = (f'<span class="product-link" aria-hidden="true">{esc(site.t("more_solution", lang))}</span>' if href else "")
-        price = fmt_price(prod["from_price"], lang, True)
-        plan = next((p for c in site.pricing["categories"].values() for p in c["plans"] if p["id"] == prod.get("plan")), None)
-        if plan:       # the same solution is also in the price list: show its monthly fee as well
-            price += f' + {fmt_price(plan["monthly"], lang)}{site.t("per_month", lang).replace("/ ", "/")}'
-        cost = f'<p class="product-price">{esc(price)} · {esc(prod["lead_time"][lang])}</p>'
+        plan = prod["plan"]
+        monthly = fmt_price(plan["monthly"], lang, plan.get("monthly_from")) + _per_month(site, plan, lang).replace("/ ", "/")
+        price = fmt_price(plan["setup"], lang, plan.get("setup_from"))
+        cost = (f'<p class="product-price">{esc(price)} + {esc(monthly)}<br>{esc(site.t("implementation", lang))}: '
+                f'{esc(plan["specs"]["lead_time"][lang])}</p>')
         cards.append(
             f'<article class="product-card animate-on-scroll" id="rozwiazanie-{attr(prod["id"])}"><div class="product-icon">{icon(None, "", prod["icon_path"])}</div>'
-            f'<h{level} class="product-title">{title}</h{level}><p class="product-name">{esc(prod["title"])}</p>{cost}'
+            f'<h{level} class="product-title">{title}</h{level}><p class="product-name">{esc(plan["name"][lang])}</p>{cost}'
             f'<p class="product-description">{esc(prod["desc"][lang])}</p>{more}</article>')
     return f'<div class="products-grid{" products-grid--2" if len(cards) in (2, 4) else ""}">{"".join(cards)}</div>'
 
@@ -476,7 +622,8 @@ def link_cards(site, lang, keys, level=3, kicker=None):
             f'<li class="link-card">{kick_html}<h{level} class="card-title"><a class="stretched" href="{attr(target.url)}">{esc(target.get("card_title") or target.nav_label)}</a></h{level}>'
             f'<p class="card-text">{esc(text)}</p>'
             f'<span class="card-more" aria-hidden="true">{esc(site.t("more", lang))}{icon("arrow-right", "")}</span></li>')
-    return f'<ul class="link-grid">{"".join(cards)}</ul>' if cards else ""
+    grid = "link-grid link-grid--2" if len(cards) in (2, 4) else "link-grid"      # four cards: 2 × 2, not 3 + 1
+    return f'<ul class="{grid}">{"".join(cards)}</ul>' if cards else ""
 
 
 def related_section(site, page, keys):
@@ -494,7 +641,7 @@ def company_data(site, lang):
     a = c["address"]
     labels = {
         "pl": ["Firma", "Adres siedziby", "NIP", "REGON", "KRS", "Sąd rejestrowy", "Kapitał akcyjny", "E-mail", "Telefon"],
-        "en": ["Company name", "Registered office", "Tax ID (NIP)", "REGON", "KRS (National Court Register)", "Registry court", "Share capital", "Email", "Phone"],
+        "en": ["Company name", "Registered office", "Tax ID (NIP)", "Statistical number (REGON)", "KRS (National Court Register)", "Registry court", "Share capital", "Email", "Phone"],
     }[lang]
     rows = [
         (labels[0], esc(c["legal_name"])),

@@ -1,0 +1,125 @@
+<!--meta
+{
+  "key": "training-asystenci-i-agenci-ai",
+  "lang": "pl",
+  "url": "/szkolenia-ai/asystenci-i-agenci-ai/",
+  "template": "service",
+  "title": "Szkolenie: agenci i asystenci AI, 1 dzień | DialogAI",
+  "description": "Szkolenie z budowy asystentów i agentów AI: firmowe dokumenty, uprawnienia i zatwierdzanie przez człowieka. 1 dzień, do 10 osób, {{price:training.asystenci-i-agenci-ai}} za grupę.",
+  "h1": "Szkolenie: asystenci i agenci AI w pracy zespołu",
+  "kicker": "Szkolenie AI dla firm",
+  "nav_label": "Asystenci i agenci AI",
+  "parent": "service-training",
+  "order": 4,
+  "contact_service": "training",
+  "actions": [
+    {
+      "label": "Zapytaj o termin",
+      "href": "#kontakt",
+      "style": "primary"
+    },
+    {
+      "label": "Zobacz program",
+      "href": "#program",
+      "style": "secondary"
+    }
+  ],
+  "related": [
+    "training-ai-w-codziennej-pracy",
+    "training-automatyzacja-bez-kodu",
+    "kb-agent-vs-chatbot"
+  ],
+  "schema": {
+    "type": "Course",
+    "course": "asystenci-i-agenci-ai"
+  },
+  "lead": "Jednodniowe szkolenie DialogAI z budowy asystentów i agentów AI bez programowania. Jest dla osób, które już pracują z AI i chcą zlecać zadania złożone z wielu kroków. Uczestnicy budują asystenta na firmowych dokumentach, uruchamiają agenta na kopii plików i ustalają, co zatwierdza człowiek. Cena za grupę do 10 osób: {{price:training.asystenci-i-agenci-ai}} na miejscu, {{price:training.asystenci-i-agenci-ai.online}} online.",
+  "facts": [
+    "1 dzień, 6 godzin zajęć",
+    "do 10 osób",
+    "dla osób, które już pracują z AI"
+  ],
+  "updated": "2026-12-24",
+  "faq_title": "Pytania o szkolenie z asystentów i agentów AI",
+  "faq": [
+    {
+      "q": "Co zastąpiło własne GPT w ChatGPT?",
+      "a": "<p>Projekty, czyli rozmowy ze stałą instrukcją i plikami, oraz wtyczki. Własne GPT wycofano 11 grudnia 2026 r., a część firm z planem Enterprise ma czas do 28 lutego 2027 r. (<a href=\"https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq\" target=\"_blank\" rel=\"noopener\">informacja OpenAI, po angielsku</a>). Google wprowadza podobną zmianę: na kontach prywatnych Gemy w Gemini zniknęły 17 grudnia 2026 r., a na firmowych umiejętności mają je zastąpić w marcu 2027 r. (<a href=\"https://support.google.com/gemini/answer/18560919?hl=en\" target=\"_blank\" rel=\"noopener\">informacja Google, po angielsku</a>). Dlatego instrukcję asystenta zapisujemy na szkoleniu w zwykłym pliku, z którego można go odtworzyć w innym narzędziu.</p>"
+    },
+    {
+      "q": "Czy do budowy agenta AI trzeba umieć programować?",
+      "a": "<p>Na tym szkoleniu nie. Asystenta i agenta budujemy w gotowym narzędziu, za pomocą instrukcji i plików. Programowania może wymagać dopiero połączenie z systemami firmy, np. z ERP.</p>"
+    },
+    {
+      "q": "Jaki plan jest potrzebny do ćwiczeń z agentem AI?",
+      "a": "<p>W ChatGPT i Claude plan płatny, dla zespołu najlepiej firmowy, np. ChatGPT Business albo Claude Team. W Microsoft Copilot potrzebna jest licencja Microsoft 365 Copilot i włączone rozliczanie za zużycie, a do pracy agenta w przeglądarce także Microsoft Edge i zgoda administratora. W Google Workspace agent jest dopiero stopniowo udostępniany. Przed rezerwacją terminu sprawdzamy, co działa na kontach Twojej firmy, i w razie potrzeby proponujemy inne narzędzie albo inny program.</p>"
+    },
+    {
+      "q": "Czy podczas szkolenia agent ma dostęp do naszych systemów?",
+      "a": "<p>Nie łączymy agenta z CRM, ERP ani innymi systemami firmy. Pracujemy na kopiach plików, z których firma wcześniej usuwa dane osobowe i poufne. W Microsoft Copilot i Gemini agent działa jednak z uprawnieniami użytkownika, więc może sięgnąć do jego poczty i plików. Dlatego dział IT wcześniej zatwierdza narzędzie i zakres dostępu, a w tych dwóch narzędziach zalecamy konta testowe.</p>"
+    },
+    {
+      "q": "Co zostaje po szkoleniu z agentów AI?",
+      "a": "<p>Asystent zapisany w pliku, zestaw 10 pytań kontrolnych i karta uprawnień. Pytania warto powtarzać po każdej zmianie dokumentów lub modelu.</p>"
+    }
+  ]
+}
+-->
+<section class="section" id="dla-kogo" aria-labelledby="dla-kogo-h">
+  <div class="container">
+    <div class="split">
+      <div class="prose">
+        <h2 id="dla-kogo-h">Dla kogo jest szkolenie z asystentów i agentów AI?</h2>
+        <p>To drugi krok po szkoleniu „<a href="{{url:training-ai-w-codziennej-pracy}}">AI w codziennej pracy</a>”. Jest dla osób, które regularnie używają AI i często zlecają te same zadania.</p>
+        <p>Asystent odpowiada na podstawie wskazanych dokumentów, np. procedury albo cennika. Agent sam wykonuje kolejne kroki, dlatego trzeba ograniczyć mu uprawnienia i ustalić punkt, w którym czeka na zgodę.</p>
+        <p>Różnicę między tymi pojęciami wyjaśnia poradnik <a href="{{url:kb-agent-vs-chatbot}}">agent AI a chatbot</a>.</p>
+      </div>
+      <div>
+        {{program_facts:asystenci-i-agenci-ai}}
+        <a class="btn btn-solid" href="#kontakt" data-service="training" data-msg="Interesuje mnie szkolenie „Asystenci i agenci AI”. Proszę o propozycję terminu.">Zapytaj o termin</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" id="efekty" aria-labelledby="efekty-h">
+  <div class="container container--narrow">
+    <div class="prose">
+      <h2 id="efekty-h">Co uczestnik potrafi po szkoleniu z asystentów i agentów AI?</h2>
+      <p>Po zajęciach uczestnik umie:</p>
+      {{program_list:asystenci-i-agenci-ai.outcomes}}
+      <h3>Jakie zadania można wziąć na warsztat?</h3>
+      <p>Najlepiej sprawdza się zadanie, które robisz co tydzień i umiesz ocenić jego wynik. Przykłady:</p>
+      {{program_list:asystenci-i-agenci-ai.tasks}}
+      <div class="callout"><p class="callout-title">Przykładowe ćwiczenie: próba złamania asystenta</p><p>Grupa zadaje asystentowi 10 pytań kontrolnych. Na trzy z nich nie ma odpowiedzi w dokumentach. Dobrze przygotowany asystent mówi wtedy, że nie wie, i wskazuje osobę do kontaktu.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="program" aria-labelledby="program-h">
+  <div class="container container--narrow">
+    <header class="section-header section-header--left">
+      <h2 class="section-title" id="program-h">Jaki jest program szkolenia z asystentów i agentów AI?</h2>
+      <p class="section-subtitle">Podajemy czas samych zajęć, a z przerwami zarezerwuj ok. 7,5 godziny. Agenta uruchamiamy dopiero wtedy, gdy ustalimy uprawnienia i punkt zatwierdzenia.</p>
+    </header>
+    {{program_agenda:asystenci-i-agenci-ai}}
+  </div>
+</section>
+
+<section class="section section--alt" id="materialy" aria-labelledby="materialy-h">
+  <div class="container">
+    <div class="split">
+      <div class="prose">
+        <h2 id="materialy-h">Co zostaje w firmie po szkoleniu?</h2>
+        {{program_list:asystenci-i-agenci-ai.keeps}}
+        <p>W cenie są też rozmowa przed szkoleniem, test przed zajęciami i po nich, zaświadczenia oraz 60-minutowe spotkanie online po około 30 dniach. Szczegóły: <a href="{{url:service-training#co-zawiera-cena}}">co zawiera cena szkolenia</a>.</p>
+      </div>
+      <div class="prose">
+        <h2 id="przygotowanie">Co trzeba przygotować?</h2>
+        {{program_list:asystenci-i-agenci-ai.needs}}
+        <h3>Na czym ćwiczymy?</h3>
+        {{program_list:asystenci-i-agenci-ai.exercises}}
+      </div>
+    </div>
+  </div>
+</section>

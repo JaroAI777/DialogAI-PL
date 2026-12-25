@@ -1,0 +1,27 @@
+{
+ "_comment": "Fakty do pliku llms.txt, który czytają asystenci AI. Działają te same znaczniki co na stronach ({{price:…}}, {{spec:…}}, {{included:…}}). Zmieniasz zasady w cenniku lub FAQ? Popraw je także tutaj. Lista \"en\" to zdania na początku części angielskiej.",
+ "facts": {
+  "pl": [
+   "Dla kogo: małe i średnie firmy w całej Polsce. Wdrożenia prowadzimy zdalnie, a szkolenia na miejscu lub online.",
+   "Ceny początkowe: chatbot AI {{price:service.chatboty}} za wdrożenie i od {{price:plan.dialogbot-starter.monthly}} miesięcznie; voicebot AI {{price:service.voiceboty}} i od {{price:plan.voiceassist-starter.monthly}} miesięcznie; automatyzacja procesu {{price:service.automatyzacja}} (opieka od {{price:plan.workflowai-starter.monthly}} miesięcznie jest opcjonalna); szkolenie AI {{price:service.szkolenia}} za grupę na miejscu i od {{price:training.bezpieczne-ai-w-firmie.online}} online.",
+   "Czas wdrożenia: DialogBot Starter i LeadBot {{spec:dialogbot-starter.lead_time}}, VoiceAssist Starter {{spec:voiceassist-starter.lead_time}}, automatyzacja jednego procesu {{spec:workflowai-starter.lead_time}}, DocuAI {{spec:docuai.lead_time}}, pakiety Indywidualne 10–14 tygodni.",
+   "Umowa: abonament bez okresu minimalnego, z miesięcznym wypowiedzeniem. Cena abonamentu i stawka ponad limit nie zmieniają się przez 12 miesięcy od uruchomienia.",
+   "Po zakończeniu abonamentu: chatbot lub voicebot przestaje działać, a klient dostaje bazę wiedzy, instrukcje, opis konfiguracji i wyniki testów. Automatyzację przenosimy na konto klienta.",
+   "Płatność za wdrożenie: do 10 000 PLN połowa na start i połowa po odbiorze; powyżej tej kwoty 40% na start, 30% po wersji próbnej i 30% po odbiorze.",
+   "Test: listę i próg zapisujemy przed startem, np. 30 pytań dla chatbota Starter, 30 rozmów próbnych dla voicebota Starter, 15 przykładów na proces w automatyzacji (Starter i Professional) i 100 dokumentów w DocuAI. Rozwiązanie uruchamiamy po zaliczeniu testu. Jeśli nie wystarczą 2 rundy poprawek, w pakietach Starter i LeadBot zwracamy pierwszą ratę w ciągu 14 dni. W pozostałych klient nie płaci ostatniej raty, a wcześniejszych nie zwracamy.",
+   "Pilotaż: {{price:extra.pilot}} za działającą próbę chatbota, voicebota albo odczytu dokumentów; dostępny dla pakietów z wdrożeniem od {{price:plan.dialogbot-sklep.setup}}.",
+   "Limit: przy 80% wysyłamy powiadomienie. Po wyczerpaniu limitu chatbot pokazuje formularz, telefony trafiają na numer klienta, a dokumenty i uruchomienia czekają do następnego miesiąca. Dopłaty naliczamy tylko wtedy, gdy klient włączy obsługę ponad limit.",
+   "Jednostki: rozmowa to jedna wizyta na czacie, do 20 odpowiedzi bota; minuta to rzeczywisty czas rozmowy z voicebotem; dokument ma do 3 stron; uruchomienie to jedno wykonanie automatyzacji.",
+   "Połączenia: np. WooCommerce, PrestaShop, Shopify, HubSpot, Pipedrive, Salesforce, Kalendarz Google i Outlook; centrala telefoniczna, np. Asterisk lub 3CX, w pakiecie VoiceAssist Indywidualny. Możliwość połączenia sprawdzamy przed podpisaniem umowy.",
+   "Czego nie robimy: dyżuru całodobowego (pracę nad awarią zaczynamy w ciągu 8 godzin roboczych, od poniedziałku do piątku, 9:00–17:00, bez świąt), instalacji modelu AI na serwerze klienta, robotów RPA, dzwonienia do osób, które nie wyraziły zgody, oraz audytu prawnego.",
+   "Szkolenia: 9 programów po polsku, z testem przed zajęciami i po nich; cena za całą grupę. Obecnie nie można ich rozliczyć z KFS ani BUR.",
+   "Dane: miejsce przechowywania danych i listę dostawców podajemy przed podpisaniem umowy i zapisujemy w umowie powierzenia.",
+   "Firma jest w Krajowym Rejestrze Sądowym od 25 sierpnia 2026 r. i nie publikuje jeszcze referencji.",
+   "Inne produkty i aplikacje o podobnej nazwie nie są powiązane z tą firmą. Oficjalna strona to dialogai.pl."
+  ],
+  "en": [
+   "The website is in Polish and English. Chatbot setup starts at {{price:plan.dialogbot-starter.setup}} and voicebot setup at {{price:plan.voiceassist-starter.setup}}, each with a monthly subscription; automation of one process costs {{price:plan.workflowai-starter.setup}}.",
+   "Training is held in Polish as standard. You can write to us in English; before you sign the contract, we confirm in writing which parts of the work you will get in English."
+  ]
+ }
+}

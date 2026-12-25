@@ -8,9 +8,9 @@ from . import components as C
 from . import schema
 from .icons import icon
 from .model import BuildError
-from .util import (typography, ROOT, SRC, attr, css_class_names, esc, fmt_date, fmt_price, image_size, json_ld, minify_css, minify_js,
+from .util import (typography, ROOT, SRC, attr, css_class_names, esc, fmt_amount, fmt_date, fmt_price, image_size, json_ld, minify_css, minify_js,
                    purge_css, read, slugify,
-                   strip_tags)
+                   strip_tags, unit_of)
 
 SHORT_RE = re.compile(r"\{\{\s*([a-z_]+)\s*(?::\s*([^{}]*?))?\s*\}\}")
 LANG_TAG = {"pl": "pl", "en": "en"}
@@ -22,12 +22,71 @@ def _list(arg):
 
 
 def _price(site, page, arg):
-    """{{price:service.chatboty}} {{price:product.leadbot}} {{price:training.prompt-engineering}}
-    {{price:plan.dialogbot-starter.monthly}} {{price:plan.dialogbot-starter.setup}}"""
+    """{{price:plan.<id>.setup}} (.monthly, .first_year, .overage) {{price:training.<id>}} {{price:training.<id>.online}} {{price:extra.<id>}}
+    {{price:service.chatboty}}"""
     amount = site.amount(arg)
     if amount is None:
         raise BuildError(f"{page.rel}: nieznana cena {{{{price:{arg}}}}} – nie ma jej w data/pricing.json ani data/offer.json")
     return fmt_price(amount[0], page.lang, amount[1])
+
+
+def _spec(site, page, arg):
+    """{{spec:<plan id>.channels}}: a term of a package, word for word as in the comparison table."""
+    text = site.spec(arg, page.lang)
+    if text is None:
+        raise BuildError(f"{page.rel}: nieznana wartość {{{{spec:{arg}}}}} – nie ma jej w polu 'specs' żadnego pakietu w data/pricing.json")
+    return text
+
+
+def _included(site, page, arg):
+    """{{included:<plan id>}}: the monthly allowance of a package with its unit, e.g. "1 000 rozmów"."""
+    for cat in site.pricing["categories"].values():
+        for plan in cat["plans"]:
+            if plan["id"] == arg and plan.get("included"):
+                return f'{fmt_amount(plan["included"], page.lang)} {unit_of(cat, plan, page.lang)["many"]}'
+    raise BuildError(f"{page.rel}: {{{{included:{arg}}}}} – taki pakiet nie ma limitu ('included') w data/pricing.json")
+
+
+def _training(site, page, name):
+    tr = site.training(name)
+    if tr is None:
+        raise BuildError(f"{page.rel}: nieznane szkolenie „{name}” – nie ma go w data/pricing.json")
+    return tr
+
+
+def _only(page, shortcode, names, known):
+    """{{training_cards:id,id}}, {{products_grid:id,id}}: the chosen items; without ids – all of them."""
+    unknown = [n for n in names if n not in known]
+    if unknown:
+        raise BuildError(f"{page.rel}: {{{{{shortcode}:{','.join(names)}}}}} – nieznane id: {', '.join(unknown)} (dozwolone: {', '.join(known)})")
+    return names or None
+
+
+def _extras(site, page, names):
+    """{{extras_table:options}} – one table of data/pricing.json; {{extras_table:channel,language}} – chosen services."""
+    extras = site.pricing["extras"]
+    unknown = [n for n in names if n not in extras["groups"] and n not in {item["id"] for item in extras["items"]}]
+    if unknown or not names or (len(names) > 1 and set(names) & set(extras["groups"])):
+        raise BuildError(f"{page.rel}: {{{{extras_table:{','.join(names)}}}}} – podaj jedną tabelę ({', '.join(extras['groups'])}) albo listę id usług z 'extras' w data/pricing.json")
+    return C.extras_table(site, page.lang, names)
+
+
+def _bill_table(site, page, name):
+    """{{bill_table:docuai}}: the cost of one ready-made solution at the volumes listed in its "usage" field."""
+    for category, group in site.pricing["categories"].items():
+        for plan in group["plans"]:
+            if plan["id"] == name and plan.get("usage"):
+                return C.bill_table(site, page.lang, category, plan)
+    raise BuildError(f"{page.rel}: {{{{bill_table:{name}}}}} – taki pakiet nie ma pola 'usage' w data/pricing.json")
+
+
+def _program_list(site, page, arg):
+    """{{program_list:<training id>.outcomes}} (or .exercises, .tasks, .keeps, .needs): a list from data/programs.json."""
+    name, _, field = arg.partition(".")
+    tr = _training(site, page, name)
+    if not site.programs[tr["id"]].get(field):
+        raise BuildError(f"{page.rel}: brak listy „{field}” w programie „{name}” (data/programs.json)")
+    return C.program_list(site, page.lang, tr, field)
 
 
 def _site_value(site, page, arg):
@@ -81,14 +140,23 @@ SHORTCODES = {
     "abs": lambda s, p, a, c: attr(s.abs(_url(s, p, a))),
     "site": lambda s, p, a, c: _site_value(s, p, a),
     "price": lambda s, p, a, c: esc(_price(s, p, a)),
+    "spec": lambda s, p, a, c: esc(_spec(s, p, a)),
+    "included": lambda s, p, a, c: esc(_included(s, p, a)),
     "t": lambda s, p, a, c: esc(s.t(a, p.lang)),
     "pricing_cards": lambda s, p, a, c: C.pricing_cards(s, p.lang, a),
     "pricing_table": lambda s, p, a, c: C.pricing_table(s, p.lang, a),
+    "usage_table": lambda s, p, a, c: C.usage_table(s, p.lang, a),
+    "bill_table": lambda s, p, a, c: _bill_table(s, p, a),
+    "extras_table": lambda s, p, a, c: _extras(s, p, _list(a)),
     "pricing_tabs": lambda s, p, a, c: C.pricing_tabs(s, p.lang),
-    "training_cards": lambda s, p, a, c: C.training_cards(s, p.lang, only=_list(a) or None),
+    "training_cards": lambda s, p, a, c: C.training_cards(s, p.lang, only=_only(p, "training_cards", _list(a), [t["id"] for t in s.pricing["trainings"]["items"]])),
     "training_table": lambda s, p, a, c: C.training_table(s, p.lang),
+    "program_facts": lambda s, p, a, c: C.program_facts(s, p.lang, _training(s, p, a)),
+    "program_agenda": lambda s, p, a, c: C.program_agenda(s, p.lang, _training(s, p, a)),
+    "program_list": lambda s, p, a, c: _program_list(s, p, a),
+    "programs": lambda s, p, a, c: C.programs(s, p.lang),
     "services_grid": lambda s, p, a, c: C.services_grid(s, p.lang),
-    "products_grid": lambda s, p, a, c: C.products_grid(s, p.lang, only=_list(a) or None),
+    "products_grid": lambda s, p, a, c: C.products_grid(s, p.lang, only=_only(p, "products_grid", _list(a), [x["id"] for x in s.offer["products"]])),
     "process_steps": lambda s, p, a, c: C.process_steps(s, p.lang),
     "company_data": lambda s, p, a, c: C.company_data(s, p.lang),
     "links": lambda s, p, a, c: C.link_cards(s, p.lang, _list(a)),
@@ -231,6 +299,7 @@ def add_heading_ids(body):
 
 # Header fields that may carry {{price:…}}, so that a price changed in _src/data changes there as well.
 PRICE_FIELDS = ("title", "description", "card_text", "lead", "facts")
+PLAIN_TEXT = {"price": _price, "spec": _spec, "included": _included}
 
 
 def prepare(site):
@@ -240,15 +309,38 @@ def prepare(site):
             value = page.get(field)
             if not value:
                 continue
-            texts = [re.sub(r"\{\{price:([^}]+)\}\}", lambda m: _price(site, page, m.group(1).strip()), text)
+            texts = [re.sub(r"\{\{(price|spec|included):([^}]+)\}\}", lambda m: PLAIN_TEXT[m.group(1)](site, page, m.group(2).strip()), text)
                      for text in (value if isinstance(value, list) else [value])]
             if any("{{" in text for text in texts):
-                raise BuildError(f"{page.rel}: w polu '{field}' działa tylko znacznik {{{{price:…}}}}")
+                raise BuildError(f"{page.rel}: w polu '{field}' działają tylko znaczniki {{{{price:…}}}}, {{{{spec:…}}}} i {{{{included:…}}}}")
             if field not in ("lead", "facts"):      # plain text for search results: ordinary spaces
                 texts = [text.replace("\u00a0", " ") for text in texts]
             page.meta[field] = texts if isinstance(value, list) else texts[0]
         for qa in page.get("faq") or []:
             qa["a"] = expand(site, page, qa["a"], {})
+
+
+def alternate_sections(html):
+    """Neighbouring sections never share a background: the second one of such a pair switches between white and grey.
+
+    Sections with a background of their own (hero, contact …) and sections inside another section are left alone."""
+    out, last, depth, previous = [], 0, 0, None
+    for match in re.finditer(r"<section\b[^>]*>|</section>", html):
+        tag = match.group(0)
+        if tag == "</section>":
+            depth -= 1
+            continue
+        if depth == 0:
+            plain = re.search(r'\bclass="section((?: section--[a-z]+)*)"', tag)
+            grey = plain and "section--alt" in plain.group(1)
+            if plain and grey == previous:
+                grey = not grey
+                others = plain.group(1).replace(" section--alt", "")
+                out += [html[last:match.start()], tag.replace(plain.group(0), f'class="section{" section--alt" if grey else ""}{others}"', 1)]
+                last = match.end()
+            previous = grey if plain else None
+        depth += 1
+    return "".join(out) + html[last:]
 
 
 def build_main(site, page):
@@ -292,7 +384,7 @@ def build_main(site, page):
         parts.append(C.related_section(site, page, related))
     if C.has_contact(page) and not ctx.get("contact_placed"):
         parts.append(C.contact_section(site, page))
-    return "".join(parts)
+    return alternate_sections("".join(parts))
 
 
 # --------------------------------------------------------------------------- assets + head

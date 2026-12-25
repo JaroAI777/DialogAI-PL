@@ -49,6 +49,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--primary-700);outline-offset:3px;border-radius:6px}
 .hero :focus-visible,.page-hero :focus-visible,.process :focus-visible,.cta-band :focus-visible,.contact :focus-visible,.footer :focus-visible,.voice-dock-msg :focus-visible,.nav:not(.scrolled):not(.menu-open) :focus-visible{outline-color:var(--white)}
 main:focus{outline:none}
+.nw{white-space:nowrap}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .skip-link{position:absolute;left:1rem;top:-120px;z-index:2000;background:var(--white);color:var(--primary-800);padding:.75rem 1.25rem;border-radius:10px;font-weight:700;text-decoration:none;box-shadow:var(--shadow-xl)}
 .skip-link:focus{top:1rem;outline:3px solid var(--white);outline-offset:0;box-shadow:0 0 0 6px var(--primary-700)}
@@ -128,7 +129,7 @@ main:focus{outline:none}
 .service-card:hover .service-icon{background:var(--gradient-primary)}
 .service-icon svg{width:28px;height:28px;color:var(--primary-600);transition:color var(--transition-base)}
 .service-card:hover .service-icon svg{color:var(--white)}
-.price-badge{order:-1;align-self:flex-start;background:var(--primary-50);color:var(--primary-700);font-weight:700;font-size:.875rem;padding:.375rem .875rem;border-radius:50px;margin-bottom:.75rem}
+.price-badge{order:-1;align-self:flex-start;background:var(--primary-50);color:var(--primary-700);font-weight:700;font-size:.875rem;line-height:1.5;padding:.375rem .875rem;border-radius:14px;margin-bottom:.75rem}
 .service-title{font-family:var(--font-display);font-size:1.25rem;font-weight:700;color:var(--gray-900);margin-bottom:.75rem}
 .service-title a,.product-title a,.card-title a{color:inherit;text-decoration:none}
 .stretched::after{content:'';position:absolute;inset:0;z-index:1}
@@ -337,6 +338,7 @@ html{scroll-padding-bottom:128px}
 }
 /* Druk i zapis do PDF: ciemny tekst na białym tle, bez nawigacji, formularza i przycisków; karty nie dzielą się między strony */
 @media print{
+  html{font-size:13px}
   .voice-dock,.nav-toggle,.nav-menu-wrap,.skip-link,.breadcrumb,.faq-nav,.aside-box,.btn,.pb,.tc-btn,.hero-voice,.pricing-tabs,.pricing-ribbon,.card-more,.product-link,.contact-form-new,.cta-band,.footer-grid,[aria-labelledby=related-h]{display:none!important}
   .nav,.page-hero{position:static}
   .nav-container{padding:0!important}
@@ -346,15 +348,16 @@ html{scroll-padding-bottom:128px}
   .hero *,.page-hero *,.process *,.contact *,.footer *{color:#111!important;animation:none!important}
   .hero-title-highlight{background:none!important;-webkit-text-fill-color:currentColor!important}
   .hero-stat,.page-facts li{border-color:#999!important}
-  .section,.services,.products,.pricing{padding:.75rem 0!important;background:none!important}
-  .container{max-width:none!important;padding-inline:0!important}
+  .section,.services,.products,.pricing{padding:.5rem 0!important;background:none!important}
+  .container{max-width:none!important;padding-inline:1px!important}
   .section-header{margin-bottom:1rem!important}
   .layout-aside{display:block!important}
   .products-grid,.services-grid,.feature-grid,.link-grid,.process-steps{grid-template-columns:repeat(2,1fr)!important;gap:.75rem!important;margin-top:1rem!important}
   .pricing-grid,.training-grid{grid-template-columns:repeat(3,1fr)!important;gap:.625rem!important;margin-top:1rem!important}
-  .pricing-card,.tc,.product-card,.service-card,.feature-card,.link-card,.faq-item,.callout,.table-wrap tr,.section-header,.contact-left,.process-step{break-inside:avoid;box-shadow:none!important}
+  .pricing-card,.tc,.product-card,.service-card,.feature-card,.link-card,.faq-item,.callout,.table-wrap tr,.section-header,.contact-left,.process-step,caption{break-inside:avoid;box-shadow:none!important}
   .pricing-card,.tc,.product-card,.service-card,.feature-card,.link-card{padding:.875rem!important;font-size:.875rem}
   .pfi::before,.checklist>li::before,.service-feature::before{print-color-adjust:exact;-webkit-print-color-adjust:exact}
   h2,h3,caption,thead,.section-header,.section-eyebrow,.card-title{break-after:avoid}
-  .faq-item::details-content{content-visibility:visible;display:block;block-size:auto}
+  .fold>summary{display:none}
+  :is(.faq-item,.fold)::details-content{content-visibility:visible;display:block;block-size:auto}
 }

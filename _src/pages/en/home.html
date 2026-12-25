@@ -5,7 +5,7 @@
   "url": "/en/",
   "template": "home",
   "title": "DialogAI – AI chatbots, voicebots and business automation",
-  "description": "DialogAI, near Kraków, Poland, builds and deploys AI chatbots, voicebots and process automation and trains teams in AI. Public pricing, free consultation.",
+  "description": "DialogAI, near Kraków, Poland, builds AI chatbots, voicebots and automation and trains teams in AI. Chatbot from {{price:plan.dialogbot-starter.setup}}, tested before launch.",
   "nav_label": "Home",
   "updated": "2026-12-24",
   "faq_title": "Frequently asked questions",
@@ -16,19 +16,19 @@
     },
     {
       "q": "How much does an AI project with DialogAI cost?",
-      "a": "<p>The smallest AI chatbot package (DialogBot Starter) costs {{price:plan.dialogbot-starter.setup}} for setup and {{price:plan.dialogbot-starter.monthly}} per month, and the smallest AI voicebot package (VoiceAssist Starter) costs {{price:plan.voiceassist-starter.setup}} for setup and {{price:plan.voiceassist-starter.monthly}} per month. Automated document processing (DocuAI) costs {{price:plan.docuai.monthly}} per month, with a one-off setup fee {{price:plan.docuai.setup}}, and AI training for companies is available {{price:service.szkolenia}}. All packages and their scope are shown in the <a href=\"{{url:pricing}}\">DialogAI price list</a>.</p>"
+      "a": "<p>A chatbot for a company website costs from {{price:plan.dialogbot-starter.setup}} to set up and from {{price:plan.dialogbot-starter.monthly}} a month. A voicebot costs from {{price:plan.voiceassist-starter.setup}} to set up and from {{price:plan.voiceassist-starter.monthly}} a month. Automating one process costs {{price:plan.workflowai-starter.setup}}, and training for a group is available {{price:service.szkolenia}} on site or from {{price:training.bezpieczne-ai-w-firmie.online}} online. The allowances and extra charges are in the <a href=\"{{url:pricing}}\">DialogAI price list</a>.</p>"
     },
     {
       "q": "How quickly can DialogAI implement a chatbot or a voicebot?",
-      "a": "<p>Implementing an AI chatbot takes 2 weeks or more, and an AI voicebot 3 weeks or more. Ready-made solutions, such as the chatbot for online shops (DialogBot Pro) and document processing (DocuAI), take 1–2 weeks. The schedule depends on the scope of the project and the number of integrations, and is agreed after a free consultation and a needs analysis.</p>"
+      "a": "<p>We launch the DialogBot Starter chatbot in {{spec:dialogbot-starter.lead_time}} and the VoiceAssist Starter voicebot in {{spec:voiceassist-starter.lead_time}}. Automating one process takes {{spec:workflowai-starter.lead_time}}, and the Professional packages take from 4 to 7 weeks. We count the time from the day we receive your materials and access.</p>"
     },
     {
       "q": "Which systems do your chatbots and voicebots connect to?",
-      "a": "<p>Chatbots can be connected to CRM systems (Salesforce, HubSpot, Pipedrive), e-commerce platforms (WooCommerce, Shopify, PrestaShop) and messaging apps (Messenger, WhatsApp), among other systems. Voicebots work with PBX phone systems (Asterisk, FreePBX, 3CX), booking systems, CRM systems and other tools.</p>"
+      "a": "<p>The DialogBot Starter chatbot works on your website and is not connected to other systems. In other packages we can connect it to, for example, a CRM, i.e. a program for managing customer contacts (HubSpot, Pipedrive), an online shop (WooCommerce, Shopify, PrestaShop), a calendar, Messenger and WhatsApp. A voicebot connects to a calendar in Starter, to one booking system in Professional and to a phone system in Custom. We check every connection before you sign the contract, because the program must have an API (a way for programs to exchange data).</p>"
     },
     {
       "q": "How do I start working with DialogAI?",
-      "a": "<p>Fill in the <a href=\"#kontakt\">contact form</a> or write to <a href=\"mailto:{{site:email}}\">{{site:email}}</a>. The first step is a free consultation in which we analyse your needs and the options. The next stages are the specification and schedule, a prototype, implementation, testing and ongoing support.</p>"
+      "a": "<p>Fill in the <a href=\"#kontakt\">contact form</a> or write to <a href=\"mailto:{{site:email}}\">{{site:email}}</a>. We will arrange a free 30-minute call. After it you get the scope, price and delivery date in writing; for a Custom package we usually suggest a paid process analysis first. If an off-the-shelf tool is enough, we will tell you.</p>"
     }
   ],
   "schema": {"offer_catalog": true}
@@ -42,7 +42,7 @@
     <div class="hero-content">
       <p class="hero-badge"><span class="hero-badge-dot"></span>AI implementation and training in Poland</p>
       <h1 class="hero-title">AI chatbots, voicebots and automation <span class="hero-title-highlight">for business</span></h1>
-      <p class="hero-subtitle">DialogAI designs and deploys AI chatbots, voicebots and process automation, and trains teams to use AI. We improve customer service and everyday work for companies in Poland – with a public price list and a free first consultation.</p>
+      <p class="hero-subtitle">DialogAI builds AI that answers customers on your website (chatbots), picks up your phone calls (voicebots) and enters data from documents (automation). We also train teams to work with AI. Before we start, you know the price, the monthly allowance of conversations or minutes and the delivery date. You pay the last instalment only after the test is passed.</p>
       <div class="hero-actions">
         <a href="#kontakt" class="btn btn-primary">Book a free consultation{{icon:arrow-right}}</a>
         <a href="#cennik" class="btn btn-secondary">See pricing</a>
@@ -50,9 +50,9 @@
       <p class="hero-voice">{{voice_cta}}</p>
     </div>
     <ul class="hero-stats">
-      <li class="hero-stat"><span class="hero-stat-value">4</span> <span class="hero-stat-label">areas: chatbots, voicebots, automation and training</span></li>
-      <li class="hero-stat"><span class="hero-stat-value">24/7</span> <span class="hero-stat-label">bots answer customers around the clock</span></li>
-      <li class="hero-stat"><span class="hero-stat-value">from 2 wks</span> <span class="hero-stat-label">AI chatbot implementation</span></li>
+      <li class="hero-stat"><span class="hero-stat-value">{{price:plan.dialogbot-starter.setup}}</span> <span class="hero-stat-label">setup of a chatbot for your website</span></li>
+      <li class="hero-stat"><span class="hero-stat-value">{{price:plan.voiceassist-starter.setup}}</span> <span class="hero-stat-label">setup of a voicebot that answers your phone</span></li>
+      <li class="hero-stat"><span class="hero-stat-value">30</span> <span class="hero-stat-label">test questions before the chatbot goes live</span></li>
       <li class="hero-stat"><span class="hero-stat-value">9</span> <span class="hero-stat-label">AI training programmes</span></li>
     </ul>
   </div>
@@ -63,39 +63,37 @@
     <header class="section-header animate-on-scroll">
       <p class="section-eyebrow">{{icon:bolt}}Our services</p>
       <h2 class="section-title" id="uslugi-h">What we do: chatbots, voicebots, automation and AI training</h2>
-      <p class="section-subtitle">From a chatbot on your website to automated document workflows – we match an AI solution to the processes and systems of your company.</p>
+      <p class="section-subtitle">Our bots answer your customers on your website and by phone. We also automate repetitive work and teach teams to use AI. If an off-the-shelf tool is enough, we will tell you.</p>
     </header>
     {{services_grid}}
   </div>
 </section>
 
-<section class="section section--alt" id="w-skrocie" aria-labelledby="w-skrocie-h">
-  <div class="container container--narrow">
+<section class="section section--alt" id="zasady" aria-labelledby="zasady-h">
+  <div class="container">
     <header class="section-header">
-      <p class="section-eyebrow">At a glance</p>
-      <h2 class="section-title" id="w-skrocie-h">DialogAI at a glance</h2>
+      <p class="section-eyebrow">How we work</p>
+      <h2 class="section-title" id="zasady-h">How do we reduce the risk of an AI project?</h2>
+      <p class="section-subtitle">Before we start, you know what you will pay and when we will consider the project finished. You do not have to take our word for it: you see the test result.</p>
     </header>
-    <dl class="data-list fact-box">
-      <dt>Who we are</dt>
-      <dd>DialogAI (dialogai.pl) is the brand of {{site:legal_name_prose}}, a company based in Nawojowa Góra near Kraków, Poland, that designs and deploys AI chatbots, AI voicebots and process automation and runs AI training for companies. The company has been entered in the Polish National Court Register since 2026 (KRS {{site:krs}}).</dd>
-      <dt>What we do</dt>
-      <dd><a href="{{url:service-chatbots}}">AI chatbots</a>, <a href="{{url:service-voicebots}}">AI voicebots</a>, <a href="{{url:service-automation}}">process automation</a> (DocuAI, WorkflowAI) and <a href="{{url:service-training}}">AI training for companies</a>.</dd>
-      <dt>Who it is for</dt>
-      <dd>Online shops, medical practices and service businesses, accounting firms, and customer service, sales, IT and HR departments.</dd>
-      <dt>Chatbot prices</dt>
-      <dd>Subscription from {{price:plan.dialogbot-starter.monthly}} per month, setup from {{price:plan.dialogbot-starter.setup}}.</dd>
-      <dt>Voicebot prices</dt>
-      <dd>Subscription from {{price:plan.voiceassist-starter.monthly}} per month, setup from {{price:plan.voiceassist-starter.setup}}.</dd>
-      <dt>Automation prices</dt>
-      <dd>Subscription from {{price:plan.docuai.monthly}} per month, setup {{price:plan.docuai.setup}}.</dd>
-      <dt>AI training</dt>
-      <dd>Nine programmes, {{price:service.szkolenia}} per programme; on site, online or hybrid.</dd>
-      <dt>Implementation time</dt>
-      <dd>AI chatbot from 2 weeks, AI voicebot from 3 weeks, ready-made solutions (e.g. DialogBot Pro, DocuAI) 1–2 weeks.</dd>
-      <dt>Contact</dt>
-      <dd><a href="#kontakt">Contact form</a> or <a href="mailto:{{site:email}}">{{site:email}}</a>. The first consultation is free.</dd>
-    </dl>
-    <p class="section-more"><a class="btn btn-outline" href="{{url:about}}">More about the company and its registry data{{icon:arrow-right}}</a></p>
+    <ul class="feature-grid feature-grid--4">
+      <li class="feature-card"><div class="feature-icon">{{icon:currency}}</div><h3>Price in writing</h3><p>We state the setup fee, the subscription, the allowance and the price above it. The AI model, hosting and telephony are part of the subscription.</p></li>
+      <li class="feature-card"><div class="feature-icon">{{icon:check}}</div><h3>A test before launch</h3><p>Together we write down the questions or tasks and the pass mark. If the test is not passed after 2 rounds of corrections, you do not pay the last instalment. In the Starter and LeadBot packages we also refund the first one; in the other packages we do not refund earlier instalments.</p></li>
+      <li class="feature-card"><div class="feature-icon">{{icon:chart}}</div><h3>Costs under control</h3><p>We send an alert at 80% of the allowance. You pay for extra use only if you have switched on service above the allowance.</p></li>
+      <li class="feature-card"><div class="feature-icon">{{icon:refresh}}</div><h3>No minimum term</h3><p>You can end the subscription with one month’s notice. The bot then stops working, but you keep the materials and the test results. We move an automation to your own account.</p></li>
+    </ul>
+    <p class="section-more"><a class="btn btn-outline" href="{{url:pricing#zasady}}">All terms of cooperation{{icon:arrow-right}}</a></p>
+  </div>
+</section>
+
+<section class="products" id="produkty" aria-labelledby="produkty-h">
+  <div class="section-container">
+    <header class="section-header animate-on-scroll">
+      <p class="section-eyebrow">{{icon:cube}}Ready-made solutions</p>
+      <h2 class="section-title" id="produkty-h">Ready-made AI solutions: from an online shop chatbot to reading documents</h2>
+      <p class="section-subtitle">They have a fixed scope, price and implementation time. We adapt them to your materials and software.</p>
+    </header>
+    {{products_grid}}
   </div>
 </section>
 
@@ -104,20 +102,10 @@
     <header class="section-header animate-on-scroll">
       <p class="section-eyebrow">{{icon:currency}}Public pricing</p>
       <h2 class="section-title" id="cennik-h">How much does an AI chatbot, voicebot or automation cost?</h2>
+      <p class="section-subtitle">You pay once for the setup and then monthly for operation within an agreed allowance.</p>
     </header>
     {{pricing_tabs}}
     <p class="section-more"><a class="btn btn-outline" href="{{url:pricing}}">Full price list and package comparison{{icon:arrow-right}}</a></p>
-  </div>
-</section>
-
-<section class="products" id="produkty" aria-labelledby="produkty-h">
-  <div class="section-container">
-    <header class="section-header animate-on-scroll">
-      <p class="section-eyebrow">{{icon:cube}}Ready-made solutions</p>
-      <h2 class="section-title" id="produkty-h">Ready-made AI solutions – from a chatbot for online shops to document processing</h2>
-      <p class="section-subtitle">Ready-made solutions that we adapt to the systems and processes of your company.</p>
-    </header>
-    {{products_grid}}
   </div>
 </section>
 
@@ -126,8 +114,40 @@
     <header class="section-header animate-on-scroll">
       <p class="section-eyebrow">{{icon:clipboard}}Our process</p>
       <h2 class="section-title" id="proces-h">How does an AI implementation work, step by step?</h2>
-      <p class="section-subtitle">Every project runs in six stages – from a free consultation to ongoing support.</p>
+      <p class="section-subtitle">From a free call to launch and ongoing care. At every stage you know what we are doing and what we need from you.</p>
     </header>
     {{process_steps}}
+  </div>
+</section>
+
+<section class="section" id="w-skrocie" aria-labelledby="w-skrocie-h">
+  <div class="container container--narrow">
+    <header class="section-header">
+      <p class="section-eyebrow">At a glance</p>
+      <h2 class="section-title" id="w-skrocie-h">DialogAI at a glance</h2>
+    </header>
+    <dl class="data-list fact-box">
+      <dt>Who we are</dt>
+      <dd>DialogAI (dialogai.pl) is the brand of {{site:legal_name_prose}}, a company based in Nawojowa Góra near Kraków, Poland. We design and deploy AI chatbots, AI voicebots and process automation, and run AI training for companies. The company was entered in the Polish National Court Register in August 2026 (KRS {{site:krs}}).</dd>
+      <dt>What we do</dt>
+      <dd><a href="{{url:service-chatbots}}">AI chatbots</a>, <a href="{{url:service-voicebots}}">AI voicebots</a>, <a href="{{url:service-automation}}">process automation</a> and <a href="{{url:service-training}}">AI training for companies</a>.</dd>
+      <dt>Who it is for</dt>
+      <dd>Small and medium-sized companies in Poland, e.g. online shops, service businesses and accounting firms, and customer service, sales, IT and HR departments in larger companies.</dd>
+      <dt>Chatbot prices</dt>
+      <dd>Setup from {{price:plan.dialogbot-starter.setup}}, subscription from {{price:plan.dialogbot-starter.monthly}} a month, including {{included:dialogbot-starter}}. The Starter chatbot works in one language, e.g. Polish or English; a further language costs {{price:extra.language}}.</dd>
+      <dt>Voicebot prices</dt>
+      <dd>Setup from {{price:plan.voiceassist-starter.setup}}, subscription from {{price:plan.voiceassist-starter.monthly}} a month, including {{included:voiceassist-starter}}. The voicebot speaks Polish; another language, e.g. English, costs {{price:extra.voice-language}}.</dd>
+      <dt>Automation prices</dt>
+      <dd>One process: {{price:plan.workflowai-starter.setup}}, optional care plan {{price:plan.workflowai-starter.monthly}} a month. Reading documents: {{price:plan.docuai.setup}} and {{price:plan.docuai.monthly}} a month.</dd>
+      <dt>AI training</dt>
+      <dd>Nine programmes from 3 hours to 2 days: {{price:service.szkolenia}} per group at your office or from {{price:training.bezpieczne-ai-w-firmie.online}} online. In Polish as standard; if your team works in English, ask us before you book.</dd>
+      <dt>Implementation time</dt>
+      <dd>Starter chatbot {{spec:dialogbot-starter.lead_time}}, Starter voicebot {{spec:voiceassist-starter.lead_time}}, automating one process {{spec:workflowai-starter.lead_time}}.</dd>
+      <dt>Where we work</dt>
+      <dd>Across Poland. AI training takes place at your office or online.</dd>
+      <dt>Contact</dt>
+      <dd><a href="#kontakt">Contact form</a> or <a href="mailto:{{site:email}}">{{site:email}}</a>. The first call is free.</dd>
+    </dl>
+    <p class="section-more"><a class="btn btn-outline" href="{{url:about}}">More about the company and its registry data{{icon:arrow-right}}</a></p>
   </div>
 </section>

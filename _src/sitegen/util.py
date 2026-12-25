@@ -39,14 +39,31 @@ _TYPO_SPLIT = re.compile(
 _TYPO_THOUSANDS = re.compile(r"(?<=\d) (?=\d{3}(?!\d))")
 _TYPO_UNIT = re.compile(r"(?<=\d) (?=(?:PLN|zł|h|tyg\.|godz\.|r\.)(?!\w))")
 _TYPO_ORPHAN = re.compile(r"(?<![\w\u00a0-])([aiouwzAIOUWZ])[ \n](?=\S)")
+# Browsers may end a line after a dash or a hyphen, so "3–4" or "e-mail" would be cut in two.
+_TYPO_WHOLE = re.compile(
+    r"(?<![\w@/.,–-])(?:\d{1,3}(?:\u00a0\d{3})*(?:[:,.]\d+)?–\d{1,3}(?:\u00a0\d{3})*(?:[:,.]\d+)?"   # 3–4, 9:00–17:00, 2 900–5 900
+    r"|\d+-[^\W\d_]+|[Ee]-[^\W\d_]+|SMS-[^\W\d_]+)(?![\w@/–-])")                                  # 30-minutowy, e-mail, SMS-ów
+_TYPO_NO_SPAN = re.compile(r"<(/?)(select|title)\b", re.I)
+# Their text is laid out in a row (display:flex), so a wrapper would tear one piece of it away from the rest.
+_TYPO_ROW = re.compile(r'<(?:summary\b|p\b[^>]*\bclass="[^"]*\b(?:section-eyebrow|page-kicker)\b)', re.I)
+_TYPO_ROW_END = re.compile(r"<(?:/summary|/p|h\d)\b", re.I)
 
 
 def typography(markup, lang):
     """Non-breaking spaces in visible text only (never inside tags, scripts, styles or form fields):
     thousands groups and units stay together ("15 000 PLN", "24 h") and, in Polish, one-letter words
-    ("i", "w", "z", "o", "a", "u") do not end a line."""
+    ("i", "w", "z", "o", "a", "u") do not end a line. Ranges and short hyphenated words are kept whole."""
     parts = _TYPO_SPLIT.split(markup)
+    plain_only = 0                                    # inside elements that may hold text only, no tags
+    in_row = False
     for i in range(0, len(parts), 2):
+        before = _TYPO_NO_SPAN.match(parts[i - 1]) if i else None
+        if before:
+            plain_only += -1 if before.group(1) else 1
+        if i and _TYPO_ROW.match(parts[i - 1]):
+            in_row = True
+        elif i and _TYPO_ROW_END.match(parts[i - 1]):
+            in_row = False
         seg = parts[i]
         if not seg.strip():
             continue
@@ -54,14 +71,16 @@ def typography(markup, lang):
         seg = _TYPO_UNIT.sub("\u00a0", seg)
         if lang == "pl":
             seg = _TYPO_ORPHAN.sub("\\1\u00a0", seg)
+        if not plain_only and not in_row:
+            seg = _TYPO_WHOLE.sub(r'<span class="nw">\g<0></span>', seg)
         parts[i] = seg
     return "".join(parts)
 
 
 def fmt_amount(value, lang):
-    """15000 -> '15 000' (pl, non-breaking spaces) or '15,000' (en)."""
-    s = f"{int(value):,}"
-    return s.replace(",", "\u00a0") if lang == "pl" else s
+    """15000 -> '15 000' (pl, non-breaking spaces) or '15,000' (en); 0.6 -> '0,60' or '0.60'."""
+    s = f"{value:,.2f}" if value % 1 else f"{int(value):,}"
+    return s.replace(",", "\u00a0").replace(".", ",") if lang == "pl" else s
 
 
 def fmt_price(value, lang, prefix_from=False):
@@ -70,6 +89,11 @@ def fmt_price(value, lang, prefix_from=False):
     if lang == "pl":
         return ("od\u00a0" if prefix_from else "") + f"{amount}\u00a0PLN"
     return ("from " if prefix_from else "") + f"PLN\u00a0{amount}"
+
+
+def unit_of(category, plan, lang):
+    """What the monthly allowance of a package counts; a package may count something else than its group ("unit" of the plan)."""
+    return (plan.get("unit") or category["unit"])[lang]
 
 
 def minify_css(css):
@@ -193,12 +217,16 @@ def strip_tags(markup):
 def visible_text(markup):
     """Text of an HTML fragment, one line per text node (so that neighbouring table cells do not run together)."""
     text = re.sub(r"<(script|style)\b.*?</\1>", "", markup, flags=re.S | re.I)
+    text = re.sub(r'<span class="nw">([^<]*)</span>', r"\1", text)          # wrappers added by typography()
     lines = (" ".join(html.unescape(line).split()) for line in re.split(r"<[^>]+>", text))
     return "\n".join(line for line in lines if line)
 
 
 def shows_amount(text, value):
-    """True when text (from visible_text) contains the amount as "15 000", "15,000" or "15000"; "2 000" does not match "12 000"."""
+    """True when text (from visible_text) contains the amount as "15 000", "15,000" or "15000" ("2 000" does not match "12 000"),
+    an amount below one złoty as "0,50" or "0.50"."""
+    if value % 1:
+        return bool(re.search(r"(?<!\d)" + f"{value:.2f}".replace(".", "[,.]") + r"(?!\d)", text))
     groups = f"{int(value):,}".split(",")
     return bool(re.search(r"(?<!\d)(?<!\d[ ,])" + "[ ,]?".join(groups) + r"(?![ ,]?\d)", text))
 

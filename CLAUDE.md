@@ -11,9 +11,9 @@ Static site for DialogAI (brand of DIALOG Prosta Spółka Akcyjna, Poland), serv
 - `_src/pages/<lang>/…html` – page sources (JSON front matter in `<!--meta … -->` + HTML body with `{{…}}`
   shortcodes). File layout mirrors the URLs. The same `key` in `pl` and `en` makes the pages language
   alternates (hreflang).
-- `_src/data/` – prices (`pricing.json`), offer (`offer.json`), company data and flags (`site.json`),
-  navigation (`nav.json`), interface texts (`i18n.json`), headlines of the share images (`og_cards.json`, written by
-  `_src/tools/make-og.js`).
+- `_src/data/` – prices, limits and scope of every package, extras and trainings (`pricing.json`), content of the
+  trainings (`programs.json`), offer cards (`offer.json`), company data and flags (`site.json`), navigation (`nav.json`), interface texts (`i18n.json`), key facts for AI
+  assistants (`llms.json`, the first lines of `llms.txt`), headlines of the share images (`og_cards.json`, written by `_src/tools/make-og.js`).
 - `_src/sitegen/` – generator: `render.py` (pages, head), `components.py` (nav, footer, form, cards, FAQ),
   `schema.py` (JSON-LD graph), `outputs.py` (sitemap, robots, llms.txt, security.txt), `checks.py`
   (build-time quality gates).
@@ -23,6 +23,8 @@ Static site for DialogAI (brand of DIALOG Prosta Spółka Akcyjna, Poland), serv
 
 - Nothing invented: no clients, numbers, results, awards, guarantees, team members or capabilities that the
   owner has not supplied. Facts about the offer come from `_src/data/` and existing page text.
+- The scope, limits, test sizes, lead times and terms in `pricing.json` are promises to customers. Do not widen them in
+  page texts, and ask the owner before changing them.
 - Prices only through shortcodes (`{{price:…}}`), also in the title, description, lead and facts of a page. The build
   fails on our own price typed by hand and on an amount that is not in the price data.
 - Polish is the primary language; English pages mirror Polish ones.

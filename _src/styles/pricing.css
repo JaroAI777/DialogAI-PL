@@ -14,6 +14,7 @@ html:not(.js) .pricing-tabs{display:none}
 .pricing-content-title{font-family:var(--font-display);font-size:1.375rem;font-weight:700;color:var(--gray-900);margin-bottom:1.5rem;text-align:center}
 .js .pricing-tabs~.pricing-content .pricing-content-title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
 .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;align-items:stretch}
+.pricing-grid--2{grid-template-columns:repeat(2,1fr)}
 .pricing-card{background:var(--white);border:2px solid var(--gray-200);border-radius:24px;padding:2rem;transition:border-color var(--transition-base),box-shadow var(--transition-base),transform var(--transition-base);position:relative;overflow:hidden;display:flex;flex-direction:column}
 .pricing-card:hover{border-color:var(--primary-500);box-shadow:var(--shadow-blue);transform:translateY(-4px)}
 .pricing-card.featured{border-color:var(--primary-500);box-shadow:var(--shadow-blue)}
@@ -28,12 +29,13 @@ html[lang="en"] .pricing-ribbon{font-size:.6875rem;letter-spacing:0}   /* „Rec
 .pp .pe{font-size:.875rem;color:var(--gray-600)}
 .ps{font-size:.9375rem;color:var(--gray-700);margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--gray-200)}
 .ps strong{font-family:var(--font-display);font-size:1.125rem;font-weight:800;color:var(--gray-900);white-space:nowrap}
+.pa{font-size:.875rem;line-height:1.5;color:var(--gray-700);background:var(--primary-50);border-radius:12px;padding:.625rem .875rem;margin:-.5rem 0 1.25rem}
 .pf{list-style:none;margin-bottom:1.5rem;flex-grow:1}
 .pfi{position:relative;padding-left:1.625rem;font-size:.875rem;color:var(--gray-700);margin-bottom:.5rem;line-height:1.5}
 .pfi::before{background-color:var(--green-600)}
 .pb,.tc-btn{display:block;text-align:center;padding:.875rem;border-radius:12px;font-weight:600;font-size:.9375rem;text-decoration:none;transition:background-color var(--transition-base),color var(--transition-base),transform var(--transition-base),box-shadow var(--transition-base);border:2px solid var(--primary-600);color:var(--primary-700);background:var(--white)}
 .pb:hover,.tc-btn:hover{background:var(--primary-600);color:var(--white);transform:translateY(-2px);box-shadow:var(--shadow-blue)}
-.pricing-note{text-align:center;margin-top:2rem;font-size:.9375rem;color:var(--gray-600)}
+.pricing-note{text-align:center;max-width:54rem;margin:2rem auto 0;font-size:.9375rem;color:var(--gray-600)}
 
 /* Szkolenia */
 .training-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
@@ -44,10 +46,32 @@ html[lang="en"] .pricing-ribbon{font-size:.6875rem;letter-spacing:0}   /* „Rec
 .ttar{font-size:.875rem;color:var(--gray-600);margin-bottom:1rem}
 .tdesc{font-size:.9375rem;color:var(--gray-600);line-height:1.7;margin-bottom:1.25rem;flex-grow:1}
 .tf{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-top:1rem;border-top:1px solid var(--gray-100)}
-.tpr{font-family:var(--font-display);font-weight:800;font-size:1.25rem;color:var(--gray-900)}
+.tpr{font-family:var(--font-display);font-weight:800;font-size:1.25rem;color:var(--gray-900);white-space:nowrap}
 .tpr span{font-size:.875rem;font-weight:500;color:var(--gray-600)}
-.tgr{font-size:.875rem;color:var(--gray-600)}
+.tgr{font-size:.875rem;color:var(--gray-600);text-align:right}
+.ton{font-size:.875rem;color:var(--gray-600);margin-top:.25rem}
 .tc-btn{margin-top:1rem;padding:.75rem;border-radius:10px;font-size:.875rem;border-width:1.5px}
+.tc-ask{display:block;text-align:center;margin-top:.5rem;padding:.625rem;font-size:.875rem;font-weight:600;color:var(--primary-700)}
+
+/* Tabela porównawcza pakietów, rachunek przy różnym ruchu, usługi dodatkowe */
+.table-wrap .compare{table-layout:fixed}
+.table-wrap .compare.cols-5{min-width:44rem}
+.compare thead th:first-child{width:26%}
+.compare tr.price :is(th,td){background:var(--gray-50)}
+.compare tr.price td{font-weight:700;color:var(--gray-900)}
+.extras td:nth-child(2){font-weight:700;color:var(--gray-900)}
+
+/* Wydruk i zapis do PDF: mniejsze karty, żeby pakiety jednej usługi zmieściły się na stronie A4 */
+@media print{
+  .pricing-grid--2{grid-template-columns:repeat(2,1fr)!important}
+  .pn{font-size:1rem;margin-bottom:.25rem}
+  .pp .a{font-size:1.375rem}
+  .pd,.pa,.ps,.pfi{font-size:.75rem;line-height:1.4}
+  .pd,.pa,.ps,.pf{margin-bottom:.625rem}
+  .ps{padding-bottom:.625rem}
+  .pa{margin-top:0;padding:0;background:none}
+  .pfi{margin-bottom:.25rem}
+}
 
 @media (max-width:1024px){.pricing-grid,.training-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:768px){

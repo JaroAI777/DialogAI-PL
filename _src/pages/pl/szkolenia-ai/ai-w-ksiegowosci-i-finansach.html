@@ -1,0 +1,126 @@
+<!--meta
+{
+  "key": "training-ai-w-ksiegowosci-i-finansach",
+  "lang": "pl",
+  "url": "/szkolenia-ai/ai-w-ksiegowosci-i-finansach/",
+  "template": "service",
+  "title": "Szkolenie AI dla księgowych i biur rachunkowych | DialogAI",
+  "description": "Szkolenie AI dla księgowych: uzgadnianie zestawień, faktury XML z KSeF, sprawdzanie dekretacji i zmyślonych przepisów. 1 dzień, do 10 osób.",
+  "h1": "Szkolenie AI dla księgowości i finansów, z fakturami KSeF",
+  "kicker": "Szkolenie AI dla firm",
+  "nav_label": "AI w księgowości i finansach",
+  "parent": "service-training",
+  "order": 8,
+  "contact_service": "training",
+  "actions": [
+    {
+      "label": "Zapytaj o termin",
+      "href": "#kontakt",
+      "style": "primary"
+    },
+    {
+      "label": "Zobacz program",
+      "href": "#program",
+      "style": "secondary"
+    }
+  ],
+  "related": [
+    "kb-ksef",
+    "usecase-documents",
+    "training-automatyzacja-bez-kodu"
+  ],
+  "schema": {
+    "type": "Course",
+    "course": "ai-w-ksiegowosci-i-finansach"
+  },
+  "lead": "Jednodniowe szkolenie DialogAI dla biur rachunkowych oraz działów księgowości, kontrolingu i finansów. Uczestnicy uzgadniają zestawienia, zamieniają faktury XML z KSeF w tabelę, oceniają propozycje dekretacji i wykrywają zmyślone przepisy. Cena za grupę do 10 osób: {{price:training.ai-w-ksiegowosci-i-finansach}} na miejscu, {{price:training.ai-w-ksiegowosci-i-finansach.online}} online.",
+  "facts": [
+    "1 dzień, 6 godzin zajęć",
+    "do 10 osób",
+    "fikcyjne faktury, bez logowania do KSeF"
+  ],
+  "updated": "2026-12-24",
+  "faq_title": "Pytania o szkolenie AI dla księgowości i biur rachunkowych",
+  "faq": [
+    {
+      "q": "Czy AI może samodzielnie dekretować faktury?",
+      "a": "<p>Nie powinno. AI może zaproponować konto i opis, ale nie wie, jakie masz zasady rachunkowości i czy wydatek daje prawo do odliczenia VAT. Dlatego propozycję sprawdza i zatwierdza księgowy. Na szkoleniu uczestnicy oceniają propozycje dla 20 fikcyjnych faktur, a trafność liczy arkusz.</p>"
+    },
+    {
+      "q": "Czy na szkoleniu używamy prawdziwych faktur?",
+      "a": "<p>Nie. Pracujemy na fikcyjnych fakturach z kluczem odpowiedzi. Własny plik uczestnika może się pojawić tylko po anonimizacji. Danych do logowania w KSeF nie potrzebujemy.</p>"
+    },
+    {
+      "q": "Czy biuro rachunkowe może używać AI na dokumentach klientów?",
+      "a": "<p>Najpierw sprawdź umowy z klientami. Biuro przetwarza dane w ich imieniu, więc zanim użyje narzędzia AI, potrzebuje pisemnej zgody na kolejnego dostawcę (art. 28 ust. 2 RODO). Na szkoleniu układamy listę dokumentów, które wolno, i takich, których nie wolno wkleić.</p>"
+    },
+    {
+      "q": "Co z KSeF ćwiczymy na szkoleniu?",
+      "a": "<p>Zamianę faktur XML w zestawienie i szukanie przelewów bez wymaganego numeru KSeF. Od 1 stycznia 2027 r. czynni podatnicy VAT podają ten numer w tytule przelewu, gdy płacą sobie nawzajem za faktury z KSeF (art. 108g ustawy o VAT). Za kilka faktur jednego sprzedawcy można podać identyfikator zbiorczy. Numeru KSeF nie ma w samym pliku XML faktury, dlatego w ćwiczeniu łączymy faktury z osobną listą numerów.</p>"
+    },
+    {
+      "q": "Czy szkolenie zastępuje doradcę podatkowego?",
+      "a": "<p>Nie. Uczymy pracy z narzędziem i sprawdzania wyników, a nie interpretacji podatkowych. W sprawach spornych potrzebny jest doradca podatkowy.</p>"
+    }
+  ]
+}
+-->
+<section class="section" id="dla-kogo" aria-labelledby="dla-kogo-h">
+  <div class="container">
+    <div class="split">
+      <div class="prose">
+        <h2 id="dla-kogo-h">Kto skorzysta ze szkolenia AI dla księgowości?</h2>
+        <p>To szkolenie dla księgowych, kontrolerów finansowych i biur rachunkowych. Wystarczy znajomość Excela.</p>
+        <p>Modele językowe mylą się w rachunkach, dlatego obliczenia wykonuje arkusz albo mały program, a AI pomaga go przygotować. Decyzję o dekretacji podejmuje księgowy.</p>
+        <p>Co zmienia KSeF w obiegu dokumentów, opisuje poradnik <a href="{{url:kb-ksef}}">automatyzacja dokumentów po KSeF</a>.</p>
+      </div>
+      <div>
+        {{program_facts:ai-w-ksiegowosci-i-finansach}}
+        <a class="btn btn-solid" href="#kontakt" data-service="training" data-msg="Interesuje mnie szkolenie „AI w księgowości i finansach”. Proszę o propozycję terminu.">Zapytaj o termin</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" id="efekty" aria-labelledby="efekty-h">
+  <div class="container container--narrow">
+    <div class="prose">
+      <h2 id="efekty-h">Co uczestnik potrafi po szkoleniu AI dla księgowości?</h2>
+      <p>Po zajęciach uczestnik umie:</p>
+      {{program_list:ai-w-ksiegowosci-i-finansach.outcomes}}
+      <h3>Jakie zadania można wziąć na warsztat?</h3>
+      <p>Na własne zadanie jest 50 minut. Najlepiej przynieść plik, który powstaje co miesiąc. Przykłady:</p>
+      {{program_list:ai-w-ksiegowosci-i-finansach.tasks}}
+      <div class="callout"><p class="callout-title">Przykładowe ćwiczenie: który przepis jest zmyślony?</p><p>Uczestnicy dostają odpowiedzi AI z numerami artykułów. Sprawdzają je w oficjalnym tekście ustawy i szukają cytatu, który nie istnieje. Zostaje im prosta procedura sprawdzania na co dzień.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="program" aria-labelledby="program-h">
+  <div class="container container--narrow">
+    <header class="section-header section-header--left">
+      <h2 class="section-title" id="program-h">Jaki jest program szkolenia AI dla księgowości?</h2>
+      <p class="section-subtitle">Najwięcej czasu, 70 minut, zajmują faktury XML z KSeF i numer KSeF w płatnościach. Podajemy czas samych zajęć, a z przerwami zarezerwuj ok. 7,5 godziny.</p>
+    </header>
+    {{program_agenda:ai-w-ksiegowosci-i-finansach}}
+  </div>
+</section>
+
+<section class="section section--alt" id="materialy" aria-labelledby="materialy-h">
+  <div class="container">
+    <div class="split">
+      <div class="prose">
+        <h2 id="materialy-h">Co zostaje w firmie po szkoleniu?</h2>
+        {{program_list:ai-w-ksiegowosci-i-finansach.keeps}}
+        <p>W cenie są też rozmowa przed szkoleniem, test przed zajęciami i po nich, zaświadczenia oraz 60-minutowe spotkanie online po około 30 dniach. Szczegóły: <a href="{{url:service-training#co-zawiera-cena}}">co zawiera cena szkolenia</a>.</p>
+      </div>
+      <div class="prose">
+        <h2 id="przygotowanie">Co trzeba przygotować?</h2>
+        {{program_list:ai-w-ksiegowosci-i-finansach.needs}}
+        <p>Danych logowania do KSeF nie potrzebujemy.</p>
+        <h3>Na czym ćwiczymy?</h3>
+        {{program_list:ai-w-ksiegowosci-i-finansach.exercises}}
+      </div>
+    </div>
+  </div>
+</section>
